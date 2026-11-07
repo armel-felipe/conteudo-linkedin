@@ -30,6 +30,7 @@ PILLAR_LABELS = {
     "lideranca_operacoes": "Liderança em operações",
     "riscos_compliance_resiliencia": "Riscos, compliance e resiliência",
     "alimentos_consumo_sustentabilidade": "Alimentos, consumo e sustentabilidade",
+    "food_delivery": "Food delivery e plataformas",
 }
 
 CRITERIA = [

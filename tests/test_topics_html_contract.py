@@ -79,3 +79,24 @@ def test_html_includes_diversity_summary(tmp_path):
     assert "Diversidade da leva" in html
     assert "custo" in html
     assert "contexto" in html.lower()
+
+
+def test_html_uses_food_delivery_pillar_label(tmp_path):
+    source = tmp_path / "food-delivery.yaml"
+    source.write_text(
+        "topics:\n"
+        "- id: t-food\n"
+        "  title: Delivery\n"
+        "  status: candidate\n"
+        "  pillars: [food_delivery]\n"
+        "  scores: {total: 80}\n",
+        encoding="utf-8",
+    )
+    subprocess.run(
+        ["python", "scripts/generate_topics_html.py", str(source)],
+        cwd=ROOT,
+        check=True,
+    )
+    assert "Food delivery e plataformas" in source.with_suffix(".html").read_text(
+        encoding="utf-8"
+    )

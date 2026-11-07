@@ -203,3 +203,14 @@ def test_real_topics_have_three_to_five_hashtags():
 def test_unknown_topic_raises():
     with pytest.raises(KeyError):
         hashtags_for_topic("topic_inexistente_999")
+
+
+def test_food_delivery_pillar_has_domain_specific_fallback_tags():
+    tags = fallback_hashtags(
+        {"title": "Estratégia do setor", "pillars": ["food_delivery"]},
+        {},
+    )
+    values = {item["tag"] for item in tags}
+
+    assert {"#FoodDelivery", "#Marketplaces", "#EconomiaDePlataformas"} <= values
+    assert "#IAAplicada" not in values

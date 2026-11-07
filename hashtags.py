@@ -61,6 +61,7 @@ PILLAR_TAGS = {
     "lideranca_operacoes": ["LiderancaOperacional", "Accountability", "GestaoDeTimes"],
     "riscos_compliance_resiliencia": ["GovernancaDeIA", "Compliance", "ResilienciaOperacional"],
     "alimentos_consumo_sustentabilidade": ["CadeiaAlimentar", "Sustentabilidade", "Desperdicio"],
+    "food_delivery": ["FoodDelivery", "Marketplaces", "EconomiaDePlataformas"],
 }
 
 MECHANISM_TAGS = {
