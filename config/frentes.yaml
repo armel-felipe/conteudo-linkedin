@@ -127,3 +127,32 @@ frentes:
       - "Onde sustentabilidade e margem entram em conflito na operação?"
       - "Quem absorve o custo quando uma solução sustentável muda o fluxo?"
       - "Que empresa ou setor resolveu um problema alimentar de maneira contraintuitiva?"
+
+  food_delivery:
+    name: Food delivery e plataformas
+    priority: 9
+    keywords:
+      - iFood Brazil food delivery
+      - 99Food Brazil marketplace delivery
+      - Keeta Brazil food delivery Meituan
+      - Rappi Brazil food delivery
+      - DoorDash marketplace unit economics delivery
+      - Meituan food delivery local density incentives
+      - GrabFood delivery operations marketplace
+      - Deliveroo marketplace restaurant economics
+      - food delivery restaurant commissions promotions coupons
+      - food delivery advertising subscriptions monetization
+      - food delivery courier incentives fulfillment logistics
+      - food delivery market entry local supply demand density
+    research_questions:
+      - "O que aconteceu e qual evidência confirma a mudança?"
+      - "Qual empresa, mercado e participantes são afetados?"
+      - "Qual alavanca de negócio ou operação está sendo acionada e por qual mecanismo?"
+      - "Que benchmark global oferece comparação útil, em que contexto, com quais resultados e limitações?"
+      - "O que é comparável ou diferente no Brasil, e que comentário analítico os fatos sustentam?"
+    exploratory_questions:
+      - "Onde crescimento e margem entram em conflito no food delivery?"
+      - "Quando subsídios e incentivos geram retenção, e quando apenas compram volume temporário?"
+      - "Que custo operacional ou efeito sobre restaurantes e entregadores fica invisível na promessa de conveniência?"
+      - "Que prática de um benchmark global falhou ou precisou ser adaptada em outro mercado?"
+      - "Como escala e densidade local afetam preço, qualidade e confiabilidade do serviço?"
