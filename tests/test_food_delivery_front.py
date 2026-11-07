@@ -50,7 +50,7 @@ def test_discovery_and_research_contracts_apply_food_delivery_lens():
     assert "registrar benchmarks globais como comparação separada" in discovery
     assert "exigir evidência para o acontecimento brasileiro" in discovery
     assert "fato reportado, interpretação da fonte e hipótese de análise" in discovery
-    assert "food_delivery_analysis:" in discovery
+    assert "analysis_lens:" in discovery
     assert "reported_fact:" in discovery
     assert "source_interpretation:" in discovery
     assert "analysis_hypothesis:" in discovery

@@ -44,7 +44,7 @@ source:
   url: https://...
   published_at: YYYY-MM-DD
 observation: "O que foi observado, em uma frase."
-food_delivery_analysis: # Obrigatório quando o Signal incluir a frente food_delivery.
+analysis_lens:
   reported_fact: "Fato reportado pela fonte, sem acrescentar inferências."
   source_interpretation: "Interpretação ou enquadramento atribuído explicitamente à fonte."
   analysis_hypothesis: "Hipótese analítica a testar; não apresentar como fato."
@@ -80,7 +80,7 @@ diversity:
 - NÃO escrever posts nem definir opinião final.
 - Sinais devem incluir: acontecimentos recentes, discussões com opiniões divergentes, mudanças de comportamento, novas tecnologias, pesquisas recentes, decisões controversas, cases, falhas, aprendizados, novas práticas.
 - Para IA Aplicada: distinguir aplicações em produção, pilotos, promessas sem comprovação, resultados mensuráveis e problemas de implantação.
-- Para `food_delivery`: preencher `food_delivery_analysis` em cada signal e manter fato, interpretação da fonte e hipótese analítica em campos separados; hipótese não substitui evidência.
+- Em cada novo Signal, preencher `analysis_lens` e manter fato, interpretação da fonte e hipótese analítica em campos separados; hipótese não substitui evidência.
 - Usar `pillars` com o nome da frente (chave do YAML de frentes).
 - O modo diversidade varia o mecanismo e o recorte dentro da mesma frente; não cria sinais genéricos ou evergreen.
 
