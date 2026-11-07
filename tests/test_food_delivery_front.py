@@ -39,3 +39,22 @@ def test_food_delivery_questions_follow_news_to_contextualized_commentary():
     assert "brasil" in combined and "comentário" in combined
     assert len(front["exploratory_questions"]) >= 4
     assert all(question.endswith("?") for question in front["exploratory_questions"])
+
+
+def test_discovery_and_research_contracts_apply_food_delivery_lens():
+    discovery = (ROOT / ".agents/skills/discover-signals/SKILL.md").read_text(encoding="utf-8")
+    research = (ROOT / ".agents/skills/research-topic/SKILL.md").read_text(encoding="utf-8")
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+
+    assert "Para cada frente que definir `research_questions`" in discovery
+    assert "registrar benchmarks globais como comparação separada" in discovery
+    assert "exigir evidência para o acontecimento brasileiro" in discovery
+    assert "fato reportado, interpretação da fonte e hipótese de análise" in discovery
+    assert "food_delivery_analysis:" in discovery
+    assert "reported_fact:" in discovery
+    assert "source_interpretation:" in discovery
+    assert "analysis_hypothesis:" in discovery
+    assert "comparar citando contexto, resultados e limitações" in research
+    assert "não podem preencher lacunas de evidência do caso brasileiro" in research
+    assert "explicitar o que é e não é comparável ao Brasil" in research
+    assert "seis frentes" in readme

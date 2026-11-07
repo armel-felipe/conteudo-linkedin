@@ -26,7 +26,7 @@ Encontrar acontecimentos, discussões e ideias relacionadas às frentes do proje
 2. Em modo diversidade, dividir aproximadamente metade das queries entre as keywords atuais e metade entre as `exploratory_questions` da frente. As perguntas devem buscar mudança, conflito, consequência, comportamento, redistribuição de poder ou prática contraintuitiva, sempre com recência e evidência.
 3. Para cada frente (por prioridade), rodar `last30days` com as queries selecionadas (uma rodada por frente ou por pergunta-chave).
 4. Complementar com busca web manual (webfetch) quando a frente exigir imprensa/relatórios (ex.: riscos/compliance, alimentos/sustentabilidade).
-5. Para a frente IA Aplicada, aplicar as perguntas de pesquisa (research_questions) da frente, conforme `config/frentes.yaml` ao avaliar cada candidato a signal.
+5. Para cada frente que definir `research_questions` em `config/frentes.yaml`, aplicar essas perguntas ao avaliar os candidatos a signal. Em `food_delivery`, exigir evidência para o acontecimento brasileiro; registrar benchmarks globais como comparação separada, sem tratá-los como evidência de que o mesmo evento ou resultado ocorreu no Brasil. Em cada signal, distinguir fato reportado, interpretação da fonte e hipótese de análise.
 6. Classificar, quando houver evidência suficiente, `diversity.context`, `diversity.mechanism`, `diversity.actor` e `diversity.change_type`. Se não houver segurança, usar `unknown`; não inventar classificação.
 7. Converter cada descoberta relevante em um Signal no formato abaixo.
 8. Salvar em `research/signals/signals_YYYY-MM-DD.yaml` (data de hoje).
@@ -44,6 +44,10 @@ source:
   url: https://...
   published_at: YYYY-MM-DD
 observation: "O que foi observado, em uma frase."
+food_delivery_analysis: # Obrigatório quando o Signal incluir a frente food_delivery.
+  reported_fact: "Fato reportado pela fonte, sem acrescentar inferências."
+  source_interpretation: "Interpretação ou enquadramento atribuído explicitamente à fonte."
+  analysis_hypothesis: "Hipótese analítica a testar; não apresentar como fato."
 debate:
   side_a: "Posição A"
   side_b: "Posição B"
@@ -76,6 +80,7 @@ diversity:
 - NÃO escrever posts nem definir opinião final.
 - Sinais devem incluir: acontecimentos recentes, discussões com opiniões divergentes, mudanças de comportamento, novas tecnologias, pesquisas recentes, decisões controversas, cases, falhas, aprendizados, novas práticas.
 - Para IA Aplicada: distinguir aplicações em produção, pilotos, promessas sem comprovação, resultados mensuráveis e problemas de implantação.
+- Para `food_delivery`: preencher `food_delivery_analysis` em cada signal e manter fato, interpretação da fonte e hipótese analítica em campos separados; hipótese não substitui evidência.
 - Usar `pillars` com o nome da frente (chave do YAML de frentes).
 - O modo diversidade varia o mecanismo e o recorte dentro da mesma frente; não cria sinais genéricos ou evergreen.
 

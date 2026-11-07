@@ -61,7 +61,7 @@ Resumo:
 2. Re-rodar `last30days` no tema (aprofundado).
 3. Abrir as URLs dos signals (webfetch) e extrair fatos/números.
 4. Buscar imprensa/relatórios/estudos complementares (webfetch).
-5. Para IA Aplicada, aplicar as research_questions da frente (em `config/frentes.yaml`).
+5. Aplicar as `research_questions` da frente do topic, quando configuradas. Para `food_delivery`, identificar a alavanca e o mecanismo; pesquisar evidência do acontecimento e dos resultados brasileiros separadamente das evidências dos benchmarks globais, que não podem preencher lacunas de evidência do caso brasileiro; comparar citando contexto, resultados e limitações; e explicitar o que é e não é comparável ao Brasil.
 6. Preencher o brief com TODAS as evidências rastreáveis (fonte, URL, data).
 7. Listar argumentos favoráveis e contrários, pontos incertos e riscos.
 8. Conectar com memory/professional_experience.md.

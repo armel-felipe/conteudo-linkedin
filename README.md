@@ -39,7 +39,7 @@ discover-signals → (analyze-discussions, opcional) → cluster-signals → sco
 
 | Ação (leva) | Como invocar | O que acontece |
 |---|---|---|
-| Descobrir sinais | `Rode discover-signals para as cinco frentes` | Coleta 20–50 sinais por frente e salva em `research/signals/signals_YYYY-MM-DD.yaml`. Usa a skill `last30days` como principal fonte. |
+| Descobrir sinais | `Rode discover-signals para as seis frentes` | Coleta 20–50 sinais por frente e salva em `research/signals/signals_YYYY-MM-DD.yaml`. Usa a skill `last30days` como principal fonte. |
 | Aprofundar um debate *(opcional)* | `Analise o debate do signal X` | Adiciona um bloco de discussão a um signal promissor. |
 | Agrupar em temas | `Rode cluster-signals` | Agrupa sinais do mesmo fenômeno em temas e salva em `research/topics/topics_YYYY-MM-DD.yaml`. |
 | Pontuar o backlog | `Rode score-opportunities` | Dá nota 0–100 a cada tema, ordena o backlog em `content/backlog.md` e gera o HTML navegável dos temas em `research/topics/topics_YYYY-MM-DD.html`. |
