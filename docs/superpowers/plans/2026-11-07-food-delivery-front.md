@@ -21,7 +21,7 @@
 ## File map
 
 - `config/frentes.yaml` — declare the new front, priority 9, search keywords, research questions, and exploratory questions.
-- `.agents/skills/discover-signals/SKILL.md` — direct signal discovery to apply configured research questions and require separate `food_delivery_analysis` fields for fact, source interpretation, and hypothesis.
+- `.agents/skills/discover-signals/SKILL.md` — direct signal discovery to apply configured research questions and require separate `analysis_lens` fields for reported fact, source interpretation, and hypothesis.
 - `.agents/skills/research-topic/SKILL.md` — direct topic research to answer the new front's configured research questions.
 - `scripts/generate_topics_html.py` — map the new pillar key to its human-readable label in topic HTML.
 - `hashtags.py` — provide domain-specific fallback hashtags when food-delivery sources provide none.
@@ -170,10 +170,10 @@ Expected: FAIL because discovery does not yet provide the food-delivery evidence
 
 - [x] **Step 3: Update discovery instructions and Signal format**
 
-Apply each front's configured `research_questions` when evaluating signals. For `food_delivery`, require evidence of the Brazilian event and keep global benchmarks separate. Add the following object to the Signal YAML format, required only for signals tagged with `food_delivery`; state that hypotheses are not evidence:
+Apply each front's configured `research_questions` when evaluating signals. For `food_delivery`, require evidence of the Brazilian event and keep global benchmarks separate. Add the following object to the Signal YAML format for every new Signal; state that hypotheses are not evidence:
 
 ```yaml
-food_delivery_analysis:
+analysis_lens:
   reported_fact: "Fato reportado pela fonte, sem acrescentar inferências."
   source_interpretation: "Interpretação ou enquadramento atribuído explicitamente à fonte."
   analysis_hypothesis: "Hipótese analítica a testar; não apresentar como fato."
