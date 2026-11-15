@@ -24,6 +24,13 @@ frentes:
       - AI data quality supply chain
       - AI automation failure operations
       - AI adoption barriers enterprise
+      # Modelos locais, roteamento e custo por tarefa.
+      - local LLM benchmark business tasks
+      - small language model classification accuracy
+      - model routing triage classification operations
+      - cost per task local model vs API
+      - specialized decision model vs small language model benchmark
+      - benchmark realism operational task evaluation
     research_questions:
       - "Quem está usando IA em produção, e para quê?"
       - "Que ganhos estão sendo relatados: tempo, custo, qualidade ou receita?"
@@ -42,6 +49,10 @@ frentes:
       - "Onde eficiência e qualidade entram em conflito quando uma equipe usa IA?"
       - "Quem ganhou ou perdeu poder de decisão depois da automação?"
       - "Que setor resolveu um problema operacional com IA de maneira contraintuitiva?"
+      - "Quando um modelo menor e mais barato resolve uma tarefa operacional melhor que o modelo grande?"
+      - "Que benchmark de modelo realmente prediz desempenho em triagem, roteamento e classificação?"
+      - "Quando uma ferramenta especializada perde para um modelo geral pequeno na tarefa real?"
+      - "Que teste prova que um modelo é melhor na minha operação, e não no benchmark do fornecedor?"
 
   logistica_last_mile_cx:
     name: Logística, last mile e experiência do cliente
@@ -127,3 +138,32 @@ frentes:
       - "Onde sustentabilidade e margem entram em conflito na operação?"
       - "Quem absorve o custo quando uma solução sustentável muda o fluxo?"
       - "Que empresa ou setor resolveu um problema alimentar de maneira contraintuitiva?"
+
+  food_delivery:
+    name: Food delivery e plataformas
+    priority: 9
+    keywords:
+      - iFood Brazil food delivery
+      - 99Food Brazil marketplace delivery
+      - Keeta Brazil food delivery Meituan
+      - Rappi Brazil food delivery
+      - DoorDash marketplace unit economics delivery
+      - Meituan food delivery local density incentives
+      - GrabFood delivery operations marketplace
+      - Deliveroo marketplace restaurant economics
+      - food delivery restaurant commissions promotions coupons
+      - food delivery advertising subscriptions monetization
+      - food delivery courier incentives fulfillment logistics
+      - food delivery market entry local supply demand density
+    research_questions:
+      - "O que aconteceu e qual evidência confirma a mudança?"
+      - "Qual empresa, mercado e participantes são afetados?"
+      - "Qual alavanca de negócio ou operação está sendo acionada e por qual mecanismo?"
+      - "Que benchmark global oferece comparação útil, em que contexto, com quais resultados e limitações?"
+      - "O que é comparável ou diferente no Brasil, e que comentário analítico os fatos sustentam?"
+    exploratory_questions:
+      - "Onde crescimento e margem entram em conflito no food delivery?"
+      - "Quando subsídios e incentivos geram retenção, e quando apenas compram volume temporário?"
+      - "Que custo operacional ou efeito sobre restaurantes e entregadores fica invisível na promessa de conveniência?"
+      - "Que prática de um benchmark global falhou ou precisou ser adaptada em outro mercado?"
+      - "Como escala e densidade local afetam preço, qualidade e confiabilidade do serviço?"

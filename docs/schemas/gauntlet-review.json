@@ -11,16 +11,59 @@
     "feedback",
     "artifact"
   ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "review_scope": {"enum": ["factual", "editorial"]},
+          "coverage": {"exclusiveMaximum": 0.99}
+        },
+        "required": ["review_scope", "coverage"]
+      },
+      "then": {
+        "required": ["coverage_gaps"],
+        "properties": {"coverage_gaps": {"minItems": 1}}
+      }
+    }
+  ],
   "properties": {
     "decision": {
       "type": "string",
       "enum": ["approved", "feedback"]
+    },
+    "review_scope": {
+      "type": "string",
+      "enum": ["strict", "factual", "editorial"]
     },
     "coverage": {
       "type": "number",
       "minimum": 0,
       "maximum": 1,
       "description": "Acceptance gate passes at coverage >= 0.99."
+    },
+    "coverage_gaps": {
+      "type": "array",
+      "uniqueItems": true,
+      "description": "For scoped reviews below 0.99 coverage, criteria not adequately covered; a matching required_fix is needed to retry.",
+      "items": {
+        "type": "string",
+        "enum": [
+          "clareza",
+          "força da abertura",
+          "originalidade",
+          "credibilidade",
+          "uso de evidências",
+          "risco de alucinação",
+          "tom humano",
+          "densidade",
+          "relevância",
+          "consistência com a voz do autor",
+          "estrutura obrigatória",
+          "pergunta final",
+          "tamanho editorial",
+          "rastreabilidade das fontes"
+        ]
+      }
     },
     "criteria": {
       "type": "object",
@@ -63,7 +106,8 @@
         "required": ["criterion", "message"],
         "properties": {
           "criterion": {"type": "string", "minLength": 1},
-          "message": {"type": "string", "minLength": 1}
+          "message": {"type": "string", "minLength": 1},
+          "kind": {"type": "string", "enum": ["required_fix", "optional_suggestion"]}
         }
       }
     },

@@ -1,3 +1,4 @@
+const { execFileSync } = require('node:child_process');
 const os = require('node:os');
 const path = require('node:path');
 const { createExecutionLogger } = require('./execution_log.js');
@@ -16,20 +17,30 @@ function selectLinkedInPage(pages) {
   if (!selected) {
     throw new Error('LinkedIn target not found (about:blank or no target)');
   }
+  const current = selected.url();
+  if (/\/(login|authwall|uas\/login)/i.test(current)) {
+    const error = new Error(
+      'LinkedIn pede autenticação; faça login manual na janela do navegador e tente novamente',
+    );
+    error.reason = 'auth_required';
+    throw error;
+  }
   return selected;
 }
 
 function browserRouteOrder() {
-  return ['browser_native', 'playwright_mcp', 'playwright', 'stop'];
+  return ['browser_native', 'agent_desktop', 'playwright_mcp', 'playwright', 'stop'];
 }
 
 function resolveBrowserRoute({
   visualAttempt = null,
+  agentDesktopAttempt = null,
   playwrightMcpAttempt = null,
   playwrightAttempt = null,
 }) {
   const attempts = [
     ['browser_native', visualAttempt],
+    ['agent_desktop', agentDesktopAttempt],
     ['playwright_mcp', playwrightMcpAttempt],
     ['playwright', playwrightAttempt],
   ].filter(([, attempt]) => attempt);
@@ -89,7 +100,7 @@ function normalizePlaywrightAttempt(value) {
 }
 
 function visualFallbackOrder() {
-  return ['browser_native', 'playwright_mcp', 'stop'];
+  return ['browser_native', 'agent_desktop', 'playwright_mcp', 'stop'];
 }
 
 function screenshotPathFromEnvironment(value = process.env.OPENWORK_BROWSER_SCREENSHOT_PATH) {
@@ -140,10 +151,76 @@ async function defaultPlaywrightAdapterFactory() {
   }
 }
 
+function runAgentDesktop(args) {
+  const output = execFileSync('agent-desktop', args, {
+    encoding: 'utf8',
+    timeout: 15000,
+    maxBuffer: 8 * 1024 * 1024,
+  });
+  return JSON.parse(output);
+}
+
+function collectWebareas(node, names = []) {
+  if (!node || typeof node !== 'object') return names;
+  if (node.role === 'webarea' && typeof node.name === 'string' && node.name.trim()) {
+    names.push(node.name.trim());
+  }
+  for (const child of node.children || []) collectWebareas(child, names);
+  return names;
+}
+
+async function defaultAgentDesktopAdapterFactory() {
+  const windows = runAgentDesktop(['list-windows', '--app', 'Google Chrome']);
+  const chromeWindow = (windows?.data || []).find(
+    (candidate) => candidate.accessible && candidate.visible && !candidate.minimized,
+  );
+  if (!chromeWindow) {
+    const error = new Error('Chrome não está aberto; abra o Chrome com o LinkedIn autenticado');
+    error.reason = 'chrome_not_open';
+    throw error;
+  }
+  const snapshot = runAgentDesktop([
+    'snapshot',
+    '--app',
+    'Google Chrome',
+    '--skeleton',
+    '--compact',
+    '--max-depth',
+    '8',
+  ]);
+  const webareas = collectWebareas(snapshot?.data?.tree);
+  const linkedinTitle = webareas.find((name) => /linkedin/i.test(name));
+  if (!linkedinTitle) {
+    const error = new Error('Nenhuma página do LinkedIn está aberta no Chrome');
+    error.reason = 'linkedin_not_open';
+    throw error;
+  }
+  if (/entrar|login|sign in|authwall/i.test(linkedinTitle)) {
+    const error = new Error(
+      'A página do LinkedIn pede autenticação; faça login manual no Chrome e tente novamente',
+    );
+    error.reason = 'auth_required';
+    throw error;
+  }
+  return {
+    inspect: async () => ({
+      ok: true,
+      report: {
+        visual_state: 'accessibility_tree',
+        title: linkedinTitle,
+        window_id: chromeWindow.id,
+      },
+    }),
+    close: async () => {},
+  };
+}
+
 async function runBrowserCheck({
   playwrightAdapter,
   playwrightAdapterFactory = defaultPlaywrightAdapterFactory,
   visualAdapter = null,
+  agentDesktopAdapter = null,
+  agentDesktopAdapterFactory = null,
   playwrightMcpAdapter = null,
   logPath = path.resolve('runs', 'browser-check.jsonl'),
   runId,
@@ -159,7 +236,7 @@ async function runBrowserCheck({
   } catch (error) {
     visualAttempt = {
       ok: false,
-      reason: error.mutation_confirmed || error.ambiguous ? 'ambiguous_mutation' : error.message,
+      reason: error.mutation_confirmed || error.ambiguous ? 'ambiguous_mutation' : error.reason || error.message,
       mutation_confirmed: error.mutation_confirmed === true || error.ambiguous === true,
       observed_state: error.observed_state || null,
     };
@@ -175,6 +252,40 @@ async function runBrowserCheck({
     return { ...result, log_path: logger.path, events: logger.events };
   }
 
+  let agentDesktopAttempt;
+  if (agentDesktopAdapter || agentDesktopAdapterFactory) {
+    let adapter;
+    try {
+      adapter = agentDesktopAdapter || await agentDesktopAdapterFactory();
+      agentDesktopAttempt = normalizePlaywrightAttempt(await adapter.inspect());
+      if (agentDesktopAttempt.ambiguous === true) agentDesktopAttempt.mutation_confirmed = true;
+    } catch (error) {
+      agentDesktopAttempt = {
+        ok: false,
+        reason: error.reason || error.message,
+        mutation_confirmed: error.mutation_confirmed === true || error.ambiguous === true,
+        observed_state: error.observed_state || null,
+      };
+    } finally {
+      if (adapter?.close) await adapter.close();
+    }
+    if (agentDesktopAttempt.mutation_confirmed || agentDesktopAttempt.reason === 'ambiguous_mutation') {
+      const result = resolveBrowserRoute({ visualAttempt, agentDesktopAttempt });
+      logger.finish('browser', 'blocked', { route_attempted: result.attempted_routes, effective_route: result.effective_route, state: result.observed_state, reason: result.reason });
+      return { ...result, log_path: logger.path, events: logger.events };
+    }
+    if (agentDesktopAttempt.ok === true) {
+      const result = resolveBrowserRoute({ visualAttempt, agentDesktopAttempt });
+      logger.finish('browser', 'completed', { route_attempted: result.attempted_routes, effective_route: result.effective_route, state: result.observed_state, reason: result.reason });
+      return { ...result, log_path: logger.path, events: logger.events };
+    }
+    if (agentDesktopAttempt.reason === 'auth_required') {
+      const result = resolveBrowserRoute({ visualAttempt, agentDesktopAttempt });
+      logger.finish('browser', 'blocked', { route_attempted: result.attempted_routes, effective_route: result.effective_route, state: result.observed_state, reason: result.reason });
+      return { ...result, log_path: logger.path, events: logger.events };
+    }
+  }
+
   let playwrightMcpAttempt;
   if (playwrightMcpAdapter) {
     try {
@@ -183,7 +294,7 @@ async function runBrowserCheck({
     } catch (error) {
       playwrightMcpAttempt = {
         ok: false,
-        reason: error.mutation_confirmed || error.ambiguous ? 'ambiguous_mutation' : error.message,
+        reason: error.mutation_confirmed || error.ambiguous ? 'ambiguous_mutation' : error.reason || error.message,
         mutation_confirmed: error.mutation_confirmed === true || error.ambiguous === true,
         observed_state: error.observed_state || null,
       };
@@ -201,7 +312,12 @@ async function runBrowserCheck({
   }
 
   logger.finish('browser', 'fallback', {
-    route_attempted: ['browser_native', ...(playwrightMcpAttempt ? ['playwright_mcp'] : []), 'playwright'],
+    route_attempted: [
+      'browser_native',
+      ...(agentDesktopAttempt ? ['agent_desktop'] : []),
+      ...(playwrightMcpAttempt ? ['playwright_mcp'] : []),
+      'playwright',
+    ],
     reason: visualAttempt.reason || 'native_failed',
   });
   let playwrightAttempt;
@@ -213,7 +329,7 @@ async function runBrowserCheck({
   } catch (error) {
     playwrightAttempt = {
       ok: false,
-      reason: error.mutation_confirmed || error.ambiguous ? 'ambiguous_mutation' : error.message,
+      reason: error.mutation_confirmed || error.ambiguous ? 'ambiguous_mutation' : error.reason || error.message,
       mutation_confirmed: Boolean(adapter) || error.mutation_confirmed === true || error.ambiguous === true,
       observed_state: error.observed_state || null,
     };
@@ -221,7 +337,12 @@ async function runBrowserCheck({
     if (adapter?.close) await adapter.close();
   }
 
-  const result = resolveBrowserRoute({ visualAttempt, playwrightMcpAttempt, playwrightAttempt });
+  const result = resolveBrowserRoute({
+    visualAttempt,
+    agentDesktopAttempt,
+    playwrightMcpAttempt,
+    playwrightAttempt,
+  });
   logger.finish('browser', result.effective_route === 'stop' ? 'blocked' : 'completed', {
     route_attempted: result.attempted_routes,
     effective_route: result.effective_route,
@@ -232,9 +353,19 @@ async function runBrowserCheck({
 }
 
 async function main(options = {}) {
-  const result = await runBrowserCheck(options);
+  const result = await runBrowserCheck({
+    agentDesktopAdapterFactory: defaultAgentDesktopAdapterFactory,
+    ...options,
+  });
   console.log(JSON.stringify(result));
   if (result.effective_route === 'stop') {
+    if (result.reason === 'auth_required') {
+      console.error(
+        'auth_required: faça login manual no LinkedIn na janela do navegador da rota e tente novamente.',
+      );
+      process.exitCode = 2;
+      return result;
+    }
     throw new Error(`browser route stopped: ${result.reason}`);
   }
   return result;
@@ -250,6 +381,7 @@ if (require.main === module) {
 module.exports = {
   browserRouteOrder,
   createExecutionLogger,
+  defaultAgentDesktopAdapterFactory,
   inspectPage,
   runBrowserCheck,
   main,

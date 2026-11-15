@@ -1,0 +1,229 @@
+target_ready_topics: 5
+topics:
+  - id: topic_20261014_201
+    title: "Escala flexível pode deslocar o custo de previsibilidade para o trabalhador"
+    pillars: [lideranca_operacoes]
+    signals: [signal_20261014_001, signal_20261014_002, signal_20261014_003, signal_20261014_004]
+    central_question: "Quem absorve o custo operacional quando a empresa troca horários previsíveis por flexibilidade de escala?"
+    possible_thesis: "Uma escala pode parecer mais flexível para a operação e menos previsível para quem precisa aceitar o turno; a política só funciona quando cobertura e vida do trabalhador cabem no mesmo desenho."
+    author_connection: strong
+    novelty:
+      verdict: revisited
+      vs_published: [topic_20261014_01]
+      delta: "O tópico arquivado tratava de desenhar zonas de decisão e autoridade para a linha de frente. Este recorte muda o mecanismo para previsibilidade de horários e rotação de turnos no varejo, com relatos recentes sobre mudanças de escala e impacto em quem combina trabalho, estudo e cuidado; não trata de delegação de julgamento."
+      new_case: "Discussões datadas de 26 a 29/09/2026 sobre o fim de escalas fixas e discrepância entre rotação prometida e recebida."
+    diversity:
+      context: [retail_hourly_labor]
+      mechanism: [schedule_predictability]
+      actor: [hourly_workers, store_management]
+      change_type: [schedule_policy_change]
+    diversity_score:
+      distance_from_recent_topics: 5.0
+      closest_topics: [topic_20261014_01]
+      overlap: [context, actor]
+      explanation: "Mesmo contexto frontline e atores de gestão/equipe que o tópico arquivado de zonas de decisão; apesar do mecanismo de escala ser diferente, o mínimo configurado de 7 não é atingido."
+    diversity_gate:
+      decision: reject
+      reason: below_minimum_distance
+      minimum_distance: 7
+      distance: 5.0
+      closest_topics: [topic_20261014_01]
+      overlap: [context, actor]
+      explanation: "Rejeitado para esta leva por proximidade com o tópico arquivado de autonomia frontline. Não entra no backlog e não conta para a meta."
+    scores: {freshness: 8, relevance: 8, debate: 9, evidence: 6, author_fit: 8, originality: 8, linkedin_fit: 7, distance_from_recent_topics: 5.0, total: 74.5}
+    status: blocked
+    block_reason: diversity_below_minimum
+
+  - id: topic_20261014_202
+    title: "A devolução abre uma segunda cadeia de decisões"
+    pillars: [logistica_last_mile_cx]
+    signals: [signal_20261014_005, signal_20261014_006, signal_20261014_007, signal_20261014_008]
+    central_question: "Que decisões recuperam valor depois que um produto volta, e quando o custo de triagem supera a recuperação?"
+    possible_thesis: "A devolução não é o inverso automático da entrega: ela inicia triagem, disposição e recuperação de valor, e cada rota precisa ser comparada ao custo de manusear o produto."
+    author_connection: strong
+    novelty:
+      verdict: new
+      vs_published: []
+      delta: "O histórico publicado e arquivado cobre a promessa, velocidade, custo e exceções da entrega ao cliente, mas não a triagem e a disposição do produto após a devolução."
+      new_case: "Discussões e relatos de 15/09 a 13/10/2026 apresentam devoluções como inventário, decisão de disposição e oportunidade de recuperação de valor."
+    diversity:
+      context: [ecommerce_reverse_flow]
+      mechanism: [return_triage_and_disposition]
+      actor: [returns_warehouse_teams, recovery_partners]
+      change_type: [inventory_value_recovery]
+    diversity_score:
+      distance_from_recent_topics: 8.5
+      closest_topics: [topic_20261014_02, topic_20260915_03]
+      overlap: [actor]
+      explanation: "O fluxo reverso e a triagem diferem da promessa de entrega e das exceções na última milha; há apenas proximidade ampla entre equipes de operação logística."
+    diversity_gate:
+      decision: pass
+      minimum_distance: 7
+      distance: 8.5
+      closest_topics: [topic_20261014_02, topic_20260915_03]
+      overlap: [actor]
+      explanation: "Mecanismo, contexto de fluxo e mudança diferem dos tópicos históricos de entrega; distância manual conservadora de 8.5/10."
+    scores: {freshness: 8, relevance: 9, debate: 8, evidence: 7, author_fit: 10, originality: 9, linkedin_fit: 9, distance_from_recent_topics: 8.5, total: 85.75}
+    status: published
+
+  - id: topic_20261014_203
+    title: "Quando a refrigeração conectada cai, o incidente digital vira perda física"
+    pillars: [riscos_compliance_resiliencia, alimentos_consumo_sustentabilidade]
+    signals: [signal_20261014_009, signal_20261014_010, signal_20261014_011, signal_20261014_012]
+    central_question: "Como uma falha ou ataque a sistemas digitais de supermercado interrompe a conservação e o fluxo físico de alimentos?"
+    possible_thesis: "A segurança operacional de uma cadeia fria inclui os controles digitais que governam temperatura e recebimento; conter o incidente não basta se a loja deixa de preservar ou aceitar o produto."
+    author_connection: medium
+    novelty:
+      verdict: revisited
+      vs_published: [topic_20260923_12, topic_20261014_03]
+      delta: "Os tópicos históricos tratavam de registros de rastreabilidade para recall e de reconfiguração de fornecedores. Este recorte desloca o mecanismo para controles de refrigeração e sistemas logísticos conectados que podem interromper a operação física de supermercados; não é uma discussão sobre documentação de lote ou sourcing."
+      new_case: "Cobertura de 12 a 14/10/2026 sobre refrigeração de supermercados franceses e paralisação preventiva de sistemas de logística de um varejista neerlandês; as fontes dizem que não há confirmação de que os incidentes estejam conectados."
+    diversity:
+      context: [supermarket_refrigeration_ot]
+      mechanism: [cyber_physical_control_and_shutdown]
+      actor: [retail_ot_operators, retail_it, attackers]
+      change_type: [physical_flow_disruption]
+    diversity_score:
+      distance_from_recent_topics: 8.5
+      closest_topics: [topic_20260923_12, topic_20261014_03]
+      overlap: [actor]
+      explanation: "O contexto é o subsistema de refrigeração/IT de loja e o mecanismo é comprometimento ou desligamento de controles; há apenas proximidade ampla em operadores de cadeia alimentar."
+    diversity_gate:
+      decision: pass
+      minimum_distance: 7
+      distance: 8.5
+      closest_topics: [topic_20260923_12, topic_20261014_03]
+      overlap: [actor]
+      explanation: "Diferencia-se de rastreabilidade documental e diversificação de fornecedores por mecanismo, subsistema e tipo de falha; comparação conservadora: 8.5/10."
+    scores: {freshness: 10, relevance: 9, debate: 8, evidence: 8, author_fit: 7, originality: 9, linkedin_fit: 8, distance_from_recent_topics: 8.5, total: 84.75}
+    status: archived
+
+  - id: topic_20261014_204
+    title: "Resiliência de cabos submarinos depende de rota, reparo e coordenação no mar"
+    pillars: [riscos_compliance_resiliencia]
+    signals: [signal_20261014_013, signal_20261014_014, signal_20261014_015, signal_20261014_016]
+    central_question: "O que mantém conectividade quando um cabo falha: capacidade adicional, rotas independentes ou prontidão para reparo?"
+    possible_thesis: "Capacidade nova não basta para resiliência: a continuidade também depende de rotas realmente diversas, capacidade de reparo e coordenação entre operadores e usuários do mesmo espaço marítimo."
+    author_connection: medium
+    novelty:
+      verdict: new
+      vs_published: []
+      delta: "O histórico trata de sourcing e reconfiguração de cadeias comerciais; não encontrei tópico sobre infraestrutura submarina de telecom, reparo de cabos ou coordenação no leito marinho."
+      new_case: "Interrupção de cabo entre Filipinas e Singapura em 04/10/2026, reportada com reroteamento de tráfego, combinada com análise recente de riscos e anúncio de nova infraestrutura transoceânica."
+    diversity:
+      context: [subsea_telecom_infrastructure]
+      mechanism: [route_diversity_repair_and_marine_coordination]
+      actor: [telecom_operators, repair_crews, marine_users, regulators]
+      change_type: [network_continuity_and_repair]
+    diversity_score:
+      distance_from_recent_topics: 10
+      closest_topics: [topic_20261014_03, topic_20261014_05]
+      overlap: []
+      explanation: "Telecomunicações submarinas e reparo marítimo diferem do sourcing de alimentos e do risco de agentes de IA em mecanismo, ator, contexto e tipo de mudança."
+    diversity_gate:
+      decision: pass
+      minimum_distance: 7
+      distance: 10
+      closest_topics: [topic_20261014_03, topic_20261014_05]
+      overlap: []
+      explanation: "Sem dimensões coincidentes com os tópicos históricos mais próximos; distância 10/10 pela classificação específica de contexto, mecanismo, ator e mudança."
+    scores: {freshness: 9, relevance: 7, debate: 8, evidence: 8, author_fit: 6, originality: 9, linkedin_fit: 7, distance_from_recent_topics: 10, total: 80.5}
+    status: archived
+
+  - id: topic_20261014_205
+    title: "Automação pode reduzir passos do fulfillment sem eliminar a equipe"
+    pillars: [logistica_last_mile_cx]
+    signals: [signal_20261014_021, signal_20261014_022]
+    central_question: "O que muda na operação e no trabalho quando automação de armazenagem encurta o processo de fulfillment?"
+    possible_thesis: "Uma instalação automatizada precisa ser avaliada pelo fluxo que redesenha: menos manuseio repetitivo e mais capacidade podem coexistir com uma equipe grande, novas tarefas e exigências de qualificação."
+    author_connection: strong
+    novelty:
+      verdict: new
+      vs_published: []
+      delta: "Os tópicos históricos de logística tratam de promessa, velocidade, margem e desenho de rede; não encontrei um tópico sobre automação de armazenamento goods-to-person e redução de etapas dentro de um centro de fulfillment."
+      new_case: "Abertura do centro de fulfillment de Stockton anunciada pela Walmart em 08/10/2026; a empresa e a cobertura setorial descrevem redução de 12 para 5 etapas e criação de mais de 1.000 empregos."
+    diversity:
+      context: [high_density_fulfillment_center]
+      mechanism: [automated_storage_and_retrieval]
+      actor: [fulfillment_associates, operations_engineers]
+      change_type: [workflow_step_reduction]
+    diversity_score:
+      distance_from_recent_topics: 8.5
+      closest_topics: [topic_20261014_06, topic_20261014_04]
+      overlap: [actor]
+      explanation: "Difere do desenho da rede last-mile e do redesenho de trabalho por adoção desigual de IA; compartilha apenas proximidade ampla em equipes de operação."
+    diversity_gate:
+      decision: pass
+      minimum_distance: 7
+      distance: 8.5
+      closest_topics: [topic_20261014_06, topic_20261014_04]
+      overlap: [actor]
+      explanation: "O mecanismo físico de armazenamento automatizado e o contexto de fulfillment center diferem de rede last-mile e adoção de IA em equipes; comparação manual conservadora: 8.5/10."
+    scores: {freshness: 9, relevance: 10, debate: 8, evidence: 7, author_fit: 10, originality: 9, linkedin_fit: 9, distance_from_recent_topics: 8.5, total: 88.75}
+    status: published
+
+  - id: topic_20261014_206
+    title: "Tarifa variável transforma a análise de compras em cálculo de custo por produto e data"
+    pillars: [riscos_compliance_resiliencia]
+    signals: [signal_20261014_023, signal_20261014_024, signal_20261014_025]
+    central_question: "Como recalcular sourcing e purchase orders quando listas de tarifas e datas de vigência mudam?"
+    possible_thesis: "Uma tarifa anunciada não altera automaticamente a rede: a decisão exige mapear classificação do produto, custo posto, data de entrada e pedido aberto antes de trocar fornecedor ou margem."
+    author_connection: strong
+    novelty:
+      verdict: revisited
+      vs_published: [topic_20261014_03, topic_20261014_05]
+      delta: "O histórico tratou reconfiguração de fornecedores por resiliência e risco de agentes em cadeias críticas. Este tema desloca o mecanismo para tarifas, classificação de produtos, custo posto e purchase orders abertos, com decisão dependente da data em que a regra entra em vigor; não propõe diversificação geográfica como resposta geral."
+      new_case: "Listas de alívio tarifário EUA-China publicadas em setembro de 2026 e comentários de logística sobre pedidos abertos e implementação ainda pendente."
+    diversity:
+      context: [tariff_exposed_import_procurement]
+      mechanism: [product_classification_landed_cost_and_po_timing]
+      actor: [importers, procurement, finance]
+      change_type: [policy_driven_cost_recalculation]
+    diversity_score:
+      distance_from_recent_topics: 10
+      closest_topics: [topic_20261014_03, topic_20261014_05]
+      overlap: []
+      explanation: "O recorte de cálculo regulatório por produto e data difere de reconfiguração de fornecedores por resiliência e de segurança de agentes."
+    diversity_gate:
+      decision: pass
+      minimum_distance: 7
+      distance: 10
+      closest_topics: [topic_20261014_03, topic_20261014_05]
+      overlap: []
+      explanation: "Contexto de custo tarifário em importação, mecanismo de classificação/PO e atores de compras/finanças diferem dos tópicos de sourcing resiliente; distância manual: 10/10."
+    scores: {freshness: 8, relevance: 9, debate: 9, evidence: 8, author_fit: 9, originality: 8, linkedin_fit: 8, distance_from_recent_topics: 10, total: 87.5}
+    status: approved
+
+  - id: topic_20261014_207
+    title: "IA pode apoiar compras, mas a fronteira de negociação continua humana"
+    pillars: [ia_aplicada]
+    signals: [signal_20261014_017, signal_20261014_018, signal_20261014_019, signal_20261014_020]
+    central_question: "Quais tarefas de procurement podem ser automatizadas sem transferir a decisão sobre exceções e relações com fornecedores?"
+    possible_thesis: "Comparações e papelada são candidatas a assistência; negociar exceções exige contexto comercial e responsabilidade que um demo não prova que o agente possui."
+    author_connection: strong
+    novelty:
+      verdict: revisited
+      vs_published: [topic_20261014_04, topic_20260915_01]
+      delta: "Os tópicos anteriores tratavam redesenho amplo do trabalho com IA e passagem de insight para execução. Este recorte se limita à fronteira funcional em procurement entre comparações/documentos e negociação de exceções com fornecedores, ancorada em relatos recentes de compradores e em uma demonstração de produto."
+      new_case: "Discussões de 09 e 12/10/2026 em comunidades de supply chain/procurement e demonstração de plataforma em 13/10/2026."
+    diversity:
+      context: [procurement_supplier_relationships]
+      mechanism: [comparison_assistance_vs_relational_negotiation]
+      actor: [procurement_buyers, suppliers, ai_agents]
+      change_type: [task_boundary_with_human_judgment]
+    diversity_score:
+      distance_from_recent_topics: 5
+      closest_topics: [topic_20261014_04, topic_20260915_01]
+      overlap: [context, mechanism, actor]
+      explanation: "Ainda coincide no contexto de IA aplicada ao trabalho, na redistribuição de tarefas e nos atores de equipes/compradores; fica abaixo do mínimo 7 nesta leva."
+    diversity_gate:
+      decision: reject
+      reason: below_minimum_distance
+      minimum_distance: 7
+      distance: 5
+      closest_topics: [topic_20261014_04, topic_20260915_01]
+      overlap: [context, mechanism, actor]
+      explanation: "Rejeitado por proximidade com temas históricos de trabalho com IA e insight→execução. Não entra no backlog e não conta para a meta."
+    scores: {freshness: 9, relevance: 8, debate: 8, evidence: 6, author_fit: 9, originality: 7, linkedin_fit: 8, distance_from_recent_topics: 5, total: 75.5}
+    status: blocked
+    block_reason: diversity_below_minimum

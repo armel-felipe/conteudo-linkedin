@@ -13,6 +13,19 @@ runs/*
 node_modules/
 *.pyc
 
+# Conteúdo editorial local; apenas os diretórios são versionados
+/content/**
+!/content/
+!/content/.gitkeep
+!/content/drafts/
+!/content/drafts/.gitkeep
+!/content/arquived/
+!/content/arquived/.gitkeep
+!/content/approved/
+!/content/approved/.gitkeep
+!/content/published/
+!/content/published/.gitkeep
+
 # Artefatos locais (não versionar)
 .opencode/openwork/
 index.md

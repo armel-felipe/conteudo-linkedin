@@ -39,9 +39,11 @@ Itens concluídos, adiados, bloqueados ou excluídos ficam fora do roadmap ativo
 
 - Contratos ativos alinhados: `approved` é marco editorial; o arquivo permanece em
   `content/drafts/` até o Bloco 3 confirmar a mutação no LinkedIn.
-- Rota normativa consolidada como **`browser_native` → `playwright_mcp` →
-  `playwright` → stop**, com o modo de visão (`native` ou `image-analyzer`)
-  ortogonal à cadeia de browser.
+- Rota normativa atualizada em 07/11/2026 para **`browser_native` →
+  `agent_desktop` → `playwright_mcp` → stop**, com o modo de visão (`native`,
+  `image-analyzer` ou `accessibility_tree`) ortogonal à cadeia de browser.
+  `agent_desktop` opera o Chrome aberto; `playwright_mcp` usa perfil próprio e
+  reporta `auth_required` quando falta login.
 - CLI e receipts verificados para `validate`, `prepare`, `receipt` e `reconcile`;
   a reconciliação atual terminou sem problemas.
 - Documentos históricos com rota antiga foram identificados como não normativos;
@@ -56,8 +58,10 @@ Itens concluídos, adiados, bloqueados ou excluídos ficam fora do roadmap ativo
 
 - O pipeline editorial está operacional do discovery ao agendamento/publicação.
 - A rota de navegador vigente é:
-  **`browser_native` → `playwright_mcp` → `playwright` → stop**, com o modo de
-  visão (`native` ou `image-analyzer`) ortogonal à cadeia de browser.
+  **`browser_native` → `agent_desktop` → `playwright_mcp` → stop**, com o modo de
+  visão (`native`, `image-analyzer` ou `accessibility_tree`) ortogonal à cadeia
+  de browser. Ferramenta ausente do navegador embutido é `unavailable`, não falha
+  de mutação.
 - Execuções confirmadas: reagendamento de `topic_20260907_01` para `11/09/2026
   às 10:00` e agendamento de `topic_20260914_04` para `16/09/2026 às 10:00`.
 - Verificação mais recente: **301 testes Python** e **26 testes Node** passaram;

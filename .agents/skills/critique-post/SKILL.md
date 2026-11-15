@@ -21,7 +21,7 @@ Criticar a primeira versão do post antes da aprovação, procurando especificam
 
 ## Critérios
 
-Os 14 critérios normativos, coverage >= 0.99, critérios >= 9/10, hard_failures vazio e requisito de evidence vivem em `docs/guia-escrita.md` e `docs/schemas/gauntlet-review.json`.
+Retorne os 14 critérios numéricos para compatibilidade e use `review_scope: editorial`. Toda nota abaixo de 9 precisa de feedback visível associado ao critério. Use `optional_suggestion` para observações estilísticas: ela satisfaz a explicação exigida, mas não bloqueia, não cria retry e não é enviada ao executor. Reserve `required_fix` para correção necessária; ela bloqueia/repete o ciclo. `coverage >= 0.99` e `hard_failures` também bloqueiam. Se `coverage < 0.99`, declare `coverage_gaps` com os critérios não cobertos e forneça `required_fix` acionável associado a um deles; sugestão opcional ou fix não relacionado não basta e bloqueia sem retry. Todo feedback scoped exige `kind: required_fix` ou `optional_suggestion`. Reviews antigas sem scope mantêm o gate `strict` legado. Os critérios e requisito de evidence vivem em `docs/guia-escrita.md` e `docs/schemas/gauntlet-review.json`.
 
 Para a crítica, avaliar: clareza, originalidade, credibilidade, tom humano, densidade, relevância, consistência, uso de evidências, risco de alucinação e linguagem genérica de IA.
 

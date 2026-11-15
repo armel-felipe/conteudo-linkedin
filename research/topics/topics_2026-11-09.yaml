@@ -1,0 +1,757 @@
+target_ready_topics: 5
+discovery_shortfall:
+  observed_ready_count: 5
+  reason: 'Meta atingida na rodada 4 (run_20261109_004), com um plano de busca por
+    frente: cinco topics novos passaram pelos gates de novidade e diversidade. Registro
+    da rodada anterior: a rodada refinada e a rodada complementar em português registraram
+    dez sinais verificáveis. Só um agrupamento passou pelos gates: seis sinais não
+    formaram grupo com outro sinal; os temas de refrigeração, concorrência de delivery,
+    custo/avaliação de agentes e human-in-the-loop se aproximam de topics publicados
+    ou arquivados e foram excluídos sem flexibilizar o limite de diversidade. A busca
+    em português trouxe alto ruído; LinkedIn falhou com HTTP 404 e não houve resultados
+    úteis de arXiv ou Hacker News nessa rodada.'
+  attempted_queries:
+  - AI agents in production enterprise operations; supporting, exploratory, disconfirming
+  - last mile delivery logistics Brazil customer experience operations; supporting,
+    exploratory, disconfirming
+  - operations leadership frontline teams Brazil management; supporting, exploratory,
+    disconfirming
+  - supply chain resilience operational risk incidents Brazil; supporting, exploratory,
+    disconfirming
+  - food supply chain sustainability waste cost Brazil; supporting, exploratory, disconfirming
+  - iFood Keeta 99Food Rappi delivery Brazil restaurants couriers; supporting, exploratory,
+    disconfirming
+  - consultas complementares em português nas seis frentes, com ângulos de apoio,
+    exploração e contraponto
+  coverage_limits:
+  - A rodada refinada retornou cobertura internacional e buscas sobretudo em inglês;
+    a busca complementar em pt-BR produziu resultados ruidosos em quatro frentes.
+  - LinkedIn retornou HTTP 404 nas consultas complementares; X/Twitter estava sem
+    autenticação; arXiv não encontrou resultados relevantes.
+  - Busca nativa do host não estava disponível; webfetch foi usado somente para abrir
+    URLs encontradas, não como busca.
+  followup_attempts:
+  - queries:
+    - operational AI logistics delivery leadership resilience food supply chain
+    - iFood 99Food Keeta Brazil food delivery operations
+    - iFood Keeta lawsuit unfair competition Brazil
+    tools:
+    - last30days
+    outcome: A busca ampla retornou 46 itens em quatro fontes, mas poucos sinais operacionais
+      com evidência suficiente. A busca focada em delivery retornou 29 itens; a busca
+      da disputa iFood-Keeta encontrou reportagens de O Globo/Valor e uma discussão
+      no Reddit, mas não localizou resposta da Keeta nem fonte primária do processo.
+      Não surgiu um conjunto de cinco temas distintos aprováveis.
+  - queries:
+    - Brazil food delivery November 2026 iFood 99Food Keeta couriers restaurants recent
+      news
+    - enterprise AI operations deployment November 2026 measurable results failures
+      agents human workflow
+    - last mile delivery logistics customer reliability November 2026 cost SLA operations
+    - supply chain resilience operational risk November 2026 incident regulation
+    - frontline operations leadership workforce autonomy accountability November 2026
+    - food supply chain sustainability waste cost November 2026 operational case
+    tools:
+    - host_search
+    outcome: As seis consultas não retornaram resultados no mecanismo de busca do
+      host; isso não foi interpretado como ausência de debate.
+  followup_coverage_limits:
+  - Nas consultas last30days, X permaneceu sem autenticação; LinkedIn retornou HTTP
+    404 na consulta focada no processo judicial; arXiv não retornou resultados na
+    consulta ampla.
+  - A investigação posterior localizou o contraponto público da Keeta reproduzido
+    por O Globo e Poder360/Agência Brasil. Não localizou a petição ou decisão judicial;
+    as alegações das plataformas não foram tratadas como fatos julgados. Nenhum topic
+    foi promovido com base nisso.
+  - Meta da leva permanece abaixo de cinco; não foram reabilitados topics anteriormente
+    rejeitados nem flexibilizado o gate de diversidade.
+topics:
+- id: topic_20261109_01
+  title: Agentes que acompanham trabalho precisam lembrar do projeto sem misturar
+    seus contextos
+  pillars:
+  - ia_aplicada
+  signals:
+  - signal_20261109_001
+  - signal_20261109_004
+  central_question: Quando agentes passam a acompanhar projetos entre sessões, que
+    contexto deve persistir e como evitar retrabalho, informação desatualizada ou
+    mistura entre clientes?
+  possible_thesis: Agentes recorrentes só reduzem coordenação se preservarem decisões
+    e contexto no escopo certo; memória sem isolamento e atualização transforma conveniência
+    em risco operacional.
+  author_connection: strong — experiência documentada com agentes, automação, dados
+    operacionais e artefatos de contexto persistentes; sem alegação de adoção do produto
+    Teammates.
+  novelty:
+    verdict: new
+    vs_published: []
+    delta: O histórico cobre governança, execução, custo e validação de agentes; não
+      localizei topic publicado ou arquivado cujo mecanismo central seja memória persistente
+      por projeto e isolamento de contexto entre clientes.
+    new_case: Lançamento dos Teammates da Perplexity em 04/11/2026, combinado com
+      a discussão de profissionais sobre contexto de agentes entre clientes/projetos
+      em 07/11/2026.
+  diversity:
+    context:
+    - multi_project_ai_agent_work
+    mechanism:
+    - persistent_project_memory_and_context_isolation
+    actor:
+    - knowledge_workers
+    - ai_agents
+    - enterprise_software_vendors
+    change_type:
+    - persistent_agent_workflow_product_and_user_practice
+  diversity_score:
+    distance_from_recent_topics: 8
+    closest_topics:
+    - topic_20260914_04
+    - topic_20260914_05
+    - topic_20260914_06
+    overlap:
+    - actor
+    explanation: Compartilha apenas o ator amplo de agentes com topics de governança,
+      custo e avaliação; contexto, mecanismo (memória/isolamento) e mudança (trabalho
+      persistente por projeto) são distintos. Distância conservadora 8/10.
+  diversity_gate:
+    decision: pass
+    minimum_distance: 7
+    distance: 8
+    closest_topics:
+    - topic_20260914_04
+    - topic_20260914_05
+    - topic_20260914_06
+    overlap:
+    - actor
+    explanation: 'Passa: não repete aprovação humana, custo de runtime nem avaliação
+      pós-deploy. O foco é escopo, persistência e isolamento do contexto entre projetos.'
+  scores:
+    freshness: 9
+    relevance: 8
+    debate: 8
+    evidence: 7
+    author_fit: 9
+    originality: 8
+    linkedin_fit: 8
+    distance_from_recent_topics: 8
+    total: 82
+  status: published
+  draft_file: content/published/topic_20261109_01.md
+- id: topic_20261109_02
+  title: Avaliar agentes exige detectar o risco omitido e dar contexto real à aprovação
+    humana
+  pillars:
+  - ia_aplicada
+  - riscos_compliance_resiliencia
+  signals:
+  - signal_20261109_005
+  - signal_20261109_010
+  central_question: Um benchmark ou uma etapa de aprovação consegue revelar o que
+    o agente deixou de perceber e dar ao revisor contexto suficiente para decidir?
+  possible_thesis: 'Um agente não está sob controle só porque existe um benchmark
+    ou botão de aprovação: a validação precisa testar riscos não explicitados e mostrar
+    ao revisor as premissas e consequências da ação.'
+  author_connection: strong — experiência documentada com agentes, dados operacionais
+    e decisões com revisão humana; sem experiência tributária específica registrada.
+  novelty:
+    verdict: revisited
+    vs_published:
+    - topic_20260914_04
+    - topic_20260914_06
+    delta: O topic publicado examinou autoridade e contexto na aprovação humana; o
+      arquivado discutiu avaliação pós-deploy. Este recorte aproxima um benchmark
+      de trabalho tributário ambíguo de um relato sobre informação insuficiente na
+      interface de aprovação, mas a tese continua muito próxima dos temas anteriores.
+    new_case: 'Benchmark DAYJOB: Tax publicado em 27/10/2026 e relato de palestra
+      sobre o desenho da aprovação em 03/11/2026.'
+  diversity:
+    context:
+    - enterprise_agent_assurance
+    mechanism:
+    - evaluation_of_unasked_risks_and_contextual_human_approval
+    actor:
+    - ai_agents
+    - human_approvers
+    - professional_users
+    change_type:
+    - benchmark_and_control_design_debate
+  diversity_score:
+    distance_from_recent_topics: 5
+    closest_topics:
+    - topic_20260914_04
+    - topic_20260914_06
+    overlap:
+    - context
+    - mechanism
+    - actor
+    - change_type
+    explanation: A questão central, os atores e o mecanismo de validação/aprovação
+      coincidem diretamente com o topic publicado de human-in-the-loop e o topic arquivado
+      de avaliação pós-deploy. O novo benchmark e o relato de conferência não mudam
+      a distância estrutural.
+  diversity_gate:
+    decision: reject
+    reason: below_minimum_distance
+    minimum_distance: 7
+    distance: 5
+    closest_topics:
+    - topic_20260914_04
+    - topic_20260914_06
+    overlap:
+    - context
+    - mechanism
+    - actor
+    - change_type
+    explanation: Rejeitado nesta leva por repetição substantiva de governança/aprovação
+      humana e avaliação de agentes. Não entra no backlog e não conta para a meta.
+  status: blocked
+  block_reason: diversity_below_minimum
+- id: topic_20261109_03
+  title: Permissão de agente se prova no executor, não na caixa de aprovação
+  pillars:
+  - ia_aplicada
+  - riscos_compliance_resiliencia
+  signals:
+  - signal_20261109_012
+  - signal_20261109_013
+  central_question: Quando um agente pode ler, escrever e executar, quem consegue
+    negar a ação no momento em que ela acontece?
+  possible_thesis: 'Agente com acesso amplo não é controlado por aprovação genérica:
+    o controle útil é permissão escopada, aplicada no executor, com credencial curta
+    e caminho de recuperação.'
+  author_connection: strong
+  novelty:
+    verdict: new
+    vs_published: []
+    delta: O histórico recente trata memória entre projetos, avaliação e aprovação
+      humana com contexto; nenhum tema publicado examina o modelo de permissão, credencial
+      e reversibilidade da ação do agente.
+    new_case: Guia de permissões de 09/11/2026 e relato de agente que apagou projetos
+      em 07/11/2026.
+  diversity:
+    context:
+    - enterprise_agent_identity_and_access
+    mechanism:
+    - deny_by_default_scoped_credentials_and_execution_enforcement
+    actor:
+    - ai_agents
+    - security_teams
+    - platform_vendors
+    change_type:
+    - permission_model_design
+  diversity_score:
+    distance_from_recent_topics: 7
+    closest_topics: &id001
+    - topic_20261109_02
+    - topic_20261014_207
+    overlap: &id002
+    - actor
+    - context
+    explanation: Compartilha o ator agente e o contexto de controle, mas o mecanismo
+      é permissão aplicada na execução e reversibilidade, não a qualidade da informação
+      mostrada a quem aprova.
+  diversity_gate:
+    decision: pass
+    minimum_distance: 7
+    distance: 7
+    closest_topics: *id001
+    overlap: *id002
+    explanation: Compartilha o ator agente e o contexto de controle, mas o mecanismo
+      é permissão aplicada na execução e reversibilidade, não a qualidade da informação
+      mostrada a quem aprova.
+  scores:
+    freshness: 9
+    relevance: 9
+    debate: 7
+    evidence: 6
+    author_fit: 9
+    originality: 8
+    linkedin_fit: 8
+    distance_from_recent_topics: 7
+    total: 80
+  status: published
+  draft_file: content/published/topic_20261109_03.md
+- id: topic_20261109_04
+  title: 'Promessa de entrega é decisão de operação: quem paga o atraso?'
+  pillars:
+  - logistica_last_mile_cx
+  signals:
+  - signal_20261109_015
+  - signal_20261109_016
+  - signal_20261109_017
+  central_question: Quando a promessa de prazo nasce fora da capacidade da rota, quem
+    absorve o custo do atraso?
+  possible_thesis: 'Promessa de entrega sem capacidade correspondente não é meta:
+    é uma dívida que aparece como penalidade ao entregador, compensação ao cliente
+    ou atendimento repetido.'
+  author_connection: strong
+  novelty:
+    verdict: new
+    vs_published: []
+    delta: O tema publicado de quick commerce tratou a rede de estoque que sustenta
+      dez minutos; este recorte é a régua da promessa e a alocação da penalidade entre
+      plataforma, entregador e cliente.
+    new_case: Guia de promessa versus estimativa, 09/11/2026, discussão de motoristas
+      no mesmo dia e relato de violação por quatro minutos em 31/10/2026.
+  diversity:
+    context:
+    - last_mile_promise_and_penalty
+    mechanism:
+    - promise_definition_and_penalty_allocation
+    actor:
+    - couriers
+    - customers
+    - delivery_platforms
+    change_type:
+    - service_promise_design_and_enforcement
+  diversity_score:
+    distance_from_recent_topics: 7
+    closest_topics: &id003
+    - topic_20261022_04
+    - topic_20261014_201
+    overlap: &id004
+    - context
+    - actor
+    explanation: Quick commerce discutia a rede que permite a promessa; aqui o mecanismo
+      é a definição da promessa e a transferência da penalidade quando ela falha.
+  diversity_gate:
+    decision: pass
+    minimum_distance: 7
+    distance: 7
+    closest_topics: *id003
+    overlap: *id004
+    explanation: Quick commerce discutia a rede que permite a promessa; aqui o mecanismo
+      é a definição da promessa e a transferência da penalidade quando ela falha.
+  scores:
+    freshness: 9
+    relevance: 9
+    debate: 7
+    evidence: 6
+    author_fit: 10
+    originality: 8
+    linkedin_fit: 8
+    distance_from_recent_topics: 7
+    total: 81
+  status: drafted
+- id: topic_20261109_05
+  title: Entrega autônoma esbarra no ruído e no espaço que a cidade não cedeu
+  pillars:
+  - logistica_last_mile_cx
+  - food_delivery
+  signals:
+  - signal_20261109_018
+  central_question: 'O que limita a escala de drones e robôs de entrega: tecnologia,
+    custo ou aceitação de quem mora no caminho?'
+  possible_thesis: A entrega autônoma não escala só com equipamento melhor; escala
+    quando a cidade aceita o ruído, a rota e o uso do espaço que a operação impõe.
+  author_connection: strong
+  novelty:
+    verdict: new
+    vs_published: []
+    delta: Nenhum tema publicado trata a infraestrutura física e a política local
+      da entrega automatizada; o histórico cobre promessa, rede de estoque e operação
+      humana.
+    new_case: Reportagem do IEEE Spectrum de 04/11/2026 sobre ruído de drones, plano
+      operacional e ações locais e judiciais.
+  diversity:
+    context:
+    - urban_last_mile_automation
+    mechanism:
+    - noise_land_use_and_local_consent
+    actor:
+    - residents
+    - local_governments
+    - drone_operators
+    - regulators
+    change_type:
+    - automation_expansion_constrained_by_public_space
+  diversity_score:
+    distance_from_recent_topics: 8
+    closest_topics: &id005
+    - topic_20261022_04
+    - topic_20261014_205
+    overlap: &id006
+    - actor
+    explanation: Compartilha apenas o ator amplo de logística; o mecanismo é aceitação
+      local e uso do espaço, não rede de estoque nem automação de armazém.
+  diversity_gate:
+    decision: pass
+    minimum_distance: 7
+    distance: 8
+    closest_topics: *id005
+    overlap: *id006
+    explanation: Compartilha apenas o ator amplo de logística; o mecanismo é aceitação
+      local e uso do espaço, não rede de estoque nem automação de armazém.
+  scores:
+    freshness: 9
+    relevance: 8
+    debate: 9
+    evidence: 8
+    author_fit: 7
+    originality: 9
+    linkedin_fit: 8
+    distance_from_recent_topics: 8
+    total: 82
+  status: published
+  draft_file: content/published/topic_20261109_05.md
+- id: topic_20261109_06
+  title: 'Risco de fornecedor não falta dado: falta decisão a tempo'
+  pillars:
+  - riscos_compliance_resiliencia
+  signals:
+  - signal_20261109_020
+  central_question: Quando o monitoramento aponta risco de fornecedor, o que faz a
+    informação virar decisão antes de a janela de compra fechar?
+  possible_thesis: O problema não é ausência de sinal de risco, mas sinal que chega
+    tarde, olha o componente em vez da fábrica e não muda a decisão de compra.
+  author_connection: strong
+  novelty:
+    verdict: new
+    vs_published: []
+    delta: O histórico recente cobre tarifa, negociação com fornecedor e automação
+      de compras; nenhum trata a latência entre sinal de risco e decisão de sourcing.
+    new_case: Análise de oito lacunas em monitoramento de risco de fornecedor, publicada
+      em 09/11/2026, e artigo sobre integrar pontuação de risco a compras em 04/11/2026.
+  diversity:
+    context:
+    - procurement_supplier_risk
+    mechanism:
+    - risk_data_to_sourcing_action_gap
+    actor:
+    - procurement
+    - suppliers
+    - risk_data_vendors
+    change_type:
+    - risk_visibility_and_decision_latency
+  diversity_score:
+    distance_from_recent_topics: 8
+    closest_topics: &id007
+    - topic_20261014_207
+    - topic_20261014_206
+    overlap: &id008
+    - actor
+    - context
+    explanation: O histórico trata negociação e custo tarifário; aqui o mecanismo
+      é a lacuna entre sinal de risco e ação de compra, com dependência de fábrica
+      compartilhada.
+  diversity_gate:
+    decision: pass
+    minimum_distance: 7
+    distance: 8
+    closest_topics: *id007
+    overlap: *id008
+    explanation: O histórico trata negociação e custo tarifário; aqui o mecanismo
+      é a lacuna entre sinal de risco e ação de compra, com dependência de fábrica
+      compartilhada.
+  scores:
+    freshness: 9
+    relevance: 8
+    debate: 6
+    evidence: 5
+    author_fit: 7
+    originality: 7
+    linkedin_fit: 7
+    distance_from_recent_topics: 8
+    total: 72
+  status: drafted
+- id: topic_20261109_07
+  title: O turno perde o contato, a decisão e o motivo quando nada vira registro
+  pillars:
+  - lideranca_operacoes
+  signals:
+  - signal_20261109_022
+  central_question: O que precisa ser registrado para que o próximo turno consiga
+    decidir sem depender de quem saiu?
+  possible_thesis: 'A passagem de turno falha menos por falta de comunicação e mais
+    por informação crítica que nunca virou registro acessível: o que não é registrado
+    sai junto com a pessoa.'
+  author_connection: strong
+  novelty:
+    verdict: new
+    vs_published: []
+    delta: O histórico de liderança cobre decisão sob pressão e accountability; nenhum
+      tema examina continuidade de informação e contato entre turnos.
+    new_case: Artigo de 27/10/2026 sobre os dois handovers e o custo do contato perdido.
+  diversity:
+    context:
+    - shift_based_operations
+    mechanism:
+    - information_and_contact_continuity_across_shifts
+    actor:
+    - frontline_supervisors
+    - shift_workers
+    - maintenance_teams
+    change_type:
+    - handover_process_design
+  diversity_score:
+    distance_from_recent_topics: 8
+    closest_topics: &id009
+    - topic_20261014_201
+    overlap: &id010
+    - actor
+    explanation: O tema de escala flexível tratava previsibilidade de horário; aqui
+      o mecanismo é continuidade de informação e contato entre turnos.
+  diversity_gate:
+    decision: pass
+    minimum_distance: 7
+    distance: 8
+    closest_topics: *id009
+    overlap: *id010
+    explanation: O tema de escala flexível tratava previsibilidade de horário; aqui
+      o mecanismo é continuidade de informação e contato entre turnos.
+  scores:
+    freshness: 7
+    relevance: 8
+    debate: 7
+    evidence: 6
+    author_fit: 9
+    originality: 8
+    linkedin_fit: 7
+    distance_from_recent_topics: 8
+    total: 76
+  status: drafted
+- id: topic_20261109_08
+  title: Provar que houve revisão humana virou o teste da automação
+  pillars:
+  - ia_aplicada
+  - riscos_compliance_resiliencia
+  signals:
+  - signal_20261109_023
+  central_question: Como provar que uma pessoa realmente revisou uma decisão automatizada?
+  possible_thesis: Registro de revisão humana só vale se mostrar o que foi visto,
+    quando e com qual autoridade.
+  author_connection: strong
+  novelty:
+    verdict: revisited
+    vs_published: []
+    delta: O tema bloqueado desta mesma leva já tratava contexto e qualidade da aprovação
+      humana; este recorte muda a ênfase para evidência de auditoria, mas mantém o
+      mesmo mecanismo de supervisão.
+    new_case: Discussão de 08/11/2026 sobre provar revisão humana.
+  diversity:
+    context:
+    - enterprise_agent_assurance
+    mechanism:
+    - human_oversight_evidence
+    actor:
+    - ai_agents
+    - human_approvers
+    - auditors
+    change_type:
+    - audit_evidence_design
+  diversity_score:
+    distance_from_recent_topics: 5
+    closest_topics: &id011
+    - topic_20261109_02
+    overlap: &id012
+    - context
+    - mechanism
+    - actor
+    explanation: A pergunta central e o mecanismo coincidem com o tema de aprovação
+      humana já bloqueado; trocar 'contexto' por 'evidência' não cria distância suficiente.
+  diversity_gate:
+    decision: reject
+    reason: below_minimum_distance
+    minimum_distance: 7
+    distance: 5
+    closest_topics: *id011
+    overlap: *id012
+    explanation: A pergunta central e o mecanismo coincidem com o tema de aprovação
+      humana já bloqueado; trocar 'contexto' por 'evidência' não cria distância suficiente.
+  scores:
+    freshness: 8
+    relevance: 8
+    debate: 7
+    evidence: 5
+    author_fit: 8
+    originality: 6
+    linkedin_fit: 7
+    distance_from_recent_topics: 5
+    total: 68
+  status: blocked
+  block_reason: below_minimum_distance
+- id: topic_20261109_09
+  title: 'Falha de refrigeração: incidente digital, perda física'
+  pillars:
+  - riscos_compliance_resiliencia
+  signals:
+  - signal_20261109_021
+  central_question: Como uma falha em sistema de refrigeração vira perda de alimento?
+  possible_thesis: Controle digital de refrigeração precisa de plano de contingência
+    físico.
+  author_connection: strong
+  novelty:
+    verdict: duplicate
+    vs_published: []
+    delta: O tema arquivado de refrigeração conectada já tratava exatamente a passagem
+      de incidente digital para perda física.
+    new_case: Ciberataque a sistema de refrigeração na Suíça em 06/11/2026.
+  diversity:
+    context:
+    - supermarket_refrigeration_ot
+    mechanism:
+    - cyber_physical_control_and_shutdown
+    actor:
+    - retail_ot_operators
+    - retail_it
+    - attackers
+    change_type:
+    - physical_flow_disruption
+  diversity_score:
+    distance_from_recent_topics: 3
+    closest_topics: &id013
+    - topic_20261014_203
+    overlap: &id014
+    - context
+    - mechanism
+    - actor
+    - change_type
+    explanation: Mesmo contexto, mesmo mecanismo e mesmo tipo de mudança do tema arquivado;
+      o novo caso não altera a estrutura.
+  diversity_gate:
+    decision: reject
+    reason: duplicate_of_archived_topic
+    minimum_distance: 7
+    distance: 3
+    closest_topics: *id013
+    overlap: *id014
+    explanation: Mesmo contexto, mesmo mecanismo e mesmo tipo de mudança do tema arquivado;
+      o novo caso não altera a estrutura.
+  scores:
+    freshness: 9
+    relevance: 7
+    debate: 6
+    evidence: 5
+    author_fit: 6
+    originality: 3
+    linkedin_fit: 5
+    distance_from_recent_topics: 3
+    total: 57
+  status: blocked
+  block_reason: duplicate_of_archived_topic
+- id: topic_20261109_10
+  title: Plataforma de delivery diversifica para além da comida
+  pillars:
+  - food_delivery
+  signals:
+  - signal_20261109_019
+  central_question: Até onde uma plataforma de delivery pode diversificar sem perder
+    a economia da entrega?
+  possible_thesis: A expansão para mercado e conveniência depende de reutilizar a
+    rede sem canibalizar a operação de refeições.
+  author_connection: strong
+  novelty:
+    verdict: revisited
+    vs_published: []
+    delta: O tema publicado sobre a compra da Caju já examinava diversificação por
+      aquisição; a compra de mercado pela DoorDash repete o mesmo mecanismo.
+    new_case: Acordo de US$ 17 bilhões da DoorDash para adquirir rede de mercado,
+      noticiado em 30/10/2026.
+  diversity:
+    context:
+    - delivery_platform_adjacent_expansion
+    mechanism:
+    - acquisition_and_adjacent_market_expansion
+    actor:
+    - delivery_platforms
+    - grocery_retailers
+    - investors
+    change_type:
+    - corporate_business_diversification
+  diversity_score:
+    distance_from_recent_topics: 4
+    closest_topics: &id015
+    - topic_20261022_03
+    overlap: &id016
+    - context
+    - mechanism
+    - change_type
+    explanation: Mesmo mecanismo de diversificação por aquisição do tema publicado
+      sobre a Caju, apenas com outro comprador e outro mercado.
+  diversity_gate:
+    decision: reject
+    reason: duplicate_mechanism_of_published_topic
+    minimum_distance: 7
+    distance: 4
+    closest_topics: *id015
+    overlap: *id016
+    explanation: Mesmo mecanismo de diversificação por aquisição do tema publicado
+      sobre a Caju, apenas com outro comprador e outro mercado.
+  scores:
+    freshness: 8
+    relevance: 8
+    debate: 6
+    evidence: 4
+    author_fit: 7
+    originality: 4
+    linkedin_fit: 6
+    distance_from_recent_topics: 4
+    total: 60
+  status: blocked
+  block_reason: duplicate_mechanism_of_published_topic
+- id: topic_20261109_11
+  title: Modelo especializado não ganha por ser especializado; o teste é que decide
+  pillars:
+  - ia_aplicada
+  signals:
+  - signal_20261109_024
+  - signal_20261109_025
+  central_question: Quando uma ferramenta especializada perde para um modelo geral
+    pequeno na tarefa real, e como saber isso antes de contratar?
+  possible_thesis: O rótulo de especialista e o custo menor não decidem nada sozinhos.
+    O que decide é o teste na tarefa real, com limite de erro aceitável e custo total
+    por decisão.
+  author_connection: strong
+  novelty:
+    verdict: new
+    vs_published: []
+    delta: O histórico cobre avaliação de agentes, custo e governança; nenhum tema
+      trata a escolha entre ferramenta especializada e modelo geral pequeno a partir
+      de benchmark na tarefa.
+    new_case: Dois testes comunitários publicados em 11/10/2026 e 02/11/2026 comparam
+      ferramentas de decisão com modelos locais em triagem e roteamento.
+  diversity:
+    context:
+    - model_selection_for_operations
+    mechanism:
+    - specialized_tool_vs_small_general_model_performance
+    actor:
+    - operations_teams
+    - ai_vendors
+    - local_model_users
+    change_type:
+    - benchmark_result_challenging_specialization_claim
+  diversity_score:
+    distance_from_recent_topics: 7
+    closest_topics:
+    - topic_20261109_02
+    - topic_20261014_207
+    overlap:
+    - actor
+    explanation: Compartilha o ator amplo de times que avaliam IA, mas o mecanismo
+      é comparação de desempenho entre ferramenta especializada e modelo geral na
+      mesma tarefa, não aprovação humana nem negociação com fornecedor.
+  diversity_gate:
+    decision: pass
+    minimum_distance: 7
+    distance: 7
+    closest_topics:
+    - topic_20261109_02
+    - topic_20261014_207
+    overlap:
+    - actor
+    explanation: 'Passa: o recorte é escolha de modelo por teste na tarefa, com custo
+      e latência como critérios secundários.'
+  scores:
+    freshness: 9
+    relevance: 8
+    debate: 7
+    evidence: 4
+    author_fit: 8
+    originality: 8
+    linkedin_fit: 8
+    distance_from_recent_topics: 7
+    total: 74
+  status: published
+  draft_file: content/published/topic_20261109_11.md

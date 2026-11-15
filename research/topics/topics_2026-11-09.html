@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topics 2026-11-09 — Bloco 1</title>
+<style>
+  :root {
+    --bg:#0f1115; --panel:#171a21; --panel2:#1d2129; --line:#2a2f3a;
+    --txt:#e6e9ef; --dim:#9aa3b2; --accent:#6ea8fe; --ok:#4ade80;
+    --warn:#fbbf24; --bad:#f87171;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--txt);
+    font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+  header.page { padding:28px 32px 20px; border-bottom:1px solid var(--line); }
+  h1 { margin:0 0 6px; font-size:22px; letter-spacing:-.01em; }
+  .sub { color:var(--dim); font-size:13px; }
+  .sub a { color:var(--accent); text-decoration:none; }
+  .sub a:hover { text-decoration:underline; }
+  main { padding:24px 32px 60px; max-width:1100px; }
+  h2 { font-size:14px; text-transform:uppercase; letter-spacing:.06em;
+    color:var(--dim); margin:30px 0 12px; font-weight:600; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px;
+    padding:18px 20px; margin-bottom:14px; }
+  .card.ready { border-left:3px solid var(--ok); }
+  .card.cand { border-left:3px solid var(--warn); opacity:.85; }
+  .card.blocked { border-left:3px solid var(--bad); opacity:.85; }
+  .card-head { display:flex; gap:16px; align-items:flex-start; }
+  .score { font-size:26px; font-weight:700; font-variant-numeric:tabular-nums;
+    min-width:62px; color:var(--accent); }
+  .card.cand .score { color:var(--warn); }
+  .card.blocked .score { color:var(--bad); }
+  .head-main { flex:1; min-width:0; }
+  .head-main h3 { margin:0 0 6px; font-size:17px; font-weight:600; }
+  .ids { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .topic-id { font:13px ui-monospace,SFMono-Regular,Menlo,monospace;
+    color:var(--accent); background:var(--panel2); border:1px solid var(--line);
+    padding:2px 8px; border-radius:6px; user-select:all; }
+  .status { font-size:11px; padding:2px 8px; border-radius:999px;
+    border:1px solid var(--line); color:var(--dim); }
+  .status.ready { color:var(--ok); border-color:#2f5f3f; }
+  .status.cand { color:var(--warn); border-color:#5f4f2f; }
+  .status.blocked { color:var(--bad); border-color:#5f2f2f; }
+  .pillars { margin:12px 0 0; display:flex; gap:6px; flex-wrap:wrap; }
+  .pill { font-size:11px; padding:2px 8px; border-radius:999px;
+    background:var(--panel2); border:1px solid var(--line); color:var(--dim); }
+  .thesis { margin:12px 0 0; color:#cfd6e2; }
+  .q { margin:8px 0 0; color:var(--dim); font-style:italic; }
+  .nov { margin:12px 0 0; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .verdict { font-size:11px; font-weight:600; padding:2px 9px; border-radius:999px; }
+  .verdict.new { background:#14351f; color:var(--ok); border:1px solid #2f5f3f; }
+  .verdict.revisited { background:#3a2f14; color:var(--warn); border:1px solid #5f4f2f; }
+  .verdict.duplicate { background:#3a1a1a; color:var(--bad); border:1px solid #5f2f2f; }
+  .verdict.missing { background:#3a1a1a; color:var(--bad); border:1px solid #5f2f2f; }
+  .vs { font-size:12px; color:var(--dim); }
+  .vs code { color:var(--accent); }
+  .delta { margin:6px 0 0; font-size:13px; color:var(--dim); }
+  .delta b { color:var(--txt); }
+  .diversity-gate { margin-top:10px; padding:9px 11px; border:1px solid var(--line);
+    border-radius:8px; background:var(--panel2); color:var(--dim); font-size:12.5px; }
+  .card.ready .diversity-gate b:first-child { color:var(--ok); }
+  .card.blocked .diversity-gate b:first-child { color:var(--bad); }
+  .missing { color:var(--bad); font-size:13px; }
+  .bars { margin-top:14px; display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:6px 16px;
+    font-size:12px; color:var(--dim); }
+  .bar { display:flex; align-items:center; gap:8px; }
+  .bar span:first-child { width:82px; }
+  .track { flex:1; height:5px; background:var(--panel2); border-radius:3px; overflow:hidden; }
+  .fill { height:100%; background:var(--accent); border-radius:3px; }
+  .card.cand .fill { background:var(--warn); }
+  .bar span:last-child { width:16px; text-align:right; font-variant-numeric:tabular-nums; }
+  .meta { margin-top:14px; padding-top:12px; border-top:1px solid var(--line);
+    display:flex; gap:18px; flex-wrap:wrap; font-size:12.5px; color:var(--dim); }
+  .meta b { color:var(--txt); }
+  .origin { margin-top:12px; border-top:1px solid var(--line); padding-top:10px; }
+  .origin summary { cursor:pointer; font-size:12.5px; color:var(--dim);
+    text-transform:uppercase; letter-spacing:.05em; }
+  .src-list { list-style:none; margin:10px 0 0; padding:0; }
+  .src { display:flex; gap:10px; padding:8px 0; border-bottom:1px dashed var(--line); }
+  .src:last-child { border-bottom:none; }
+  .src code { font:11.5px ui-monospace,SFMono-Regular,Menlo,monospace;
+    color:var(--dim); min-width:150px; user-select:all; }
+  .src-body { flex:1; min-width:0; }
+  .src-title { font-size:13.5px; color:var(--txt); }
+  .src-meta { font-size:12px; color:var(--dim); margin-top:2px; }
+  .src-meta a { color:var(--accent); text-decoration:none; }
+  .src-meta a:hover { text-decoration:underline; }
+  .src-type { color:#7c8698; }
+  .src-missing { color:var(--bad); font-size:12px; }
+  .src-empty { color:var(--dim); font-size:13px; }
+  .links { margin-top:12px; display:flex; gap:14px; flex-wrap:wrap; font-size:12.5px; }
+  .links a { color:var(--accent); text-decoration:none; }
+  .links a:hover { text-decoration:underline; }
+  .note { background:var(--panel2); border:1px solid var(--line); border-radius:10px;
+    padding:14px 16px; color:var(--dim); font-size:13px; }
+  .note b { color:var(--txt); }
+</style>
+</head>
+<body>
+<header class="page">
+  <h1>Topics — leva 2026-11-09</h1>
+  <div class="sub">
+    11 topics · <b style="color:var(--ok)">2 ready_for_research</b> ·
+    <b style="color:var(--bad)">9 bloqueados</b> · <b style="color:var(--warn)">0 candidatos</b> ·
+    meta: <b>2/5</b><br>
+    Artefatos: <a href="research/topics/topics_2026-11-09.yaml">topics_2026-11-09.yaml</a>
+    <a href="research/signals/signals_2026-11-09.yaml">signals_2026-11-09.yaml</a>
+    · <a href="content/backlog.md">content/backlog.md</a>
+  </div>
+</header>
+<main>
+
+<section class="diversity-summary">
+  <h2>Diversidade da leva</h2>
+  <div class="note">
+    <b>Mecanismos:</b> acquisition_and_adjacent_market_expansion: 1, cyber_physical_control_and_shutdown: 1, deny_by_default_scoped_credentials_and_execution_enforcement: 1, evaluation_of_unasked_risks_and_contextual_human_approval: 1, human_oversight_evidence: 1, information_and_contact_continuity_across_shifts: 1, noise_land_use_and_local_consent: 1, persistent_project_memory_and_context_isolation: 1, promise_definition_and_penalty_allocation: 1, risk_data_to_sourcing_action_gap: 1, specialized_tool_vs_small_general_model_performance: 1<br>
+    <b>Contextos:</b> delivery_platform_adjacent_expansion: 1, enterprise_agent_assurance: 2, enterprise_agent_identity_and_access: 1, last_mile_promise_and_penalty: 1, model_selection_for_operations: 1, multi_project_ai_agent_work: 1, procurement_supplier_risk: 1, shift_based_operations: 1, supermarket_refrigeration_ot: 1, urban_last_mile_automation: 1<br>
+    <b>Atores:</b> ai_agents: 4, ai_vendors: 1, attackers: 1, auditors: 1, couriers: 1, customers: 1, delivery_platforms: 2, drone_operators: 1, enterprise_software_vendors: 1, frontline_supervisors: 1, grocery_retailers: 1, human_approvers: 2, investors: 1, knowledge_workers: 1, local_governments: 1, local_model_users: 1, maintenance_teams: 1, operations_teams: 1, platform_vendors: 1, procurement: 1, professional_users: 1, regulators: 1, residents: 1, retail_it: 1, retail_ot_operators: 1, risk_data_vendors: 1, security_teams: 1, shift_workers: 1, suppliers: 1<br>
+    <b>Distância média dos topics recentes:</b> 6.36<br>
+    <b>Temas sem classificação completa:</b> 0
+    <ul><li>Nenhum alerta de concentração.</li></ul>
+  </div>
+</section>
+<h2>Fila do Bloco 2 — ready_for_research</h2>
+
+<article class="card ready" id="topic_20261109_05">
+  <header class="card-head">
+    <div class="score">82.0</div>
+    <div class="head-main">
+      <h3>Entrega autônoma esbarra no ruído e no espaço que a cidade não cedeu</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261109_05</code>
+        <span class="status ready">ready_for_research</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">Logística, last mile e CX</span><span class="pill">Food delivery e plataformas</span></div>
+  <p class="thesis">A entrega autônoma não escala só com equipamento melhor; escala quando a cidade aceita o ruído, a rota e o uso do espaço que a operação impõe.</p>
+  <p class="q">O que limita a escala de drones e robôs de entrega: tecnologia, custo ou aceitação de quem mora no caminho?</p>
+   <div class="nov"><span class="verdict new">Novo</span></div>
+<div class="delta"><b>Delta:</b> Nenhum tema publicado trata a infraestrutura física e a política local da entrega automatizada; o histórico cobre promessa, rede de estoque e operação humana.</div>
+<div class="delta"><b>Evento novo:</b> Reportagem do IEEE Spectrum de 04/11/2026 sobre ruído de drones, plano operacional e ações locais e judiciais.</div>
+   <div class="diversity-gate"><b>Gate de diversidade:</b> APROVADO<br><b>Distância:</b> 8/10<br><b>Mínimo:</b> 7/10<br><b>Mais próximos:</b> <code>topic_20261022_04, topic_20261014_205</code><br><b>Dimensões coincidentes:</b> actor<br>Compartilha apenas o ator amplo de logística; o mecanismo é aceitação local e uso do espaço, não rede de estoque nem automação de armazém.</div>
+   <div class="bars"><div class="bar"><span>freshness</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>relevance</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>debate</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>evidence</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>author_fit</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>originality</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>linkedin_fit</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>distância</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div></div>
+  <div class="meta">
+    <span><b>1</b> sinais</span>
+    <span>conexão: <b>strong</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261109_018</code><div class="src-body"><div class="src-title">Drones de entrega esbarram em ruído, uso do espaço aéreo e reação de vizinhança</div><div class="src-meta"><a href="https://spectrum.ieee.org/drone-delivery-noise" target="_blank" rel="noopener">IEEE Spectrum</a> · 2026-11-04 · <span class="src-type">article</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="research/topics/topics_2026-11-09.yaml">topics yaml</a><a href="research/signals/signals_2026-11-09.yaml">signals yaml</a><a href="content/backlog.md">backlog</a></div>
+</article>
+
+<article class="card ready" id="topic_20261109_11">
+  <header class="card-head">
+    <div class="score">74.0</div>
+    <div class="head-main">
+      <h3>Modelo especializado não ganha por ser especializado; o teste é que decide</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261109_11</code>
+        <span class="status ready">ready_for_research</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">IA Aplicada</span></div>
+  <p class="thesis">O rótulo de especialista e o custo menor não decidem nada sozinhos. O que decide é o teste na tarefa real, com limite de erro aceitável e custo total por decisão.</p>
+  <p class="q">Quando uma ferramenta especializada perde para um modelo geral pequeno na tarefa real, e como saber isso antes de contratar?</p>
+   <div class="nov"><span class="verdict new">Novo</span></div>
+<div class="delta"><b>Delta:</b> O histórico cobre avaliação de agentes, custo e governança; nenhum tema trata a escolha entre ferramenta especializada e modelo geral pequeno a partir de benchmark na tarefa.</div>
+<div class="delta"><b>Evento novo:</b> Dois testes comunitários publicados em 11/10/2026 e 02/11/2026 comparam ferramentas de decisão com modelos locais em triagem e roteamento.</div>
+   <div class="diversity-gate"><b>Gate de diversidade:</b> APROVADO<br><b>Distância:</b> 7/10<br><b>Mínimo:</b> 7/10<br><b>Mais próximos:</b> <code>topic_20261109_02, topic_20261014_207</code><br><b>Dimensões coincidentes:</b> actor<br>Passa: o recorte é escolha de modelo por teste na tarefa, com custo e latência como critérios secundários.</div>
+   <div class="bars"><div class="bar"><span>freshness</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>relevance</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>debate</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>evidence</span><div class="track"><div class="fill" style="width:40%"></div></div><span>4</span></div>
+<div class="bar"><span>author_fit</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>originality</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>linkedin_fit</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>distância</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div></div>
+  <div class="meta">
+    <span><b>2</b> sinais</span>
+    <span>conexão: <b>strong</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261109_024</code><div class="src-body"><div class="src-title">Teste comunitário mostra modelo local pequeno vencendo 14 ferramentas de decisão em triagem</div><div class="src-meta"><a href="https://www.reddit.com/r/LocalLLM/comments/1x35tkp/i_tested_14_decision_models_against_local_llms_on/" target="_blank" rel="noopener">Reddit / r/LocalLLM</a> · 2026-10-11 · <span class="src-type">reddit</span></div></div></li><li class="src"><code>signal_20261109_025</code><div class="src-body"><div class="src-title">Outro teste comunitário compara modelo de decisão de 4,3B com modelo geral em roteamento de agente</div><div class="src-meta"><a href="https://www.reddit.com/r/LocalLLM/comments/1xm9a96/benchmarking_a_local_400m_system_1_decision_model/" target="_blank" rel="noopener">Reddit / r/LocalLLM</a> · 2026-11-02 · <span class="src-type">reddit</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="research/topics/topics_2026-11-09.yaml">topics yaml</a><a href="research/signals/signals_2026-11-09.yaml">signals yaml</a><a href="content/backlog.md">backlog</a></div>
+</article>
+<h2>Rejeitados pelos gates — não elegíveis ao Bloco 2</h2>
+
+<article class="card blocked" id="topic_20261109_02">
+  <header class="card-head">
+    <div class="score">—</div>
+    <div class="head-main">
+      <h3>Avaliar agentes exige detectar o risco omitido e dar contexto real à aprovação humana</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261109_02</code>
+        <span class="status blocked">blocked</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">IA Aplicada</span><span class="pill">Riscos, compliance e resiliência</span></div>
+  <p class="thesis">Um agente não está sob controle só porque existe um benchmark ou botão de aprovação: a validação precisa testar riscos não explicitados e mostrar ao revisor as premissas e consequências da ação.</p>
+  <p class="q">Um benchmark ou uma etapa de aprovação consegue revelar o que o agente deixou de perceber e dar ao revisor contexto suficiente para decidir?</p>
+   <div class="nov"><span class="verdict revisited">Revisitado</span> <span class="vs">vs. <code>topic_20260914_04, topic_20260914_06</code></span></div>
+<div class="delta"><b>Delta:</b> O topic publicado examinou autoridade e contexto na aprovação humana; o arquivado discutiu avaliação pós-deploy. Este recorte aproxima um benchmark de trabalho tributário ambíguo de um relato sobre informação insuficiente na interface de aprovação, mas a tese continua muito próxima dos temas anteriores.</div>
+<div class="delta"><b>Evento novo:</b> Benchmark DAYJOB: Tax publicado em 27/10/2026 e relato de palestra sobre o desenho da aprovação em 03/11/2026.</div>
+   <div class="diversity-gate"><b>Gate de diversidade:</b> REJEITADO<br><b>Distância:</b> 5/10<br><b>Mínimo:</b> 7/10<br><b>Mais próximos:</b> <code>topic_20260914_04, topic_20260914_06</code><br><b>Dimensões coincidentes:</b> context, mechanism, actor, change_type<br><b>Motivo:</b> <code>below_minimum_distance</code><br>Rejeitado nesta leva por repetição substantiva de governança/aprovação humana e avaliação de agentes. Não entra no backlog e não conta para a meta.</div>
+   <div class="bars"></div>
+  <div class="meta">
+    <span><b>2</b> sinais</span>
+    <span>conexão: <b>strong — experiência documentada com agentes, dados operacionais e decisões com revisão humana; sem experiência tributária específica registrada.</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261109_005</code><div class="src-body"><div class="src-title">Benchmark de trabalho tributário mede se agentes detectam riscos que o cliente não perguntou</div><div class="src-meta"><a href="https://surgehq.ai/blog/dayjob-tax" target="_blank" rel="noopener">Surge AI</a> · 2026-10-27 · <span class="src-type">report</span></div></div></li><li class="src"><code>signal_20261109_010</code><div class="src-body"><div class="src-title">Debate sobre aprovação humana destaca o contexto que revisores precisam ver antes de autorizar ações de agentes</div><div class="src-meta"><a href="https://www.reddit.com/r/pwnhub/comments/1xmm7wp/debating_where_human_approval_belongs_in_ai/" target="_blank" rel="noopener">Reddit / r/pwnhub</a> · 2026-11-03 · <span class="src-type">reddit</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="research/topics/topics_2026-11-09.yaml">topics yaml</a><a href="research/signals/signals_2026-11-09.yaml">signals yaml</a><a href="content/backlog.md">backlog</a></div>
+</article>
+
+<article class="card blocked" id="topic_20261109_08">
+  <header class="card-head">
+    <div class="score">68.0</div>
+    <div class="head-main">
+      <h3>Provar que houve revisão humana virou o teste da automação</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261109_08</code>
+        <span class="status blocked">blocked</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">IA Aplicada</span><span class="pill">Riscos, compliance e resiliência</span></div>
+  <p class="thesis">Registro de revisão humana só vale se mostrar o que foi visto, quando e com qual autoridade.</p>
+  <p class="q">Como provar que uma pessoa realmente revisou uma decisão automatizada?</p>
+   <div class="nov"><span class="verdict revisited">Revisitado</span></div>
+<div class="delta"><b>Delta:</b> O tema bloqueado desta mesma leva já tratava contexto e qualidade da aprovação humana; este recorte muda a ênfase para evidência de auditoria, mas mantém o mesmo mecanismo de supervisão.</div>
+<div class="delta"><b>Evento novo:</b> Discussão de 08/11/2026 sobre provar revisão humana.</div>
+   <div class="diversity-gate"><b>Gate de diversidade:</b> REJEITADO<br><b>Distância:</b> 5/10<br><b>Mínimo:</b> 7/10<br><b>Mais próximos:</b> <code>topic_20261109_02</code><br><b>Dimensões coincidentes:</b> context, mechanism, actor<br><b>Motivo:</b> <code>below_minimum_distance</code><br>A pergunta central e o mecanismo coincidem com o tema de aprovação humana já bloqueado; trocar &#x27;contexto&#x27; por &#x27;evidência&#x27; não cria distância suficiente.</div>
+   <div class="bars"><div class="bar"><span>freshness</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>relevance</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>debate</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>evidence</span><div class="track"><div class="fill" style="width:50%"></div></div><span>5</span></div>
+<div class="bar"><span>author_fit</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>originality</span><div class="track"><div class="fill" style="width:60%"></div></div><span>6</span></div>
+<div class="bar"><span>linkedin_fit</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>distância</span><div class="track"><div class="fill" style="width:50%"></div></div><span>5</span></div></div>
+  <div class="meta">
+    <span><b>1</b> sinais</span>
+    <span>conexão: <b>strong</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261109_023</code><div class="src-body"><div class="src-title">Auditoria pergunta como provar que uma pessoa revisou uma decisão de IA</div><div class="src-meta"><a href="https://www.reddit.com/r/cybersecurity/comments/1xr4z49/could_you_actually_prove_a_human_reviewed_an_ai/" target="_blank" rel="noopener">Reddit / r/cybersecurity</a> · 2026-11-08 · <span class="src-type">reddit</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="research/topics/topics_2026-11-09.yaml">topics yaml</a><a href="research/signals/signals_2026-11-09.yaml">signals yaml</a><a href="content/backlog.md">backlog</a></div>
+</article>
+
+<article class="card blocked" id="topic_20261109_09">
+  <header class="card-head">
+    <div class="score">57.0</div>
+    <div class="head-main">
+      <h3>Falha de refrigeração: incidente digital, perda física</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261109_09</code>
+        <span class="status blocked">blocked</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">Riscos, compliance e resiliência</span></div>
+  <p class="thesis">Controle digital de refrigeração precisa de plano de contingência físico.</p>
+  <p class="q">Como uma falha em sistema de refrigeração vira perda de alimento?</p>
+   <div class="nov"><span class="verdict duplicate">Duplicado</span></div>
+<div class="delta"><b>Delta:</b> O tema arquivado de refrigeração conectada já tratava exatamente a passagem de incidente digital para perda física.</div>
+<div class="delta"><b>Evento novo:</b> Ciberataque a sistema de refrigeração na Suíça em 06/11/2026.</div>
+   <div class="diversity-gate"><b>Gate de diversidade:</b> REJEITADO<br><b>Distância:</b> 3/10<br><b>Mínimo:</b> 7/10<br><b>Mais próximos:</b> <code>topic_20261014_203</code><br><b>Dimensões coincidentes:</b> context, mechanism, actor, change_type<br><b>Motivo:</b> <code>duplicate_of_archived_topic</code><br>Mesmo contexto, mesmo mecanismo e mesmo tipo de mudança do tema arquivado; o novo caso não altera a estrutura.</div>
+   <div class="bars"><div class="bar"><span>freshness</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>relevance</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>debate</span><div class="track"><div class="fill" style="width:60%"></div></div><span>6</span></div>
+<div class="bar"><span>evidence</span><div class="track"><div class="fill" style="width:50%"></div></div><span>5</span></div>
+<div class="bar"><span>author_fit</span><div class="track"><div class="fill" style="width:60%"></div></div><span>6</span></div>
+<div class="bar"><span>originality</span><div class="track"><div class="fill" style="width:30%"></div></div><span>3</span></div>
+<div class="bar"><span>linkedin_fit</span><div class="track"><div class="fill" style="width:50%"></div></div><span>5</span></div>
+<div class="bar"><span>distância</span><div class="track"><div class="fill" style="width:30%"></div></div><span>3</span></div></div>
+  <div class="meta">
+    <span><b>1</b> sinais</span>
+    <span>conexão: <b>strong</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261109_021</code><div class="src-body"><div class="src-title">Ciberataque a sistema de refrigeração na Suíça mostra o caminho do digital para a perda física</div><div class="src-meta"><a href="https://www.swissinfo.ch/eng/various/first-known-cyberattack-on-a-refrigeration-system-in-switzerland/92333384" target="_blank" rel="noopener">SWI swissinfo.ch</a> · 2026-11-06 · <span class="src-type">article</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="research/topics/topics_2026-11-09.yaml">topics yaml</a><a href="research/signals/signals_2026-11-09.yaml">signals yaml</a><a href="content/backlog.md">backlog</a></div>
+</article>
+
+<article class="card blocked" id="topic_20261109_10">
+  <header class="card-head">
+    <div class="score">60.0</div>
+    <div class="head-main">
+      <h3>Plataforma de delivery diversifica para além da comida</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261109_10</code>
+        <span class="status blocked">blocked</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">Food delivery e plataformas</span></div>
+  <p class="thesis">A expansão para mercado e conveniência depende de reutilizar a rede sem canibalizar a operação de refeições.</p>
+  <p class="q">Até onde uma plataforma de delivery pode diversificar sem perder a economia da entrega?</p>
+   <div class="nov"><span class="verdict revisited">Revisitado</span></div>
+<div class="delta"><b>Delta:</b> O tema publicado sobre a compra da Caju já examinava diversificação por aquisição; a compra de mercado pela DoorDash repete o mesmo mecanismo.</div>
+<div class="delta"><b>Evento novo:</b> Acordo de US$ 17 bilhões da DoorDash para adquirir rede de mercado, noticiado em 30/10/2026.</div>
+   <div class="diversity-gate"><b>Gate de diversidade:</b> REJEITADO<br><b>Distância:</b> 4/10<br><b>Mínimo:</b> 7/10<br><b>Mais próximos:</b> <code>topic_20261022_03</code><br><b>Dimensões coincidentes:</b> context, mechanism, change_type<br><b>Motivo:</b> <code>duplicate_mechanism_of_published_topic</code><br>Mesmo mecanismo de diversificação por aquisição do tema publicado sobre a Caju, apenas com outro comprador e outro mercado.</div>
+   <div class="bars"><div class="bar"><span>freshness</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>relevance</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>debate</span><div class="track"><div class="fill" style="width:60%"></div></div><span>6</span></div>
+<div class="bar"><span>evidence</span><div class="track"><div class="fill" style="width:40%"></div></div><span>4</span></div>
+<div class="bar"><span>author_fit</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>originality</span><div class="track"><div class="fill" style="width:40%"></div></div><span>4</span></div>
+<div class="bar"><span>linkedin_fit</span><div class="track"><div class="fill" style="width:60%"></div></div><span>6</span></div>
+<div class="bar"><span>distância</span><div class="track"><div class="fill" style="width:40%"></div></div><span>4</span></div></div>
+  <div class="meta">
+    <span><b>1</b> sinais</span>
+    <span>conexão: <b>strong</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261109_019</code><div class="src-body"><div class="src-title">Robôs de entrega viram disputa sobre emprego e espaço público em Filadélfia</div><div class="src-meta"><a href="https://linkdood.com/the-woman-standing-in-the-way-of-food-delivery-robots-philadelphias-fight-over-ai-jobs-and-public-space/" target="_blank" rel="noopener">Linkdood</a> · 2026-11-08 · <span class="src-type">article</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="research/topics/topics_2026-11-09.yaml">topics yaml</a><a href="research/signals/signals_2026-11-09.yaml">signals yaml</a><a href="content/backlog.md">backlog</a></div>
+</article>
+
+<article class="card cand" id="topic_20261109_01">
+  <header class="card-head">
+    <div class="score">82.0</div>
+    <div class="head-main">
+      <h3>Agentes que acompanham trabalho precisam lembrar do projeto sem misturar seus contextos</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261109_01</code>
+        <span class="status cand">published</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">IA Aplicada</span></div>
+  <p class="thesis">Agentes recorrentes só reduzem coordenação se preservarem decisões e contexto no escopo certo; memória sem isolamento e atualização transforma conveniência em risco operacional.</p>
+  <p class="q">Quando agentes passam a acompanhar projetos entre sessões, que contexto deve persistir e como evitar retrabalho, informação desatualizada ou mistura entre clientes?</p>
+   <div class="nov"><span class="verdict new">Novo</span></div>
+<div class="delta"><b>Delta:</b> O histórico cobre governança, execução, custo e validação de agentes; não localizei topic publicado ou arquivado cujo mecanismo central seja memória persistente por projeto e isolamento de contexto entre clientes.</div>
+<div class="delta"><b>Evento novo:</b> Lançamento dos Teammates da Perplexity em 04/11/2026, combinado com a discussão de profissionais sobre contexto de agentes entre clientes/projetos em 07/11/2026.</div>
+   <div class="diversity-gate"><b>Gate de diversidade:</b> APROVADO<br><b>Distância:</b> 8/10<br><b>Mínimo:</b> 7/10<br><b>Mais próximos:</b> <code>topic_20260914_04, topic_20260914_05, topic_20260914_06</code><br><b>Dimensões coincidentes:</b> actor<br>Passa: não repete aprovação humana, custo de runtime nem avaliação pós-deploy. O foco é escopo, persistência e isolamento do contexto entre projetos.</div>
+   <div class="bars"><div class="bar"><span>freshness</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>relevance</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>debate</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>evidence</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>author_fit</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>originality</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>linkedin_fit</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>distância</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div></div>
+  <div class="meta">
+    <span><b>2</b> sinais</span>
+    <span>conexão: <b>strong — experiência documentada com agentes, automação, dados operacionais e artefatos de contexto persistentes; sem alegação de adoção do produto Teammates.</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261109_001</code><div class="src-body"><div class="src-title">Perplexity lança agentes de trabalho para acompanhar tarefas recorrentes</div><div class="src-meta"><a href="https://www.perplexity.ai/en-GB/hub/blog/teammates-are-agents-for-complex-ongoing-work" target="_blank" rel="noopener">Perplexity</a> · 2026-11-04 · <span class="src-type">article</span></div></div></li><li class="src"><code>signal_20261109_004</code><div class="src-body"><div class="src-title">Profissionais debatem como preservar contexto entre agentes, projetos e clientes</div><div class="src-meta"><a href="https://news.ycombinator.com/item?id=50403153" target="_blank" rel="noopener">Hacker News</a> · 2026-11-07 · <span class="src-type">hn</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="research/topics/topics_2026-11-09.yaml">topics yaml</a><a href="research/signals/signals_2026-11-09.yaml">signals yaml</a><a href="content/backlog.md">backlog</a></div>
+</article>
+
+<article class="card cand" id="topic_20261109_03">
+  <header class="card-head">
+    <div class="score">80.0</div>
+    <div class="head-main">
+      <h3>Permissão de agente se prova no executor, não na caixa de aprovação</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261109_03</code>
+        <span class="status cand">published</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">IA Aplicada</span><span class="pill">Riscos, compliance e resiliência</span></div>
+  <p class="thesis">Agente com acesso amplo não é controlado por aprovação genérica: o controle útil é permissão escopada, aplicada no executor, com credencial curta e caminho de recuperação.</p>
+  <p class="q">Quando um agente pode ler, escrever e executar, quem consegue negar a ação no momento em que ela acontece?</p>
+   <div class="nov"><span class="verdict new">Novo</span></div>
+<div class="delta"><b>Delta:</b> O histórico recente trata memória entre projetos, avaliação e aprovação humana com contexto; nenhum tema publicado examina o modelo de permissão, credencial e reversibilidade da ação do agente.</div>
+<div class="delta"><b>Evento novo:</b> Guia de permissões de 09/11/2026 e relato de agente que apagou projetos em 07/11/2026.</div>
+   <div class="diversity-gate"><b>Gate de diversidade:</b> APROVADO<br><b>Distância:</b> 7/10<br><b>Mínimo:</b> 7/10<br><b>Mais próximos:</b> <code>topic_20261109_02, topic_20261014_207</code><br><b>Dimensões coincidentes:</b> actor, context<br>Compartilha o ator agente e o contexto de controle, mas o mecanismo é permissão aplicada na execução e reversibilidade, não a qualidade da informação mostrada a quem aprova.</div>
+   <div class="bars"><div class="bar"><span>freshness</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>relevance</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>debate</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>evidence</span><div class="track"><div class="fill" style="width:60%"></div></div><span>6</span></div>
+<div class="bar"><span>author_fit</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>originality</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>linkedin_fit</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>distância</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div></div>
+  <div class="meta">
+    <span><b>2</b> sinais</span>
+    <span>conexão: <b>strong</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261109_012</code><div class="src-body"><div class="src-title">Guia de permissões para agentes propõe negar por padrão e liberar acesso por tarefa</div><div class="src-meta"><a href="https://www.itechguides.com/ai-agent-permissions-start-with-deny-by-default-access/" target="_blank" rel="noopener">iTechGuides</a> · 2026-11-09 · <span class="src-type">article</span></div></div></li><li class="src"><code>signal_20261109_013</code><div class="src-body"><div class="src-title">Relato de agente que apagou seis projetos mostra o custo de acesso amplo sem reversão</div><div class="src-meta"><a href="https://www.reddit.com/r/vibecoding/comments/1xqc1te/my_ai_agent_deleted_my_6_projects_and_wasted_my/" target="_blank" rel="noopener">Reddit / r/vibecoding</a> · 2026-11-07 · <span class="src-type">reddit</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="research/topics/topics_2026-11-09.yaml">topics yaml</a><a href="research/signals/signals_2026-11-09.yaml">signals yaml</a><a href="content/backlog.md">backlog</a></div>
+</article>
+
+<article class="card cand" id="topic_20261109_04">
+  <header class="card-head">
+    <div class="score">81.0</div>
+    <div class="head-main">
+      <h3>Promessa de entrega é decisão de operação: quem paga o atraso?</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261109_04</code>
+        <span class="status cand">drafted</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">Logística, last mile e CX</span></div>
+  <p class="thesis">Promessa de entrega sem capacidade correspondente não é meta: é uma dívida que aparece como penalidade ao entregador, compensação ao cliente ou atendimento repetido.</p>
+  <p class="q">Quando a promessa de prazo nasce fora da capacidade da rota, quem absorve o custo do atraso?</p>
+   <div class="nov"><span class="verdict new">Novo</span></div>
+<div class="delta"><b>Delta:</b> O tema publicado de quick commerce tratou a rede de estoque que sustenta dez minutos; este recorte é a régua da promessa e a alocação da penalidade entre plataforma, entregador e cliente.</div>
+<div class="delta"><b>Evento novo:</b> Guia de promessa versus estimativa, 09/11/2026, discussão de motoristas no mesmo dia e relato de violação por quatro minutos em 31/10/2026.</div>
+   <div class="diversity-gate"><b>Gate de diversidade:</b> APROVADO<br><b>Distância:</b> 7/10<br><b>Mínimo:</b> 7/10<br><b>Mais próximos:</b> <code>topic_20261022_04, topic_20261014_201</code><br><b>Dimensões coincidentes:</b> context, actor<br>Quick commerce discutia a rede que permite a promessa; aqui o mecanismo é a definição da promessa e a transferência da penalidade quando ela falha.</div>
+   <div class="bars"><div class="bar"><span>freshness</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>relevance</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>debate</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>evidence</span><div class="track"><div class="fill" style="width:60%"></div></div><span>6</span></div>
+<div class="bar"><span>author_fit</span><div class="track"><div class="fill" style="width:100%"></div></div><span>10</span></div>
+<div class="bar"><span>originality</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>linkedin_fit</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>distância</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div></div>
+  <div class="meta">
+    <span><b>3</b> sinais</span>
+    <span>conexão: <b>strong</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261109_015</code><div class="src-body"><div class="src-title">Escolha entre promessa de entrega e data estimada muda a expectativa e a cobrança sobre o entregador</div><div class="src-meta"><a href="https://racklify.com/encyclopedia/delivery-promise-vs-estimated-delivery-date-which-should-you-show-at-checkout/" target="_blank" rel="noopener">Racklify</a> · 2026-11-09 · <span class="src-type">article</span></div></div></li><li class="src"><code>signal_20261109_016</code><div class="src-body"><div class="src-title">Entregadores questionam janelas de promessa que consideram impossíveis de cumprir</div><div class="src-meta"><a href="https://www.reddit.com/r/AmazonDSPDrivers/comments/1xrfvg1/what_is_this_bs_about_customer_delivery_promise/" target="_blank" rel="noopener">Reddit / r/AmazonDSPDrivers</a> · 2026-11-09 · <span class="src-type">reddit</span></div></div></li><li class="src"><code>signal_20261109_017</code><div class="src-body"><div class="src-title">Penalidade por quatro minutos de atraso expõe a régua usada contra o entregador</div><div class="src-meta"><a href="https://www.reddit.com/r/doordash_drivers/comments/1xkii0k/contract_violation_4_minute_late_delivery/" target="_blank" rel="noopener">Reddit / r/doordash_drivers</a> · 2026-10-31 · <span class="src-type">reddit</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="research/topics/topics_2026-11-09.yaml">topics yaml</a><a href="research/signals/signals_2026-11-09.yaml">signals yaml</a><a href="content/backlog.md">backlog</a></div>
+</article>
+
+<article class="card cand" id="topic_20261109_06">
+  <header class="card-head">
+    <div class="score">72.0</div>
+    <div class="head-main">
+      <h3>Risco de fornecedor não falta dado: falta decisão a tempo</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261109_06</code>
+        <span class="status cand">drafted</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">Riscos, compliance e resiliência</span></div>
+  <p class="thesis">O problema não é ausência de sinal de risco, mas sinal que chega tarde, olha o componente em vez da fábrica e não muda a decisão de compra.</p>
+  <p class="q">Quando o monitoramento aponta risco de fornecedor, o que faz a informação virar decisão antes de a janela de compra fechar?</p>
+   <div class="nov"><span class="verdict new">Novo</span></div>
+<div class="delta"><b>Delta:</b> O histórico recente cobre tarifa, negociação com fornecedor e automação de compras; nenhum trata a latência entre sinal de risco e decisão de sourcing.</div>
+<div class="delta"><b>Evento novo:</b> Análise de oito lacunas em monitoramento de risco de fornecedor, publicada em 09/11/2026, e artigo sobre integrar pontuação de risco a compras em 04/11/2026.</div>
+   <div class="diversity-gate"><b>Gate de diversidade:</b> APROVADO<br><b>Distância:</b> 8/10<br><b>Mínimo:</b> 7/10<br><b>Mais próximos:</b> <code>topic_20261014_207, topic_20261014_206</code><br><b>Dimensões coincidentes:</b> actor, context<br>O histórico trata negociação e custo tarifário; aqui o mecanismo é a lacuna entre sinal de risco e ação de compra, com dependência de fábrica compartilhada.</div>
+   <div class="bars"><div class="bar"><span>freshness</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>relevance</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>debate</span><div class="track"><div class="fill" style="width:60%"></div></div><span>6</span></div>
+<div class="bar"><span>evidence</span><div class="track"><div class="fill" style="width:50%"></div></div><span>5</span></div>
+<div class="bar"><span>author_fit</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>originality</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>linkedin_fit</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>distância</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div></div>
+  <div class="meta">
+    <span><b>1</b> sinais</span>
+    <span>conexão: <b>strong</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261109_020</code><div class="src-body"><div class="src-title">Monitoramento de risco de fornecedor vê o componente, mas não a fábrica que todos compartilham</div><div class="src-meta"><a href="https://procurementmag.com/news/lytica-eight-gaps-leaving-procurement-exposed-to-risk" target="_blank" rel="noopener">Procurement Magazine</a> · 2026-11-09 · <span class="src-type">article</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="research/topics/topics_2026-11-09.yaml">topics yaml</a><a href="research/signals/signals_2026-11-09.yaml">signals yaml</a><a href="content/backlog.md">backlog</a></div>
+</article>
+
+<article class="card cand" id="topic_20261109_07">
+  <header class="card-head">
+    <div class="score">76.0</div>
+    <div class="head-main">
+      <h3>O turno perde o contato, a decisão e o motivo quando nada vira registro</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261109_07</code>
+        <span class="status cand">drafted</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">Liderança em operações</span></div>
+  <p class="thesis">A passagem de turno falha menos por falta de comunicação e mais por informação crítica que nunca virou registro acessível: o que não é registrado sai junto com a pessoa.</p>
+  <p class="q">O que precisa ser registrado para que o próximo turno consiga decidir sem depender de quem saiu?</p>
+   <div class="nov"><span class="verdict new">Novo</span></div>
+<div class="delta"><b>Delta:</b> O histórico de liderança cobre decisão sob pressão e accountability; nenhum tema examina continuidade de informação e contato entre turnos.</div>
+<div class="delta"><b>Evento novo:</b> Artigo de 27/10/2026 sobre os dois handovers e o custo do contato perdido.</div>
+   <div class="diversity-gate"><b>Gate de diversidade:</b> APROVADO<br><b>Distância:</b> 8/10<br><b>Mínimo:</b> 7/10<br><b>Mais próximos:</b> <code>topic_20261014_201</code><br><b>Dimensões coincidentes:</b> actor<br>O tema de escala flexível tratava previsibilidade de horário; aqui o mecanismo é continuidade de informação e contato entre turnos.</div>
+   <div class="bars"><div class="bar"><span>freshness</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>relevance</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>debate</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>evidence</span><div class="track"><div class="fill" style="width:60%"></div></div><span>6</span></div>
+<div class="bar"><span>author_fit</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>originality</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>linkedin_fit</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>distância</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div></div>
+  <div class="meta">
+    <span><b>1</b> sinais</span>
+    <span>conexão: <b>strong</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261109_022</code><div class="src-body"><div class="src-title">Passagem de turno perde o contato que ninguém registrou e para a operação</div><div class="src-meta"><a href="https://www.b2bnn.com/2026/10/the-shift-handover-problem-people-contacts-and-the-cost-of-getting-it-wrong/" target="_blank" rel="noopener">B2B News Network</a> · 2026-10-27 · <span class="src-type">article</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="research/topics/topics_2026-11-09.yaml">topics yaml</a><a href="research/signals/signals_2026-11-09.yaml">signals yaml</a><a href="content/backlog.md">backlog</a></div>
+</article>
+<h2>Candidatos ainda não aprovados</h2>
+<div class="note">Nenhum tema candidato.</div>
+<h2>Como ler esta página</h2>
+<div class="note">
+  Cada card traz o <code>topic_id</code> (copiável) e a <b>origem</b>: os signals que
+  compõem o tema, com título, fonte e link. O bloco <b>novidade</b> mostra o veredito do
+  gate: <b>Novo</b> (fenômeno inédito), <b>Revisitado</b> (com delta declarado) ou
+  <b>Duplicado</b> (bloqueado). O gate é fail-closed: sem veredito válido, o tema não
+  entra no Bloco 2.
+</div>
+</main>
+</body>
+</html>

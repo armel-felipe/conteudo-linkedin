@@ -1,0 +1,308 @@
+topics:
+- id: topic_20261014_101
+  title: A IA pode acelerar o trabalho e criar uma segunda fila de verificação
+  pillars:
+  - ia_aplicada
+  signals:
+  - signal_20261014_101
+  - signal_20261014_102
+  - signal_20261014_103
+  central_question: Quando a revisão deixa de ser exceção e vira parte estrutural
+    do trabalho com IA?
+  possible_thesis: 'A adoção de IA não reduz o trabalho automaticamente: ela pode
+    criar uma segunda fila de verificação, divergência e coordenação. O ganho real
+    depende de tornar esse custo visível e desenhar quem decide quando a saída é insuficiente.'
+  author_connection: strong
+  novelty:
+    verdict: new
+    vs_published: []
+    delta: ''
+    new_case: Discussões de 07 a 14/10/2026 conectam verification tax, discordância
+      humano-IA e workflows desiguais entre equipes.
+  diversity:
+    context: knowledge_work
+    mechanism: verification_tax
+    actor: knowledge_workers
+    change_type: quality_shift
+  scores:
+    freshness: 9
+    relevance: 9
+    debate: 9
+    evidence: 6
+    author_fit: 9
+    originality: 9
+    linkedin_fit: 9
+    distance_from_recent_topics: 10
+    total: 88.5
+  status: archived
+  diversity_score:
+    distance_from_recent_topics: 10
+    closest_topics:
+    - topic_20260901_02
+    - topic_20260901_03
+    - topic_20260901_04
+    - topic_20260907_01
+    - topic_20260914_04
+    - topic_20260914_07
+    - topic_20260914_08
+    - topic_20260915_02
+    - topic_20260915_03
+    - topic_20260915_05
+    - topic_20260915_06
+    - topic_20260915_09
+    - topic_20260923_05
+    - topic_20260923_06
+    - topic_20260923_10
+    - topic_20261001_04
+    - topic_20261013_01
+    - topic_20261013_02
+    - topic_20261013_03
+    - topic_20261013_04
+    - topic_20261013_05
+    overlap: []
+    explanation: Nenhuma dimensão controlada coincide com os topics mais próximos.
+- id: topic_20261014_102
+  title: A última milha em escala é uma operação entre empresas
+  pillars:
+  - logistica_last_mile_cx
+  signals:
+  - signal_20261014_104
+  central_question: Como manter uma experiência consistente quando a entrega depende
+    de transportadoras e parceiros com sistemas diferentes?
+  possible_thesis: Escalar a última milha não exige controlar todos os ativos, mas
+    padronizar eventos, prova, retorno e exceção entre parceiros que continuam operando
+    com tecnologias diferentes.
+  author_connection: strong
+  novelty:
+    verdict: new
+    vs_published: []
+    delta: ''
+    new_case: Cobertura de 14/10/2026 descreve workflows comuns entre ambientes heterogêneos
+      de transportadoras e parceiros.
+  diversity:
+    context: carrier_ecosystem
+    mechanism: workflow_standardization
+    actor: partners
+    change_type: coordination_shift
+  scores:
+    freshness: 9
+    relevance: 9
+    debate: 8
+    evidence: 7
+    author_fit: 10
+    originality: 9
+    linkedin_fit: 9
+    distance_from_recent_topics: 10
+    total: 89.5
+  status: archived
+  diversity_score:
+    distance_from_recent_topics: 10
+    closest_topics:
+    - topic_20260901_02
+    - topic_20260901_03
+    - topic_20260901_04
+    - topic_20260907_01
+    - topic_20260914_04
+    - topic_20260914_07
+    - topic_20260914_08
+    - topic_20260915_02
+    - topic_20260915_03
+    - topic_20260915_05
+    - topic_20260915_06
+    - topic_20260915_09
+    - topic_20260923_05
+    - topic_20260923_06
+    - topic_20260923_10
+    - topic_20261001_04
+    - topic_20261013_01
+    - topic_20261013_02
+    - topic_20261013_03
+    - topic_20261013_04
+    - topic_20261013_05
+    overlap: []
+    explanation: Nenhuma dimensão controlada coincide com os topics mais próximos.
+- id: topic_20261014_103
+  title: A promessa de entrega começa antes da rota
+  pillars:
+  - logistica_last_mile_cx
+  signals:
+  - signal_20261014_105
+  central_question: Quais dependências precisam estar prontas antes de culpar a rota
+    pelo fracasso da entrega?
+  possible_thesis: 'A entrega no prazo é resultado de uma cadeia de prontidão: fulfillment,
+    endereço, serviço, comunicação, primeira tentativa, prova e exceção. Melhorar
+    só a rota trata o sintoma.'
+  author_connection: strong
+  novelty:
+    verdict: new
+    vs_published: []
+    delta: ''
+    new_case: Recorte de 08/10/2026 organiza a última milha como cadeia de dependências,
+      da prontidão do fulfillment à gestão da exceção.
+  diversity:
+    context: service_system
+    mechanism: dependency_chain
+    actor: cross_functional_ops
+    change_type: metric_shift
+  scores:
+    freshness: 8
+    relevance: 9
+    debate: 8
+    evidence: 6
+    author_fit: 10
+    originality: 9
+    linkedin_fit: 9
+    distance_from_recent_topics: 10
+    total: 87.0
+  status: archived
+  diversity_score:
+    distance_from_recent_topics: 10
+    closest_topics:
+    - topic_20260901_02
+    - topic_20260901_03
+    - topic_20260901_04
+    - topic_20260907_01
+    - topic_20260914_04
+    - topic_20260914_07
+    - topic_20260914_08
+    - topic_20260915_02
+    - topic_20260915_03
+    - topic_20260915_05
+    - topic_20260915_06
+    - topic_20260915_09
+    - topic_20260923_05
+    - topic_20260923_06
+    - topic_20260923_10
+    - topic_20261001_04
+    - topic_20261013_01
+    - topic_20261013_02
+    - topic_20261013_03
+    - topic_20261013_04
+    - topic_20261013_05
+    overlap: []
+    explanation: Nenhuma dimensão controlada coincide com os topics mais próximos.
+- id: topic_20261014_104
+  title: Autonomia não é ausência de intervenção
+  pillars:
+  - lideranca_operacoes
+  signals:
+  - signal_20261014_106
+  central_question: Como saber quando um líder deve sair do caminho e quando precisa
+    voltar à decisão?
+  possible_thesis: 'Liderança por contexto não elimina intervenção: ela define as
+    condições — crise, risco ético ou falta de contexto — em que autonomia precisa
+    de suporte e limite.'
+  author_connection: strong
+  novelty:
+    verdict: new
+    vs_published: []
+    delta: ''
+    new_case: Material de outubro de 2026 contrapõe context, not control à intervenção
+      em crises, riscos éticos e falta de contexto.
+  diversity:
+    context: leadership_system
+    mechanism: contextual_intervention
+    actor: managers
+    change_type: autonomy_boundary
+  scores:
+    freshness: 8
+    relevance: 8
+    debate: 8
+    evidence: 4
+    author_fit: 9
+    originality: 9
+    linkedin_fit: 8
+    distance_from_recent_topics: 10
+    total: 81.5
+  status: archived
+  diversity_score:
+    distance_from_recent_topics: 10
+    closest_topics:
+    - topic_20260901_02
+    - topic_20260901_03
+    - topic_20260901_04
+    - topic_20260907_01
+    - topic_20260914_04
+    - topic_20260914_07
+    - topic_20260914_08
+    - topic_20260915_02
+    - topic_20260915_03
+    - topic_20260915_05
+    - topic_20260915_06
+    - topic_20260915_09
+    - topic_20260923_05
+    - topic_20260923_06
+    - topic_20260923_10
+    - topic_20261001_04
+    - topic_20261013_01
+    - topic_20261013_02
+    - topic_20261013_03
+    - topic_20261013_04
+    - topic_20261013_05
+    overlap: []
+    explanation: Nenhuma dimensão controlada coincide com os topics mais próximos.
+- id: topic_20261014_105
+  title: Diversificar fornecedores pode significar mudar a geografia da dependência
+  pillars:
+  - alimentos_consumo_sustentabilidade
+  - riscos_compliance_resiliencia
+  signals:
+  - signal_20261014_107
+  - signal_20261014_108
+  central_question: Quando regionalizar uma parte da cadeia vale mais do que buscar
+    eficiência global?
+  possible_thesis: 'Resiliência não é apenas adicionar fornecedores: é reduzir dependências
+    geográficas, desenvolver capacidade regional e criar conexões que permitam redirecionar
+    o fluxo quando o choque chega.'
+  author_connection: strong
+  novelty:
+    verdict: revisited
+    vs_published:
+    - topic_20260915_09
+    delta: O tema publicado tratou sustentabilidade como economia operacional. Este
+      recorte desloca o problema para a geografia da dependência, desenvolvimento
+      regional e capacidade de redirecionar fluxos.
+    new_case: Evidências de 07 a 13/10/2026 discutem encurtamento de linhas, desenvolvimento
+      de fornecedores regionais e conexão entre agricultores e mercados.
+  diversity:
+    context: regional_sourcing
+    mechanism: localization
+    actor: suppliers
+    change_type: network_shift
+  scores:
+    freshness: 8
+    relevance: 8
+    debate: 8
+    evidence: 6
+    author_fit: 8
+    originality: 9
+    linkedin_fit: 8
+    distance_from_recent_topics: 10
+    total: 82.0
+  status: archived
+  diversity_score:
+    distance_from_recent_topics: 10
+    closest_topics:
+    - topic_20260901_02
+    - topic_20260901_03
+    - topic_20260901_04
+    - topic_20260907_01
+    - topic_20260914_04
+    - topic_20260914_07
+    - topic_20260914_08
+    - topic_20260915_02
+    - topic_20260915_03
+    - topic_20260915_05
+    - topic_20260915_06
+    - topic_20260915_09
+    - topic_20260923_05
+    - topic_20260923_06
+    - topic_20260923_10
+    - topic_20261001_04
+    - topic_20261013_01
+    - topic_20261013_02
+    - topic_20261013_03
+    - topic_20261013_04
+    - topic_20261013_05
+    overlap: []
+    explanation: Nenhuma dimensão controlada coincide com os topics mais próximos.

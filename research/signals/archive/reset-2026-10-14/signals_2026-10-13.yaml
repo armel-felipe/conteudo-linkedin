@@ -1,0 +1,364 @@
+signals:
+  - id: signal_20261013_001
+    title: "Why AI Projects Fail: 4 Mistakes AI Architects Must Prevent"
+    pillars: [ia_aplicada]
+    source:
+      type: youtube
+      publisher: Go Cloud Architects
+      url: https://www.youtube.com/watch?v=L_yVoMvE_aM
+      published_at: "2026-10-13"
+    observation: "A transcrição aponta ausência de resultados de negócio definidos, dados preparados, governança e modelo operacional como motivos para projetos pararem após o piloto."
+    debate:
+      side_a: "Um piloto tecnicamente funcional pode justificar avançar."
+      side_b: "A operação precisa de valor definido, governança, responsáveis e continuidade."
+    evidence:
+      - "A transcrição afirma que o piloto pode parar porque ninguém sabe quem é responsável pelo resultado."
+    possible_angle: "O piloto não é a unidade de sucesso; importa a capacidade operacional que permanece depois dele."
+    author_connection: "Conecta a experimentação prática com IA e a experiência do autor em operações e dados operacionais."
+    scores: {freshness: 9, relevance: 8, debate: 7, evidence: 6, author_fit: 8, originality: 7, linkedin_fit: 8}
+    created_at: "2026-10-13"
+    status: clustered
+  - id: signal_20261013_002
+    title: "Enterprise trust in autonomous production changes falls"
+    pillars: [ia_aplicada]
+    source:
+      type: web
+      publisher: VentureBeat
+      url: https://venturebeat.com/orchestration/the-share-of-enterprises-trusting-ai-agents-to-make-production-changes-on-their-own-has-fallen-from-75-to-56-vb-intelligence-finds
+      published_at: "2026-10-08"
+    observation: "A matéria relata uma queda de 75% para 56% na parcela indicada de empresas que confiam em agentes para fazer mudanças de produção por conta própria; atribui os dados a uma pesquisa própria."
+    debate:
+      side_a: "Automatizar avaliação e mudanças de produção pode acelerar a operação."
+      side_b: "A autoridade autônoma pode ser limitada, mantendo aprovação humana para mudanças críticas."
+    evidence:
+      - "O título reporta queda de 75% para 56%; a matéria também informa que 29% de 118 respondentes usam monitoramento automatizado em tempo real como monitoramento primário."
+    possible_angle: "Mais capacidade de avaliar agentes não implica conceder-lhes autoridade irrestrita em produção."
+    author_connection: "Relaciona controle operacional de agentes à experiência do autor em operações e experimentação com agentes."
+    scores: {freshness: 8, relevance: 9, debate: 8, evidence: 5, author_fit: 8, originality: 7, linkedin_fit: 8}
+    created_at: "2026-10-13"
+    status: clustered
+  - id: signal_20261013_003
+    title: "Agent evaluation: How to evaluate AI agents in production"
+    pillars: [ia_aplicada]
+    source:
+      type: web
+      publisher: Arize
+      url: https://arize.com/guides/ai-agent-handbook/agent-evaluation/
+      published_at: "2026-09-25"
+    observation: "O guia recomenda manter rubricas, evidências e rótulos estáveis, separar mudanças de prompt/modelo/ferramenta como experimentos e converter falhas de produção em testes de regressão."
+    debate:
+      side_a: "Avaliações pontuais podem bastar para decidir se um agente funciona."
+      side_b: "Mudanças e falhas em produção exigem avaliação contínua e testes de regressão."
+    evidence:
+      - "A página recomenda reaproveitar falhas da produção como casos de regressão."
+    possible_angle: "Cada incidente operacional pode se transformar em teste para evitar recorrência."
+    author_connection: "Conecta melhoria contínua de sistemas de IA à experiência do autor com dados e processos operacionais."
+    scores: {freshness: 7, relevance: 8, debate: 6, evidence: 6, author_fit: 8, originality: 6, linkedin_fit: 7}
+    created_at: "2026-10-13"
+    status: clustered
+  - id: signal_20261013_004
+    title: "The SQL ran fine. 58% of the answers were wrong (AI agents on a real warehouse)"
+    pillars: [ia_aplicada]
+    source:
+      type: hackernews
+      publisher: Hacker News / neocatalystlabs
+      url: https://github.com/neocatalystlabs/semlayer
+      published_at: "2026-10-08"
+    observation: "O título do item reporta 58% de respostas incorretas em um teste de agentes sobre um data warehouse, apesar da consulta SQL executar."
+    debate:
+      side_a: "Execução técnica sem erro pode parecer sinal de funcionamento."
+      side_b: "A correção e utilidade da resposta precisam ser verificadas separadamente."
+    evidence:
+      - "Título do item: ‘The SQL ran fine. 58% of the answers were wrong’."
+    possible_angle: "‘Rodou sem erro’ não significa que a ferramenta resolveu corretamente a pergunta operacional."
+    author_connection: "É relevante para uso de agentes sobre dados operacionais e apoio a decisões."
+    scores: {freshness: 8, relevance: 8, debate: 7, evidence: 5, author_fit: 8, originality: 7, linkedin_fit: 8}
+    created_at: "2026-10-13"
+    status: clustered
+  - id: signal_20261013_005
+    title: "Costs and value questions grow as AI agents spread across organizations"
+    pillars: [ia_aplicada]
+    source:
+      type: web
+      publisher: Publicis Sapient (Instagram)
+      url: https://www.instagram.com/reel/DePMNGXlN_u/
+      published_at: "2026-10-08"
+    observation: "O conteúdo descreve loops de melhoria de agentes e levanta aumento de custos e dúvidas sobre valor conforme agentes se espalham pela organização."
+    debate:
+      side_a: "Expandir agentes e seus ciclos de melhoria pode ampliar capacidade."
+      side_b: "A expansão precisa ser confrontada com custos, governança e valor gerado."
+    evidence:
+      - "O trecho afirma que mais agentes numa organização elevam custos."
+    possible_angle: "Escala sem medir custo total e benefício operacional pode multiplicar trabalho sem multiplicar valor."
+    author_connection: "Liga automação e IA ao uso de dados para priorizar e medir resultados operacionais."
+    scores: {freshness: 8, relevance: 7, debate: 6, evidence: 4, author_fit: 8, originality: 6, linkedin_fit: 7}
+    created_at: "2026-10-13"
+    status: clustered
+  - id: signal_20261013_006
+    title: "What does agentic AI actually cost once it starts touching real enterprise systems?"
+    pillars: [ia_aplicada]
+    source:
+      type: reddit
+      publisher: r/agenticAI
+      url: https://www.reddit.com/r/agenticAI/comments/1x3uxr7/what_does_agentic_ai_actually_cost_once_it_starts/
+      published_at: "2026-10-12"
+    observation: "Uma postagem pergunta pelo custo total de agentes além dos modelos, incluindo chamadas a ferramentas, retries, logs, avaliações, aprovações e investigação de falhas downstream."
+    debate:
+      side_a: "Estimar custo principalmente pelo uso do modelo."
+      side_b: "Contabilizar chamadas, recuperação, revisão e trabalho operacional do fluxo."
+    evidence:
+      - "O autor descreve uma solicitação que pode gerar várias chamadas de modelo, chamadas de API/ferramenta, retry, logs, avaliações e aprovação."
+    possible_angle: "O custo por tarefa precisa refletir o fluxo inteiro, inclusive revisão e recuperação, não apenas tokens."
+    author_connection: "A pergunta se conecta à avaliação de automação de processos e custo de servir em operações."
+    scores: {freshness: 9, relevance: 8, debate: 8, evidence: 5, author_fit: 8, originality: 7, linkedin_fit: 8}
+    created_at: "2026-10-13"
+    status: clustered
+  - id: signal_20261013_007
+    title: "The last mile gets most of the attention; the last 50 metres may be the bigger problem"
+    pillars: [logistica_last_mile_cx]
+    source:
+      type: linkedin
+      publisher: cora
+      url: https://www.linkedin.com/posts/coragroup_the-last-mile-gets-most-of-the-attention-activity-7513039478408507392-rXfL
+      published_at: "2026-10-06"
+    observation: "O post descreve caminhão que chega no horário, mas espera por falta de slot, doca ocupada ou destinatário indisponível."
+    debate:
+      side_a: "O desempenho depende de velocidade e pontualidade no trajeto."
+      side_b: "O recebimento e a prontidão no ponto final também determinam o resultado."
+    evidence:
+      - "‘A truck arrives on time. Then it waits. No booking slot. Dock full. Receiver not ready.’"
+    possible_angle: "A promessa de entrega depende também da coordenação de agenda e capacidade do destinatário."
+    author_connection: "Conexão direta com experiência em last mile, fulfillment, prazo e promessa ao cliente."
+    scores: {freshness: 8, relevance: 9, debate: 7, evidence: 5, author_fit: 10, originality: 7, linkedin_fit: 9}
+    created_at: "2026-10-13"
+    status: clustered
+  - id: signal_20261013_008
+    title: "Delivery cost versus speed may vary by customer and order"
+    pillars: [logistica_last_mile_cx]
+    source:
+      type: linkedin
+      publisher: Danae Johnson
+      url: https://www.linkedin.com/posts/danaejohnson_balancing-last-mile-speed-cost-experience-activity-7507810486109888513--f1J
+      published_at: "2026-09-21"
+    observation: "O post afirma que 81% dos consumidores priorizam custo sobre velocidade e que a mesma pessoa pode preferir rapidez num pedido e opção mais lenta noutro."
+    debate:
+      side_a: "Priorizar rapidez como promessa de serviço."
+      side_b: "Oferecer opções que equilibrem custo e velocidade conforme o pedido."
+    evidence:
+      - "O post diz: ‘The same customer may pay a premium today and choose the slower option tomorrow.’"
+      - "A estatística de 81% aparece no post, sem fonte primária identificada no recorte."
+    possible_angle: "Opções de entrega podem equilibrar preferência do cliente e custo de servir, se a evidência sustentar a segmentação."
+    author_connection: "Conecta custo, confiabilidade e experiência do cliente, temas centrais da experiência profissional do autor."
+    scores: {freshness: 6, relevance: 8, debate: 7, evidence: 4, author_fit: 10, originality: 7, linkedin_fit: 8}
+    created_at: "2026-10-13"
+    status: discovered
+  - id: signal_20261013_009
+    title: "A last-mile delivery failure disrupted installation scheduling and customer satisfaction"
+    pillars: [logistica_last_mile_cx]
+    source:
+      type: web
+      publisher: jasmine.ynps (TikTok)
+      url: https://www.tiktok.com/@jasmine.ynps/video/7694240038476909838
+      published_at: "2026-10-08"
+    observation: "Um relato de cliente descreve carga liberada que ficava parada, equipes de instalação sem agenda e clientes remarcados; a autora diz ter coordenado chegada e parceiros de instalação."
+    debate:
+      side_a: "Buscar transporte mais rápido para reduzir atrasos."
+      side_b: "Coordenar chegada, janela e instalação com parceiros."
+    evidence:
+      - "A autora afirma: ‘We didn't just find a faster boat’ e relata três lotes consecutivos entregues sem problemas após reorganizar timing e instalação."
+    possible_angle: "Resolver a promessa pode exigir sincronizar transporte e serviço pós-entrega."
+    author_connection: "Conexão direta com logística, experiência do cliente e recuperação de falhas."
+    scores: {freshness: 8, relevance: 8, debate: 6, evidence: 4, author_fit: 9, originality: 7, linkedin_fit: 8}
+    created_at: "2026-10-13"
+    status: clustered
+  - id: signal_20261013_010
+    title: "Late customer pickup after rejecting a delivery fee raises exception-handling questions"
+    pillars: [logistica_last_mile_cx]
+    source:
+      type: reddit
+      publisher: r/DoorDashDrivers
+      url: https://www.reddit.com/r/DoorDashDrivers/comments/1wxwv6o/how_do_you_deal_with_a_customer_that_decides_that/
+      published_at: "2026-10-05"
+    observation: "A thread asks how to handle a customer who cancels delivery at the last minute and collects the order in-store; one reply suggests contacting support about partial pay."
+    debate:
+      side_a: "Os relatos mostram formas diferentes de registrar ou encaminhar a ocorrência."
+      side_b: "Não há lados opostos claros nem política oficial confirmada no recorte."
+    evidence:
+      - "Um comentário recomenda contatar suporte para receber metade do pagamento."
+    possible_angle: "Como tratar cancelamento e retirada tardios sem transferir toda a perda operacional ao entregador nem distorcer o registro."
+    author_connection: "Conecta política de exceções, custo da última milha e experiência de cliente/entregador."
+    scores: {freshness: 8, relevance: 7, debate: 4, evidence: 4, author_fit: 9, originality: 6, linkedin_fit: 7}
+    created_at: "2026-10-13"
+    status: discovered
+  - id: signal_20261013_011
+    title: "Leadership decision zones: fixed, flexible, escalate"
+    pillars: [lideranca_operacoes]
+    source:
+      type: web
+      publisher: walterrobertsii (TikTok)
+      url: https://www.tiktok.com/@walterrobertsii/video/7694397103673478413
+      published_at: "2026-10-08"
+    observation: "Um vídeo propõe separar decisões em zonas fixas, flexíveis e de escalonamento, com limites para transferir julgamento sem perder controle."
+    debate:
+      side_a: "Centralizar decisões para manter controle."
+      side_b: "Delegar dentro de guardrails e escalar exceções."
+    evidence:
+      - "A formulação apresentada é ‘fixed, flexible, escalate’, com guardrails e thresholds."
+    possible_angle: "Delegação operacional como desenho explícito de autoridade e limites."
+    author_connection: "Relaciona-se à experiência do autor em gestão de equipes operacionais e decisão sob pressão."
+    scores: {freshness: 8, relevance: 7, debate: 6, evidence: 4, author_fit: 9, originality: 7, linkedin_fit: 8}
+    created_at: "2026-10-13"
+    status: clustered
+  - id: signal_20261013_012
+    title: "When difficult decisions always return to the manager, delegation becomes a bottleneck"
+    pillars: [lideranca_operacoes]
+    source:
+      type: web
+      publisher: kamillagpinel (TikTok)
+      url: https://www.tiktok.com/@kamillagpinel/video/7692974594185006366
+      published_at: "2026-10-05"
+    observation: "O conteúdo descreve dependência criada quando escolhas difíceis, incertas ou de alto risco sempre retornam ao gestor."
+    debate:
+      side_a: "Escalar decisões pode reduzir o risco individual de agir sem autorização."
+      side_b: "Escalonamento constante cria dependência e enfraquece ownership."
+    evidence:
+      - "Trecho: ‘every difficult choice, uncertain situation or high-risk decision eventually comes back to you.’"
+    possible_angle: "Se todo risco sobe na hierarquia, o gargalo pode estar no desenho das decisões."
+    author_connection: "Conecta-se a gestão de equipes e clareza de responsabilidade."
+    scores: {freshness: 8, relevance: 7, debate: 6, evidence: 4, author_fit: 9, originality: 6, linkedin_fit: 7}
+    created_at: "2026-10-13"
+    status: clustered
+  - id: signal_20261013_013
+    title: "What leadership trait is an absolute must-have?"
+    pillars: [lideranca_operacoes]
+    source:
+      type: reddit
+      publisher: r/Leadership
+      url: https://www.reddit.com/r/Leadership/comments/1wzqqma/what_in_your_opinion_is_that_1_leadership_trait/
+      published_at: "2026-10-07"
+    observation: "As respostas destacadas divergem entre accountability como follow-through desconfortável e liderança como função do sistema, não coleção de traços pessoais."
+    debate:
+      side_a: "Accountability é a característica indispensável de uma liderança eficaz."
+      side_b: "Liderança depende do sistema e do papel, não de um traço universal."
+    evidence:
+      - "Um comentário afirma: ‘Leadership is not a collection of psychological traits.’"
+      - "Outro define accountability como cumprir o que foi combinado mesmo quando é desconfortável."
+    possible_angle: "Tratar accountability como prática observável de follow-through, em vez de rótulo abstrato."
+    author_connection: "Relaciona-se à liderança operacional, responsabilidade e execução de compromissos."
+    scores: {freshness: 8, relevance: 7, debate: 8, evidence: 5, author_fit: 9, originality: 7, linkedin_fit: 8}
+    created_at: "2026-10-13"
+    status: discovered
+  - id: signal_20261013_014
+    title: "Hackers heat French supermarket fridges, sparking fires and food losses"
+    pillars: [riscos_compliance_resiliencia]
+    source:
+      type: web
+      publisher: Reuters (item surfaced on Hacker News)
+      url: https://www.reuters.com/business/retail-consumer/french-supermarket-chain-intermarche-hit-by-cyberattack-150-stories-targeted-2026-10-12/
+      published_at: "2026-10-12"
+    observation: "O título da reportagem relata ataque a refrigeradores de supermercados franceses, incêndios e perdas de alimentos."
+    debate:
+      side_a: "Não há contraponto genuíno identificado no recorte."
+      side_b: "Não há contraponto genuíno identificado no recorte."
+    evidence:
+      - "Título reportado: ‘Hackers heat French supermarket fridges, sparking fires and food losses’."
+    possible_angle: "Um incidente cibernético em equipamento operacional pode tornar-se simultaneamente evento de segurança, continuidade e perda de produto."
+    author_connection: "Conexão com resiliência operacional, cadeia de alimentos e execução em logística."
+    scores: {freshness: 9, relevance: 8, debate: 5, evidence: 5, author_fit: 9, originality: 8, linkedin_fit: 8}
+    created_at: "2026-10-13"
+    status: discovered
+  - id: signal_20261013_015
+    title: "Remote patient monitoring glitch replays old messages and generates false alerts"
+    pillars: [riscos_compliance_resiliencia]
+    source:
+      type: youtube
+      publisher: Ghanshyam Sharma
+      url: https://www.youtube.com/watch?v=L0INIUPaprE
+      published_at: "2026-09-29"
+    observation: "Uma transcrição descreve mensagens antigas repetidas após reinício do serviço e menciona alertas simultâneos, deduplicação, timestamps e replay."
+    debate:
+      side_a: "Gerar alertas automaticamente a partir de sinais recebidos."
+      side_b: "Validar atualidade, duplicidade e confiança dos dados antes de escalar."
+    evidence:
+      - "A transcrição descreve replay de mensagens antigas com alertas simultâneos para 500 pacientes."
+    possible_angle: "A recuperação de falhas deve fazer parte do desenho da resiliência, não apenas a disponibilidade do serviço."
+    author_connection: "Paralelo com sistemas operacionais em que alertas falsos podem sobrecarregar as equipes."
+    scores: {freshness: 7, relevance: 6, debate: 6, evidence: 4, author_fit: 7, originality: 7, linkedin_fit: 6}
+    created_at: "2026-10-13"
+    status: discovered
+  - id: signal_20261013_016
+    title: "AI-supported cybersecurity governance and organizational resilience"
+    pillars: [riscos_compliance_resiliencia]
+    source:
+      type: article
+      publisher: Discover Artificial Intelligence / Springer Nature
+      url: https://link.springer.com/article/10.1007/s44163-026-02050-0
+      published_at: "2026-10-01"
+    observation: "O resumo apresentado no relatório sugere que integrar sinais gerados por IA em fóruns compartilhados pode apoiar coordenação entre segurança, risco, compliance, continuidade e gestão."
+    debate:
+      side_a: "Tratar sinais de IA dentro de funções isoladas."
+      side_b: "Integrar sinais em fóruns decisórios que conectem segurança, risco, compliance e continuidade."
+    evidence:
+      - "O resumo descreve sinais de IA como insumos compartilhados entre áreas de segurança, risco, compliance, continuidade e gestão."
+    possible_angle: "O valor de um sinal de IA depende também de onde ele entra no processo de decisão e governança."
+    author_connection: "Conecta dados e IA à coordenação de decisão e resiliência operacional."
+    scores: {freshness: 8, relevance: 7, debate: 5, evidence: 5, author_fit: 8, originality: 7, linkedin_fit: 7}
+    created_at: "2026-10-13"
+    status: discovered
+  - id: signal_20261013_017
+    title: "Technology tackling food waste in the fresh produce supply chain"
+    pillars: [alimentos_consumo_sustentabilidade]
+    source:
+      type: article
+      publisher: The Packer
+      url: https://www.thepacker.com/news/how-tech-tackling-food-waste-fresh-produce-supply-chain
+      published_at: "2026-10-13"
+    observation: "A matéria descreve papel crescente do varejo na inovação da cadeia e perdas por remarcação ou retirada antecipada de produtos."
+    debate:
+      side_a: "A perda pode ser tratada principalmente como meta ambiental."
+      side_b: "Perdas também são custo controlável e oportunidade de disponibilidade e satisfação."
+    evidence:
+      - "O trecho associa produto remarcado ou retirado cedo da prateleira a perda de receita e oportunidade de satisfazer o consumidor."
+    possible_angle: "Tratar perdas de perecíveis como custo operacional e oportunidade de eficiência, além da pauta ambiental."
+    author_connection: "Conexão com cadeia de alimentos, logística, custo e experiência do cliente."
+    scores: {freshness: 9, relevance: 8, debate: 5, evidence: 5, author_fit: 9, originality: 7, linkedin_fit: 8}
+    created_at: "2026-10-13"
+    status: clustered
+  - id: signal_20261013_018
+    title: "Why is it still cheaper to waste food than to save it?"
+    pillars: [alimentos_consumo_sustentabilidade]
+    source:
+      type: linkedin
+      publisher: Laura Hodgkiss
+      url: https://www.linkedin.com/posts/laura-hodgkiss-09b93572_foodtech-sustainability-foodwaste-activity-7510621549398462466-JBnt
+      published_at: "2026-09-29"
+    observation: "O post argumenta que alimentos são desperdiçados porque descartá-los costuma ser mais barato do que recuperá-los."
+    debate:
+      side_a: "Reduzir desperdício é uma meta de sustentabilidade."
+      side_b: "Incentivos econômicos favoráveis ao descarte podem impedir que a intenção mude a operação."
+    evidence:
+      - "Trecho do post: ‘wasting is often cheaper than saving.’"
+    possible_angle: "Investigar quais custos, regras e incentivos tornam economicamente racional desperdiçar."
+    author_connection: "Relaciona sustentabilidade a processos, custos e decisões de operação na cadeia alimentar."
+    scores: {freshness: 8, relevance: 8, debate: 7, evidence: 4, author_fit: 9, originality: 7, linkedin_fit: 8}
+    created_at: "2026-10-13"
+    status: clustered
+  - id: signal_20261013_019
+    title: "Reducing food loss starts with understanding where it happens"
+    pillars: [alimentos_consumo_sustentabilidade]
+    source:
+      type: linkedin
+      publisher: FreshRTech
+      url: https://www.linkedin.com/posts/freshrtech_on-the-international-day-of-awareness-of-activity-7511422988903194624-EuE0
+      published_at: "2026-10-01"
+    observation: "O post atribui à FAO uma estimativa de 13,4% dos alimentos produzidos globalmente perdidos; o recorte não inclui contexto ou metodologia adicional."
+    debate:
+      side_a: "Atacar desperdício com uma meta ampla para toda a cadeia."
+      side_b: "Localizar primeiro em que etapa a perda acontece para escolher intervenção."
+    evidence:
+      - "O post cita a estimativa de 13,4% atribuída à FAO e enfatiza identificar onde a perda ocorre."
+    possible_angle: "Medir em que etapa ocorre a perda antes de escolher intervenções contra desperdício."
+    author_connection: "Conecta dados operacionais e logística a oportunidades práticas de redução de perdas."
+    scores: {freshness: 8, relevance: 7, debate: 5, evidence: 3, author_fit: 8, originality: 6, linkedin_fit: 7}
+    created_at: "2026-10-13"
+    status: clustered

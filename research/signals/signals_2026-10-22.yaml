@@ -1,0 +1,154 @@
+signals:
+  - id: signal_20261022_001
+    title: "TJ-SP derruba cláusulas de exclusividade da 99Food que barravam restaurantes da Keeta"
+    pillars: [riscos_compliance_resiliencia, logistica_last_mile_cx]
+    source: {type: article, publisher: VEJA, url: "https://veja.abril.com.br/economia/keeta-anuncia-expansao-para-21-cidades-e-acirra-disputa-com-ifood-e-99food/", published_at: "2026-10-06"}
+    observation: "A VEJA relata que, em 29/09, o TJ-SP considerou ilegais cláusulas da 99Food que impediam restaurantes de também trabalhar com a Keeta; a 99Food disse que recorreria."
+    debate: {side_a: "Cláusulas de exclusividade podem apoiar a entrada de uma nova plataforma e seus investimentos.", side_b: "Restrições a parceiros podem limitar a escolha dos restaurantes e a concorrência entre plataformas."}
+    evidence: ["A reportagem registra a decisão do TJ-SP de 29/09/2026 e a intenção da 99Food de recorrer.", "A análise do Cade sobre práticas anticoncorrenciais no setor ainda estava em andamento segundo a reportagem."]
+    possible_angle: "A liberdade de escolha do restaurante depende tanto do contrato quanto do estágio real da disputa regulatória."
+    author_connection: "Strong: experiência em operações de food delivery, logística e leitura de foodtech por execução e escala está documentada em memory/professional_experience.md."
+    scores: {freshness: 9, relevance: 10, debate: 9, evidence: 8, author_fit: 10, originality: 8, linkedin_fit: 9}
+    created_at: "2026-10-22"
+    status: clustered
+    diversity: {context: [food_delivery_marketplace_contracts], mechanism: [restaurant_exclusivity], actor: [restaurants, delivery_platforms, courts, Cade], change_type: [competition_rule_change]}
+
+  - id: signal_20261022_002
+    title: "Keeta anuncia retomada de expansão para 21 cidades brasileiras"
+    pillars: [logistica_last_mile_cx]
+    source: {type: article, publisher: VEJA, url: "https://veja.abril.com.br/economia/keeta-anuncia-expansao-para-21-cidades-e-acirra-disputa-com-ifood-e-99food/", published_at: "2026-10-06"}
+    observation: "A Keeta anunciou que iniciaria operações em 21 novas cidades, retomando uma expansão suspensa em fevereiro; a empresa associou o movimento a uma decisão judicial sobre contratos da 99Food."
+    debate: {side_a: "Expandir para cidades fora dos maiores centros pode abrir novas opções para restaurantes e consumidores.", side_b: "Anúncio de cobertura não comprova início simultâneo, densidade de oferta ou viabilidade da operação em cada cidade."}
+    evidence: ["A reportagem lista novas cidades em Mato Grosso, Goiás, Paraná, São Paulo e Minas Gerais.", "O texto informa que o anúncio não indicava uma data única de início nas 21 cidades."]
+    possible_angle: "Separar cidades anunciadas, cidades em prospecção e operação efetivamente disponível antes de medir escala."
+    author_connection: "Strong: experiência com last mile, execução operacional e promessa cumprida ao cliente consta em memory/professional_experience.md."
+    scores: {freshness: 9, relevance: 9, debate: 8, evidence: 8, author_fit: 10, originality: 7, linkedin_fit: 8}
+    created_at: "2026-10-22"
+    status: clustered
+    diversity: {context: [food_delivery_city_expansion], mechanism: [geographic_rollout], actor: [delivery_platforms, restaurants, couriers], change_type: [market_entry]}
+
+  - id: signal_20261022_003
+    title: "Associação de restaurantes questiona compra intermediada da Keeta sem autorização prévia"
+    pillars: [riscos_compliance_resiliencia, logistica_last_mile_cx]
+    source: {type: article, publisher: O Globo, url: "https://oglobo.globo.com/economia/negocios/noticia/2026/10/21/associacao-de-restaurantes-aciona-justica-contra-a-pratica-conhecida-como-burguer-brokers-e-pede-multa-diaria-de-r-10-mil.ghtml", published_at: "2026-10-21"}
+    observation: "A Associação Nacional de Restaurantes entrou com ação contra a Keeta por exibir restaurantes e intermediar compras sem autorização prévia dos estabelecimentos."
+    debate: {side_a: "A compra intermediada pode ampliar opções ao consumidor e permitir entregas onde contratos limitam a entrada de uma plataforma.", side_b: "Exibir cardápios sem consentimento pode retirar do restaurante controle sobre marca, preço, disponibilidade e relacionamento com o cliente."}
+    evidence: ["O Globo descreve a ação civil pública da ANR e os pedidos de suspensão e remoção de estabelecimentos não autorizados.", "A Keeta afirma que a ferramenta é piloto, identifica os restaurantes como 'Intermediada' e aplica sua política de reembolso; são declarações da empresa reportadas pelo jornal."]
+    possible_angle: "A disputa não é apenas por quem entrega: também é sobre quem pode representar comercialmente o restaurante no aplicativo."
+    author_connection: "Strong: vivência em food delivery e customer experience, incluindo responsabilidade operacional e experiência do cliente, está em memory/professional_experience.md."
+    scores: {freshness: 10, relevance: 9, debate: 9, evidence: 9, author_fit: 9, originality: 9, linkedin_fit: 9}
+    created_at: "2026-10-22"
+    status: clustered
+    diversity: {context: [restaurant_listing_and_delivery_intermediation], mechanism: [unconsented_purchase_intermediation], actor: [restaurants, consumers, delivery_platforms, ANR], change_type: [commercial_control_dispute]}
+
+  - id: signal_20261022_004
+    title: "iFood oferece logística dedicada para pedidos feitos nos canais próprios dos restaurantes"
+    pillars: [logistica_last_mile_cx]
+    source: {type: article, publisher: TI INSIDE, url: "https://tiinside.com.br/13/10/2026/ifood-lanca-entrega-dedicada-para-restaurantes-com-tecnologia-que-integra-pedidos-e-roteiriza-entregas/", published_at: "2026-10-13"}
+    observation: "O Entrega Dedicada permite que restaurantes programem entregadores para pedidos recebidos em canais próprios, com tecnologia de integração e roteirização associada à Pick n Go."
+    debate: {side_a: "Uma rede compartilhada de entregadores pode ajudar restaurantes a vender fora do marketplace sem montar logística própria.", side_b: "A utilização da rede e da tecnologia exige avaliar custo, disponibilidade e desempenho fora do fluxo de pedidos do próprio app."}
+    evidence: ["TI INSIDE relata que os restaurantes definem dias e períodos para o serviço e que a operação integra pedidos a rotas.", "Os resultados de cancelamento e tempo citados no artigo são atribuídos ao iFood, não a uma avaliação independente."]
+    possible_angle: "Um marketplace pode ampliar seu papel de intermediador para infraestrutura logística de pedidos que não originou."
+    author_connection: "Strong: experiência em logística, last mile, fulfillment, custo e customer experience está documentada em memory/professional_experience.md."
+    scores: {freshness: 9, relevance: 10, debate: 8, evidence: 8, author_fit: 10, originality: 9, linkedin_fit: 9}
+    created_at: "2026-10-22"
+    status: clustered
+    diversity: {context: [restaurant_owned_sales_channels], mechanism: [shared_delivery_network_and_order_routing], actor: [restaurants, couriers, platform_logistics], change_type: [logistics_service_extension]}
+
+  - id: signal_20261022_005
+    title: "99Food inicia operação em Teresina e Timon com base inicial de parceiros"
+    pillars: [logistica_last_mile_cx]
+    source: {type: article, publisher: Valor Econômico / Dino (conteúdo patrocinado), url: "https://valor.globo.com/patrocinado/dino/noticia/2026/10/21/99food-chega-a-teresina-e-amplia-a-concorrencia-no-delivery-1.ghtml", published_at: "2026-10-21"}
+    observation: "A 99Food anunciou início em Teresina e Timon com 1,3 mil restaurantes e mil entregadores parceiros, além de cupons e incentivo de lançamento para entregadores."
+    debate: {side_a: "Cupons, comissão e garantias de renda podem acelerar a formação de oferta e demanda numa nova praça.", side_b: "Números e incentivos de lançamento não demonstram retenção, demanda recorrente ou economia unitária após o subsídio."}
+    evidence: ["O conteúdo patrocinado do Dino no Valor apresenta os números e incentivos como informações da 99Food.", "A peça atribui à empresa o objetivo de atrair estabelecimentos e consumidores que hoje não participariam por causa de taxas e preços."]
+    possible_angle: "Uma abertura de praça precisa ser medida pelo que permanece depois dos cupons e incentivos de lançamento."
+    author_connection: "Strong: experiência em food delivery, operação de entrega, escala e unidade econômica consta em memory/professional_experience.md."
+    scores: {freshness: 10, relevance: 9, debate: 8, evidence: 6, author_fit: 10, originality: 7, linkedin_fit: 8}
+    created_at: "2026-10-22"
+    status: clustered
+    diversity: {context: [food_delivery_secondary_city_launch], mechanism: [launch_subsidies_and_partner_acquisition], actor: [restaurants, couriers, consumers, 99Food], change_type: [city_market_entry]}
+
+  - id: signal_20261022_006
+    title: "iFood compra Caju para ampliar presença em benefícios corporativos"
+    pillars: [logistica_last_mile_cx]
+    source: {type: article, publisher: CNN Brasil / Reuters, url: "https://www.cnnbrasil.com.br/economia/negocios/ifood-compra-caju-em-plano-de-investimento-de-r-24-bi-ate-2027/", published_at: "2026-10-20"}
+    observation: "O iFood anunciou a compra da Caju, condicionada a aprovações regulatórias, como movimento para crescer além da entrega de comida e ampliar o braço de benefícios corporativos."
+    debate: {side_a: "Diversificar para benefícios pode aproveitar ativos de marca, pagamentos e relacionamento do ecossistema.", side_b: "Aquisição e investimento anunciados não provam sinergia nem retorno, e desviam capital do negócio principal de entrega."}
+    evidence: ["A CNN/Reuters informa que os termos financeiros não foram divulgados e que a operação depende de aprovação do Banco Central e do Cade.", "O iFood vinculou a aquisição ao plano anunciado de investir R$ 24 bilhões até março de 2027."]
+    possible_angle: "A pergunta operacional é onde a diversificação compartilha capacidade com delivery e onde passa a exigir um negócio diferente."
+    author_connection: "Strong: experiência em foodtech, operações, execução e unidade econômica está documentada em memory/professional_experience.md."
+    scores: {freshness: 10, relevance: 8, debate: 8, evidence: 8, author_fit: 9, originality: 8, linkedin_fit: 8}
+    created_at: "2026-10-22"
+    status: clustered
+    diversity: {context: [corporate_employee_benefits], mechanism: [acquisition_and_business_diversification], actor: [iFood, Caju, employers, employees, regulators], change_type: [adjacent_market_expansion]}
+
+  - id: signal_20261022_007
+    title: "Rappi descreve expansão de quick commerce com dark stores e promessa de dez minutos"
+    pillars: [logistica_last_mile_cx]
+    source: {type: article, publisher: Jovem Pan, url: "https://jovempan.com.br/noticias/economia/ifood-e-rappi-ampliam-aposta-no-varejo-alem-da-entrega-de-comida.html", published_at: "2026-09-23"}
+    observation: "Em entrevista reportada pela Jovem Pan, o presidente da Rappi no Brasil descreveu o Turbo como entrega em dez minutos apoiada por dark stores em São Paulo e outras cidades."
+    debate: {side_a: "Estoque próximo ao consumidor pode reduzir o tempo de separação e viabilizar conveniência rápida.", side_b: "A promessa de minutos depende de densidade, sortimento e custo de manter estoque próximo; a entrevista não comprova rentabilidade."}
+    evidence: ["A reportagem atribui ao executivo da Rappi 21 unidades na cidade de São Paulo e 19 em outras cidades.", "A meta de dez minutos e os tempos de picking são declarações do executivo reproduzidas pela reportagem."]
+    possible_angle: "A rapidez prometida começa antes do pedido, no desenho da rede e na decisão sobre onde manter estoque."
+    author_connection: "Strong: experiência em last mile, fulfillment, prazo, custo e confiabilidade está em memory/professional_experience.md."
+    scores: {freshness: 8, relevance: 9, debate: 8, evidence: 7, author_fit: 10, originality: 8, linkedin_fit: 9}
+    created_at: "2026-10-22"
+    status: clustered
+    diversity: {context: [quick_commerce_dark_stores], mechanism: [local_inventory_and_fast_picking], actor: [Rappi, store_teams, couriers, consumers], change_type: [rapid_retail_service_expansion]}
+
+  - id: signal_20261022_008
+    title: "Keeta anuncia curso de criação de conteúdo para entregadores parceiros"
+    pillars: [lideranca_operacoes]
+    source: {type: article, publisher: Exame, url: "https://news.google.com/rss/articles/CBMiowFBVV95cUxPR2tSNUtIODJuWTNyRDA2ei03X3JiMlFqWmJMN0pBOFd5MHZkak1WQ1NtZkU5X1NWbmNXVDRPTG91Y0JnbENyOERFR2FPUkpUaVR2SDMxdkRLTk9YV1dUSDVoQmNrVXFzS19LX3ZMMFRFVy16NWJSa1BJYWw1eXh3Wm5oVExuSlVCejhKYjZSaHVYdERFdVBHem1odC0yOGFGWW9V?oc=5", published_at: "2026-10-05"}
+    observation: "A reportagem da Exame informa que a Keeta lançou curso para transformar entregadores em criadores de conteúdo; detalhes de adesão e resultado não foram verificados nesta busca."
+    debate: {side_a: "Uma iniciativa de conteúdo pode ampliar voz e oportunidade de renda para entregadores.", side_b: "O programa também pode transferir trabalho promocional à força de trabalho sem evidência de remuneração ou retorno."}
+    evidence: ["O título da Exame informa o lançamento de curso de criação de conteúdo para entregadores.", "Não foram encontrados, no resultado disponível, dados sobre adesão, remuneração ou impacto para os participantes."]
+    possible_angle: "Quando uma plataforma transforma parceiros em produtores de conteúdo, é importante perguntar quem recebe valor e quem assume o trabalho."
+    author_connection: "Strong: gestão de equipes operacionais e liderança sob pressão estão documentadas em memory/professional_experience.md."
+    scores: {freshness: 8, relevance: 7, debate: 8, evidence: 4, author_fit: 9, originality: 8, linkedin_fit: 7}
+    created_at: "2026-10-22"
+    status: clustered
+    diversity: {context: [courier_platform_programs], mechanism: [worker_content_creation], actor: [couriers, delivery_platforms, audiences], change_type: [partner_role_expansion]}
+
+  - id: signal_20261022_009
+    title: "99 lança série de conteúdo financeiro direcionada a entregadores"
+    pillars: [lideranca_operacoes]
+    source: {type: article, publisher: Meio & Mensagem, url: "https://news.google.com/rss/articles/CBMipgFBVV95cUxQazVSUmYwNmJoUWp5aWJqZzRZYWhacEprc29GQnRZMXE1c1UzR0J1Y3BWODNSTWlHNmQyaFlZQjlpMVcyQ0luemZUMzVwdWpDeWlqUnBLTW9KX0hXUDVDcFE2UG1xS0tZRXl4VlRYYmpackJxM1lXMHNmNmNDa1RfZFc4THM5cDd0WVRCTFNUWXJjMjBTakZCVkhBYWNIbkoxMWNuQ3dn?oc=5", published_at: "2026-09-28"}
+    observation: "Meio & Mensagem relata uma série da 99 com o criador Primo Pobre sobre ganhos e organização financeira para entregadores; conteúdo e resultados não foram verificados nesta busca."
+    debate: {side_a: "Orientação financeira pode apoiar trabalhadores com renda variável.", side_b: "Conteúdo educativo não substitui previsibilidade de remuneração nem transparência sobre custos e ganhos líquidos."}
+    evidence: ["O título da reportagem identifica a iniciativa e seu público-alvo.", "O resultado de busca não traz detalhes sobre alcance, conteúdo ou avaliação dos participantes."]
+    possible_angle: "Educação financeira pode ajudar, mas não responde sozinha à variabilidade da renda na plataforma."
+    author_connection: "Strong: gestão de operações e equipes no setor de food delivery está documentada em memory/professional_experience.md."
+    scores: {freshness: 8, relevance: 7, debate: 8, evidence: 4, author_fit: 9, originality: 8, linkedin_fit: 7}
+    created_at: "2026-10-22"
+    status: clustered
+    diversity: {context: [courier_income_support], mechanism: [financial_education_content], actor: [couriers, 99, content_creator], change_type: [worker_support_program]}
+
+  - id: signal_20261022_010
+    title: "99Food anuncia início de operação em Belém"
+    pillars: [logistica_last_mile_cx]
+    source: {type: article, publisher: Terra, url: "https://news.google.com/rss/articles/CBMixwFBVV95cUxOZFB6bWl0RFltUmpIYnFENmVTQ2NaOVVSRG9IT1dMazVtb3ZvczhCdFpUbGtQUlZWbDNvY21ZRnd0RTlncnpWZ0gyQTUzN2pNU3VLNjl5ZWluWk5qSERNV28xbUxpQzZlYTRnZnh3aUxrTHpvOG1WLUtteWt4RkZxV2U1bjFvUDFLUE9IelFhbmR3cllSMURtNURuR1NqS2taOFozNlVKVmxyejc2Wmk5RUdLU3pOOURDQjc1Qi1ZN0FqNVlzcTQ4?oc=5", published_at: "2026-10-20"}
+    observation: "O Terra noticiou o início da operação da 99Food em Belém; os detalhes disponíveis no resultado da busca não permitem confirmar base de restaurantes, entregadores ou incentivos locais."
+    debate: {side_a: "Abrir novas praças amplia a oferta e pode incluir mais restaurantes no delivery.", side_b: "Uma cidade anunciada como coberta não prova densidade, recorrência de pedidos nem viabilidade sem incentivos."}
+    evidence: ["O título do Terra registra a chegada da 99Food a Belém em 20/10/2026.", "O resultado consultado não trouxe os detalhes operacionais da praça."]
+    possible_angle: "A expansão geográfica só vira serviço consistente quando oferta, demanda e disponibilidade de entregadores crescem juntas."
+    author_connection: "Strong: experiência em logística, last mile, food delivery e consistência operacional está documentada em memory/professional_experience.md."
+    scores: {freshness: 10, relevance: 8, debate: 7, evidence: 4, author_fit: 10, originality: 6, linkedin_fit: 7}
+    created_at: "2026-10-22"
+    status: clustered
+    diversity: {context: [food_delivery_city_launch], mechanism: [geographic_rollout], actor: [99Food, restaurants, couriers, consumers], change_type: [regional_market_entry]}
+
+  - id: signal_20261022_011
+    title: "Pesquisa relata que restaurantes assumem a maior parte dos descontos de Keeta e 99Food"
+    pillars: [logistica_last_mile_cx]
+    source: {type: article, publisher: Brasil 247, url: "https://www.brasil247.com/negocios/pesquisa-mostra-que-restaurantes-bancam-a-maior-parte-dos-descontos-que-keeta-e-99food-oferecem-aos-clientes/", published_at: "2026-10-20"}
+    observation: "O Brasil 247 relata levantamento de PiniOn e Smart Research sobre mais de 2,5 mil notas fiscais em São Paulo; os dados publicados atribuem aos restaurantes até 82% dos cupons da 99Food e 68,7% dos descontos da Keeta em setembro."
+    debate: {side_a: "Subsidiar cupons pode acelerar aquisição de clientes e aumentar pedidos para restaurantes.", side_b: "Transferir a maior parte do desconto ao estabelecimento pode reduzir margem e tornar a adesão promocional economicamente compulsória."}
+    evidence: ["A reportagem descreve amostra de mais de 2,5 mil comprovantes fiscais emitidos entre setembro de 2025 e setembro de 2026.", "Os percentuais e a mudança na divisão do subsídio são atribuídos ao levantamento; o estudo original não foi localizado nesta busca."]
+    possible_angle: "A disputa por preço não é apenas sobre o valor do cupom, mas sobre quem financia a aquisição do consumidor e aceita o custo."
+    author_connection: "Strong: análise de foodtech por execução, custo, escala e unidade econômica consta em memory/professional_experience.md."
+    scores: {freshness: 10, relevance: 9, debate: 9, evidence: 7, author_fit: 10, originality: 9, linkedin_fit: 9}
+    created_at: "2026-10-22"
+    status: clustered
+    diversity: {context: [restaurant_promotion_financing], mechanism: [merchant_cofunded_coupons_and_subsidy_transfer], actor: [restaurants, delivery_platforms, consumers], change_type: [promotion_cost_reallocation]}

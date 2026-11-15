@@ -1,0 +1,331 @@
+from datetime import date
+from pathlib import Path
+
+import pytest
+import yaml
+
+from author_topic import create_author_topic, main, make_author_topic_id
+
+
+def request_for(draft_file: str, brief_file: str, **overrides):
+    request = {
+        "explicit_conversion": True,
+        "draft_file": draft_file,
+        "evidence_brief_path": brief_file,
+        "title": "Decisão e latência operacional",
+        "pillars": ["lideranca_operacoes"],
+        "central_question": "O que a latência decisória faz com a janela de execução?",
+        "possible_thesis": "Uma decisão tardia pode perder a janela em que ainda podia ser executada.",
+        "author_connection": "strong",
+        "novelty": {"verdict": "new", "vs_published": [], "new_case": "Caso fornecido pelo autor."},
+        "diversity": {
+            "context": ["emergency_election_operations"],
+            "mechanism": ["decision_latency_execution_window"],
+            "actor": ["operational_decision_owner"],
+            "change_type": ["late_emergency_order"],
+        },
+    }
+    request.update(overrides)
+    return request
+
+
+def make_inputs(tmp_path: Path):
+    draft = tmp_path / "content" / "drafts" / "author-source.md"
+    draft.parent.mkdir(parents=True)
+    draft.write_text("Texto autoral original.\n", encoding="utf-8")
+    brief = tmp_path / "research" / "briefs" / "evidence.md"
+    brief.parent.mkdir(parents=True)
+    brief.write_text("Registro de evidências, sem repetir o texto integral.\n", encoding="utf-8")
+    topics_file = tmp_path / "research" / "topics" / "topics_2026-10-30.yaml"
+    topics_file.parent.mkdir(parents=True)
+    existing = {
+        "discovery_shortfall": {"reason": "Não altere esta seção ao anexar um topic autoral."},
+        "topics": [],
+    }
+    topics_file.write_text(yaml.safe_dump(existing, allow_unicode=True, sort_keys=False), encoding="utf-8")
+    backlog = tmp_path / "content" / "backlog.md"
+    backlog.write_text("# Backlog existente\n\nNenhuma mudança nesta conversão.\n", encoding="utf-8")
+    return draft, brief, topics_file, backlog
+
+
+def recent_topic(**overrides):
+    topic = {
+        "id": "topic_old_01",
+        "status": "published",
+        "diversity": {
+            "context": ["retail_delivery"],
+            "mechanism": ["inventory_proximity"],
+            "actor": ["merchant"],
+            "change_type": ["business_model_shift"],
+        },
+        "possible_thesis": "Local inventory changes the economics of fast delivery.",
+    }
+    topic.update(overrides)
+    return topic
+
+
+def test_make_author_topic_id_uses_local_date_and_ascii_slug():
+    assert make_author_topic_id(
+        "Decisão e Latência Operacional", date(2026, 10, 30)
+    ) == "topic_author_20261030_decisao_e_latencia_operacional"
+
+
+def test_author_topic_conversion_requires_explicit_intent(tmp_path):
+    draft, brief, topics_file, backlog = make_inputs(tmp_path)
+    request = request_for(
+        "content/drafts/author-source.md",
+        "research/briefs/evidence.md",
+        explicit_conversion=False,
+    )
+
+    with pytest.raises(PermissionError, match="explicit author conversion"):
+        create_author_topic(
+            request,
+            root=tmp_path,
+            topics_file=topics_file,
+            recent_topics=[recent_topic()],
+            conversion_date=date(2026, 10, 30),
+        )
+
+    assert len(yaml.safe_load(topics_file.read_text(encoding="utf-8"))["topics"]) == 0
+    assert backlog.read_text(encoding="utf-8").startswith("# Backlog existente")
+    assert draft.read_text(encoding="utf-8") == "Texto autoral original.\n"
+
+
+def test_author_topic_cli_requires_conversion_flag_before_reading_request():
+    with pytest.raises(SystemExit) as error:
+        main([])
+    assert error.value.code == 2
+
+
+def test_author_topic_request_rejects_raw_draft_text(tmp_path):
+    _, _, topics_file, _ = make_inputs(tmp_path)
+    request = request_for(
+        "content/drafts/author-source.md",
+        "research/briefs/evidence.md",
+        draft_text="Texto integral que não deve ir para o topic YAML.",
+    )
+
+    with pytest.raises(ValueError, match="unexpected metadata fields"):
+        create_author_topic(
+            request,
+            root=tmp_path,
+            topics_file=topics_file,
+            recent_topics=[recent_topic()],
+            conversion_date=date(2026, 10, 30),
+        )
+
+
+def test_author_topic_conversion_creates_drafted_topic_without_fake_signals_or_scores(tmp_path):
+    draft, brief, topics_file, backlog = make_inputs(tmp_path)
+    original_draft = draft.read_bytes()
+    original_backlog = backlog.read_bytes()
+    request = request_for(
+        "content/drafts/author-source.md",
+        "research/briefs/evidence.md",
+    )
+
+    result = create_author_topic(
+        request,
+        root=tmp_path,
+        topics_file=topics_file,
+        recent_topics=[recent_topic()],
+        conversion_date=date(2026, 10, 30),
+    )
+
+    document = yaml.safe_load(topics_file.read_text(encoding="utf-8"))
+    topic = document["topics"][0]
+    assert result["result"] == "created"
+    assert topic["id"] == "topic_author_20261030_decisao_e_latencia_operacional"
+    assert topic["origin"] == "author_material"
+    assert topic["status"] == "drafted"
+    assert topic["draft_file"] == "content/drafts/author-source.md"
+    assert topic["evidence_brief"] == "research/briefs/evidence.md"
+    assert topic["signals"] == []
+    assert "scores" not in topic
+    assert document["discovery_shortfall"]["reason"].startswith("Não altere")
+    assert draft.read_bytes() == original_draft
+    assert backlog.read_bytes() == original_backlog
+    assert brief.is_file()
+
+
+def test_author_topic_is_idempotent_for_the_same_draft(tmp_path):
+    _, _, topics_file, _ = make_inputs(tmp_path)
+    request = request_for("content/drafts/author-source.md", "research/briefs/evidence.md")
+    kwargs = {
+        "root": tmp_path,
+        "topics_file": topics_file,
+        "recent_topics": [recent_topic()],
+        "conversion_date": date(2026, 10, 30),
+    }
+
+    first = create_author_topic(request, **kwargs)
+    original = topics_file.read_bytes()
+    second = create_author_topic(request, **kwargs)
+
+    assert first["result"] == "created"
+    assert second["result"] == "existing_identical"
+    assert topics_file.read_bytes() == original
+    assert len(yaml.safe_load(original)["topics"]) == 1
+
+
+def test_author_topic_does_not_overwrite_a_conflicting_id(tmp_path):
+    draft, _, topics_file, _ = make_inputs(tmp_path)
+    request = request_for("content/drafts/author-source.md", "research/briefs/evidence.md")
+    kwargs = {
+        "root": tmp_path,
+        "topics_file": topics_file,
+        "recent_topics": [recent_topic()],
+        "conversion_date": date(2026, 10, 30),
+    }
+    create_author_topic(request, **kwargs)
+    conflicting_draft = tmp_path / "content" / "drafts" / "other-source.md"
+    conflicting_draft.write_text("Other text.\n", encoding="utf-8")
+    conflicting = request_for("content/drafts/other-source.md", "research/briefs/evidence.md")
+    original = topics_file.read_bytes()
+
+    with pytest.raises(ValueError, match="topic id already exists"):
+        create_author_topic(conflicting, **kwargs)
+
+    assert topics_file.read_bytes() == original
+    assert draft.read_text(encoding="utf-8") == "Texto autoral original.\n"
+
+
+def test_author_topic_blocks_duplicate_novelty(tmp_path):
+    _, _, topics_file, backlog = make_inputs(tmp_path)
+    request = request_for(
+        "content/drafts/author-source.md",
+        "research/briefs/evidence.md",
+        novelty={"verdict": "duplicate", "vs_published": ["topic_old_01"]},
+    )
+
+    result = create_author_topic(
+        request,
+        root=tmp_path,
+        topics_file=topics_file,
+        recent_topics=[recent_topic()],
+        conversion_date=date(2026, 10, 30),
+    )
+
+    topic = yaml.safe_load(topics_file.read_text(encoding="utf-8"))["topics"][0]
+    assert result["result"] == "blocked"
+    assert topic["status"] == "blocked"
+    assert "novelty" in topic["block_reasons"][0]
+    assert backlog.read_text(encoding="utf-8").startswith("# Backlog existente")
+
+
+def test_author_topic_blocks_incomplete_diversity_classification(tmp_path):
+    _, _, topics_file, _ = make_inputs(tmp_path)
+    request = request_for(
+        "content/drafts/author-source.md",
+        "research/briefs/evidence.md",
+        diversity={
+            "context": ["unknown"],
+            "mechanism": ["decision_latency_execution_window"],
+            "actor": ["operational_decision_owner"],
+            "change_type": ["late_emergency_order"],
+        },
+    )
+
+    result = create_author_topic(
+        request,
+        root=tmp_path,
+        topics_file=topics_file,
+        recent_topics=[recent_topic()],
+        conversion_date=date(2026, 10, 30),
+    )
+
+    topic = yaml.safe_load(topics_file.read_text(encoding="utf-8"))["topics"][0]
+    assert result["result"] == "blocked"
+    assert topic["status"] == "blocked"
+    assert any("diversity" in reason for reason in topic["block_reasons"])
+
+
+def test_author_topic_blocks_below_minimum_distance(tmp_path):
+    _, _, topics_file, _ = make_inputs(tmp_path)
+    request = request_for(
+        "content/drafts/author-source.md",
+        "research/briefs/evidence.md",
+        diversity={
+            "context": ["retail_delivery"],
+            "mechanism": ["inventory_proximity"],
+            "actor": ["merchant"],
+            "change_type": ["business_model_shift"],
+        },
+    )
+
+    result = create_author_topic(
+        request,
+        root=tmp_path,
+        topics_file=topics_file,
+        recent_topics=[recent_topic()],
+        conversion_date=date(2026, 10, 30),
+        minimum_distance=7,
+    )
+
+    topic = yaml.safe_load(topics_file.read_text(encoding="utf-8"))["topics"][0]
+    assert result["result"] == "blocked"
+    assert topic["status"] == "blocked"
+    assert topic["diversity_gate"]["distance"] == 0
+    assert topic["diversity_gate"]["decision"] == "reject"
+
+
+def test_author_topic_requires_published_or_archived_comparison_history(tmp_path):
+    _, _, topics_file, _ = make_inputs(tmp_path)
+    request = request_for("content/drafts/author-source.md", "research/briefs/evidence.md")
+
+    result = create_author_topic(
+        request,
+        root=tmp_path,
+        topics_file=topics_file,
+        recent_topics=[],
+        conversion_date=date(2026, 10, 30),
+    )
+
+    topic = yaml.safe_load(topics_file.read_text(encoding="utf-8"))["topics"][0]
+    assert result["result"] == "blocked"
+    assert topic["status"] == "blocked"
+    assert any("comparison history" in reason for reason in topic["block_reasons"])
+
+
+def test_author_topic_blocks_when_recent_topic_lacks_diversity_metadata(tmp_path):
+    _, _, topics_file, _ = make_inputs(tmp_path)
+    request = request_for("content/drafts/author-source.md", "research/briefs/evidence.md")
+    incomplete_topic = recent_topic(diversity={"context": ["retail_delivery"]})
+
+    result = create_author_topic(
+        request,
+        root=tmp_path,
+        topics_file=topics_file,
+        recent_topics=[incomplete_topic],
+        conversion_date=date(2026, 10, 30),
+    )
+
+    topic = yaml.safe_load(topics_file.read_text(encoding="utf-8"))["topics"][0]
+    assert result["result"] == "blocked"
+    assert topic["status"] == "blocked"
+    assert topic["diversity_gate"]["decision"] == "reject"
+    assert any("incomplete diversity" in reason for reason in topic["block_reasons"])
+
+
+def test_author_topic_ignores_blocked_topics_in_diversity_comparison(tmp_path):
+    _, _, topics_file, _ = make_inputs(tmp_path)
+    request = request_for("content/drafts/author-source.md", "research/briefs/evidence.md")
+    blocked_history = recent_topic(
+        id="topic_old_blocked",
+        status="blocked",
+        diversity={"context": ["unknown"]},
+    )
+
+    result = create_author_topic(
+        request,
+        root=tmp_path,
+        topics_file=topics_file,
+        recent_topics=[blocked_history, recent_topic()],
+        conversion_date=date(2026, 10, 30),
+    )
+
+    topic = yaml.safe_load(topics_file.read_text(encoding="utf-8"))["topics"][0]
+    assert result["result"] == "created"
+    assert topic["status"] == "drafted"
+    assert "topic_old_blocked" not in topic["diversity_gate"]["closest_topics"]

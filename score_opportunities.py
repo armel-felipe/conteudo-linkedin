@@ -63,6 +63,7 @@ def score_topics(
     topics: list[dict[str, Any]],
     weights: dict[str, float],
     recent_topics: list[dict[str, Any]] | None = None,
+    minimum_distance: float | None = None,
 ) -> list[dict[str, Any]]:
     seen: set[str] = set()
     result = []
@@ -79,6 +80,16 @@ def score_topics(
                 **(prepared.get("scores") or {}),
                 "distance_from_recent_topics": distance["distance_from_recent_topics"],
             }
+            if (
+                minimum_distance is not None
+                and distance["distance_from_recent_topics"] < minimum_distance
+            ):
+                prepared["status"] = "blocked"
+                prepared["diversity_gate"] = {
+                    "reason": "below_minimum_distance",
+                    "minimum_distance": minimum_distance,
+                    "distance": distance["distance_from_recent_topics"],
+                }
         result.append(score_topic(prepared, weights))
     return result
 
@@ -109,6 +120,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--config", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--recent-topics", action="append", type=Path, default=[])
+    parser.add_argument(
+        "--minimum-distance",
+        type=float,
+        default=7.0,
+        help="distância mínima para manter um topic elegível (padrão: 7)",
+    )
     args = parser.parse_args(argv)
     source = yaml.safe_load(args.input.read_text(encoding="utf-8")) or {}
     topics = source.get("topics")
@@ -123,7 +140,12 @@ def main(argv: list[str] | None = None) -> int:
             if not isinstance(recent_items, list):
                 raise ValueError("recent topics input must contain a topics list")
             recent_topics.extend(recent_items)
-    scored = score_topics(topics, load_scoring_config(args.config), recent_topics=recent_topics)
+    scored = score_topics(
+        topics,
+        load_scoring_config(args.config),
+        recent_topics=recent_topics,
+        minimum_distance=args.minimum_distance,
+    )
     _atomic_dump(args.output, {"topics": scored})
     return 0
 

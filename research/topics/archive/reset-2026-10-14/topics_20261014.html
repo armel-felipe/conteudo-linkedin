@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topics 20261014 — Bloco 1</title>
+<style>
+  :root {
+    --bg:#0f1115; --panel:#171a21; --panel2:#1d2129; --line:#2a2f3a;
+    --txt:#e6e9ef; --dim:#9aa3b2; --accent:#6ea8fe; --ok:#4ade80;
+    --warn:#fbbf24; --bad:#f87171;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--txt);
+    font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+  header.page { padding:28px 32px 20px; border-bottom:1px solid var(--line); }
+  h1 { margin:0 0 6px; font-size:22px; letter-spacing:-.01em; }
+  .sub { color:var(--dim); font-size:13px; }
+  .sub a { color:var(--accent); text-decoration:none; }
+  .sub a:hover { text-decoration:underline; }
+  main { padding:24px 32px 60px; max-width:1100px; }
+  h2 { font-size:14px; text-transform:uppercase; letter-spacing:.06em;
+    color:var(--dim); margin:30px 0 12px; font-weight:600; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px;
+    padding:18px 20px; margin-bottom:14px; }
+  .card.ready { border-left:3px solid var(--ok); }
+  .card.cand { border-left:3px solid var(--warn); opacity:.85; }
+  .card-head { display:flex; gap:16px; align-items:flex-start; }
+  .score { font-size:26px; font-weight:700; font-variant-numeric:tabular-nums;
+    min-width:62px; color:var(--accent); }
+  .card.cand .score { color:var(--warn); }
+  .head-main { flex:1; min-width:0; }
+  .head-main h3 { margin:0 0 6px; font-size:17px; font-weight:600; }
+  .ids { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .topic-id { font:13px ui-monospace,SFMono-Regular,Menlo,monospace;
+    color:var(--accent); background:var(--panel2); border:1px solid var(--line);
+    padding:2px 8px; border-radius:6px; user-select:all; }
+  .status { font-size:11px; padding:2px 8px; border-radius:999px;
+    border:1px solid var(--line); color:var(--dim); }
+  .status.ready { color:var(--ok); border-color:#2f5f3f; }
+  .status.cand { color:var(--warn); border-color:#5f4f2f; }
+  .pillars { margin:12px 0 0; display:flex; gap:6px; flex-wrap:wrap; }
+  .pill { font-size:11px; padding:2px 8px; border-radius:999px;
+    background:var(--panel2); border:1px solid var(--line); color:var(--dim); }
+  .thesis { margin:12px 0 0; color:#cfd6e2; }
+  .q { margin:8px 0 0; color:var(--dim); font-style:italic; }
+  .nov { margin:12px 0 0; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .verdict { font-size:11px; font-weight:600; padding:2px 9px; border-radius:999px; }
+  .verdict.new { background:#14351f; color:var(--ok); border:1px solid #2f5f3f; }
+  .verdict.revisited { background:#3a2f14; color:var(--warn); border:1px solid #5f4f2f; }
+  .verdict.duplicate { background:#3a1a1a; color:var(--bad); border:1px solid #5f2f2f; }
+  .verdict.missing { background:#3a1a1a; color:var(--bad); border:1px solid #5f2f2f; }
+  .vs { font-size:12px; color:var(--dim); }
+  .vs code { color:var(--accent); }
+  .delta { margin:6px 0 0; font-size:13px; color:var(--dim); }
+  .delta b { color:var(--txt); }
+  .missing { color:var(--bad); font-size:13px; }
+  .bars { margin-top:14px; display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:6px 16px;
+    font-size:12px; color:var(--dim); }
+  .bar { display:flex; align-items:center; gap:8px; }
+  .bar span:first-child { width:82px; }
+  .track { flex:1; height:5px; background:var(--panel2); border-radius:3px; overflow:hidden; }
+  .fill { height:100%; background:var(--accent); border-radius:3px; }
+  .card.cand .fill { background:var(--warn); }
+  .bar span:last-child { width:16px; text-align:right; font-variant-numeric:tabular-nums; }
+  .meta { margin-top:14px; padding-top:12px; border-top:1px solid var(--line);
+    display:flex; gap:18px; flex-wrap:wrap; font-size:12.5px; color:var(--dim); }
+  .meta b { color:var(--txt); }
+  .origin { margin-top:12px; border-top:1px solid var(--line); padding-top:10px; }
+  .origin summary { cursor:pointer; font-size:12.5px; color:var(--dim);
+    text-transform:uppercase; letter-spacing:.05em; }
+  .src-list { list-style:none; margin:10px 0 0; padding:0; }
+  .src { display:flex; gap:10px; padding:8px 0; border-bottom:1px dashed var(--line); }
+  .src:last-child { border-bottom:none; }
+  .src code { font:11.5px ui-monospace,SFMono-Regular,Menlo,monospace;
+    color:var(--dim); min-width:150px; user-select:all; }
+  .src-body { flex:1; min-width:0; }
+  .src-title { font-size:13.5px; color:var(--txt); }
+  .src-meta { font-size:12px; color:var(--dim); margin-top:2px; }
+  .src-meta a { color:var(--accent); text-decoration:none; }
+  .src-meta a:hover { text-decoration:underline; }
+  .src-type { color:#7c8698; }
+  .src-missing { color:var(--bad); font-size:12px; }
+  .src-empty { color:var(--dim); font-size:13px; }
+  .links { margin-top:12px; display:flex; gap:14px; flex-wrap:wrap; font-size:12.5px; }
+  .links a { color:var(--accent); text-decoration:none; }
+  .links a:hover { text-decoration:underline; }
+  .note { background:var(--panel2); border:1px solid var(--line); border-radius:10px;
+    padding:14px 16px; color:var(--dim); font-size:13px; }
+  .note b { color:var(--txt); }
+</style>
+</head>
+<body>
+<header class="page">
+  <h1>Topics — leva 20261014</h1>
+  <div class="sub">
+    5 topics · <b style="color:var(--ok)">4 ready_for_research</b> ·
+    <b style="color:var(--warn)">1 candidate</b><br>
+    Artefatos: <a href="research/topics/topics_20261014.yaml">topics_20261014.yaml</a>
+    <a href="research/signals/signals_20261014.yaml">signals_20261014.yaml</a>
+    · <a href="content/backlog.md">content/backlog.md</a>
+  </div>
+</header>
+<main>
+
+<section class="diversity-summary">
+  <h2>Diversidade da leva</h2>
+  <div class="note">
+    <b>Mecanismos:</b> contextual_intervention: 1, dependency_chain: 1, localization: 1, verification_tax: 1, workflow_standardization: 1<br>
+    <b>Contextos:</b> carrier_ecosystem: 1, knowledge_work: 1, leadership_system: 1, regional_sourcing: 1, service_system: 1<br>
+    <b>Atores:</b> cross_functional_ops: 1, knowledge_workers: 1, managers: 1, partners: 1, suppliers: 1<br>
+    <b>Distância média dos topics recentes:</b> sem histórico<br>
+    <b>Temas sem classificação completa:</b> 0
+    <ul><li>Nenhum alerta de concentração.</li></ul>
+  </div>
+</section>
+<h2>Fila do Bloco 2 — ready_for_research</h2>
+
+<article class="card ready" id="topic_20261014_101">
+  <header class="card-head">
+    <div class="score">88.5</div>
+    <div class="head-main">
+      <h3>A IA pode acelerar o trabalho e criar uma segunda fila de verificação</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261014_101</code>
+        <span class="status ready">ready_for_research</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">IA Aplicada</span></div>
+  <p class="thesis">A adoção de IA não reduz o trabalho automaticamente: ela pode criar uma segunda fila de verificação, divergência e coordenação. O ganho real depende de tornar esse custo visível e desenhar quem decide quando a saída é insuficiente.</p>
+  <p class="q">Quando a revisão deixa de ser exceção e vira parte estrutural do trabalho com IA?</p>
+  <div class="nov"><span class="verdict new">Novo</span></div>
+<div class="delta"><b>Evento novo:</b> Discussões de 07 a 14/10/2026 conectam verification tax, discordância humano-IA e workflows desiguais entre equipes.</div>
+  <div class="bars"><div class="bar"><span>freshness</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>relevance</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>debate</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>evidence</span><div class="track"><div class="fill" style="width:60%"></div></div><span>6</span></div>
+<div class="bar"><span>author_fit</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>originality</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>linkedin_fit</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div></div>
+  <div class="meta">
+    <span><b>3</b> sinais</span>
+    <span>conexão: <b>strong</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261014_101</code><div class="src-body"><div class="src-title">A adoção de IA criou um imposto de verificação</div><div class="src-meta"><a href="https://www.nytimes.com/2026/10/10/business/dealbook/ai-verification-tax-rework.html" target="_blank" rel="noopener">The New York Times / Hacker News</a> · 2026-10-10 · <span class="src-type">hackernews</span></div></div></li><li class="src"><code>signal_20261014_102</code><div class="src-body"><div class="src-title">Quando humano e IA discordam, a decisão precisa de dono</div><div class="src-meta"><a href="https://www.reddit.com/r/AI_Governance/comments/1x5l3li/when_an_ai_and_a_human_disagree_on_a_decision_who/" target="_blank" rel="noopener">r/AI_Governance</a> · 2026-10-14 · <span class="src-type">reddit</span></div></div></li><li class="src"><code>signal_20261014_103</code><div class="src-body"><div class="src-title">A adoção desigual cria workflows diferentes dentro da mesma equipe</div><div class="src-meta"><a href="https://www.reddit.com/r/ExperiencedDevs/comments/1x5l4te/when_does_the_ai_reality_set_in_for_middle_and/" target="_blank" rel="noopener">r/ExperiencedDevs</a> · 2026-10-10 · <span class="src-type">reddit</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="research/topics/topics_20261014.yaml">topics yaml</a><a href="research/signals/signals_20261014.yaml">signals yaml</a><a href="content/backlog.md">backlog</a></div>
+</article>
+
+<article class="card ready" id="topic_20261014_102">
+  <header class="card-head">
+    <div class="score">89.5</div>
+    <div class="head-main">
+      <h3>A última milha em escala é uma operação entre empresas</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261014_102</code>
+        <span class="status ready">ready_for_research</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">Logística, last mile e CX</span></div>
+  <p class="thesis">Escalar a última milha não exige controlar todos os ativos, mas padronizar eventos, prova, retorno e exceção entre parceiros que continuam operando com tecnologias diferentes.</p>
+  <p class="q">Como manter uma experiência consistente quando a entrega depende de transportadoras e parceiros com sistemas diferentes?</p>
+  <div class="nov"><span class="verdict new">Novo</span></div>
+<div class="delta"><b>Evento novo:</b> Cobertura de 14/10/2026 descreve workflows comuns entre ambientes heterogêneos de transportadoras e parceiros.</div>
+  <div class="bars"><div class="bar"><span>freshness</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>relevance</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>debate</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>evidence</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>author_fit</span><div class="track"><div class="fill" style="width:100%"></div></div><span>10</span></div>
+<div class="bar"><span>originality</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>linkedin_fit</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div></div>
+  <div class="meta">
+    <span><b>1</b> sinais</span>
+    <span>conexão: <b>strong</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261014_104</code><div class="src-body"><div class="src-title">A última milha está virando orquestração entre parceiros</div><div class="src-meta"><a href="https://www.globenewswire.com/news-release/2026/10/14/3380866/0/en/orchestrating-last-mile-operations-at-scale-nucleus-research-names-nuvizz-an-accelerator-in-the-2026-tms-value-matrix.html" target="_blank" rel="noopener">GlobeNewswire / Nucleus Research</a> · 2026-10-14 · <span class="src-type">web</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="research/topics/topics_20261014.yaml">topics yaml</a><a href="research/signals/signals_20261014.yaml">signals yaml</a><a href="content/backlog.md">backlog</a></div>
+</article>
+
+<article class="card ready" id="topic_20261014_103">
+  <header class="card-head">
+    <div class="score">87.0</div>
+    <div class="head-main">
+      <h3>A promessa de entrega começa antes da rota</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261014_103</code>
+        <span class="status ready">ready_for_research</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">Logística, last mile e CX</span></div>
+  <p class="thesis">A entrega no prazo é resultado de uma cadeia de prontidão: fulfillment, endereço, serviço, comunicação, primeira tentativa, prova e exceção. Melhorar só a rota trata o sintoma.</p>
+  <p class="q">Quais dependências precisam estar prontas antes de culpar a rota pelo fracasso da entrega?</p>
+  <div class="nov"><span class="verdict new">Novo</span></div>
+<div class="delta"><b>Evento novo:</b> Recorte de 08/10/2026 organiza a última milha como cadeia de dependências, da prontidão do fulfillment à gestão da exceção.</div>
+  <div class="bars"><div class="bar"><span>freshness</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>relevance</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>debate</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>evidence</span><div class="track"><div class="fill" style="width:60%"></div></div><span>6</span></div>
+<div class="bar"><span>author_fit</span><div class="track"><div class="fill" style="width:100%"></div></div><span>10</span></div>
+<div class="bar"><span>originality</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>linkedin_fit</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div></div>
+  <div class="meta">
+    <span><b>1</b> sinais</span>
+    <span>conexão: <b>strong</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261014_105</code><div class="src-body"><div class="src-title">Melhorar a entrega exige uma cadeia de prontidão, não só rota</div><div class="src-meta"><a href="https://www.linkedin.com/posts/columat_most-last-mile-problems-arent-delivery-problems-activity-7513913161335603200-E7Sy" target="_blank" rel="noopener">Columat</a> · 2026-10-08 · <span class="src-type">linkedin</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="research/topics/topics_20261014.yaml">topics yaml</a><a href="research/signals/signals_20261014.yaml">signals yaml</a><a href="content/backlog.md">backlog</a></div>
+</article>
+
+<article class="card ready" id="topic_20261014_105">
+  <header class="card-head">
+    <div class="score">82.0</div>
+    <div class="head-main">
+      <h3>Diversificar fornecedores pode significar mudar a geografia da dependência</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261014_105</code>
+        <span class="status ready">ready_for_research</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">Alimentos, consumo e sustentabilidade</span><span class="pill">Riscos, compliance e resiliência</span></div>
+  <p class="thesis">Resiliência não é apenas adicionar fornecedores: é reduzir dependências geográficas, desenvolver capacidade regional e criar conexões que permitam redirecionar o fluxo quando o choque chega.</p>
+  <p class="q">Quando regionalizar uma parte da cadeia vale mais do que buscar eficiência global?</p>
+  <div class="nov"><span class="verdict revisited">Revisitado</span> <span class="vs">vs. <code>topic_20260915_09</code></span></div>
+<div class="delta"><b>Delta:</b> O tema publicado tratou sustentabilidade como economia operacional. Este recorte desloca o problema para a geografia da dependência, desenvolvimento regional e capacidade de redirecionar fluxos.</div>
+<div class="delta"><b>Evento novo:</b> Evidências de 07 a 13/10/2026 discutem encurtamento de linhas, desenvolvimento de fornecedores regionais e conexão entre agricultores e mercados.</div>
+  <div class="bars"><div class="bar"><span>freshness</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>relevance</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>debate</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>evidence</span><div class="track"><div class="fill" style="width:60%"></div></div><span>6</span></div>
+<div class="bar"><span>author_fit</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>originality</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>linkedin_fit</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div></div>
+  <div class="meta">
+    <span><b>2</b> sinais</span>
+    <span>conexão: <b>strong</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261014_107</code><div class="src-body"><div class="src-title">Regionalizar fornecedores aparece como resposta a choques climáticos</div><div class="src-meta"><a href="https://blog.infinitiresearch.com/thoughts/climate-resilient-crop-supply-chains" target="_blank" rel="noopener">Infiniti Research</a> · 2026-10-07 · <span class="src-type">web</span></div></div></li><li class="src"><code>signal_20261014_108</code><div class="src-body"><div class="src-title">Resiliência alimentar é capacidade contínua de conectar produção e mercado</div><div class="src-meta"><a href="https://www.youtube.com/watch?v=Jm_XtXSV7aM" target="_blank" rel="noopener">Berkeley Food Institute / Sustain</a> · 2026-10-10 · <span class="src-type">youtube</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="research/topics/topics_20261014.yaml">topics yaml</a><a href="research/signals/signals_20261014.yaml">signals yaml</a><a href="content/backlog.md">backlog</a></div>
+</article>
+<h2>Fora do backlog — candidate</h2>
+
+<article class="card cand" id="topic_20261014_104">
+  <header class="card-head">
+    <div class="score">81.5</div>
+    <div class="head-main">
+      <h3>Autonomia não é ausência de intervenção</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261014_104</code>
+        <span class="status cand">blocked</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">Liderança em operações</span></div>
+  <p class="thesis">Liderança por contexto não elimina intervenção: ela define as condições — crise, risco ético ou falta de contexto — em que autonomia precisa de suporte e limite.</p>
+  <p class="q">Como saber quando um líder deve sair do caminho e quando precisa voltar à decisão?</p>
+  <div class="nov"><span class="verdict new">Novo</span></div>
+<div class="delta"><b>Evento novo:</b> Material de outubro de 2026 contrapõe context, not control à intervenção em crises, riscos éticos e falta de contexto.</div>
+  <div class="bars"><div class="bar"><span>freshness</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>relevance</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>debate</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>evidence</span><div class="track"><div class="fill" style="width:40%"></div></div><span>4</span></div>
+<div class="bar"><span>author_fit</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>originality</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>linkedin_fit</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div></div>
+  <div class="meta">
+    <span><b>1</b> sinais</span>
+    <span>conexão: <b>strong</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261014_106</code><div class="src-body"><div class="src-title">Autonomia funciona melhor quando existe intervenção contextual</div><div class="src-meta"><a href="https://www.reflector.com/news/national/ukg-advances-workforce-operations-leadership-with-expansion-of-ukg-frontline-worker-network/article_61bc7a6b-03f0-567a-b4ee-53e42a2387b5.html" target="_blank" rel="noopener">raw research / Netflix context-not-control discussion</a> · 2026-10-08 · <span class="src-type">web</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="research/topics/topics_20261014.yaml">topics yaml</a><a href="research/signals/signals_20261014.yaml">signals yaml</a><a href="content/backlog.md">backlog</a></div>
+</article>
+<h2>Como ler esta página</h2>
+<div class="note">
+  Cada card traz o <code>topic_id</code> (copiável) e a <b>origem</b>: os signals que
+  compõem o tema, com título, fonte e link. O bloco <b>novidade</b> mostra o veredito do
+  gate: <b>Novo</b> (fenômeno inédito), <b>Revisitado</b> (com delta declarado) ou
+  <b>Duplicado</b> (bloqueado). O gate é fail-closed: sem veredito válido, o tema não
+  entra no Bloco 2.
+</div>
+</main>
+</body>
+</html>

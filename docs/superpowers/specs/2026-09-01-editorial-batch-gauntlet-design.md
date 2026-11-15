@@ -212,7 +212,7 @@ Cada execução criará:
 runs/<run_id>/manifest.yaml
 runs/<run_id>/events.yaml
 runs/<run_id>/topics/<topic_id>/state.yaml
-runs/<run_id>/topics/<topic_id>/reviews/cycle-01.yaml
+runs/<run_id>/topics/<topic_id>/reviews/<stage>-cycle-01.yaml
 ```
 
 O manifesto conterá seleção, ordem, timestamp, versão dos contratos e estado de cada topic. Nenhuma decisão dependerá apenas do contexto da conversa.

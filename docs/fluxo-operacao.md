@@ -32,6 +32,18 @@ flowchart TD
         BATCH --> R --> BG --> W --> CG --> H --> Q2
     end
 
+    AUTHOR[develop-author-material<br/>Modo A / Modo B]
+    CONVERT{Modo A + pedido explícito<br/>para virar post?}
+    TEMP[Resposta ou draft autoral salvo<br/>sem topic]
+    AUTHOR --> CONVERT
+    CONVERT -->|não / Modo B| TEMP
+    AG[Novelty + diversity<br/>fail-closed; sem keyword discovery]
+    AT[Topic origin author_material<br/>drafted + draft_file; sem backlog]
+    BLOCKED[Topic bloqueado<br/>QA/agendamento não elegíveis]
+    CONVERT -->|sim, após Modo A| AG
+    AG -->|passa| AT
+    AG -->|falha| BLOCKED
+
     subgraph B25[Bloco 2.5 — QA]
         QA{Decisão humana sobre o draft}
         EDIT[Solicitar modificação<br/>ou editar diretamente]
@@ -43,13 +55,14 @@ flowchart TD
     end
 
     subgraph B3[Bloco 3 — Publicar/agendar]
-        OPEN[CUA embedded browser<br/>abrir/selecionar aba]
-        SHOT[Screenshot obrigatório]
-        NATIVE[Visão nativa<br/>localizar e confirmar elementos]
+        OPEN[navegador embutido<br/>detectar capacidade]
+        AGENT[agent_desktop<br/>Chrome aberto + conta confirmada]
+        SHOT[Screenshot quando disponível]
+        NATIVE[Visão nativa ou árvore de acessibilidade]
         IA{Visão nativa disponível?}
         ANALYZER[image-analyzer<br/>modo de visão, se necessário]
-        MCP[playwright_mcp<br/>host sem browser embutido]
-        PW[Playwright read-only<br/>terceira rota]
+        MCP[playwright_mcp<br/>perfil próprio; auth_required se sem login]
+        PW[Playwright read-only<br/>diagnóstico]
         MUT[Mutação autorizada<br/>publicar/agendar/reagendar]
         VERIFY[Confirmar toast + lista de<br/>Publicações agendadas]
         MOVE[(Mover arquivo para<br/>content/published/)]
@@ -57,8 +70,12 @@ flowchart TD
         IA -->|sim| MUT
         IA -->|não ou falhou| ANALYZER
         ANALYZER -->|concluiu| MUT
-        ANALYZER -->|não concluiu| MCP --> MUT
-        MCP -->|não concluiu| PW --> MUT
+        OPEN -->|indisponível| AGENT
+        ANALYZER -->|não concluiu| AGENT
+        AGENT -->|não concluiu| MCP
+        MCP -->|não concluiu| PW
+        AGENT --> MUT
+        MCP --> MUT
         MUT --> VERIFY --> MOVE
     end
 
@@ -69,6 +86,7 @@ flowchart TD
     START --> D
     Q1 -->|invocação posterior| BATCH
     Q2 --> QA
+    AT --> Q2
     APPROVE --> OPEN
     MOVE --> REG
     VERIFY -.falha ou estado ambíguo.-> STOP
@@ -102,6 +120,14 @@ flowchart TD
 
 Nenhum bloco chama automaticamente o bloco seguinte. A pessoa invoca cada rodada,
 e o sistema só avança depois dos gates definidos para aquela fronteira.
+
+## Escopos de revisão Gauntlet
+
+Reviews antigas sem `review_scope` usam `strict`: coverage >=0.99, os 14 critérios >=9/10, hard failures e feedback vazios. `brief_review_gauntlet` usa `factual`: coverage, hard failures e credibilidade, uso de evidências, risco de alucinação e rastreabilidade são gates; estilo é diagnóstico. Crítica e humanização usam `editorial`: `required_fix`, coverage e hard failures bloqueiam; `optional_suggestion` e notas estilísticas não provocam ciclos. Os 14 scores permanecem obrigatórios por compatibilidade. `correction_gauntlet` recebe apenas required fixes/hard failures e usa escopo factual se claims ou fontes mudaram; caso contrário, editorial. O QA humano continua obrigatório.
+
+## Tamanho e duas entradas do Bloco 2
+
+Desenvolver primeiro o argumento e contexto completos; a faixa preferencial de 1.800–2.500 caracteres / 300–420 palavras não é gate. Só a versão pronta para publicação tem teto absoluto de 3.000 caracteres de texto, sem contar o bloco interno de fontes; o teto intermediário de ~1600 foi removido. Não cortar ideia central silenciosamente: apresentar duas opções ao autor. No `run-editorial-batch`, a versão contextual é interna ao `write-post`, sem novo stage, persistência ou alteração da fila `ready_for_research`/checkpoints; crítica e reviews avaliam a versão publicável. `develop-author-material` atende texto/pergunta fornecidos pelo autor sem selecionar topic ou mexer no backlog; resposta padrão fica na conversa, e artefatos necessários à revisão usam temporários aprovados com `persistence_dir=None` (e `--save-dir` temporário para bruto), removidos ao final.
 
 ## Modo diversidade do Bloco 1
 

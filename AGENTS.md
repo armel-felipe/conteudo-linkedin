@@ -17,20 +17,27 @@ O pipeline opera em **três blocos lógicos**, executados em levas. Cada bloco t
 - **Estado fim do bloco:** backlog com temas `ready_for_research` **e** o HTML de temas gerado. **O bloco 1 não gera posts.**
 - **HTML de temas (obrigatório):** ao fim do `score-opportunities`, gerar `research/topics/topics_YYYY-MM-DD.html` — página navegável com score, critérios, tese, pergunta central, nº de sinais, conexão com o autor e links para os artefatos. O HTML é versionado junto com os topics. Sem ele, o Bloco 1 não está concluído.
 - **Gate de novidade (obrigatório):** todo topic carrega `novelty` com `verdict` (`new` | `revisited` | `duplicate`). Revisitar tema só é permitido com **evento novo** (`new_case`) ou **delta declarado e verificado** (`delta` + `vs_published`). Topic `duplicate` ou sem `novelty` válido não entra no backlog nem no Bloco 2 — o gate é fail-closed (`novelty_gate.py`).
+- **Gate forte de diversidade (obrigatório):** além de novidade, cada topic precisa passar pelo gate de distância/diversidade configurado em `config/scoring.yaml`. Comparar com topics publicados/arquivados e com os demais candidatos da leva, considerando mecanismo, contexto, ator e tipo de mudança — não só título, palavras ou pilar. Abaixo do mínimo, o topic é rejeitado para esta leva, fica fora de `ready_for_research`/backlog e nunca é promovido ao Bloco 2; anotar os topics próximos, dimensões coincidentes e razão. Não reverter, substituir nem reavaliar como elegível o mesmo topic rejeitado para completar a meta.
+- **Meta de produção do Bloco 1:** formar **cinco topics distintos aprovados pelos dois filtros** (`novelty` e diversidade), para que o Bloco 2 possa gerar um draft por topic. Se houver menos de cinco, voltar à descoberta e buscar sinais novos; clusterizar novos candidatos e aplicar os mesmos filtros, sem afrouxá-los. Encerrar abaixo da meta somente se novas buscas não produzirem evidência suficiente; registrar a falta e a causa, sem preencher com candidatos rejeitados. O backlog pode manter 5–10 oportunidades elegíveis, mas a meta operacional da leva é cinco topics aprovados.
 
 ### Bloco 2 — Gerar o post (de tema a draft em revisão)
 
 - **Objetivo:** transformar um tema `ready_for_research` em um **draft em revisão** (`drafted`), em lote, com checkpoints e falha isolada.
-- **Skill único de entrada:** `run-editorial-batch` (não invocar as etapas internas isoladamente numa rodada).
+- **Entradas do Bloco 2:** `run-editorial-batch` é a entrada para topics `ready_for_research` do backlog, em lote, sem alteração de seu contrato de seleção/checkpoints. Quando o autor fornece material, usar a entrada alternativa `develop-author-material`: rascunho integral (pesquisa e revisão) ou consulta parcial (pesquisa e resposta sem editar draft; incorporação somente mediante pedido explícito). Modo B e Modo A sem pedido de conversão não criam topic.
 - **Fluxo canônico por topic (em ordem obrigatória):** `research-topic` → `brief_review_gauntlet` → `write-post` → `critique-post` → `correction_gauntlet` → `humanize_pass_1` → `humanize_review_1` → `humanize_pass_2` → `humanize_review_2`.
-- **Saídas persistentes:** `research/briefs/topic_*.md`, `content/drafts/topic_*.md`, `runs/<run_id>/manifest.yaml` + `state.yaml`/`events.yaml`/`reviews/`.
+- **Conversão de material autoral para post:** quando o autor pedir explicitamente que um rascunho integral vire post, Modo A conclui pesquisa factual/evidencial, crítica, revalidação e escrita humana; depois cria um topic `origin: author_material` ligado ao mesmo arquivo por `draft_file`, passa por novidade/diversidade e inicia em `drafted`. Não roda busca de keywords, `discover-signals`, `cluster-signals` ou `score-opportunities`; não inventa signals/scores, não entra no backlog, não conta para a meta de cinco e não executa `run-editorial-batch`/`write-post` de novo. O topic autoral segue ao QA humano normal; `approved` continua exclusivo do autor.
+- **Fluxo alternativo de material autoral:** `develop-author-material` define os dois modos e seus gates. O Modo A responde na conversa por padrão; salvar o draft, o brief e criar o topic ocorrem somente quando o autor pedir explicitamente a conversão/publicação. Modo A preserva títulos/ordem/tese por padrão. Na consulta parcial, pesquisar e responder com fontes sem edição, topic ou persistência; incorporação pedida explicitamente segue Modo A.
+- **Saídas persistentes do lote de topics:** `research/briefs/topic_*.md`, `content/drafts/topic_*.md`, `runs/<run_id>/manifest.yaml` + `state.yaml`/`events.yaml`/`reviews/`. A entrada `develop-author-material` usa outputs conversacionais por padrão, conforme a exceção abaixo.
+- **Contrato de tamanho:** desenvolver primeiro o raciocínio e contexto completos; a faixa de 1.800–2.500 caracteres / 300–420 palavras é preferencial, nunca gate. Só a versão pronta para publicação tem teto absoluto de 3.000 caracteres de texto; o bloco interno de fontes não conta. Não há teto intermediário de ~1600. Não cortar ideia central silenciosamente: apresentar duas opções ao autor. No topic batch, `write-post` faz a elaboração contextual internamente, sem stage ou persistência adicional, e as críticas/revisões avaliam a versão publicável.
 - **Estado fim do bloco:** draft em `content/drafts/` com status `drafted`. **O bloco 2 NÃO marca `approved`** — aprovação é decisão humana no QA. E não publica, agenda nem move o arquivo.
+- Na entrada `develop-author-material`, Modo A sem conversão termina em resposta na conversa com draft `drafted`, convidando ao QA humano posterior; salva somente a pedido. Com conversão explícita, cria um topic autoral em `research/topics/` já em `drafted`, vinculado por `draft_file`, sem backlog nem arquivo HTML do Bloco 1. Consulta parcial segue sem topic, alteração ou persistência; incorporação pedida explicitamente segue Modo A.
+- Para review do material autoral sem pedido de salvamento, qualquer artefato temporário usa diretório aprovado pelo host e `run_gauntlet(..., persistence_dir=None)`; bruto de `last30days` recebe `--save-dir` temporário. Remover os arquivos temporários ao fim; não escrever implicitamente em `content/drafts/`, `runs/` ou biblioteca pessoal.
 
 ### Bloco 2.5 — QA (revisão humana dos drafts)
 
 - **Objetivo:** você ler cada draft e decidir: **aprovar** (com ou sem agenda), **pedir modificação**, ou **editar direto** e pedir ações ao agente.
 - **Skill:** `qa-draft` (revisão humana guiada).
-- **Entrada:** drafts em `content/drafts/` com status `drafted`.
+- **Entrada:** drafts em `content/drafts/` com status `drafted`; material autoral salvo sem conversão pode receber revisão textual, mas não aprovação/publicação/agendamento sem estado reconhecido. Material autoral convertido tem topic `origin: author_material` em `drafted` e segue o mesmo QA humano.
 - **Saídas:**
   - **Aprovar** → marca `approved` no topic; o arquivo permanece em `content/drafts/` até a execução explícita do Bloco 3.
   - **Pedir modificação** → a instrução volta para correção (agente ajusta conforme pedido, repassa `escrita-humana` se pedido, revalida) e o draft permanece `drafted`.
@@ -41,7 +48,7 @@ O pipeline opera em **três blocos lógicos**, executados em levas. Cada bloco t
 
 - **Objetivo:** publicar ou agendar um post `approved` no LinkedIn usando a sessão logada do browser do OpenWork.
 - **Skill único:** `publicar-linkedin`.
-- **Entrada:** posts com marco `approved` que ainda estão em `content/drafts/`. **Não entra post que já foi agendado** (já moveu para `published/`).
+- **Entrada:** posts com marco `approved` e topic correspondente em estado `approved` que ainda estão em `content/drafts/`, incluindo topics `origin: author_material` convertidos explicitamente. **Não entra post que já foi agendado** (já moveu para `published/`).
 - **Saída:** post publicado/agendado no LinkedIn; comentário `<!-- agendado: ... -->` registrado no arquivo; arquivo **movido literalmente** de `content/drafts/` para `content/published/` após a confirmação do agendamento/publicação.
 - **Regra de slot (obrigatória):** todo agendamento cai em dia útil (seg-sex), na janela 10:00–12:00 (padrão 10:00) e no máximo 1 post por dia. Consultar slots e clusters livres com `scheduling_slots.py` antes de escolher; validar a agenda com `scheduling_registry.py --check` (fail-closed). Exceções (ex.: sábado) só valem se declaradas em `config/scheduling.yaml` com motivo — nunca silenciosas.
 - **Sincronização do backlog (obrigatória):** publicar/agendar muda o status do topic para `published` no `topics_*.yaml`, o que torna obsoleto o bloco correspondente em `content/backlog.md`. Após a movimentação do arquivo, rodar `python scripts/sync_backlog.py --write` para prunar do backlog os topics que deixaram de ser `ready_for_research`. O gate `python scripts/sync_backlog.py --check` (exit 1 em divergência) é fail-closed e faz parte da conclusão do Bloco 3.
@@ -51,23 +58,24 @@ O pipeline opera em **três blocos lógicos**, executados em levas. Cada bloco t
 
 - **Fronteira rígida:** bloco 1 termina no backlog; bloco 2 termina em `drafted`; bloco 2.5 (QA) marca `approved`; bloco 3 termina no LinkedIn. Nenhum bloco chama o bloco seguinte automaticamente.
 - **Operação em levas:** cada bloco é acionado por invocação explícita humana, quantas vezes necessário; não há automação do fluxo entre blocos.
-- **Seleção no bloco 2:** `--topics 1 | N | all | id1,id2` — sempre sobre temas `ready_for_research`.
+- **Seleção no bloco 2:** a meta padrão é `--topics 5` — cinco topics distintos que passaram pelos gates de novidade e diversidade. Cada topic selecionado gera um draft; não há dois drafts do mesmo topic. `--topics 1 | N | all | id1,id2` continua aceito para seleção explícita, sempre apenas sobre temas `ready_for_research` que passem os dois gates. A fila congelada nunca inclui rejeitados nem usa substituições automáticas.
+- **Entrada de material do autor:** `develop-author-material` é alternativa ao lote para texto/pergunta fornecidos pelo autor; Modo B não seleciona topic. Conversão explícita do Modo A cria topic `author_material` diretamente em `drafted`, fora da fila/backlog do `run-editorial-batch`; não altera o contrato de seleção/checkpoints do lote.
 - **`approved` só é carimbado pelo humano (QA)**: o agente nunca marca `approved` por conta própria, nem no `run-editorial-batch`, nem no `write-post`.
 - **Nunca** publicar/agendar dentro do bloco 2 (`run-editorial-batch` não chama `publicar-linkedin`).
 
 ## Regras centrais
 
 1. **Nunca começar por "sobre o que escrever?"** — começar por "o que está acontecendo?" e "onde existe debate?".
-2. **Cada etapa gera um artefato persistente** (signals, topics, backlog, brief, draft). Nada depende só do contexto de conversa.
-3. **Pesquisa separada de redação**: quem pesquisa não escreve; quem escreve recebe briefing estruturado e NÃO pesquisa.
+2. **Cada estágio do pipeline gera artefato persistente quando há persistência definida para ele** (signals, topics, backlog, briefs e drafts do lote). Exceção explícita: `.agents/skills/develop-author-material/SKILL.md` define que Modo A sem conversão entrega o draft pesquisado na conversa por padrão e só o salva em `content/drafts/` a pedido; conversão explícita para post persiste brief/topic/draft autoral sem sinais de keyword; Modo B termina em resposta com fontes, sem persistência; consulta com incorporação explícita segue Modo A.
+3. **Pesquisa separada de redação no fluxo de topics**: `research-topic` entrega briefing estruturado a `write-post`, que não pesquisa. A exceção de material autoral é definida por `develop-author-material` e mantém seus gates próprios.
 4. **LinkedIn é fonte complementar**, não principal.
 5. **Posts**: seguir integralmente `docs/guia-escrita.md`, fonte única de escrita e preenchimento.
 6. **Todo post passa por `escrita-humana`** antes de ser apresentado ao QA humano.
 7. **Nunca inventar dados**: aplicar a regra de rastreabilidade definida em `docs/guia-escrita.md`.
-8. **Todo post termina com `## Fontes`**, conforme definido em `docs/guia-escrita.md`.
+8. **Toda fonte fica registrada no draft, nunca no texto publicado**: o bloco interno de fontes é delimitado por marcadores e removido no Bloco 3, conforme `docs/guia-escrita.md`.
 8b. **Todo draft aprovado termina com 3 a 5 hashtags**, derivadas dos sinais indicadores do topic (pilares, mecanismo, novidade) — ver `docs/guia-escrita.md` seção 10b. Gerar com `hashtags.py`.
 9. **Entrada de lote** — para executar uma rodada de um ou mais topics, usar `run-editorial-batch`; ele seleciona e congela a fila de `ready_for_research`, processa um topic por vez e persiste checkpoints.
-10. **Política Gauntlet** — briefs e posts passam pelo Gauntlet, com `coverage >= 0.99`, todos os critérios `>=9/10` e no máximo cinco ciclos; `hard_failures` sempre sobrepõem a aprovação agregada de 95%.
+10. **Política Gauntlet** — reviews sem scope mantêm gate legado `strict` (coverage >=0.99, todos os 14 critérios >=9/10, hard failures e feedback vazios). Briefs usam escopo `factual`: coverage, hard failures e critérios factuais relevantes (credibilidade, uso de evidências, risco de alucinação, rastreabilidade) bloqueiam; notas de estilo são diagnósticas. Crítica e humanização usam `editorial`: required fixes, coverage e hard failures bloqueiam; sugestões opcionais não geram ciclos. Todo review fornece os 14 números, até cinco ciclos, e o QA humano continua obrigatório.
 11. **Falha isolada** — se um topic falhar, marcar somente esse item como `blocked`, persistir o checkpoint e continuar para o próximo item da fila; nunca liberar um item bloqueado para a etapa seguinte.
 12. **Escrita humana obrigatória** — todo post deve passar por `humanize_pass_1` → `humanize_review_1` → `humanize_pass_2` → `humanize_review_2`; cada revisor usa o contrato JSON compartilhado e `hard_failures` bloqueia a aprovação humana.
 13. **Contexto, coesão, clareza e completude**: aplicar o contrato editorial de `docs/guia-escrita.md`.
@@ -102,8 +110,13 @@ O histórico dos markers (`<!-- agendado: ... -->`) acompanha o arquivo. Em qual
 ## Segurança
 
 - `.env` nunca vai para o git; credenciais nunca em chat, arquivos ou commits.
-- Publicação usa apenas a sessão logada do browser do OpenWork (sem credenciais).
-- **Rota obrigatória de publicação:** `browser_native → playwright_mcp → playwright → stop`. Começar pelo CUA embedded browser, capturar screenshot e usar visão nativa. Se o CUA falhar antes de enviar a ação (`dispatched: false` e `mayHaveChangedState: false`), usar o Playwright MCP exposto pelo host (inclusive wrappers `playwright_browser_*`) quando a lista de abas confirmar a mesma sessão LinkedIn autenticada; não presumir indisponibilidade pelo nome do namespace. Ao trocar de rota, capturar screenshot/snapshot novos e renovar refs. Resultado ambíguo após envio exige inspeção de estado e `fail_closed`, nunca repetição. O script `playwright` via CDP continua read-only e serve apenas a diagnóstico. O modo de visão (`native` ou `image-analyzer`) é ortogonal à cadeia.
+- Publicação usa apenas sessões já autenticadas (navegador do OpenWork, Chrome aberto via `agent-desktop` ou perfil próprio do Playwright). Nunca pedir, ler ou digitar credenciais.
+- **Rota obrigatória de publicação:** `browser_native → agent_desktop → playwright_mcp → stop`.
+  - `browser_native`: detectar capacidade antes de usar. Ferramenta ausente ou renomeada na migração do OpenCode v2 é `unavailable`, não falha de mutação.
+  - `agent_desktop`: usar a CLI `agent-desktop` no Chrome já aberto quando o navegador embutido não estiver disponível ou falhar antes do envio. Antes da primeira mutação, confirmar com o autor o nome da conta LinkedIn visível; se não for a conta esperada, parar. Ler a tela pela árvore de acessibilidade quando não houver screenshot.
+  - `playwright_mcp`: último recurso de mutação, com perfil Chrome próprio e persistente, sem usar o CDP do OpenWork. Se a página abrir em login/`authwall`, parar com `auth_required` e pedir login manual na janela do Playwright; nunca tentar credenciais.
+  - `playwright`: script CDP read-only, somente diagnóstico.
+  - Resultado ambíguo após envio exige inspeção de estado e `fail_closed`, nunca repetição. O modo de visão (`native`, `image-analyzer` ou `accessibility_tree`) é ortogonal à cadeia.
 - **Encerramento do navegador (obrigatório):** ao término de qualquer execução que tenha aberto o browser (Bloco 3 / `publicar-linkedin` ou tarefas de browser em geral), encerrar a sessão do browser: fechar as abas abertas pela tarefa; quando só restar a última aba (que a ferramenta não permite fechar), navegá-la para `about:blank`. Nunca deixar a página de trabalho (ex.: LinkedIn) aberta ao concluir.
 
 ## Estados de conteúdo

@@ -52,7 +52,7 @@ Para cada ciclo:
 5. Aceite o resultado apenas se ele for JSON valido, parseavel e conforme o contrato. O objeto deve conter `decision`, `coverage`, `criteria`, `hard_failures`, `feedback` e `artifact`.
 6. Persista `runs/<run_id>/topics/<topic_id>/reviews/cycle-<NN>.yaml` ou o caminho de review definido pelo caller antes de avancar.
 7. Aprove somente quando `decision` for `approved`, `coverage >= 0.99` (coverage de pelo menos 99%) e todos os criterios forem `>=9/10` (all criteria at least 9/10), sem `hard_failures` ou questoes criticas pendentes.
-8. Se o JSON for valido, mas `coverage <99%` ou algum `criteria <9/10`, o resultado e `feedback`, nao bloqueia. Exija feedback completo e acionavel associado a cada criterio falho; para coverage abaixo do gate, exija feedback acionavel. O proximo executor recebe esse feedback e consome uma nova rodada.
+8. Se o JSON for valido, mas `coverage <99%` ou algum `criteria <9/10`, o resultado e `feedback`, nao bloqueia. Exija feedback completo e acionavel associado a cada criterio falho; em reviews scoped com `coverage <0.99`, declare `coverage_gaps` e exija `required_fix` acionavel associado a um dos gaps. `optional_suggestion` ou fix nao relacionado nunca satisfaz coverage nem inicia retry; sem correspondência, bloqueie fail-closed sem nova chamada ao executor. Reviews `strict` legadas preservam o contrato anterior.
 9. Se a decisao for `feedback`, exija feedback completo e acionavel para cada criterio falho. O proximo executor recebe esse feedback e inicia um novo ciclo.
 
 ## Contrato JSON estrito
@@ -82,7 +82,7 @@ Qualquer uma destas condicoes bloqueia imediatamente, sem aprovar e sem tentar m
 - feedback ausente ou incompleto quando houver retry; cada retry exige complete feedback associado ao criterio;
 - falha em qualquer validacao deterministica (`failed validation`) ou erro de persistencia do review.
 
-`coverage <99%` e `criteria <9/10` nao sao falhas terminais quando o JSON, o artefato e os participantes sao validos: produzem `feedback` por criterio e nova rodada. Nao trate texto livre, JSON parcial ou uma aprovacao verbal como resultado estruturado. Em caso de duvida estrutural, o resultado e `blocked`.
+`criteria <9/10` com feedback completo produz nova rodada. Para review scoped, `coverage <99%` só produz retry quando `coverage_gaps` lista os critérios não cobertos e um `required_fix` corresponde a um deles. Coverage abaixo do gate sem correspondência é terminal: persista `blocked` e não invoque o executor novamente, mesmo se houver sugestões opcionais ou correção não relacionada. Reviews `strict` legadas mantêm comportamento anterior. Não trate texto livre, JSON parcial ou aprovação verbal como resultado estruturado. Em caso de dúvida estrutural, o resultado é `blocked`.
 
 ## Limite terminal
 

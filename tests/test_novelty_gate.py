@@ -199,6 +199,19 @@ def test_load_published_topics_reads_published_and_archived(tmp_path):
     assert set(published) == {"topic_a", "topic_b"}
 
 
+def test_load_published_topics_reads_archived_history_directory(tmp_path):
+    archive = tmp_path / "archive"
+    archive.mkdir()
+    (archive / "topics_2026-09-01.yaml").write_text(
+        yaml.safe_dump(
+            {"topics": [{"id": "topic_old", "status": "published", "title": "Old"}]}
+        ),
+        encoding="utf-8",
+    )
+    published = load_published_topics(tmp_path)
+    assert "topic_old" in published
+
+
 def test_batch_blocks_topic_without_novelty(tmp_path):
     (tmp_path / "topics_2026-09-23.yaml").write_text(
         yaml.safe_dump(

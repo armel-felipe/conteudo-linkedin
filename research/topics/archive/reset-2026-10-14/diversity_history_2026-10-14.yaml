@@ -1,0 +1,17 @@
+topics:
+  - {id: topic_20260901_02, diversity: {context: last_mile, mechanism: agent_evaluation, actor: operations, change_type: service_failure}}
+  - {id: topic_20260901_03, diversity: {context: governance, mechanism: operational_controls, actor: it_and_operations, change_type: policy_change}}
+  - {id: topic_20260901_04, diversity: {context: manufacturing, mechanism: pilot_to_production, actor: industrial_leaders, change_type: scale_shift}}
+  - {id: topic_20260907_01, diversity: {context: production, mechanism: observability, actor: ai_agents, change_type: maturity_shift}}
+  - {id: topic_20260914_04, diversity: {context: governance, mechanism: human_review, actor: operators, change_type: authority_shift}}
+  - {id: topic_20260914_07, diversity: {context: network_design, mechanism: tradeoff, actor: operations_planners, change_type: strategic_shift}}
+  - {id: topic_20260914_08, diversity: {context: customer_experience, mechanism: recovery, actor: customers, change_type: service_failure}}
+  - {id: topic_20260915_02, diversity: {context: governance, mechanism: human_review, actor: operators, change_type: authority_shift}}
+  - {id: topic_20260915_03, diversity: {context: customer_experience, mechanism: tradeoff, actor: customers, change_type: service_failure}}
+  - {id: topic_20260915_05, diversity: {context: frontline, mechanism: accountability, actor: leaders, change_type: role_shift}}
+  - {id: topic_20260915_06, diversity: {context: frontline, mechanism: trust, actor: leaders_and_teams, change_type: role_shift}}
+  - {id: topic_20260915_09, diversity: {context: food_supply_chain, mechanism: operational_economics, actor: operations, change_type: strategic_shift}}
+  - {id: topic_20260923_10, diversity: {context: frontline, mechanism: decision_rights, actor: managers_and_teams, change_type: role_shift}}
+  - {id: topic_20260923_06, diversity: {context: governance, mechanism: regulation, actor: compliance, change_type: policy_change}}
+  - {id: topic_20260923_05, diversity: {context: security, mechanism: autonomous_action, actor: ai_agents, change_type: risk_escalation}}
+  - {id: topic_20261001_04, diversity: {context: frontline, mechanism: capacity_design, actor: leaders, change_type: scale_shift}}

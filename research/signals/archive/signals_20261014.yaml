@@ -1,0 +1,354 @@
+signals:
+  - id: signal_20261014_001
+    title: "Walmart workers discuss removal of fixed schedules"
+    pillars: [lideranca_operacoes]
+    source: {type: reddit, publisher: r/walmart, url: "https://www.reddit.com/r/walmart/comments/1wti2q8/company_wide_no_more_fixed_scheduling/", published_at: "2026-09-29"}
+    observation: "Workers discuss fixed schedules ending and the effect on planning childcare, education, and other jobs; this is a thread of reports, not proof of a universal policy."
+    debate: {side_a: "Variable schedules may help managers adjust staffing to demand.", side_b: "Predictable schedules can be necessary for workers to plan life outside work and remain employed."}
+    evidence: ["Fixed schedule was one of the only points that allowed people to work at Walmart.", "The majority of the overnight workers at all the stores in my area are moms and young people in college."]
+    possible_angle: "Test whether schedule flexibility for the employer transfers planning risk to hourly workers."
+    author_connection: "Strong: operational team leadership and decisions under pressure are in memory/professional_experience.md."
+    scores: {freshness: 8, relevance: 9, debate: 9, evidence: 6, author_fit: 8, originality: 8, linkedin_fit: 8}
+    created_at: "2026-10-14"
+    status: clustered
+    diversity: {context: [retail_hourly_labor], mechanism: [fixed_schedule_control], actor: [hourly_workers, store_management], change_type: [schedule_policy_change]}
+
+  - id: signal_20261014_002
+    title: "A frontline shift rotation reportedly differed from the promised mix"
+    pillars: [lideranca_operacoes]
+    source: {type: reddit, publisher: r/WalmartEmployees, url: "https://www.reddit.com/r/WalmartEmployees/comments/1wqyr69/team_lead_here_new_scheduling_makes_me_want_to/", published_at: "2026-09-26"}
+    observation: "A team lead describes a difference between a promised shift rotation and the schedule received."
+    debate: {side_a: "Balanced rotations can distribute less-preferred shifts.", side_b: "A roster that differs from the promised rotation can undermine trust and planning."}
+    evidence: ["I was sold a 'You'll be on a rotation getting equal numbers of 7-4, 10-7, and 2-11 every month.' What did I get? 12 2-11 every month, 4 7-4, and 4 10-7."]
+    possible_angle: "A policy is experienced through the roster workers receive, not its formal description alone."
+    author_connection: "Strong: operational team management is documented in memory/professional_experience.md."
+    scores: {freshness: 8, relevance: 8, debate: 8, evidence: 6, author_fit: 8, originality: 8, linkedin_fit: 7}
+    created_at: "2026-10-14"
+    status: clustered
+    diversity: {context: [retail_shift_operations], mechanism: [shift_rotation], actor: [team_leads, hourly_workers], change_type: [implementation_gap]}
+
+  - id: signal_20261014_003
+    title: "A roster is framed as a frequent interaction between employer and frontline worker"
+    pillars: [lideranca_operacoes]
+    source: {type: linkedin, publisher: Workforce Optimizer, url: "https://www.linkedin.com/posts/workforceoptimizer_employeeexperience-workforcemanagement-activity-7511329957554524160-ZeOR", published_at: "2026-10-01"}
+    observation: "The post argues that a roster may be a more frequent point of contact than formal engagement channels."
+    debate: {side_a: "Scheduling is mainly an administrative coverage tool.", side_b: "Scheduling decisions repeatedly communicate how the employer treats frontline employees."}
+    evidence: ["It's the most frequent conversation your employer has with a frontline employee, far more often than a town hall or an annual survey."]
+    possible_angle: "Consider whether operational scheduling decisions act as repeated signals in the employment relationship."
+    author_connection: "Strong: frontline operations and customer experience are documented in memory/professional_experience.md."
+    scores: {freshness: 7, relevance: 8, debate: 7, evidence: 4, author_fit: 8, originality: 7, linkedin_fit: 7}
+    created_at: "2026-10-14"
+    status: clustered
+    diversity: {context: [frontline_workforce_management], mechanism: [roster_communication], actor: [employers, frontline_workers], change_type: [management_signal]}
+
+  - id: signal_20261014_004
+    title: "Josh Bersin announces research on pay, automation, and frontline jobs"
+    pillars: [lideranca_operacoes, ia_aplicada]
+    source: {type: linkedin, publisher: Josh Bersin / Workday Frontline Summit, url: "https://www.linkedin.com/posts/bersin_on-monday-we-present-our-new-research-on-activity-7515046051112943616-5OJY", published_at: "2026-10-11"}
+    observation: "Bersin announces a frontline-workforce report and argues that AI is more likely to augment many frontline roles than eliminate them; claims in the post are not independently verified here."
+    debate: {side_a: "AI may reduce the labor needed for some frontline tasks.", side_b: "Much frontline work still requires human presence and could be augmented rather than automated."}
+    evidence: ["AI is not 'eliminating' these jobs at all, it's making them even more important."]
+    possible_angle: "Separate a report's automation estimate from the operational question of whether workers receive tools, training, and authority."
+    author_connection: "Strong: operations leadership and practical AI experimentation are documented in memory/professional_experience.md."
+    scores: {freshness: 9, relevance: 8, debate: 8, evidence: 5, author_fit: 8, originality: 7, linkedin_fit: 8}
+    created_at: "2026-10-14"
+    status: clustered
+    diversity: {context: [frontline_workforce_future], mechanism: [human_augmentation_vs_automation], actor: [frontline_workers, employers], change_type: [workforce_role_shift]}
+
+  - id: signal_20261014_005
+    title: "A returned product is inventory awaiting a disposition decision"
+    pillars: [logistica_last_mile_cx]
+    source: {type: linkedin, publisher: Devaraj Balakrishnan, url: "https://www.linkedin.com/posts/devaraj-balakrishnan-ab730288_reverselogistics-logistics-supplychainmanagement-activity-7513983808296140800-5p-N", published_at: "2026-10-08"}
+    observation: "The post frames returns as warehouse inventory requiring a disposition decision, not only as a refund or customer-service event."
+    debate: {side_a: "Forward logistics can remain the primary warehouse design and returns can be handled as exceptions.", side_b: "Returns require an explicit reverse-flow process for inspection and disposition."}
+    evidence: ["Every return is inventory waiting for a decision.", "Most organisations invest heavily in getting products to the customer. But what happens when the product comes back?"]
+    possible_angle: "A refund closes the customer transaction, but the operation still needs to decide what happens to the physical item."
+    author_connection: "Strong: logistics, fulfillment, last mile, cost, and customer promise are documented in memory/professional_experience.md."
+    scores: {freshness: 8, relevance: 9, debate: 7, evidence: 5, author_fit: 10, originality: 8, linkedin_fit: 8}
+    created_at: "2026-10-14"
+    status: clustered
+    diversity: {context: [ecommerce_reverse_flow], mechanism: [return_disposition], actor: [warehouse_return_teams, retailers], change_type: [reverse_flow]}
+
+  - id: signal_20261014_006
+    title: "A returned item may retain recoverable value"
+    pillars: [logistica_last_mile_cx]
+    source: {type: linkedin, publisher: Bharat MSME Forum, url: "https://www.linkedin.com/posts/bharat-msme-forum_bharatmsmeforum-msmes-reverselogistics-activity-7513587494446292993-eAaR", published_at: "2026-10-07"}
+    observation: "The post describes returns and damaged or used goods as potentially recoverable value rather than automatically lost inventory."
+    debate: {side_a: "Returned goods may be treated as waste or sunk cost.", side_b: "Inspection and disposition can recover some value through resale, repair, or recycling."}
+    evidence: ["A returned product isn't always a loss. It can be recoverable value.", "For MSMEs, returns, damaged goods, used products, packaging, and rejected components often end up as waste or sunk cost."]
+    possible_angle: "Recovery is a choice among routes, not a guarantee that every returned item should be resold."
+    author_connection: "Strong: cost, process, and fulfillment operations are documented in memory/professional_experience.md."
+    scores: {freshness: 8, relevance: 8, debate: 7, evidence: 4, author_fit: 9, originality: 8, linkedin_fit: 7}
+    created_at: "2026-10-14"
+    status: clustered
+    diversity: {context: [retail_returns], mechanism: [recoverable_value], actor: [retailers, recovery_partners], change_type: [value_recovery]}
+
+  - id: signal_20261014_007
+    title: "USPS discusses returns as a strategic part of online retail"
+    pillars: [logistica_last_mile_cx]
+    source: {type: youtube, publisher: U.S. Postal Service / Mailin' It podcast, url: "https://www.youtube.com/watch?v=pN4oOqUgIig", published_at: "2026-09-29"}
+    observation: "The USPS podcast discusses consumer expectations for returns and why businesses may need to consider them strategically; numeric claims in the transcript are not used."
+    debate: {side_a: "Easy returns may be an expected part of online retail.", side_b: "Returns impose operating work and costs that must be designed into the service."}
+    evidence: ["if you shopped online in the last few years, you're aware that free returns are kind of an expectation now.", "why should they be thinking strategically about returns right now"]
+    possible_angle: "The customer promise continues after delivery; the return path is part of service design."
+    author_connection: "Strong: delivery promises, cost, reliability, and customer experience are documented in memory/professional_experience.md."
+    scores: {freshness: 7, relevance: 8, debate: 7, evidence: 6, author_fit: 10, originality: 7, linkedin_fit: 8}
+    created_at: "2026-10-14"
+    status: clustered
+    diversity: {context: [online_retail_returns], mechanism: [returns_service_design], actor: [retailers, consumers, postal_operators], change_type: [post_sale_service_shift]}
+
+  - id: signal_20261014_008
+    title: "Reverse-supply-chain interview asks what value can be recovered from returns"
+    pillars: [logistica_last_mile_cx]
+    source: {type: youtube, publisher: Value Creation Nation, url: "https://www.youtube.com/watch?v=31v3bgDByk0", published_at: "2026-09-29"}
+    observation: "An interview discusses routing returned and excess materials toward resale, reuse, or material recovery; numerical examples in the transcript are not treated as verified data."
+    debate: {side_a: "Returns can be managed as a cost to minimize.", side_b: "Disposition choices may preserve some residual product or material value."}
+    evidence: ["How can companies stop looking at every returned product as lost and start asking, 'How much value can we recover from it?'", "It's not can you harvest value out of what you have, it's what value can you harvest, right?"]
+    possible_angle: "Compare recovery value with the cost of inspection and handling; not every item should be resold."
+    author_connection: "Strong: operations, supply-chain cost, and customer experience are documented in memory/professional_experience.md."
+    scores: {freshness: 7, relevance: 8, debate: 7, evidence: 5, author_fit: 9, originality: 7, linkedin_fit: 7}
+    created_at: "2026-10-14"
+    status: clustered
+    diversity: {context: [reverse_supply_chain], mechanism: [disposition_economics], actor: [retailers, recovery_partners], change_type: [recovery_strategy]}
+
+  - id: signal_20261014_009
+    title: "Reuters reports cyberattack affecting French supermarket refrigeration"
+    pillars: [riscos_compliance_resiliencia, alimentos_consumo_sustentabilidade]
+    source: {type: article, publisher: Reuters, url: "https://www.reuters.com/business/retail-consumer/french-supermarket-chain-intermarche-hit-by-cyberattack-150-stories-targeted-2026-10-12/", published_at: "2026-10-12"}
+    observation: "Reuters reports a cyberattack affecting supermarket refrigeration and food stocks; technical specifics are taken only from separate reported sources."
+    debate: {side_a: "Connected refrigeration can support monitoring and remote operation.", side_b: "Remote access to operational controls can turn cyber compromise into food and inventory loss."}
+    evidence: ["Hackers heat French supermarket fridges, sparking fires and food losses."]
+    possible_angle: "A cyber incident can become a physical inventory problem when connected controls operate refrigeration."
+    author_connection: "Medium: operational resilience and supply-chain execution connect to the author's operations experience; direct cybersecurity work is not documented."
+    scores: {freshness: 10, relevance: 8, debate: 8, evidence: 5, author_fit: 7, originality: 9, linkedin_fit: 8}
+    created_at: "2026-10-14"
+    status: clustered
+    diversity: {context: [supermarket_refrigeration_ot], mechanism: [cyber_physical_control], actor: [retailers, refrigeration_operators, attackers], change_type: [cyber_physical_incident]}
+
+  - id: signal_20261014_010
+    title: "Technical reporting details the refrigeration-incident impact and limits of attribution"
+    pillars: [riscos_compliance_resiliencia, alimentos_consumo_sustentabilidade]
+    source: {type: article, publisher: Industrial Cyber, url: "https://industrialcyber.co/industrial-cyber-attacks/intermarche-cyberattack-exposes-refrigeration-security-risks-as-french-supermarkets-face-operational-disruption/", published_at: "2026-10-13"}
+    observation: "The report says Intermarché's parent group reported about 150 affected stores and that Carrefour reported 80; it also warns public evidence does not establish that a particular Danfoss CVE was exploited."
+    debate: {side_a: "Remote management can lower maintenance costs and help technicians troubleshoot.", side_b: "Exposed interfaces and old firmware can enlarge the attack surface; attribution still requires evidence."}
+    evidence: ["The public evidence reviewed for this report does not establish that a particular CVE was exploited during the incident.", "the compromise of refrigeration infrastructure can have severe operational consequences"]
+    possible_angle: "Separate confirmed operational impact from unverified technical attribution in incident reporting."
+    author_connection: "Medium: supply-chain and operations experience is relevant; direct cybersecurity work is not documented."
+    scores: {freshness: 9, relevance: 9, debate: 8, evidence: 8, author_fit: 7, originality: 9, linkedin_fit: 8}
+    created_at: "2026-10-14"
+    status: clustered
+    diversity: {context: [supermarket_refrigeration_ot], mechanism: [remote_control_exposure], actor: [retailers, ot_operators, refrigeration_vendors], change_type: [cyber_physical_control_risk]}
+
+  - id: signal_20261014_011
+    title: "Ahold Delhaize shut some systems as a precaution, interrupting online grocery deliveries"
+    pillars: [riscos_compliance_resiliencia, logistica_last_mile_cx]
+    source: {type: article, publisher: Trans.info, url: "https://trans.info/en/cyberattacks-disrupt-cold-storage-and-deliveries-508635", published_at: "2026-10-14"}
+    observation: "Trans.info reports that a separate Ahold Delhaize cybersecurity incident led to precautionary system shutdowns, affected Albert Heijn logistics, and suspended online grocery deliveries. The report says the Dutch and French incidents are not confirmed as connected."
+    debate: {side_a: "Taking systems offline can limit cyber exposure.", side_b: "A protective shutdown can interrupt ordering and delivery operations."}
+    evidence: ["Ahold Delhaize confirmed a cybersecurity incident in its network on 12 October 2026 and said that some systems had been shut down as a precaution.", "There is no confirmation that the incidents in France and at Ahold Delhaize are connected."]
+    possible_angle: "Separate incident containment from continuity: a protective shutdown can be necessary and still interrupt physical flows."
+    author_connection: "Strong: logistics, fulfillment, and customer experience are documented in memory/professional_experience.md."
+    scores: {freshness: 10, relevance: 9, debate: 8, evidence: 8, author_fit: 10, originality: 8, linkedin_fit: 9}
+    created_at: "2026-10-14"
+    status: clustered
+    diversity: {context: [online_grocery_operations], mechanism: [protective_it_shutdown], actor: [retail_it, logistics_teams, customers], change_type: [digital_flow_interruption]}
+
+  - id: signal_20261014_012
+    title: "Cyber incidents may require rerouting temperature-sensitive deliveries"
+    pillars: [riscos_compliance_resiliencia, logistica_last_mile_cx]
+    source: {type: article, publisher: Trans.info, url: "https://trans.info/en/cyberattacks-disrupt-cold-storage-and-deliveries-508635", published_at: "2026-10-14"}
+    observation: "The article describes potential responses when a store cannot safely receive temperature-controlled goods; it presents these as possible operational decisions, not actions confirmed in each incident."
+    debate: {side_a: "Pause a delivery until the receiving site can safely accept it.", side_b: "Redirect time-sensitive goods to another location before shelf life is lost."}
+    evidence: ["The load may need to be redirected to another warehouse, store or distribution centre.", "This remains a potential consequence. Neither Ahold Delhaize nor the French retailers has yet provided a complete picture of how the incidents affected subsequent logistics operations."]
+    possible_angle: "Continuity planning needs alternatives for receiving sites, not only for trucks and warehouses."
+    author_connection: "Strong: delivery reliability, fulfillment, and service recovery are documented in memory/professional_experience.md."
+    scores: {freshness: 9, relevance: 8, debate: 8, evidence: 7, author_fit: 10, originality: 8, linkedin_fit: 8}
+    created_at: "2026-10-14"
+    status: clustered
+    diversity: {context: [temperature_controlled_receiving], mechanism: [contingency_rerouting], actor: [retailers, carriers, warehouse_teams], change_type: [service_recovery]}
+
+  - id: signal_20261014_013
+    title: "Globe rerouted traffic after a submarine cable between the Philippines and Singapore was cut"
+    pillars: [riscos_compliance_resiliencia]
+    source: {type: article, publisher: BusinessWorld Online, url: "https://bworldonline.com/corporate/2026/10/04/784204/globe-restores-internet-services-after-subsea-cable-disruption/", published_at: "2026-10-04"}
+    observation: "Globe said it rerouted traffic over alternative international links after a submarine cable was cut; repair was expected to take weeks."
+    debate: {side_a: "Alternative routes can restore service during repair.", side_b: "Rerouting may restore service at reduced bandwidth until repairs are complete."}
+    evidence: ["The telecommunications company said it rerouted data traffic through alternative international links over the weekend after the cable disruption reduced available bandwidth and slowed internet speeds.", "repairs to the damaged fiber are expected to take several weeks."]
+    possible_angle: "Redundancy supports continuity, but may not preserve full service capacity."
+    author_connection: "Medium: operations, data, and continuity connect to experience; direct telecom-cable operations are not documented."
+    scores: {freshness: 9, relevance: 7, debate: 8, evidence: 9, author_fit: 6, originality: 9, linkedin_fit: 7}
+    created_at: "2026-10-14"
+    status: clustered
+    diversity: {context: [transoceanic_telecom_network], mechanism: [route_failover_after_cable_cut], actor: [telecom_carriers, network_engineers], change_type: [service_continuity_rerouting]}
+
+  - id: signal_20261014_014
+    title: "Subsea cable damage has natural, accidental, and potentially deliberate causes"
+    pillars: [riscos_compliance_resiliencia]
+    source: {type: article, publisher: Ars Technica, url: "https://arstechnica.com/gadgets/2026/10/the-internets-undersea-backbone-is-slipping-into-to-the-danger-zone/", published_at: "2026-10-14"}
+    observation: "The article discusses scrutiny of cable-cutting incidents and government investigations into alleged deliberate damage."
+    debate: {side_a: "Many cable faults arise from common maritime or environmental hazards.", side_b: "Some incidents are investigated as potentially deliberate, requiring different attribution and security responses."}
+    evidence: ["governments investigating and sometimes prosecuting crews for allegedly causing deliberate damage to subsea cables."]
+    possible_angle: "Resilience planning should separate the frequency of accidental faults from attribution claims about deliberate attacks."
+    author_connection: "Medium: operational risk and continuity connect to operations experience; subsea infrastructure work is not documented."
+    scores: {freshness: 9, relevance: 8, debate: 8, evidence: 7, author_fit: 6, originality: 8, linkedin_fit: 7}
+    created_at: "2026-10-14"
+    status: clustered
+    diversity: {context: [subsea_cable_security], mechanism: [physical_damage_and_attribution], actor: [governments, vessel_operators, cable_owners], change_type: [risk_assessment_shift]}
+
+  - id: signal_20261014_015
+    title: "Subsea-cable guidance links cable protection with maritime safety and shared-space coordination"
+    pillars: [riscos_compliance_resiliencia]
+    source: {type: article, publisher: Supply Chain Outlook / European Subsea Cables Association, url: "https://www.supplychain-outlook.com/supply-chain-spotlights/european-subsea-cables-association-spotlight", published_at: "2026-09-29"}
+    observation: "ESCA describes cooperation among cable owners, fishing groups, regulators, and other seabed users to prevent damage and protect crews."
+    debate: {side_a: "Technical protection and route data can reduce cable faults.", side_b: "Prevention also requires early coordination among all users of shared marine space."}
+    evidence: ["promoting marine safety and safeguarding submarine cables from man-made and natural hazards.", "When fishing gear snags a cable, the result is not only a service outage; it's a serious risk to the life of the crew aboard that vessel."]
+    possible_angle: "Shared infrastructure can require coordination before an incident, not only repair contracts after it."
+    author_connection: "Medium: cross-party coordination and resilience connect to operations leadership; direct subsea work is not documented."
+    scores: {freshness: 7, relevance: 7, debate: 8, evidence: 7, author_fit: 6, originality: 8, linkedin_fit: 7}
+    created_at: "2026-10-14"
+    status: clustered
+    diversity: {context: [shared_marine_cable_corridors], mechanism: [cross_sector_coordination], actor: [cable_owners, fishers, regulators], change_type: [preventive_guidance]}
+
+  - id: signal_20261014_016
+    title: "Meta announced a planned transoceanic cable with higher stated capacity"
+    pillars: [riscos_compliance_resiliencia]
+    source: {type: article, publisher: Meta Newsroom, url: "https://about.fb.com/news/2026/09/announcing-petal-meta-petabit-transoceanic-cable/", published_at: "2026-09-21"}
+    observation: "Meta announced a planned France-US cable, with stated capacity and an expected 2029 service date; these are company plans, not measured reliability outcomes."
+    debate: {side_a: "New cable capacity can support rising connectivity demand.", side_b: "Capacity growth alone does not establish independent routing, repair readiness, or resilience."}
+    evidence: ["Petal will connect the US and France, spanning 7,000 km (over 4,300 miles) and doubling the capacity of today's most advanced transoceanic cables.", "Petal is expected to be in service in 2029."]
+    possible_angle: "Distinguish capacity expansion from route diversity and continuity during a cable failure."
+    author_connection: "Medium: infrastructure capacity and dependencies connect to operations/data experience; telecom investment is outside documented work."
+    scores: {freshness: 8, relevance: 7, debate: 7, evidence: 7, author_fit: 6, originality: 8, linkedin_fit: 7}
+    created_at: "2026-10-14"
+    status: clustered
+    diversity: {context: [transoceanic_telecom_capacity], mechanism: [subsea_cable_buildout], actor: [hyperscaler, cable_supplier, telecom_partner], change_type: [capacity_expansion]}
+
+  - id: signal_20261014_017
+    title: "Procurement professionals discuss AI support for comparisons and paperwork"
+    pillars: [ia_aplicada]
+    source: {type: reddit, publisher: r/procurement, url: "https://www.reddit.com/r/procurement/comments/1x4d0wx/procurement_professionals_are_you_worried_about/", published_at: "2026-10-12"}
+    observation: "A category manager says AI could assist with comparisons and paperwork while the thread discusses uncertainty about procurement jobs."
+    debate: {side_a: "AI can support comparison and documentation tasks.", side_b: "Procurement workers are uncertain how AI may change jobs and responsibility."}
+    evidence: ["I’m not worried about being replaced by AI, but I am enthusiastic about using it to do more of the comparisons and some of the paperwork."]
+    possible_angle: "Distinguish procurement support tasks from decisions that remain accountable to the buyer."
+    author_connection: "Strong: supply-chain operations, data, and AI experimentation are documented in memory/professional_experience.md."
+    scores: {freshness: 9, relevance: 8, debate: 8, evidence: 6, author_fit: 9, originality: 7, linkedin_fit: 8}
+    created_at: "2026-10-14"
+    status: clustered
+    diversity: {context: [regulated_procurement_work], mechanism: [comparison_and_documentation_assistance], actor: [procurement_buyers, suppliers], change_type: [task_boundary_shift]}
+
+  - id: signal_20261014_018
+    title: "Practitioners question what it means for AI to optimize supplier negotiations"
+    pillars: [ia_aplicada]
+    source: {type: reddit, publisher: r/supplychain, url: "https://www.reddit.com/r/supplychain/comments/1x1vr68/how_is_ai_impacting_supply_chain_jobs/", published_at: "2026-10-09"}
+    observation: "A supply-chain thread contrasts AI assistance with vague claims about automating supplier negotiations."
+    debate:
+      side_a: "AI could speed comparison work and information processing."
+      side_b: "Practitioners question how an AI would handle relationship context and exceptions in negotiations."
+    evidence: ["our vp keeps pushing for an ai tool to 'optimize vendor negotiations' but nobody can explain what that even means in practice", "is the bot gonna take a client out for lunch when things go sideways"]
+    possible_angle: "Require a concrete decision path and exception behavior before accepting claims that AI can optimize relationship-heavy work."
+    author_connection: "Strong: supply-chain operations, data, and AI experimentation are documented in memory/professional_experience.md."
+    scores: {freshness: 8, relevance: 8, debate: 9, evidence: 6, author_fit: 9, originality: 8, linkedin_fit: 8}
+    created_at: "2026-10-14"
+    status: clustered
+    diversity: {context: [supplier_negotiation], mechanism: [relationship_and_exception_judgment], actor: [buyers, suppliers], change_type: [automation_boundary]}
+
+  - id: signal_20261014_019
+    title: "A supply-chain interview discusses AI scaling data problems humans used to catch"
+    pillars: [ia_aplicada]
+    source: {type: youtube, publisher: "Tom Raftery: Sustainability & Climate Talks", url: "https://www.youtube.com/watch?v=uNwQuTZJkn4", published_at: "2026-10-12"}
+    observation: "The interview discusses supplier-data volume and human judgment in decisions such as changing suppliers or purchasing patterns."
+    debate: {side_a: "AI agents can process data volumes beyond manual review.", side_b: "Humans may still be needed to detect wrong data and make consequential supplier decisions."}
+    evidence: ["At this point in time 5 years ago we were humanly able to notice the difference that something is reading the data and it is coming up wrong", "At what points in time do I need to decide whether to not work with the supplier or switch suppliers"]
+    possible_angle: "Processing more data can scale bad inputs unless the workflow preserves human exception review."
+    author_connection: "Strong: operational data quality, supply-chain decisions, and AI experimentation are documented in memory/professional_experience.md."
+    scores: {freshness: 8, relevance: 9, debate: 8, evidence: 7, author_fit: 10, originality: 8, linkedin_fit: 8}
+    created_at: "2026-10-14"
+    status: clustered
+    diversity: {context: [supplier_data_decisions], mechanism: [data_quality_and_exception_review], actor: [procurement_teams, suppliers, ai_agents], change_type: [decision_authority_boundary]}
+
+  - id: signal_20261014_020
+    title: "A procurement vendor presents an exception-based AI agent demo"
+    pillars: [ia_aplicada]
+    source: {type: youtube, publisher: Zycus Inc., url: "https://www.youtube.com/watch?v=EJCi09K9TIM", published_at: "2026-10-13"}
+    observation: "Zycus describes its product as an exception-based agentic procurement system; this is vendor positioning, not independent evidence of performance."
+    debate:
+      side_a: "Exception-based agents may move procurement beyond query-and-response tools."
+      side_b: "A product demo does not establish production outcomes or the quality of human escalation."
+    evidence: ["Merlin, an exception-based agentic system that takes a goal and drives it to a measurable outcome, pulling in a human only when real judgment is needed."]
+    possible_angle: "Compare vendor claims about agent autonomy with practitioners' descriptions of supplier exceptions and judgment."
+    author_connection: "Strong: practical AI experimentation and operational decision workflows are documented in memory/professional_experience.md."
+    scores: {freshness: 9, relevance: 7, debate: 7, evidence: 4, author_fit: 8, originality: 7, linkedin_fit: 7}
+    created_at: "2026-10-14"
+    status: clustered
+    diversity: {context: [procurement_software_market], mechanism: [exception_based_agent_demo], actor: [procurement_vendor, buyers], change_type: [product_claim]}
+
+  - id: signal_20261014_021
+    title: "Walmart opens a next-generation fulfillment center in Stockton"
+    pillars: [logistica_last_mile_cx]
+    source: {type: article, publisher: Walmart Corporate, url: "https://corporate.walmart.com/news/2026/10/stockton-next-generation-fulfillment-center", published_at: "2026-10-08"}
+    observation: "Walmart announced a 900,000-square-foot facility combining associates, automation, and machine learning; the company says it will create over 1,000 jobs and expand fulfillment capacity."
+    debate: {side_a: "Automation can reduce repetitive handling and improve throughput.", side_b: "The operating result depends on how the new technology changes associate work, skills, and customer service."}
+    evidence: ["The technology brings products directly to associates, reducing the traditional 12-step fulfillment process to just five steps.", "The Stockton fulfillment center will be home to more than 1,000 Walmart associates."]
+    possible_angle: "Treat a warehouse automation announcement as a workflow redesign, not just a faster-delivery promise or headcount story."
+    author_connection: "Strong: logistics, fulfillment, process, productivity, and CX are documented in memory/professional_experience.md."
+    scores: {freshness: 9, relevance: 10, debate: 7, evidence: 8, author_fit: 10, originality: 9, linkedin_fit: 9}
+    created_at: "2026-10-14"
+    status: clustered
+    diversity: {context: [high_density_fulfillment_center], mechanism: [automated_storage_and_retrieval], actor: [fulfillment_associates, operations_engineers], change_type: [workflow_step_reduction]}
+
+  - id: signal_20261014_022
+    title: "Walmart's fulfillment-center announcement frames automation as people-led work redesign"
+    pillars: [logistica_last_mile_cx]
+    source: {type: article, publisher: Supply Chain Outlook, url: "https://www.supplychain-outlook.com/supply-chain-insights/walmart-opens-automated-fulfilment-centre-to-accelerate-us-west-coast-deliveries", published_at: "2026-10-13"}
+    observation: "The trade article reports the company's view that automation reduces repetitive tasks while associates focus on higher-value work and some employees enter technology-focused roles."
+    debate: {side_a: "Automating material handling can create capacity and reduce repetitive work.", side_b: "The change should be evaluated by actual work, safety, skills, and outcomes, not the vendor or employer framing alone."}
+    evidence: ["The technology reduces repetitive, manual tasks while allowing associates to concentrate on other activities within the fulfilment operation.", "The facility will employ more than 1,000 people, including employees working in technology-focused roles."]
+    possible_angle: "Ask which tasks disappear, which remain, and what new capabilities the operation needs after automation."
+    author_connection: "Strong: operations, fulfillment, technology, and customer experience are documented in memory/professional_experience.md."
+    scores: {freshness: 9, relevance: 9, debate: 7, evidence: 7, author_fit: 10, originality: 8, linkedin_fit: 8}
+    created_at: "2026-10-14"
+    status: clustered
+    diversity: {context: [regional_fulfillment_operations], mechanism: [automation_with_associate_task_redesign], actor: [warehouse_associates, fulfillment_management], change_type: [role_and_process_redesign]}
+
+  - id: signal_20261014_023
+    title: "Tariff relief changes product-level landed-cost calculations but does not necessarily restore the old sourcing network"
+    pillars: [riscos_compliance_resiliencia]
+    source: {type: article, publisher: Logistics Viewpoints / ARC Advisory Group, url: "https://logisticsviewpoints.com/2026/09/30/us-china-tariff-relief-changes-the-logistics-math-not-the-supply-chain-strategy/", published_at: "2026-09-30"}
+    observation: "The article says new tariff lists cover specific product categories, but domestic implementation and effective dates still matter for purchase orders, production, transit, and customs entry."
+    debate: {side_a: "Tariff relief can improve the economics of selected products and sourcing lanes.", side_b: "A lower tariff does not automatically justify rebuilding a network if resilience, lead time, freight, or concentration risk still matter."}
+    evidence: ["Publication of the lists does not mean those lower tariffs are already in effect.", "Open purchase orders need to be mapped against tariff implementation dates."]
+    possible_angle: "The practical decision is product- and purchase-order-specific: relief changes landed-cost math without automatically changing sourcing strategy."
+    author_connection: "Strong: operations, procurement-adjacent workflows, unit economics, and supply-chain decisions connect to the author's documented experience."
+    scores: {freshness: 8, relevance: 9, debate: 8, evidence: 8, author_fit: 9, originality: 8, linkedin_fit: 8}
+    created_at: "2026-10-14"
+    status: clustered
+    diversity: {context: [tariff_exposed_imports], mechanism: [product_level_landed_cost_and_po_timing], actor: [importers, procurement, finance], change_type: [policy_driven_cost_recalculation]}
+
+  - id: signal_20261014_024
+    title: "Business owners discuss how tariff and trade shifts affect supplier selection and margins"
+    pillars: [riscos_compliance_resiliencia]
+    source: {type: article, publisher: Dynamic Business, url: "https://dynamicbusiness.com/leadership-2/lets-talk-business/let-s-talk-how-do-global-trade-shifts-and-tariffs-affect-my-prices-and-supplier-choices.html", published_at: "2026-09-15"}
+    observation: "A roundtable with business experts describes tariff, freight, and exchange-rate changes as pressures on costs and supplier decisions; claims attributed to experts are commentary, not independently verified metrics."
+    debate: {side_a: "Absorb cost changes and retain established suppliers.", side_b: "Model scenarios, revisit sourcing, and reprice or change suppliers when landed costs shift."}
+    evidence: ["A tariff change can increase the cost of goods overnight. Businesses are forced to choose between absorbing that cost, passing it on to customers or finding other sources of supply.", "the decision wasn't simply about finding the cheapest supplier or operating model"]
+    possible_angle: "Supplier decisions under policy volatility are multi-variable tradeoffs, not simply a search for the lowest quoted price."
+    author_connection: "Strong: operational cost, reliability, and supply-chain decisions are documented in memory/professional_experience.md."
+    scores: {freshness: 7, relevance: 8, debate: 8, evidence: 6, author_fit: 9, originality: 7, linkedin_fit: 8}
+    created_at: "2026-10-14"
+    status: clustered
+    diversity: {context: [international_sourcing], mechanism: [scenario_based_landed_cost], actor: [smes, procurement, suppliers], change_type: [sourcing_decision_shift]}
+
+  - id: signal_20261014_025
+    title: "A logistics executive argues that tariff volatility is becoming a variable operating cost"
+    pillars: [riscos_compliance_resiliencia]
+    source: {type: article, publisher: Supply Chain Outlook / Mark 3 International, url: "https://www.supplychain-outlook.com/supply-chain-insights/opinion-how-dynamic-tariffs-are-reshaping-global-trade", published_at: "2026-10-14"}
+    observation: "A logistics executive argues that changing rates, exemptions, eligibility, and customs procedures make tariffs a variable operating cost and increase the need to revisit product classifications and sourcing assumptions."
+    debate: {side_a: "Model tariff exposure and revise decisions as rates and eligibility change.", side_b: "Overreacting to policy changes can cause costly sourcing moves when implementation dates or exemptions remain uncertain."}
+    evidence: ["It is not simply a matter of higher tariffs. It is an environment in which tariff rates, exemptions, eligibility, customs procedures, and the policy rationale behind them change rapidly.", "tariffs as a variable operating cost rather than a fixed feature of trade."]
+    possible_angle: "Treat tariff exposure as a changing operating assumption, while distinguishing announced policy from rates actually in force."
+    author_connection: "Strong: operations and supply-chain cost decisions are documented in memory/professional_experience.md."
+    scores: {freshness: 9, relevance: 9, debate: 8, evidence: 7, author_fit: 9, originality: 8, linkedin_fit: 8}
+    created_at: "2026-10-14"
+    status: clustered
+    diversity: {context: [global_trade_policy], mechanism: [tariff_exposure_management], actor: [exporters, importers, customs], change_type: [variable_cost_assumption]}

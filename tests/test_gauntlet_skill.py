@@ -211,7 +211,12 @@ def test_validate_review_accepts_strict_review_and_quality_failure_is_not_termin
             feedback=[{"criterion": "clarity", "message": "Add a concrete example."}],
         )
     )
-    assert quality == {"valid": True, "terminal": False, "errors": [], "quality_feedback": ["clareza"]}
+    assert quality["valid"] is True
+    assert quality["terminal"] is False
+    assert quality["errors"] == []
+    assert quality["quality_feedback"] == ["clareza"]
+    assert quality["review_scope"] == "strict"
+    assert quality["gate_passed"] is False
 
 
 def test_schema_is_strict_and_feedback_is_criterion_associated():
@@ -219,9 +224,19 @@ def test_schema_is_strict_and_feedback_is_criterion_associated():
     assert schema["additionalProperties"] is False
     assert schema["properties"]["coverage"]["minimum"] == 0
     assert schema["properties"]["coverage"]["maximum"] == 1
+    assert schema["properties"]["coverage_gaps"]["uniqueItems"] is True
+    assert set(schema["properties"]["coverage_gaps"]["items"]["enum"]) == set(
+        schema["properties"]["criteria"]["propertyNames"]["enum"]
+    )
+    coverage_condition = schema["allOf"][0]
+    assert coverage_condition["then"]["required"] == ["coverage_gaps"]
     assert schema["properties"]["criteria"]["minProperties"] == 14
     assert schema["properties"]["criteria"]["additionalProperties"]["type"] == "number"
     assert schema["properties"]["feedback"]["items"]["required"] == ["criterion", "message"]
+    assert schema["properties"]["review_scope"]["enum"] == ["strict", "factual", "editorial"]
+    assert schema["properties"]["feedback"]["items"]["properties"]["kind"]["enum"] == [
+        "required_fix", "optional_suggestion"
+    ]
 
 
 def test_run_gauntlet_rejects_absolute_or_unexpected_artifacts_before_reviewer():

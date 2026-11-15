@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topics 2026-10-13 — Bloco 1</title>
+<style>
+  :root {
+    --bg:#0f1115; --panel:#171a21; --panel2:#1d2129; --line:#2a2f3a;
+    --txt:#e6e9ef; --dim:#9aa3b2; --accent:#6ea8fe; --ok:#4ade80;
+    --warn:#fbbf24; --bad:#f87171;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--txt);
+    font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+  header.page { padding:28px 32px 20px; border-bottom:1px solid var(--line); }
+  h1 { margin:0 0 6px; font-size:22px; letter-spacing:-.01em; }
+  .sub { color:var(--dim); font-size:13px; }
+  .sub a { color:var(--accent); text-decoration:none; }
+  .sub a:hover { text-decoration:underline; }
+  main { padding:24px 32px 60px; max-width:1100px; }
+  h2 { font-size:14px; text-transform:uppercase; letter-spacing:.06em;
+    color:var(--dim); margin:30px 0 12px; font-weight:600; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px;
+    padding:18px 20px; margin-bottom:14px; }
+  .card.ready { border-left:3px solid var(--ok); }
+  .card.cand { border-left:3px solid var(--warn); opacity:.85; }
+  .card-head { display:flex; gap:16px; align-items:flex-start; }
+  .score { font-size:26px; font-weight:700; font-variant-numeric:tabular-nums;
+    min-width:62px; color:var(--accent); }
+  .card.cand .score { color:var(--warn); }
+  .head-main { flex:1; min-width:0; }
+  .head-main h3 { margin:0 0 6px; font-size:17px; font-weight:600; }
+  .ids { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .topic-id { font:13px ui-monospace,SFMono-Regular,Menlo,monospace;
+    color:var(--accent); background:var(--panel2); border:1px solid var(--line);
+    padding:2px 8px; border-radius:6px; user-select:all; }
+  .status { font-size:11px; padding:2px 8px; border-radius:999px;
+    border:1px solid var(--line); color:var(--dim); }
+  .status.ready { color:var(--ok); border-color:#2f5f3f; }
+  .status.cand { color:var(--warn); border-color:#5f4f2f; }
+  .pillars { margin:12px 0 0; display:flex; gap:6px; flex-wrap:wrap; }
+  .pill { font-size:11px; padding:2px 8px; border-radius:999px;
+    background:var(--panel2); border:1px solid var(--line); color:var(--dim); }
+  .thesis { margin:12px 0 0; color:#cfd6e2; }
+  .q { margin:8px 0 0; color:var(--dim); font-style:italic; }
+  .nov { margin:12px 0 0; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .verdict { font-size:11px; font-weight:600; padding:2px 9px; border-radius:999px; }
+  .verdict.new { background:#14351f; color:var(--ok); border:1px solid #2f5f3f; }
+  .verdict.revisited { background:#3a2f14; color:var(--warn); border:1px solid #5f4f2f; }
+  .verdict.duplicate { background:#3a1a1a; color:var(--bad); border:1px solid #5f2f2f; }
+  .verdict.missing { background:#3a1a1a; color:var(--bad); border:1px solid #5f2f2f; }
+  .vs { font-size:12px; color:var(--dim); }
+  .vs code { color:var(--accent); }
+  .delta { margin:6px 0 0; font-size:13px; color:var(--dim); }
+  .delta b { color:var(--txt); }
+  .missing { color:var(--bad); font-size:13px; }
+  .bars { margin-top:14px; display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:6px 16px;
+    font-size:12px; color:var(--dim); }
+  .bar { display:flex; align-items:center; gap:8px; }
+  .bar span:first-child { width:82px; }
+  .track { flex:1; height:5px; background:var(--panel2); border-radius:3px; overflow:hidden; }
+  .fill { height:100%; background:var(--accent); border-radius:3px; }
+  .card.cand .fill { background:var(--warn); }
+  .bar span:last-child { width:16px; text-align:right; font-variant-numeric:tabular-nums; }
+  .meta { margin-top:14px; padding-top:12px; border-top:1px solid var(--line);
+    display:flex; gap:18px; flex-wrap:wrap; font-size:12.5px; color:var(--dim); }
+  .meta b { color:var(--txt); }
+  .origin { margin-top:12px; border-top:1px solid var(--line); padding-top:10px; }
+  .origin summary { cursor:pointer; font-size:12.5px; color:var(--dim);
+    text-transform:uppercase; letter-spacing:.05em; }
+  .src-list { list-style:none; margin:10px 0 0; padding:0; }
+  .src { display:flex; gap:10px; padding:8px 0; border-bottom:1px dashed var(--line); }
+  .src:last-child { border-bottom:none; }
+  .src code { font:11.5px ui-monospace,SFMono-Regular,Menlo,monospace;
+    color:var(--dim); min-width:150px; user-select:all; }
+  .src-body { flex:1; min-width:0; }
+  .src-title { font-size:13.5px; color:var(--txt); }
+  .src-meta { font-size:12px; color:var(--dim); margin-top:2px; }
+  .src-meta a { color:var(--accent); text-decoration:none; }
+  .src-meta a:hover { text-decoration:underline; }
+  .src-type { color:#7c8698; }
+  .src-missing { color:var(--bad); font-size:12px; }
+  .src-empty { color:var(--dim); font-size:13px; }
+  .links { margin-top:12px; display:flex; gap:14px; flex-wrap:wrap; font-size:12.5px; }
+  .links a { color:var(--accent); text-decoration:none; }
+  .links a:hover { text-decoration:underline; }
+  .note { background:var(--panel2); border:1px solid var(--line); border-radius:10px;
+    padding:14px 16px; color:var(--dim); font-size:13px; }
+  .note b { color:var(--txt); }
+</style>
+</head>
+<body>
+<header class="page">
+  <h1>Topics — leva 2026-10-13</h1>
+  <div class="sub">
+    5 topics · <b style="color:var(--ok)">0 ready_for_research</b> ·
+    <b style="color:var(--warn)">5 candidate</b><br>
+    Artefatos: <a href="research/topics/topics_2026-10-13.yaml">topics_2026-10-13.yaml</a>
+    <a href="research/signals/signals_2026-10-13.yaml">signals_2026-10-13.yaml</a>
+    · <a href="content/backlog.md">content/backlog.md</a>
+  </div>
+</header>
+<main>
+
+<section class="diversity-summary">
+  <h2>Diversidade da leva</h2>
+  <div class="note">
+    <b>Mecanismos:</b> nenhum dado<br>
+    <b>Contextos:</b> nenhum dado<br>
+    <b>Atores:</b> nenhum dado<br>
+    <b>Distância média dos topics recentes:</b> sem histórico<br>
+    <b>Temas sem classificação completa:</b> 5
+    <ul><li>A leva tem menos de três mecanismos distintos.</li></ul>
+  </div>
+</section>
+<h2>Fila do Bloco 2 — ready_for_research</h2>
+<div class="note">Nenhum tema ready_for_research.</div>
+<h2>Fora do backlog — candidate</h2>
+
+<article class="card cand" id="topic_20261013_01">
+  <header class="card-head">
+    <div class="score">84.5</div>
+    <div class="head-main">
+      <h3>Agente que executa sem erro ainda pode responder errado</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261013_01</code>
+        <span class="status cand">archived</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">IA Aplicada</span></div>
+  <p class="thesis">O sinal de maturidade não é a execução sem erro: é provar que o resultado resolve a tarefa e transformar falhas reais em regressões testáveis.</p>
+  <p class="q">Como avaliar um agente quando a consulta executa, mas a resposta pode estar errada?</p>
+  <div class="nov"><span class="verdict revisited">Revisitado</span> <span class="vs">vs. <code>topic_20260914_06, topic_20260923_01</code></span></div>
+<div class="delta"><b>Delta:</b> Os temas anteriores trataram de avaliação em produção e dos controles operacionais do agente. Este recorte separa sucesso técnico de correção da resposta e enfatiza os casos em que uma consulta válida retorna conclusão errada.</div>
+<div class="delta"><b>Evento novo:</b> Item do Hacker News de 08/10/2026 reporta 58% de respostas erradas em um teste de agente sobre warehouse, apesar de a SQL executar.</div>
+  <div class="bars"><div class="bar"><span>freshness</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>relevance</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>debate</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>evidence</span><div class="track"><div class="fill" style="width:60%"></div></div><span>6</span></div>
+<div class="bar"><span>author_fit</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>originality</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>linkedin_fit</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div></div>
+  <div class="meta">
+    <span><b>3</b> sinais</span>
+    <span>conexão: <b>strong</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261013_001</code><div class="src-body"><div class="src-title">Why AI Projects Fail: 4 Mistakes AI Architects Must Prevent</div><div class="src-meta"><a href="https://www.youtube.com/watch?v=L_yVoMvE_aM" target="_blank" rel="noopener">Go Cloud Architects</a> · 2026-10-13 · <span class="src-type">youtube</span></div></div></li><li class="src"><code>signal_20261013_003</code><div class="src-body"><div class="src-title">Agent evaluation: How to evaluate AI agents in production</div><div class="src-meta"><a href="https://arize.com/guides/ai-agent-handbook/agent-evaluation/" target="_blank" rel="noopener">Arize</a> · 2026-09-25 · <span class="src-type">web</span></div></div></li><li class="src"><code>signal_20261013_004</code><div class="src-body"><div class="src-title">The SQL ran fine. 58% of the answers were wrong (AI agents on a real warehouse)</div><div class="src-meta"><a href="https://github.com/neocatalystlabs/semlayer" target="_blank" rel="noopener">Hacker News / neocatalystlabs</a> · 2026-10-08 · <span class="src-type">hackernews</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="research/topics/topics_2026-10-13.yaml">topics yaml</a><a href="research/signals/signals_2026-10-13.yaml">signals yaml</a><a href="content/backlog.md">backlog</a></div>
+</article>
+
+<article class="card cand" id="topic_20261013_02">
+  <header class="card-head">
+    <div class="score">82.5</div>
+    <div class="head-main">
+      <h3>O custo do agente não termina nos tokens</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261013_02</code>
+        <span class="status cand">approved</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">IA Aplicada</span></div>
+  <p class="thesis">Custo por tarefa inclui chamadas a ferramentas, retries, revisão humana e recuperação de falhas; escalar sem medir esse fluxo pode aumentar despesa sem provar valor.</p>
+  <p class="q">O que precisa entrar na conta antes de ampliar agentes em processos reais?</p>
+  <div class="nov"><span class="verdict revisited">Revisitado</span> <span class="vs">vs. <code>topic_20260914_05, topic_20260923_01</code></span></div>
+<div class="delta"><b>Delta:</b> Os recortes anteriores apontaram custo e infraestrutura como gargalos de produção. Este trata da unidade econômica da tarefa ponta a ponta, incluindo chamadas, retries, aprovações e investigação do erro, em vez de apenas custo do modelo.</div>
+<div class="delta"><b>Evento novo:</b> Thread de r/agenticAI de 12/10/2026 pergunta pelo custo de agentes em sistemas empresariais; reportagem de 08/10/2026 registra recuo na confiança em mudanças autônomas em produção.</div>
+  <div class="bars"><div class="bar"><span>freshness</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>relevance</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>debate</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>evidence</span><div class="track"><div class="fill" style="width:50%"></div></div><span>5</span></div>
+<div class="bar"><span>author_fit</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>originality</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>linkedin_fit</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div></div>
+  <div class="meta">
+    <span><b>3</b> sinais</span>
+    <span>conexão: <b>strong</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261013_002</code><div class="src-body"><div class="src-title">Enterprise trust in autonomous production changes falls</div><div class="src-meta"><a href="https://venturebeat.com/orchestration/the-share-of-enterprises-trusting-ai-agents-to-make-production-changes-on-their-own-has-fallen-from-75-to-56-vb-intelligence-finds" target="_blank" rel="noopener">VentureBeat</a> · 2026-10-08 · <span class="src-type">web</span></div></div></li><li class="src"><code>signal_20261013_005</code><div class="src-body"><div class="src-title">Costs and value questions grow as AI agents spread across organizations</div><div class="src-meta"><a href="https://www.instagram.com/reel/DePMNGXlN_u/" target="_blank" rel="noopener">Publicis Sapient (Instagram)</a> · 2026-10-08 · <span class="src-type">web</span></div></div></li><li class="src"><code>signal_20261013_006</code><div class="src-body"><div class="src-title">What does agentic AI actually cost once it starts touching real enterprise systems?</div><div class="src-meta"><a href="https://www.reddit.com/r/agenticAI/comments/1x3uxr7/what_does_agentic_ai_actually_cost_once_it_starts/" target="_blank" rel="noopener">r/agenticAI</a> · 2026-10-12 · <span class="src-type">reddit</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="research/topics/topics_2026-10-13.yaml">topics yaml</a><a href="research/signals/signals_2026-10-13.yaml">signals yaml</a><a href="content/backlog.md">backlog</a></div>
+</article>
+
+<article class="card cand" id="topic_20261013_03">
+  <header class="card-head">
+    <div class="score">82.5</div>
+    <div class="head-main">
+      <h3>A última milha também falha depois que o veículo chega</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261013_03</code>
+        <span class="status cand">archived</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">Logística, last mile e CX</span></div>
+  <p class="thesis">A última milha não termina na chegada do veículo: slot, doca, destinatário e instalação fazem parte do desenho da promessa e da recuperação.</p>
+  <p class="q">Quem é dono da promessa quando o trajeto termina, mas o destinatário ou a instalação não estão prontos?</p>
+  <div class="nov"><span class="verdict revisited">Revisitado</span> <span class="vs">vs. <code>topic_20260915_03, topic_20260923_07, topic_20260923_08</code></span></div>
+<div class="delta"><b>Delta:</b> Os temas anteriores trataram de promessa versus velocidade, custo e prova/status da entrega. Este desloca o foco para a prontidão do ponto de recebimento e a coordenação com instalação depois que o transporte chegou.</div>
+<div class="delta"><b>Evento novo:</b> Post de cora de 06/10/2026 descreve espera por slot, doca e destinatário; relato de 08/10/2026 conecta falha de carrier a reagendamento de instalação.</div>
+  <div class="bars"><div class="bar"><span>freshness</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>relevance</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>debate</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>evidence</span><div class="track"><div class="fill" style="width:50%"></div></div><span>5</span></div>
+<div class="bar"><span>author_fit</span><div class="track"><div class="fill" style="width:100%"></div></div><span>10</span></div>
+<div class="bar"><span>originality</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>linkedin_fit</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div></div>
+  <div class="meta">
+    <span><b>2</b> sinais</span>
+    <span>conexão: <b>strong</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261013_007</code><div class="src-body"><div class="src-title">The last mile gets most of the attention; the last 50 metres may be the bigger problem</div><div class="src-meta"><a href="https://www.linkedin.com/posts/coragroup_the-last-mile-gets-most-of-the-attention-activity-7513039478408507392-rXfL" target="_blank" rel="noopener">cora</a> · 2026-10-06 · <span class="src-type">linkedin</span></div></div></li><li class="src"><code>signal_20261013_009</code><div class="src-body"><div class="src-title">A last-mile delivery failure disrupted installation scheduling and customer satisfaction</div><div class="src-meta"><a href="https://www.tiktok.com/@jasmine.ynps/video/7694240038476909838" target="_blank" rel="noopener">jasmine.ynps (TikTok)</a> · 2026-10-08 · <span class="src-type">web</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="research/topics/topics_2026-10-13.yaml">topics yaml</a><a href="research/signals/signals_2026-10-13.yaml">signals yaml</a><a href="content/backlog.md">backlog</a></div>
+</article>
+
+<article class="card cand" id="topic_20261013_04">
+  <header class="card-head">
+    <div class="score">65.5</div>
+    <div class="head-main">
+      <h3>Delegação sem zonas de decisão transforma gestor em gargalo</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261013_04</code>
+        <span class="status cand">archived</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">Liderança em operações</span></div>
+  <p class="thesis">Delegar não é apenas pedir autonomia: é explicitar o que a equipe decide, o que exige guardrail e o que deve ser escalado.</p>
+  <p class="q">Como distribuir decisões sem centralizar tudo nem perder controle sobre as exceções?</p>
+  <div class="nov"><span class="verdict revisited">Revisitado</span> <span class="vs">vs. <code>topic_20261001_04, topic_20260923_09</code></span></div>
+<div class="delta"><b>Delta:</b> Os temas anteriores abordaram capacidade de liderança, cobrança e accountability. Este recorte foca a arquitetura cotidiana dos direitos de decisão — zonas, limites e escalonamento — que evita que toda exceção volte ao gestor.</div>
+  <div class="bars"><div class="bar"><span>freshness</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>relevance</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>debate</span><div class="track"><div class="fill" style="width:60%"></div></div><span>6</span></div>
+<div class="bar"><span>evidence</span><div class="track"><div class="fill" style="width:30%"></div></div><span>3</span></div>
+<div class="bar"><span>author_fit</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>originality</span><div class="track"><div class="fill" style="width:60%"></div></div><span>6</span></div>
+<div class="bar"><span>linkedin_fit</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div></div>
+  <div class="meta">
+    <span><b>2</b> sinais</span>
+    <span>conexão: <b>strong</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261013_011</code><div class="src-body"><div class="src-title">Leadership decision zones: fixed, flexible, escalate</div><div class="src-meta"><a href="https://www.tiktok.com/@walterrobertsii/video/7694397103673478413" target="_blank" rel="noopener">walterrobertsii (TikTok)</a> · 2026-10-08 · <span class="src-type">web</span></div></div></li><li class="src"><code>signal_20261013_012</code><div class="src-body"><div class="src-title">When difficult decisions always return to the manager, delegation becomes a bottleneck</div><div class="src-meta"><a href="https://www.tiktok.com/@kamillagpinel/video/7692974594185006366" target="_blank" rel="noopener">kamillagpinel (TikTok)</a> · 2026-10-05 · <span class="src-type">web</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="research/topics/topics_2026-10-13.yaml">topics yaml</a><a href="research/signals/signals_2026-10-13.yaml">signals yaml</a><a href="content/backlog.md">backlog</a></div>
+</article>
+
+<article class="card cand" id="topic_20261013_05">
+  <header class="card-head">
+    <div class="score">68.0</div>
+    <div class="head-main">
+      <h3>Reduzir perda de alimentos começa por localizar onde ela vira custo</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261013_05</code>
+        <span class="status cand">archived</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">Alimentos, consumo e sustentabilidade</span><span class="pill">Logística, last mile e CX</span></div>
+  <p class="thesis">Campanha contra desperdício não muda a operação se o descarte continuar mais barato: é preciso localizar a perda e redesenhar incentivos, remarcação e fluxo de perecíveis.</p>
+  <p class="q">Como localizar a etapa da cadeia em que o descarte se torna a opção economicamente mais fácil?</p>
+  <div class="nov"><span class="verdict revisited">Revisitado</span> <span class="vs">vs. <code>topic_20260915_09, topic_20260923_11</code></span></div>
+<div class="delta"><b>Delta:</b> Os temas anteriores trataram sustentabilidade como economia operacional e desperdício como custo da cadeia/capacidade. Este recorte aproxima a decisão no varejo: localizar perdas e explicar por que remarcação ou retirada antecipada podem continuar economicamente racionais.</div>
+<div class="delta"><b>Evento novo:</b> Matéria setorial publicada em 13/10/2026 trata shrink de perecíveis como custo controlável; publicação de 29/09/2026 discute por que desperdiçar pode sair mais barato do que recuperar.</div>
+  <div class="bars"><div class="bar"><span>freshness</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>relevance</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>debate</span><div class="track"><div class="fill" style="width:60%"></div></div><span>6</span></div>
+<div class="bar"><span>evidence</span><div class="track"><div class="fill" style="width:30%"></div></div><span>3</span></div>
+<div class="bar"><span>author_fit</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>originality</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>linkedin_fit</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div></div>
+  <div class="meta">
+    <span><b>3</b> sinais</span>
+    <span>conexão: <b>strong</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261013_017</code><div class="src-body"><div class="src-title">Technology tackling food waste in the fresh produce supply chain</div><div class="src-meta"><a href="https://www.thepacker.com/news/how-tech-tackling-food-waste-fresh-produce-supply-chain" target="_blank" rel="noopener">The Packer</a> · 2026-10-13 · <span class="src-type">article</span></div></div></li><li class="src"><code>signal_20261013_018</code><div class="src-body"><div class="src-title">Why is it still cheaper to waste food than to save it?</div><div class="src-meta"><a href="https://www.linkedin.com/posts/laura-hodgkiss-09b93572_foodtech-sustainability-foodwaste-activity-7510621549398462466-JBnt" target="_blank" rel="noopener">Laura Hodgkiss</a> · 2026-09-29 · <span class="src-type">linkedin</span></div></div></li><li class="src"><code>signal_20261013_019</code><div class="src-body"><div class="src-title">Reducing food loss starts with understanding where it happens</div><div class="src-meta"><a href="https://www.linkedin.com/posts/freshrtech_on-the-international-day-of-awareness-of-activity-7511422988903194624-EuE0" target="_blank" rel="noopener">FreshRTech</a> · 2026-10-01 · <span class="src-type">linkedin</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="research/topics/topics_2026-10-13.yaml">topics yaml</a><a href="research/signals/signals_2026-10-13.yaml">signals yaml</a><a href="content/backlog.md">backlog</a></div>
+</article>
+<h2>Como ler esta página</h2>
+<div class="note">
+  Cada card traz o <code>topic_id</code> (copiável) e a <b>origem</b>: os signals que
+  compõem o tema, com título, fonte e link. O bloco <b>novidade</b> mostra o veredito do
+  gate: <b>Novo</b> (fenômeno inédito), <b>Revisitado</b> (com delta declarado) ou
+  <b>Duplicado</b> (bloqueado). O gate é fail-closed: sem veredito válido, o tema não
+  entra no Bloco 2.
+</div>
+</main>
+</body>
+</html>

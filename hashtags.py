@@ -13,7 +13,7 @@ Uso:
   # Com justificativa por hashtag
   python hashtags.py topic_20260923_07 --explain
 
-  # A partir de um draft (lê o topic_id do nome do arquivo)
+  # A partir de um draft (resolve topic_id pelo vínculo; legado usa nome do arquivo)
   python hashtags.py --draft content/drafts/topic_20260923_07.md
 """
 
@@ -27,6 +27,8 @@ from collections import Counter
 from pathlib import Path
 
 import yaml
+
+from topic_artifacts import resolve_topic_for_draft
 
 ROOT = Path(__file__).resolve().parent
 TOPICS_DIR = ROOT / "research" / "topics"
@@ -61,6 +63,7 @@ PILLAR_TAGS = {
     "lideranca_operacoes": ["LiderancaOperacional", "Accountability", "GestaoDeTimes"],
     "riscos_compliance_resiliencia": ["GovernancaDeIA", "Compliance", "ResilienciaOperacional"],
     "alimentos_consumo_sustentabilidade": ["CadeiaAlimentar", "Sustentabilidade", "Desperdicio"],
+    "food_delivery": ["FoodDelivery", "Marketplaces", "EconomiaDePlataformas"],
 }
 
 MECHANISM_TAGS = {
@@ -227,23 +230,31 @@ def hashtags_for_topic(topic_id: str, *, topics_dir=None, signals_dir=None) -> l
     return generate_hashtags(topics[topic_id], signals)
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("topic_id", nargs="?", help="id do topic")
     parser.add_argument("--draft", help="caminho do draft (usa o nome do arquivo como topic_id)")
     parser.add_argument("--explain", action="store_true", help="mostra a origem de cada hashtag")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
     topic_id = args.topic_id
     if not topic_id and args.draft:
-        topic_id = Path(args.draft).stem
+        try:
+            topic_id, _, _ = resolve_topic_for_draft(
+                args.draft,
+                topics_dir=TOPICS_DIR,
+                root=ROOT,
+            )
+        except ValueError as error:
+            print(error, file=sys.stderr)
+            return 1
     if not topic_id:
         parser.print_help()
         return 2
 
     try:
         tags = hashtags_for_topic(topic_id)
-    except KeyError as error:
+    except (KeyError, ValueError) as error:
         print(error)
         return 1
 

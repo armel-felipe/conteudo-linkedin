@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topics 2026-10-22 — Bloco 1</title>
+<style>
+  :root {
+    --bg:#0f1115; --panel:#171a21; --panel2:#1d2129; --line:#2a2f3a;
+    --txt:#e6e9ef; --dim:#9aa3b2; --accent:#6ea8fe; --ok:#4ade80;
+    --warn:#fbbf24; --bad:#f87171;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--txt);
+    font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+  header.page { padding:28px 32px 20px; border-bottom:1px solid var(--line); }
+  h1 { margin:0 0 6px; font-size:22px; letter-spacing:-.01em; }
+  .sub { color:var(--dim); font-size:13px; }
+  .sub a { color:var(--accent); text-decoration:none; }
+  .sub a:hover { text-decoration:underline; }
+  main { padding:24px 32px 60px; max-width:1100px; }
+  h2 { font-size:14px; text-transform:uppercase; letter-spacing:.06em;
+    color:var(--dim); margin:30px 0 12px; font-weight:600; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px;
+    padding:18px 20px; margin-bottom:14px; }
+  .card.ready { border-left:3px solid var(--ok); }
+  .card.cand { border-left:3px solid var(--warn); opacity:.85; }
+  .card.blocked { border-left:3px solid var(--bad); opacity:.85; }
+  .card-head { display:flex; gap:16px; align-items:flex-start; }
+  .score { font-size:26px; font-weight:700; font-variant-numeric:tabular-nums;
+    min-width:62px; color:var(--accent); }
+  .card.cand .score { color:var(--warn); }
+  .card.blocked .score { color:var(--bad); }
+  .head-main { flex:1; min-width:0; }
+  .head-main h3 { margin:0 0 6px; font-size:17px; font-weight:600; }
+  .ids { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .topic-id { font:13px ui-monospace,SFMono-Regular,Menlo,monospace;
+    color:var(--accent); background:var(--panel2); border:1px solid var(--line);
+    padding:2px 8px; border-radius:6px; user-select:all; }
+  .status { font-size:11px; padding:2px 8px; border-radius:999px;
+    border:1px solid var(--line); color:var(--dim); }
+  .status.ready { color:var(--ok); border-color:#2f5f3f; }
+  .status.cand { color:var(--warn); border-color:#5f4f2f; }
+  .status.blocked { color:var(--bad); border-color:#5f2f2f; }
+  .pillars { margin:12px 0 0; display:flex; gap:6px; flex-wrap:wrap; }
+  .pill { font-size:11px; padding:2px 8px; border-radius:999px;
+    background:var(--panel2); border:1px solid var(--line); color:var(--dim); }
+  .thesis { margin:12px 0 0; color:#cfd6e2; }
+  .q { margin:8px 0 0; color:var(--dim); font-style:italic; }
+  .nov { margin:12px 0 0; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .verdict { font-size:11px; font-weight:600; padding:2px 9px; border-radius:999px; }
+  .verdict.new { background:#14351f; color:var(--ok); border:1px solid #2f5f3f; }
+  .verdict.revisited { background:#3a2f14; color:var(--warn); border:1px solid #5f4f2f; }
+  .verdict.duplicate { background:#3a1a1a; color:var(--bad); border:1px solid #5f2f2f; }
+  .verdict.missing { background:#3a1a1a; color:var(--bad); border:1px solid #5f2f2f; }
+  .vs { font-size:12px; color:var(--dim); }
+  .vs code { color:var(--accent); }
+  .delta { margin:6px 0 0; font-size:13px; color:var(--dim); }
+  .delta b { color:var(--txt); }
+  .diversity-gate { margin-top:10px; padding:9px 11px; border:1px solid var(--line);
+    border-radius:8px; background:var(--panel2); color:var(--dim); font-size:12.5px; }
+  .card.ready .diversity-gate b:first-child { color:var(--ok); }
+  .card.blocked .diversity-gate b:first-child { color:var(--bad); }
+  .missing { color:var(--bad); font-size:13px; }
+  .bars { margin-top:14px; display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:6px 16px;
+    font-size:12px; color:var(--dim); }
+  .bar { display:flex; align-items:center; gap:8px; }
+  .bar span:first-child { width:82px; }
+  .track { flex:1; height:5px; background:var(--panel2); border-radius:3px; overflow:hidden; }
+  .fill { height:100%; background:var(--accent); border-radius:3px; }
+  .card.cand .fill { background:var(--warn); }
+  .bar span:last-child { width:16px; text-align:right; font-variant-numeric:tabular-nums; }
+  .meta { margin-top:14px; padding-top:12px; border-top:1px solid var(--line);
+    display:flex; gap:18px; flex-wrap:wrap; font-size:12.5px; color:var(--dim); }
+  .meta b { color:var(--txt); }
+  .origin { margin-top:12px; border-top:1px solid var(--line); padding-top:10px; }
+  .origin summary { cursor:pointer; font-size:12.5px; color:var(--dim);
+    text-transform:uppercase; letter-spacing:.05em; }
+  .src-list { list-style:none; margin:10px 0 0; padding:0; }
+  .src { display:flex; gap:10px; padding:8px 0; border-bottom:1px dashed var(--line); }
+  .src:last-child { border-bottom:none; }
+  .src code { font:11.5px ui-monospace,SFMono-Regular,Menlo,monospace;
+    color:var(--dim); min-width:150px; user-select:all; }
+  .src-body { flex:1; min-width:0; }
+  .src-title { font-size:13.5px; color:var(--txt); }
+  .src-meta { font-size:12px; color:var(--dim); margin-top:2px; }
+  .src-meta a { color:var(--accent); text-decoration:none; }
+  .src-meta a:hover { text-decoration:underline; }
+  .src-type { color:#7c8698; }
+  .src-missing { color:var(--bad); font-size:12px; }
+  .src-empty { color:var(--dim); font-size:13px; }
+  .links { margin-top:12px; display:flex; gap:14px; flex-wrap:wrap; font-size:12.5px; }
+  .links a { color:var(--accent); text-decoration:none; }
+  .links a:hover { text-decoration:underline; }
+  .note { background:var(--panel2); border:1px solid var(--line); border-radius:10px;
+    padding:14px 16px; color:var(--dim); font-size:13px; }
+  .note b { color:var(--txt); }
+</style>
+</head>
+<body>
+<header class="page">
+  <h1>Topics — leva 2026-10-22</h1>
+  <div class="sub">
+    6 topics · <b style="color:var(--ok)">3 ready_for_research</b> ·
+    <b style="color:var(--bad)">3 bloqueados</b> · <b style="color:var(--warn)">0 candidatos</b> ·
+    meta: <b>3/5</b><br>
+    Artefatos: <a href="research/topics/topics_2026-10-22.yaml">topics_2026-10-22.yaml</a>
+    <a href="research/signals/signals_2026-10-22.yaml">signals_2026-10-22.yaml</a>
+    · <a href="content/backlog.md">content/backlog.md</a>
+  </div>
+</header>
+<main>
+
+<section class="diversity-summary">
+  <h2>Diversidade da leva</h2>
+  <div class="note">
+    <b>Mecanismos:</b> acquisition_and_adjacent_market_expansion: 1, financial_education_and_content_creation: 1, geographic_rollout_and_launch_incentives: 1, listing_consent_exclusivity_and_coupon_cost_allocation: 1, local_inventory_and_fast_picking: 1, shared_courier_network_and_order_routing: 1<br>
+    <b>Contextos:</b> corporate_employee_benefits: 1, food_delivery_city_market_entry: 1, gig_courier_development_programs: 1, quick_commerce_dark_stores: 1, restaurant_owned_sales_channels: 1, restaurant_platform_commercial_terms: 1<br>
+    <b>Atores:</b> Caju: 1, Rappi: 1, consumers: 3, content_creators: 1, couriers: 4, delivery_platforms: 3, employees: 1, employers: 1, iFood: 1, platform_logistics: 1, regulators: 2, restaurants: 3, store_teams: 1<br>
+    <b>Distância média dos topics recentes:</b> 6.75<br>
+    <b>Temas sem classificação completa:</b> 0
+    <ul><li>Nenhum alerta de concentração.</li></ul>
+  </div>
+</section>
+<h2>Fila do Bloco 2 — ready_for_research</h2>
+
+<article class="card ready" id="topic_20261022_01">
+  <header class="card-head">
+    <div class="score">93.8</div>
+    <div class="head-main">
+      <h3>Contratos, listagens e cupons definem quanto controle o restaurante mantém na plataforma</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261022_01</code>
+        <span class="status ready">ready_for_research</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">Riscos, compliance e resiliência</span><span class="pill">Logística, last mile e CX</span></div>
+  <p class="thesis">Ser listado ou receber pedidos não equivale a consentir com toda condição comercial: restaurantes precisam de transparência sobre representação, exclusividade e quem financia promoções, porque essas regras afetam tanto a experiência do cliente quanto a margem do estabelecimento.</p>
+  <p class="q">Quais decisões sobre presença no app, exclusividade e financiamento de cupons precisam continuar sob controle explícito do restaurante?</p>
+   <div class="nov"><span class="verdict revisited">Revisitado</span> <span class="vs">vs. <code>topic_20260914_07, topic_20260915_03</code></span></div>
+<div class="delta"><b>Delta:</b> Os temas publicados trataram do custo unitário da última milha e da promessa de velocidade ao consumidor. Este recorte muda a unidade de análise para os direitos comerciais do restaurante: consentimento para listagem/intermediação e divisão do custo de cupons, com novos casos legais e dados de notas fiscais de São Paulo em outubro de 2026.</div>
+<div class="delta"><b>Evento novo:</b> Ação da ANR contra compra intermediada sem autorização em 21/10/2026 e levantamento publicado em 20/10/2026 sobre quem financiou cupons da 99Food e da Keeta.</div>
+   <div class="diversity-gate"><b>Gate de diversidade:</b> APROVADO<br><b>Distância:</b> 8.5/10<br><b>Mínimo:</b> 7/10<br><b>Mais próximos:</b> <code>topic_20260914_07, topic_20260915_03</code><br><b>Dimensões coincidentes:</b> actor<br>O delta está na permissão de listagem/exclusividade e na transferência mensurada dos custos de cupons; não repete a tese de velocidade versus custo de entrega.</div>
+   <div class="bars"><div class="bar"><span>freshness</span><div class="track"><div class="fill" style="width:100%"></div></div><span>10</span></div>
+<div class="bar"><span>relevance</span><div class="track"><div class="fill" style="width:100%"></div></div><span>10</span></div>
+<div class="bar"><span>debate</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>evidence</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>author_fit</span><div class="track"><div class="fill" style="width:100%"></div></div><span>10</span></div>
+<div class="bar"><span>originality</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>linkedin_fit</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>distância</span><div class="track"><div class="fill" style="width:85%"></div></div><span>8.5</span></div></div>
+  <div class="meta">
+    <span><b>3</b> sinais</span>
+    <span>conexão: <b>strong</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261022_001</code><div class="src-body"><div class="src-title">TJ-SP derruba cláusulas de exclusividade da 99Food que barravam restaurantes da Keeta</div><div class="src-meta"><a href="https://veja.abril.com.br/economia/keeta-anuncia-expansao-para-21-cidades-e-acirra-disputa-com-ifood-e-99food/" target="_blank" rel="noopener">VEJA</a> · 2026-10-06 · <span class="src-type">article</span></div></div></li><li class="src"><code>signal_20261022_003</code><div class="src-body"><div class="src-title">Associação de restaurantes questiona compra intermediada da Keeta sem autorização prévia</div><div class="src-meta"><a href="https://oglobo.globo.com/economia/negocios/noticia/2026/10/21/associacao-de-restaurantes-aciona-justica-contra-a-pratica-conhecida-como-burguer-brokers-e-pede-multa-diaria-de-r-10-mil.ghtml" target="_blank" rel="noopener">O Globo</a> · 2026-10-21 · <span class="src-type">article</span></div></div></li><li class="src"><code>signal_20261022_011</code><div class="src-body"><div class="src-title">Pesquisa relata que restaurantes assumem a maior parte dos descontos de Keeta e 99Food</div><div class="src-meta"><a href="https://www.brasil247.com/negocios/pesquisa-mostra-que-restaurantes-bancam-a-maior-parte-dos-descontos-que-keeta-e-99food-oferecem-aos-clientes/" target="_blank" rel="noopener">Brasil 247</a> · 2026-10-20 · <span class="src-type">article</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="research/topics/topics_2026-10-22.yaml">topics yaml</a><a href="research/signals/signals_2026-10-22.yaml">signals yaml</a><a href="content/backlog.md">backlog</a></div>
+</article>
+
+<article class="card ready" id="topic_20261022_03">
+  <header class="card-head">
+    <div class="score">85.2</div>
+    <div class="head-main">
+      <h3>A compra da Caju testa até onde o iFood pode diversificar além da entrega</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261022_03</code>
+        <span class="status ready">ready_for_research</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">Logística, last mile e CX</span></div>
+  <p class="thesis">Uma aquisição adjacente pode ampliar o ecossistema do iFood, mas investimento e escala anunciados não demonstram sinergia; o teste é se a nova operação compartilha capacidades sem perder foco ou retorno.</p>
+  <p class="q">Que sinergia operacional justificaria a entrada do iFood em benefícios corporativos por aquisição?</p>
+   <div class="nov"><span class="verdict new">Novo</span></div>
+<div class="delta"><b>Evento novo:</b> Anúncio da compra da Caju em 20/10/2026, sujeito a aprovações do Banco Central e do Cade.</div>
+   <div class="diversity-gate"><b>Gate de diversidade:</b> APROVADO<br><b>Distância:</b> 8.5/10<br><b>Mínimo:</b> 7/10<br><b>Mais próximos:</b> <code>topic_20261014_204</code><br><b>Dimensões coincidentes:</b> actor<br>A aquisição de benefícios corporativos difere do tópico de infraestrutura; compartilha somente a presença ampla de reguladores.</div>
+   <div class="bars"><div class="bar"><span>freshness</span><div class="track"><div class="fill" style="width:100%"></div></div><span>10</span></div>
+<div class="bar"><span>relevance</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>debate</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>evidence</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>author_fit</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>originality</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>linkedin_fit</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>distância</span><div class="track"><div class="fill" style="width:85%"></div></div><span>8.5</span></div></div>
+  <div class="meta">
+    <span><b>1</b> sinais</span>
+    <span>conexão: <b>strong</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261022_006</code><div class="src-body"><div class="src-title">iFood compra Caju para ampliar presença em benefícios corporativos</div><div class="src-meta"><a href="https://www.cnnbrasil.com.br/economia/negocios/ifood-compra-caju-em-plano-de-investimento-de-r-24-bi-ate-2027/" target="_blank" rel="noopener">CNN Brasil / Reuters</a> · 2026-10-20 · <span class="src-type">article</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="research/topics/topics_2026-10-22.yaml">topics yaml</a><a href="research/signals/signals_2026-10-22.yaml">signals yaml</a><a href="content/backlog.md">backlog</a></div>
+</article>
+
+<article class="card ready" id="topic_20261022_04">
+  <header class="card-head">
+    <div class="score">84.8</div>
+    <div class="head-main">
+      <h3>O quick commerce da Rappi depende de estoque perto do consumidor, não só de velocidade</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261022_04</code>
+        <span class="status ready">ready_for_research</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">Logística, last mile e CX</span></div>
+  <p class="thesis">A promessa de dez minutos começa na localização do estoque e no tempo de separação; dark stores podem aproximar produtos do consumidor, mas a entrevista não comprova custo, cobertura ou rentabilidade dessa promessa.</p>
+  <p class="q">Que desenho de rede sustenta a promessa de entrega em dez minutos da Rappi?</p>
+   <div class="nov"><span class="verdict new">Novo</span></div>
+<div class="delta"><b>Evento novo:</b> Entrevista publicada em 23/09/2026 descreve a operação Turbo da Rappi, dark stores em São Paulo e outras cidades e uma meta de dez minutos.</div>
+   <div class="diversity-gate"><b>Gate de diversidade:</b> APROVADO<br><b>Distância:</b> 8.5/10<br><b>Mínimo:</b> 7/10<br><b>Mais próximos:</b> <code>topic_20261014_205</code><br><b>Dimensões coincidentes:</b> context<br>O mecanismo de estoque próximo e picking rápido difere de armazenamento automatizado; somente o contexto amplo de fulfillment coincide.</div>
+   <div class="bars"><div class="bar"><span>freshness</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>relevance</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>debate</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>evidence</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>author_fit</span><div class="track"><div class="fill" style="width:100%"></div></div><span>10</span></div>
+<div class="bar"><span>originality</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>linkedin_fit</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>distância</span><div class="track"><div class="fill" style="width:85%"></div></div><span>8.5</span></div></div>
+  <div class="meta">
+    <span><b>1</b> sinais</span>
+    <span>conexão: <b>strong</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261022_007</code><div class="src-body"><div class="src-title">Rappi descreve expansão de quick commerce com dark stores e promessa de dez minutos</div><div class="src-meta"><a href="https://jovempan.com.br/noticias/economia/ifood-e-rappi-ampliam-aposta-no-varejo-alem-da-entrega-de-comida.html" target="_blank" rel="noopener">Jovem Pan</a> · 2026-09-23 · <span class="src-type">article</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="research/topics/topics_2026-10-22.yaml">topics yaml</a><a href="research/signals/signals_2026-10-22.yaml">signals yaml</a><a href="content/backlog.md">backlog</a></div>
+</article>
+<h2>Rejeitados pelos gates — não elegíveis ao Bloco 2</h2>
+
+<article class="card blocked" id="topic_20261022_02">
+  <header class="card-head">
+    <div class="score">83.5</div>
+    <div class="head-main">
+      <h3>A logística do iFood começa a atender pedidos que nasceram fora do marketplace</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261022_02</code>
+        <span class="status blocked">blocked</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">Logística, last mile e CX</span></div>
+  <p class="thesis">Levar entregas para fora do marketplace pode ampliar vendas do restaurante e utilização da rede, mas muda o papel do iFood: a promessa passa a depender também da integração de pedidos e da execução de uma venda que a plataforma não originou.</p>
+  <p class="q">O que muda quando uma plataforma usa sua rede logística para pedidos recebidos nos canais próprios do restaurante?</p>
+   <div class="nov"><span class="verdict new">Novo</span></div>
+<div class="delta"><b>Evento novo:</b> Lançamento do Entrega Dedicada em 13/10/2026, com janela programada de entregadores e integração de canais próprios via tecnologia da Pick n Go.</div>
+   <div class="diversity-gate"><b>Gate de diversidade:</b> REJEITADO<br><b>Distância:</b> 5/10<br><b>Mínimo:</b> 7/10<br><b>Mais próximos:</b> <code>topic_20261014_102</code><br><b>Dimensões coincidentes:</b> context, actor<br><b>Motivo:</b> <code>below_minimum_distance</code><br>Rejeitado para esta leva por proximidade com o tópico de operação B2B de última milha; não conta para a meta.</div>
+   <div class="bars"><div class="bar"><span>freshness</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>relevance</span><div class="track"><div class="fill" style="width:100%"></div></div><span>10</span></div>
+<div class="bar"><span>debate</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>evidence</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>author_fit</span><div class="track"><div class="fill" style="width:100%"></div></div><span>10</span></div>
+<div class="bar"><span>originality</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>linkedin_fit</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>distância</span><div class="track"><div class="fill" style="width:50%"></div></div><span>5</span></div></div>
+  <div class="meta">
+    <span><b>1</b> sinais</span>
+    <span>conexão: <b>strong</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261022_004</code><div class="src-body"><div class="src-title">iFood oferece logística dedicada para pedidos feitos nos canais próprios dos restaurantes</div><div class="src-meta"><a href="https://tiinside.com.br/13/10/2026/ifood-lanca-entrega-dedicada-para-restaurantes-com-tecnologia-que-integra-pedidos-e-roteiriza-entregas/" target="_blank" rel="noopener">TI INSIDE</a> · 2026-10-13 · <span class="src-type">article</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="research/topics/topics_2026-10-22.yaml">topics yaml</a><a href="research/signals/signals_2026-10-22.yaml">signals yaml</a><a href="content/backlog.md">backlog</a></div>
+</article>
+
+<article class="card blocked" id="topic_20261022_05">
+  <header class="card-head">
+    <div class="score">71.0</div>
+    <div class="head-main">
+      <h3>Programas para entregadores ampliam o papel do parceiro, mas não provam melhora de renda</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261022_05</code>
+        <span class="status blocked">blocked</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">Liderança em operações</span></div>
+  <p class="thesis">Programas de formação podem oferecer repertório útil, mas seus títulos não demonstram adesão, remuneração ou impacto; para avaliar valor ao entregador, é preciso separar apoio verificável de comunicação promocional.</p>
+  <p class="q">Cursos de conteúdo e educação financeira mudam a experiência do entregador ou apenas acrescentam novas tarefas e mensagens à relação com a plataforma?</p>
+   <div class="nov"><span class="verdict new">Novo</span></div>
+<div class="delta"><b>Evento novo:</b> Notícias de 28/09 e 05/10/2026 sobre conteúdo financeiro da 99 e curso de criação de conteúdo da Keeta para entregadores.</div>
+   <div class="diversity-gate"><b>Gate de diversidade:</b> REJEITADO<br><b>Distância:</b> 5/10<br><b>Mínimo:</b> 7/10<br><b>Mais próximos:</b> <code>topic_20261014_01, topic_20261001_04</code><br><b>Dimensões coincidentes:</b> context, actor<br><b>Motivo:</b> <code>insufficient_evidence_and_below_minimum_distance</code><br>Não conta para a meta: há proximidade em contexto e atores com temas frontline, e as fontes não trazem dados de adesão, remuneração ou impacto.</div>
+   <div class="bars"><div class="bar"><span>freshness</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>relevance</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>debate</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>evidence</span><div class="track"><div class="fill" style="width:40%"></div></div><span>4</span></div>
+<div class="bar"><span>author_fit</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>originality</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>linkedin_fit</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>distância</span><div class="track"><div class="fill" style="width:50%"></div></div><span>5</span></div></div>
+  <div class="meta">
+    <span><b>2</b> sinais</span>
+    <span>conexão: <b>strong</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261022_008</code><div class="src-body"><div class="src-title">Keeta anuncia curso de criação de conteúdo para entregadores parceiros</div><div class="src-meta"><a href="https://news.google.com/rss/articles/CBMiowFBVV95cUxPR2tSNUtIODJuWTNyRDA2ei03X3JiMlFqWmJMN0pBOFd5MHZkak1WQ1NtZkU5X1NWbmNXVDRPTG91Y0JnbENyOERFR2FPUkpUaVR2SDMxdkRLTk9YV1dUSDVoQmNrVXFzS19LX3ZMMFRFVy16NWJSa1BJYWw1eXh3Wm5oVExuSlVCejhKYjZSaHVYdERFdVBHem1odC0yOGFGWW9V?oc=5" target="_blank" rel="noopener">Exame</a> · 2026-10-05 · <span class="src-type">article</span></div></div></li><li class="src"><code>signal_20261022_009</code><div class="src-body"><div class="src-title">99 lança série de conteúdo financeiro direcionada a entregadores</div><div class="src-meta"><a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxQazVSUmYwNmJoUWp5aWJqZzRZYWhacEprc29GQnRZMXE1c1UzR0J1Y3BWODNSTWlHNmQyaFlZQjlpMVcyQ0luemZUMzVwdWpDeWlqUnBLTW9KX0hXUDVDcFE2UG1xS0tZRXl4VlRYYmpackJxM1lXMHNmNmNDa1RfZFc4THM5cDd0WVRCTFNUWXJjMjBTakZCVkhBYWNIbkoxMWNuQ3dn?oc=5" target="_blank" rel="noopener">Meio &amp; Mensagem</a> · 2026-09-28 · <span class="src-type">article</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="research/topics/topics_2026-10-22.yaml">topics yaml</a><a href="research/signals/signals_2026-10-22.yaml">signals yaml</a><a href="content/backlog.md">backlog</a></div>
+</article>
+
+<article class="card blocked" id="topic_20261022_06">
+  <header class="card-head">
+    <div class="score">85.0</div>
+    <div class="head-main">
+      <h3>A expansão da 99Food e da Keeta depende de transformar acesso jurídico em oferta local</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261022_06</code>
+        <span class="status blocked">blocked</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">Riscos, compliance e resiliência</span><span class="pill">Logística, last mile e CX</span></div>
+  <p class="thesis">Decisões sobre exclusividade e listas de cidades abrem possibilidade de entrada, mas não comprovam densidade, recorrência nem operação sustentável; a expansão precisa ser medida pela oferta ativa e pela execução depois dos incentivos.</p>
+  <p class="q">Depois de decisões judiciais e anúncios de novas praças, o que mostra que uma plataforma realmente formou um mercado local de delivery?</p>
+   <div class="nov"><span class="verdict new">Novo</span></div>
+<div class="delta"><b>Evento novo:</b> Decisão do TJ-SP de 29/09, anúncio da Keeta em 06/10 e lançamentos da 99Food em Teresina e Belém em outubro de 2026.</div>
+   <div class="diversity-gate"><b>Gate de diversidade:</b> REJEITADO<br><b>Distância:</b> 5/10<br><b>Mínimo:</b> 7/10<br><b>Mais próximos:</b> <code>topic_20261014_102, topic_20261022_01</code><br><b>Dimensões coincidentes:</b> context, actor<br><b>Motivo:</b> <code>below_minimum_distance</code><br>Também é muito próximo do candidato sobre controle de acesso e participação de restaurantes nesta leva; rejeitado sem substituição automática.</div>
+   <div class="bars"><div class="bar"><span>freshness</span><div class="track"><div class="fill" style="width:100%"></div></div><span>10</span></div>
+<div class="bar"><span>relevance</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>debate</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>evidence</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>author_fit</span><div class="track"><div class="fill" style="width:100%"></div></div><span>10</span></div>
+<div class="bar"><span>originality</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>linkedin_fit</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>distância</span><div class="track"><div class="fill" style="width:50%"></div></div><span>5</span></div></div>
+  <div class="meta">
+    <span><b>3</b> sinais</span>
+    <span>conexão: <b>strong</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261022_002</code><div class="src-body"><div class="src-title">Keeta anuncia retomada de expansão para 21 cidades brasileiras</div><div class="src-meta"><a href="https://veja.abril.com.br/economia/keeta-anuncia-expansao-para-21-cidades-e-acirra-disputa-com-ifood-e-99food/" target="_blank" rel="noopener">VEJA</a> · 2026-10-06 · <span class="src-type">article</span></div></div></li><li class="src"><code>signal_20261022_005</code><div class="src-body"><div class="src-title">99Food inicia operação em Teresina e Timon com base inicial de parceiros</div><div class="src-meta"><a href="https://valor.globo.com/patrocinado/dino/noticia/2026/10/21/99food-chega-a-teresina-e-amplia-a-concorrencia-no-delivery-1.ghtml" target="_blank" rel="noopener">Valor Econômico / Dino (conteúdo patrocinado)</a> · 2026-10-21 · <span class="src-type">article</span></div></div></li><li class="src"><code>signal_20261022_010</code><div class="src-body"><div class="src-title">99Food anuncia início de operação em Belém</div><div class="src-meta"><a href="https://news.google.com/rss/articles/CBMixwFBVV95cUxOZFB6bWl0RFltUmpIYnFENmVTQ2NaOVVSRG9IT1dMazVtb3ZvczhCdFpUbGtQUlZWbDNvY21ZRnd0RTlncnpWZ0gyQTUzN2pNU3VLNjl5ZWluWk5qSERNV28xbUxpQzZlYTRnZnh3aUxrTHpvOG1WLUtteWt4RkZxV2U1bjFvUDFLUE9IelFhbmR3cllSMURtNURuR1NqS2taOFozNlVKVmxyejc2Wmk5RUdLU3pOOURDQjc1Qi1ZN0FqNVlzcTQ4?oc=5" target="_blank" rel="noopener">Terra</a> · 2026-10-20 · <span class="src-type">article</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="research/topics/topics_2026-10-22.yaml">topics yaml</a><a href="research/signals/signals_2026-10-22.yaml">signals yaml</a><a href="content/backlog.md">backlog</a></div>
+</article>
+<h2>Candidatos ainda não aprovados</h2>
+<div class="note">Nenhum tema candidato.</div>
+<h2>Como ler esta página</h2>
+<div class="note">
+  Cada card traz o <code>topic_id</code> (copiável) e a <b>origem</b>: os signals que
+  compõem o tema, com título, fonte e link. O bloco <b>novidade</b> mostra o veredito do
+  gate: <b>Novo</b> (fenômeno inédito), <b>Revisitado</b> (com delta declarado) ou
+  <b>Duplicado</b> (bloqueado). O gate é fail-closed: sem veredito válido, o tema não
+  entra no Bloco 2.
+</div>
+</main>
+</body>
+</html>

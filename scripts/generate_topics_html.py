@@ -30,6 +30,7 @@ PILLAR_LABELS = {
     "lideranca_operacoes": "Liderança em operações",
     "riscos_compliance_resiliencia": "Riscos, compliance e resiliência",
     "alimentos_consumo_sustentabilidade": "Alimentos, consumo e sustentabilidade",
+    "food_delivery": "Food delivery e plataformas",
 }
 
 CRITERIA = [
@@ -40,6 +41,7 @@ CRITERIA = [
     ("author_fit", "author_fit"),
     ("originality", "originality"),
     ("linkedin_fit", "linkedin_fit"),
+    ("distance_from_recent_topics", "distância"),
 ]
 
 VERDICT_LABELS = {
@@ -95,6 +97,39 @@ def _novelty_block(novelty: dict | None) -> str:
     return "\n".join(out)
 
 
+def _diversity_gate_block(topic: dict) -> str:
+    gate = topic.get("diversity_gate") or {}
+    diagnostic = topic.get("diversity_score") or {}
+    scores = topic.get("scores") or {}
+    distance = gate.get(
+        "distance",
+        diagnostic.get("distance_from_recent_topics", scores.get("distance_from_recent_topics")),
+    )
+    minimum = gate.get("minimum_distance")
+    decision = gate.get("decision") or ("pass" if topic.get("status") == "ready_for_research" else "unverified")
+    label = {"pass": "APROVADO", "reject": "REJEITADO", "unverified": "NÃO VERIFICADO"}.get(
+        decision, str(decision).upper()
+    )
+    nearest = gate.get("closest_topics") or diagnostic.get("closest_topics") or []
+    overlap = gate.get("overlap") or diagnostic.get("overlap") or []
+    reason = gate.get("reason", "")
+    explanation = gate.get("explanation") or diagnostic.get("explanation", "")
+    items = [f"<b>Gate de diversidade:</b> {_esc(label)}"]
+    if distance is not None:
+        items.append(f"<b>Distância:</b> {_esc(distance)}/10")
+    if minimum is not None:
+        items.append(f"<b>Mínimo:</b> {_esc(minimum)}/10")
+    if nearest:
+        items.append(f"<b>Mais próximos:</b> <code>{_esc(', '.join(nearest))}</code>")
+    if overlap:
+        items.append(f"<b>Dimensões coincidentes:</b> {_esc(', '.join(overlap))}")
+    if reason:
+        items.append(f"<b>Motivo:</b> <code>{_esc(reason)}</code>")
+    if explanation:
+        items.append(_esc(explanation))
+    return '<div class="diversity-gate">' + "<br>".join(items) + "</div>"
+
+
 def _signals_block(topic: dict, signals: dict[str, dict]) -> str:
     ids = topic.get("signals") or []
     if not ids:
@@ -134,7 +169,7 @@ def _card(topic: dict, signals: dict[str, dict], topics_file: str, signals_files
     scores = topic.get("scores") or {}
     total = scores.get("total")
     status = topic.get("status", "")
-    css = "ready" if status == "ready_for_research" else "cand"
+    css = "ready" if status == "ready_for_research" else "blocked" if status in {"blocked", "duplicate"} else "cand"
     pillars = "".join(
         f'<span class="pill">{_esc(PILLAR_LABELS.get(p, p))}</span>'
         for p in topic.get("pillars", [])
@@ -160,8 +195,9 @@ def _card(topic: dict, signals: dict[str, dict], topics_file: str, signals_files
   <div class="pillars">{pillars}</div>
   <p class="thesis">{_esc(topic.get("possible_thesis", ""))}</p>
   <p class="q">{_esc(topic.get("central_question", ""))}</p>
-  {_novelty_block(topic.get("novelty"))}
-  <div class="bars">{_criteria_bars(scores)}</div>
+   {_novelty_block(topic.get("novelty"))}
+   {_diversity_gate_block(topic)}
+   <div class="bars">{_criteria_bars(scores)}</div>
   <div class="meta">
     <span><b>{len(signal_ids)}</b> sinais</span>
     <span>conexão: <b>{_esc(topic.get("author_connection", "—"))}</b></span>
@@ -216,10 +252,15 @@ def build_html(topics_path: Path) -> str:
     topics_file = f"research/topics/{topics_path.name}"
 
     ready = [t for t in topics if t.get("status") == "ready_for_research"]
-    others = [t for t in topics if t.get("status") != "ready_for_research"]
+    blocked = [t for t in topics if t.get("status") in {"blocked", "duplicate"}]
+    candidates = [t for t in topics if t.get("status") == "candidate"]
+    others = [t for t in topics if t.get("status") not in {"ready_for_research", "blocked", "duplicate", "candidate"}]
+    blocked.extend(others)
+    target = document.get("target_ready_topics", 5)
 
     cards_ready = "\n".join(_card(t, signals, topics_file, signals_files) for t in ready)
-    cards_other = "\n".join(_card(t, signals, topics_file, signals_files) for t in others)
+    cards_blocked = "\n".join(_card(t, signals, topics_file, signals_files) for t in blocked)
+    cards_candidates = "\n".join(_card(t, signals, topics_file, signals_files) for t in candidates)
 
     return f"""<!DOCTYPE html>
 <html lang="pt-BR">
@@ -248,10 +289,12 @@ def build_html(topics_path: Path) -> str:
     padding:18px 20px; margin-bottom:14px; }}
   .card.ready {{ border-left:3px solid var(--ok); }}
   .card.cand {{ border-left:3px solid var(--warn); opacity:.85; }}
+  .card.blocked {{ border-left:3px solid var(--bad); opacity:.85; }}
   .card-head {{ display:flex; gap:16px; align-items:flex-start; }}
   .score {{ font-size:26px; font-weight:700; font-variant-numeric:tabular-nums;
     min-width:62px; color:var(--accent); }}
   .card.cand .score {{ color:var(--warn); }}
+  .card.blocked .score {{ color:var(--bad); }}
   .head-main {{ flex:1; min-width:0; }}
   .head-main h3 {{ margin:0 0 6px; font-size:17px; font-weight:600; }}
   .ids {{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; }}
@@ -262,6 +305,7 @@ def build_html(topics_path: Path) -> str:
     border:1px solid var(--line); color:var(--dim); }}
   .status.ready {{ color:var(--ok); border-color:#2f5f3f; }}
   .status.cand {{ color:var(--warn); border-color:#5f4f2f; }}
+  .status.blocked {{ color:var(--bad); border-color:#5f2f2f; }}
   .pillars {{ margin:12px 0 0; display:flex; gap:6px; flex-wrap:wrap; }}
   .pill {{ font-size:11px; padding:2px 8px; border-radius:999px;
     background:var(--panel2); border:1px solid var(--line); color:var(--dim); }}
@@ -277,6 +321,10 @@ def build_html(topics_path: Path) -> str:
   .vs code {{ color:var(--accent); }}
   .delta {{ margin:6px 0 0; font-size:13px; color:var(--dim); }}
   .delta b {{ color:var(--txt); }}
+  .diversity-gate {{ margin-top:10px; padding:9px 11px; border:1px solid var(--line);
+    border-radius:8px; background:var(--panel2); color:var(--dim); font-size:12.5px; }}
+  .card.ready .diversity-gate b:first-child {{ color:var(--ok); }}
+  .card.blocked .diversity-gate b:first-child {{ color:var(--bad); }}
   .missing {{ color:var(--bad); font-size:13px; }}
   .bars {{ margin-top:14px; display:grid;
     grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:6px 16px;
@@ -319,7 +367,8 @@ def build_html(topics_path: Path) -> str:
   <h1>Topics — leva {date}</h1>
   <div class="sub">
     {len(topics)} topics · <b style="color:var(--ok)">{len(ready)} ready_for_research</b> ·
-    <b style="color:var(--warn)">{len(others)} candidate</b><br>
+    <b style="color:var(--bad)">{len(blocked)} bloqueados</b> · <b style="color:var(--warn)">{len(candidates)} candidatos</b> ·
+    meta: <b>{len(ready)}/{_esc(target)}</b><br>
     Artefatos: <a href="{_esc(topics_file)}">{_esc(topics_path.name)}</a>
     {" · ".join(f'<a href="{_esc(sf)}">{_esc(Path(sf).name)}</a>' for sf in signals_files)}
     · <a href="content/backlog.md">content/backlog.md</a>
@@ -329,8 +378,10 @@ def build_html(topics_path: Path) -> str:
 {render_diversity_summary(topics)}
 <h2>Fila do Bloco 2 — ready_for_research</h2>
 {cards_ready or '<div class="note">Nenhum tema ready_for_research.</div>'}
-<h2>Fora do backlog — candidate</h2>
-{cards_other or '<div class="note">Nenhum tema candidate.</div>'}
+<h2>Rejeitados pelos gates — não elegíveis ao Bloco 2</h2>
+{cards_blocked or '<div class="note">Nenhum tema bloqueado.</div>'}
+<h2>Candidatos ainda não aprovados</h2>
+{cards_candidates or '<div class="note">Nenhum tema candidato.</div>'}
 <h2>Como ler esta página</h2>
 <div class="note">
   Cada card traz o <code>topic_id</code> (copiável) e a <b>origem</b>: os signals que

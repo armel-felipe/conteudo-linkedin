@@ -43,7 +43,7 @@ topics:
     status: candidate
 ```
 
-## Gate de novidade (obrigatório)
+## Gates de elegibilidade (ambos obrigatórios)
 
 Antes de criar um topic, comparar com o histórico (`published`/`archived`) e declarar `novelty`:
 
@@ -53,7 +53,15 @@ Antes de criar um topic, comparar com o histórico (`published`/`archived`) e de
 
 O único critério que dá garantia real de novidade é **evento novo**: um acontecimento posterior ao post publicado. Nesse caso, registrar em `new_case`. Sem evento novo, a novidade depende do delta declarado — que é verificável, mas não garantido.
 
-O gate é **fail-closed**: topic sem `novelty` válido não é elegível para o Bloco 2, mesmo com `status: ready_for_research`.
+O gate de novidade é **fail-closed**: topic sem `novelty` válido não é elegível para o Bloco 2, mesmo com `status: ready_for_research`.
+
+### Gate forte de diversidade
+
+Além da novidade, comparar cada candidato com os topics publicados/arquivados e com os candidatos da leva. Usar as dimensões estruturadas `diversity` — mecanismo, contexto, ator e tipo de mudança — junto da tese, pergunta central e evidências/sinais. Coincidência de termos ou pilar isolado não prova repetição; diferença de título ou de fonte, por outro lado, não prova novidade substantiva.
+
+Aplicar o mínimo definido em `config/scoring.yaml`. Distância abaixo do mínimo reprova o candidato para esta leva: registrar `diversity_gate` com a distância, limite, dimensão coincidente e IDs mais próximos; não marcar `ready_for_research`, não incluir no backlog e não reconsiderar o mesmo candidato como elegível para completar a meta. A classificação desconhecida ou ausência de histórico necessário não conta como distância suficiente: falhar fechado e reportar a limitação.
+
+Ao selecionar vários candidatos para a mesma leva, comparar cada um também com os já aprovados nessa leva; candidatos quase duplicados não podem contar como dois dos cinco.
 
 ## Fluxo
 
@@ -61,9 +69,9 @@ O gate é **fail-closed**: topic sem `novelty` válido não é elegível para o 
 2. Agrupar por fenômeno comum (mesmo assunto, mesmo debate, mesma mudança).
 3. Para cada grupo, formular: título, pergunta central, tese possível.
 4. Avaliar a conexão com o autor (strong/medium/weak) usando memory/.
-5. **Aplicar o gate de novidade**: comparar com `published`/`archived` e declarar `novelty` (ver seção acima).
+5. **Aplicar o gate de novidade** e o gate de diversidade (ver acima), antes de pontuar ou promover.
 6. Atualizar o status dos signals agrupados para `clustered` no arquivo de signals (`research/signals/signals_*.yaml`).
-7. Salvar em `research/topics/topics_YYYY-MM-DD.yaml` com status `candidate`.
+7. Salvar os topics em `research/topics/topics_YYYY-MM-DD.yaml`, com status e motivos de gate persistidos; só candidatos aprovados nos dois gates podem seguir para `ready_for_research`.
 
 ## Regras
 
@@ -73,4 +81,6 @@ O gate é **fail-closed**: topic sem `novelty` válido não é elegível para o 
 - A tese possível deve ser opinativa, não neutra.
 - Todo topic carrega `novelty`; sem ele o topic não é elegível.
 - Revisitar tema só é permitido com evento novo (`new_case`) ou delta declarado e verificado.
+- Um sinal/tema rejeitado por similaridade não volta à fila desta leva; a reposição exige novos sinais e um novo candidato, sujeito aos mesmos gates.
+- Não afrouxar o limite de diversidade para atingir a meta de cinco.
 - Não pontuar aqui — scoring é do score-opportunities.

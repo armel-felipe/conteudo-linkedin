@@ -1,0 +1,231 @@
+topics:
+- id: topic_20261001_01
+  title: Agente em produção exige controle operacional, não só deploy
+  pillars:
+  - ia_aplicada
+  signals:
+  - signal_20261001_009
+  - signal_20261001_010
+  - signal_20261001_013
+  - signal_20261001_016
+  central_question: O que transforma um agente de protótipo em operação controlável?
+  possible_thesis: 'Agente em produção não se sustenta por autonomia: precisa de avaliação, observabilidade, limites
+    e uma forma explícita de interromper o que não deveria ter feito.'
+  author_connection: strong
+  novelty:
+    verdict: revisited
+    vs_published:
+    - topic_20260923_01
+    - topic_20260907_01
+    delta: Os temas anteriores trataram do gargalo operacional e da avaliação pós-deploy; este recorte conecta a
+      passagem para produção ao pacote de controles runtime, watchdog e workflow de execução.
+    new_case: Vibe Coding Production Kit (24/09), watchdog para agentes (28/09) e guia de deployment (29/09).
+  scores:
+    freshness: 9
+    relevance: 10
+    debate: 9
+    evidence: 8
+    author_fit: 9
+    originality: 8
+    linkedin_fit: 10
+    total: 90.5
+  status: archived
+- id: topic_20261001_02
+  title: A identidade do agente começa a importar mais que a inteligência
+  pillars:
+  - ia_aplicada
+  - riscos
+  signals:
+  - signal_20261001_011
+  - signal_20261001_014
+  - signal_20261001_015
+  central_question: Como controlar privacidade, fronteiras e coordenação quando agentes passam a agir e conversar
+    entre si?
+  possible_thesis: Quando agentes acessam dados, coordenam ações e atravessam fronteiras de segurança, identidade,
+    trilha de ação e isolamento deixam de ser detalhes técnicos e viram condição de confiança operacional.
+  author_connection: medium
+  novelty:
+    verdict: revisited
+    vs_published:
+    - topic_20260923_02
+    - topic_20260923_05
+    delta: Os temas anteriores trataram da autoridade do agente e da capacidade ofensiva; este recorte trata da
+      superfície operacional criada por privacidade, coordenação entre agentes e failure domains de infraestrutura.
+    new_case: Análise de privacidade de agentes conversacionais (29/09) e debate sobre coordenação entre agentes
+      (14/09).
+  scores:
+    freshness: 8
+    relevance: 9
+    debate: 8
+    evidence: 7
+    author_fit: 7
+    originality: 8
+    linkedin_fit: 8
+    total: 81.0
+  status: candidate
+- id: topic_20261001_03
+  title: A última milha cobra a promessa quando o status não prova nada
+  pillars:
+  - logistica
+  - ia_aplicada
+  signals:
+  - signal_20261001_025
+  - signal_20261001_026
+  - signal_20261001_027
+  - signal_20261001_028
+  - signal_20261001_029
+  - signal_20261001_030
+  - signal_20261001_031
+  central_question: Como a operação separa uma entrega realmente cumprida de um status que apenas encerra o chamado?
+  possible_thesis: A última milha melhora quando a empresa conecta evento de entrega, feedback e causa raiz; velocidade
+    sem prova e sem recuperação só transforma o atraso em perda de confiança.
+  author_connection: strong
+  novelty:
+    verdict: revisited
+    vs_published:
+    - topic_20260915_03
+    - topic_20260914_08
+    delta: Os posts anteriores trataram de promessa versus velocidade e da ausência de humano na falha; este recorte
+      trata da prova operacional, da intervenção manual e da ligação entre evento, satisfação e retenção.
+    new_case: Novos relatos de status falso e fontes de setembro/outubro sobre intervenção manual, métricas de primeira
+      tentativa e recuperação.
+  scores:
+    freshness: 9
+    relevance: 10
+    debate: 9
+    evidence: 8
+    author_fit: 10
+    originality: 8
+    linkedin_fit: 10
+    total: 92.0
+  status: archived
+- id: topic_20261001_04
+  title: Crescer a operação exige transformar liderança em capacidade
+  pillars:
+  - lideranca
+  signals:
+  - signal_20261001_017
+  - signal_20261001_018
+  - signal_20261001_022
+  central_question: Quando a operação cresce ou perde escala, o que a liderança precisa assumir antes de cobrar
+    performance?
+  possible_thesis: 'Accountability operacional começa antes da cobrança: exige desenho de capacidade, clareza de
+    dono e liderança que entra na decisão em vez de administrar apenas o status.'
+  author_connection: strong
+  novelty:
+    verdict: revisited
+    vs_published:
+    - topic_20260915_05
+    - topic_20260923_09
+    delta: Os temas anteriores trataram de cobrança e autoridade; este recorte desloca o foco para a capacidade
+      de gestão necessária quando a operação cresce, perde escala ou acumula decisões sem dono.
+    new_case: Debates recentes sobre reunião operacional, contratação de gestores e encerramento de operações em
+      mercados específicos.
+  scores:
+    freshness: 8
+    relevance: 8
+    debate: 8
+    evidence: 6
+    author_fit: 9
+    originality: 7
+    linkedin_fit: 8
+    total: 79.0
+  status: published
+- id: topic_20261001_05
+  title: Sustentabilidade na cadeia de alimentos vira desenho de operação
+  pillars:
+  - alimentos
+  - logistica
+  signals:
+  - signal_20261001_001
+  - signal_20261001_002
+  - signal_20261001_005
+  - signal_20261001_008
+  central_question: O que faz sustentabilidade sair da promessa e entrar no desenho da cadeia de alimentos?
+  possible_thesis: Na cadeia de alimentos, sustentabilidade só escala quando altera sourcing, capacidade, produção
+    e dados operacionais; campanha sem desenho de execução não reduz o custo do sistema.
+  author_connection: strong
+  novelty:
+    verdict: revisited
+    vs_published:
+    - topic_20260915_09
+    - topic_20260923_11
+    delta: O post anterior tratou sustentabilidade como economia operacional e o tema arquivado tratou desperdício
+      como alocação; este recorte traz novos mecanismos de produção sob demanda, agricultura e transparência de
+      fornecedores.
+    new_case: Revisão sistemática publicada em 25/09 e levantamentos de cadeias sustentáveis publicados em 30/09.
+  scores:
+    freshness: 9
+    relevance: 8
+    debate: 7
+    evidence: 7
+    author_fit: 8
+    originality: 8
+    linkedin_fit: 8
+    total: 79.0
+  status: archived
+- id: topic_20261001_06
+  title: A experiência do cliente rejeita a automação que apaga o real
+  pillars:
+  - alimentos
+  - ia_aplicada
+  signals:
+  - signal_20261001_003
+  - signal_20261001_004
+  - signal_20261001_006
+  - signal_20261001_007
+  central_question: Onde a automação melhora a experiência e onde ela destrói o vínculo com o produto real?
+  possible_thesis: Automação de experiência só gera valor quando respeita a realidade da operação; imagem sintética,
+    interface conveniente ou atualização remota não compensam quando o cliente perde confiança no que recebeu.
+  author_connection: medium
+  novelty:
+    verdict: new
+    vs_published: []
+    delta: ''
+    new_case: Debates recentes sobre pedidos de comida por IA, publicidade sintética e falhas de dispositivos que
+      afetam alimentos.
+  scores:
+    freshness: 8
+    relevance: 7
+    debate: 8
+    evidence: 6
+    author_fit: 7
+    originality: 8
+    linkedin_fit: 7
+    total: 75.0
+  status: candidate
+- id: topic_20261001_07
+  title: Governança de IA precisa aparecer no momento da decisão
+  pillars:
+  - riscos
+  - ia_aplicada
+  signals:
+  - signal_20261001_033
+  - signal_20261001_034
+  - signal_20261001_035
+  - signal_20261001_037
+  - signal_20261001_038
+  central_question: Como provar que a governança mudou a decisão antes que o incidente aconteça?
+  possible_thesis: 'Política de IA não é controle enquanto não aparece no runtime: governança útil mede eventos,
+    limita decisões de alto impacto e deixa evidência de quem autorizou, interrompeu ou respondeu.'
+  author_connection: strong
+  novelty:
+    verdict: revisited
+    vs_published:
+    - topic_20260923_06
+    - topic_20260914_03
+    delta: Os temas anteriores trataram da obrigação regulatória e da prova operacional; este recorte aproxima governança
+      do momento da decisão, com runtime governance, confiança como oferta e um caso recente de dependência excessiva
+      de IA.
+    new_case: Debate sobre runtime governance em 24/09, caso de sobredependência de IA em 22/09 e missão de IA baseada
+      em confiança no fim de setembro.
+  scores:
+    freshness: 9
+    relevance: 9
+    debate: 9
+    evidence: 8
+    author_fit: 8
+    originality: 8
+    linkedin_fit: 9
+    total: 85.5
+  status: archived

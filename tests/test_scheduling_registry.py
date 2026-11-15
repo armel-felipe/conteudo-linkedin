@@ -44,6 +44,31 @@ def test_scan_posts_finds_published_markers():
     assert timestamps["topic_20260901_04"] == "2026-09-10T10:00 America/Sao_Paulo"
 
 
+def test_scan_posts_resolves_author_topic_id_from_draft_file(tmp_path):
+    content = tmp_path / "content"
+    post = content / "published" / "rascunho-autoral.md"
+    post.parent.mkdir(parents=True)
+    post.write_text(
+        "Texto\n<!-- agendado: 2026-10-30T10:00 America/Sao_Paulo -->\n\n## Fontes\n- Fonte\n",
+        encoding="utf-8",
+    )
+    topics_dir = tmp_path / "research" / "topics"
+    topics_dir.mkdir(parents=True)
+    (topics_dir / "topics_2026-10-30.yaml").write_text(
+        "topics:\n"
+        "- id: topic_author_20261030_decision_latency\n"
+        "  origin: author_material\n"
+        "  status: published\n"
+        "  draft_file: content/published/rascunho-autoral.md\n",
+        encoding="utf-8",
+    )
+
+    posts = scan_posts(content_dir=content, topics_dir=topics_dir)
+
+    assert posts[0]["topic_id"] == "topic_author_20261030_decision_latency"
+    assert posts[0]["file"] == "content/published/rascunho-autoral.md"
+
+
 def test_find_conflicts_detects_time_conflict():
     posts = [
         {"topic_id": "a", "timestamp": _parse_timestamp("2026-09-10T10:00 America/Sao_Paulo"), "content_snippet": "x"},
