@@ -150,11 +150,11 @@ Expected: each example is ignored by the new `/content/**` rule.
 - [ ] Check patch whitespace and review staged file summary:
 
 ```bash
-git diff --cached --check
+git diff --cached --check -- . ':!research/**'
 git diff --cached --stat
 ```
 
-Expected: no whitespace errors; summary contains no content files except the `.gitkeep` placeholders.
+Expected: no whitespace errors outside `research/`; research source captures and briefs remain byte-for-byte unchanged. Summary contains no content files except the `.gitkeep` placeholders.
 
 - [ ] Commit the snapshot:
 
