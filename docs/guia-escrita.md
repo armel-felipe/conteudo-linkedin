@@ -77,6 +77,19 @@ Varie aberturas, organização do corpo e fechos quando isso couber, e observe p
 - O fecho pode ser conclusão, implicação ou pergunta genuína; a pergunta final é opcional.
 - Contrastes são usados para organizar o raciocínio, mas devem carregar uma diferença real, não virar fórmula automática.
 
+## 8b. Coerência e acabamento de estilo
+
+Como diagnóstico editorial, verificar se:
+
+- Há um fecho principal por texto; evitar conclusões múltiplas que repetem a tese.
+- Contrastes substantivos foram preservados; revisar contrastes repetidos usados apenas para ênfase ou ritmo.
+- Transições que anunciam ou resumem sem avançar contexto, evidência ou raciocínio podem ser cortadas.
+- Vocabulário, cadência, opiniões e estrutura deliberados do autor foram preservados. Em rascunhos de material autoral, manter tese e ordem por padrão.
+
+Edits de estilo não devem alterar fatos, tese, estrutura central, contexto ou evidências apenas para obter concisão estética.
+
+Este diagnóstico é apenas consultivo: não cria gate, nota mínima, retry ou bloqueio, e não exige edição em todo draft. O feedback deve citar o trecho específico e oferecer uma sugestão proporcional.
+
 ## 9. Ajustes aprendidos em revisão humana (2026-09-14, topic_20260914_04)
 
 - **Explicitar o sujeito**: "agentes de IA" em vez de "agentes" solto.
