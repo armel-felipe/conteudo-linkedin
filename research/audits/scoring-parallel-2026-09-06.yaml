@@ -1,4 +1,6 @@
 date: "2026-09-06"
+sample_revision: e75bd12f0438e686ede06dd843cabd27290fea9f
+weights_revision: 11ac6516da2a6af52ee7387018deca70f6e16c48
 status: inconclusive
 purpose: "Comparar o scoring ativo com uma alternativa sobre a mesma amostra congelada, sem alterar os pesos ativos."
 hypothesis: "Dar mais peso a evidence e relevance, reduzindo freshness, author_fit e linkedin_fit, priorizaria topics com evidência mais forte sem degradar a decisão editorial."

@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topics 20261014 — Bloco 1</title>
+<style>
+  :root {
+    --bg:#0f1115; --panel:#171a21; --panel2:#1d2129; --line:#2a2f3a;
+    --txt:#e6e9ef; --dim:#9aa3b2; --accent:#6ea8fe; --ok:#4ade80;
+    --warn:#fbbf24; --bad:#f87171;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--txt);
+    font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+  header.page { padding:28px 32px 20px; border-bottom:1px solid var(--line); }
+  h1 { margin:0 0 6px; font-size:22px; letter-spacing:-.01em; }
+  .sub { color:var(--dim); font-size:13px; }
+  .sub a { color:var(--accent); text-decoration:none; }
+  .sub a:hover { text-decoration:underline; }
+  main { padding:24px 32px 60px; max-width:1100px; }
+  h2 { font-size:14px; text-transform:uppercase; letter-spacing:.06em;
+    color:var(--dim); margin:30px 0 12px; font-weight:600; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px;
+    padding:18px 20px; margin-bottom:14px; }
+  .card.ready { border-left:3px solid var(--ok); }
+  .card.cand { border-left:3px solid var(--warn); opacity:.85; }
+  .card.blocked { border-left:3px solid var(--bad); opacity:.85; }
+  .card-head { display:flex; gap:16px; align-items:flex-start; }
+  .score { font-size:26px; font-weight:700; font-variant-numeric:tabular-nums;
+    min-width:62px; color:var(--accent); }
+  .card.cand .score { color:var(--warn); }
+  .card.blocked .score { color:var(--bad); }
+  .head-main { flex:1; min-width:0; }
+  .head-main h3 { margin:0 0 6px; font-size:17px; font-weight:600; }
+  .ids { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .topic-id { font:13px ui-monospace,SFMono-Regular,Menlo,monospace;
+    color:var(--accent); background:var(--panel2); border:1px solid var(--line);
+    padding:2px 8px; border-radius:6px; user-select:all; }
+  .status { font-size:11px; padding:2px 8px; border-radius:999px;
+    border:1px solid var(--line); color:var(--dim); }
+  .status.ready { color:var(--ok); border-color:#2f5f3f; }
+  .status.cand { color:var(--warn); border-color:#5f4f2f; }
+  .status.blocked { color:var(--bad); border-color:#5f2f2f; }
+  .pillars { margin:12px 0 0; display:flex; gap:6px; flex-wrap:wrap; }
+  .pill { font-size:11px; padding:2px 8px; border-radius:999px;
+    background:var(--panel2); border:1px solid var(--line); color:var(--dim); }
+  .thesis { margin:12px 0 0; color:#cfd6e2; }
+  .q { margin:8px 0 0; color:var(--dim); font-style:italic; }
+  .nov { margin:12px 0 0; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .verdict { font-size:11px; font-weight:600; padding:2px 9px; border-radius:999px; }
+  .verdict.new { background:#14351f; color:var(--ok); border:1px solid #2f5f3f; }
+  .verdict.revisited { background:#3a2f14; color:var(--warn); border:1px solid #5f4f2f; }
+  .verdict.duplicate { background:#3a1a1a; color:var(--bad); border:1px solid #5f2f2f; }
+  .verdict.missing { background:#3a1a1a; color:var(--bad); border:1px solid #5f2f2f; }
+  .vs { font-size:12px; color:var(--dim); }
+  .vs code { color:var(--accent); }
+  .delta { margin:6px 0 0; font-size:13px; color:var(--dim); }
+  .delta b { color:var(--txt); }
+  .diversity-gate { margin-top:10px; padding:9px 11px; border:1px solid var(--line);
+    border-radius:8px; background:var(--panel2); color:var(--dim); font-size:12.5px; }
+  .card.ready .diversity-gate b:first-child { color:var(--ok); }
+  .card.blocked .diversity-gate b:first-child { color:var(--bad); }
+  .missing { color:var(--bad); font-size:13px; }
+  .bars { margin-top:14px; display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:6px 16px;
+    font-size:12px; color:var(--dim); }
+  .bar { display:flex; align-items:center; gap:8px; }
+  .bar span:first-child { width:82px; }
+  .track { flex:1; height:5px; background:var(--panel2); border-radius:3px; overflow:hidden; }
+  .fill { height:100%; background:var(--accent); border-radius:3px; }
+  .card.cand .fill { background:var(--warn); }
+  .bar span:last-child { width:16px; text-align:right; font-variant-numeric:tabular-nums; }
+  .meta { margin-top:14px; padding-top:12px; border-top:1px solid var(--line);
+    display:flex; gap:18px; flex-wrap:wrap; font-size:12.5px; color:var(--dim); }
+  .meta b { color:var(--txt); }
+  .origin { margin-top:12px; border-top:1px solid var(--line); padding-top:10px; }
+  .origin summary { cursor:pointer; font-size:12.5px; color:var(--dim);
+    text-transform:uppercase; letter-spacing:.05em; }
+  .src-list { list-style:none; margin:10px 0 0; padding:0; }
+  .src { display:flex; gap:10px; padding:8px 0; border-bottom:1px dashed var(--line); }
+  .src:last-child { border-bottom:none; }
+  .src code { font:11.5px ui-monospace,SFMono-Regular,Menlo,monospace;
+    color:var(--dim); min-width:150px; user-select:all; }
+  .src-body { flex:1; min-width:0; }
+  .src-title { font-size:13.5px; color:var(--txt); }
+  .src-meta { font-size:12px; color:var(--dim); margin-top:2px; }
+  .src-meta a { color:var(--accent); text-decoration:none; }
+  .src-meta a:hover { text-decoration:underline; }
+  .src-type { color:#7c8698; }
+  .src-missing { color:var(--bad); font-size:12px; }
+  .src-empty { color:var(--dim); font-size:13px; }
+  .links { margin-top:12px; display:flex; gap:14px; flex-wrap:wrap; font-size:12.5px; }
+  .links a { color:var(--accent); text-decoration:none; }
+  .links a:hover { text-decoration:underline; }
+  .note { background:var(--panel2); border:1px solid var(--line); border-radius:10px;
+    padding:14px 16px; color:var(--dim); font-size:13px; }
+  .note b { color:var(--txt); }
+</style>
+</head>
+<body>
+<header class="page">
+  <h1>Topics — leva 20261014</h1>
+  <div class="sub">
+    7 topics · <b style="color:var(--ok)">5 ready_for_research</b> ·
+    <b style="color:var(--bad)">2 bloqueados</b> · <b style="color:var(--warn)">0 candidatos</b> ·
+    meta: <b>5/5</b><br>
+    Artefatos: <a href="research/topics/topics_20261014.yaml">topics_20261014.yaml</a>
+    <a href="research/signals/signals_20261014.yaml">signals_20261014.yaml</a>
+    · <a href="content/backlog.md">content/backlog.md</a>
+  </div>
+</header>
+<main>
+
+<section class="diversity-summary">
+  <h2>Diversidade da leva</h2>
+  <div class="note">
+    <b>Mecanismos:</b> automated_storage_and_retrieval: 1, comparison_assistance_vs_relational_negotiation: 1, cyber_physical_control_and_shutdown: 1, product_classification_landed_cost_and_po_timing: 1, return_triage_and_disposition: 1, route_diversity_repair_and_marine_coordination: 1, schedule_predictability: 1<br>
+    <b>Contextos:</b> ecommerce_reverse_flow: 1, high_density_fulfillment_center: 1, procurement_supplier_relationships: 1, retail_hourly_labor: 1, subsea_telecom_infrastructure: 1, supermarket_refrigeration_ot: 1, tariff_exposed_import_procurement: 1<br>
+    <b>Atores:</b> ai_agents: 1, attackers: 1, finance: 1, fulfillment_associates: 1, hourly_workers: 1, importers: 1, marine_users: 1, operations_engineers: 1, procurement: 1, procurement_buyers: 1, recovery_partners: 1, regulators: 1, repair_crews: 1, retail_it: 1, retail_ot_operators: 1, returns_warehouse_teams: 1, store_management: 1, suppliers: 1, telecom_operators: 1<br>
+    <b>Distância média dos topics recentes:</b> 7.93<br>
+    <b>Temas sem classificação completa:</b> 0
+    <ul><li>Nenhum alerta de concentração.</li></ul>
+  </div>
+</section>
+<h2>Fila do Bloco 2 — ready_for_research</h2>
+
+<article class="card ready" id="topic_20261014_202">
+  <header class="card-head">
+    <div class="score">85.8</div>
+    <div class="head-main">
+      <h3>A devolução abre uma segunda cadeia de decisões</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261014_202</code>
+        <span class="status ready">ready_for_research</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">Logística, last mile e CX</span></div>
+  <p class="thesis">A devolução não é o inverso automático da entrega: ela inicia triagem, disposição e recuperação de valor, e cada rota precisa ser comparada ao custo de manusear o produto.</p>
+  <p class="q">Que decisões recuperam valor depois que um produto volta, e quando o custo de triagem supera a recuperação?</p>
+   <div class="nov"><span class="verdict new">Novo</span></div>
+<div class="delta"><b>Delta:</b> O histórico publicado e arquivado cobre a promessa, velocidade, custo e exceções da entrega ao cliente, mas não a triagem e a disposição do produto após a devolução.</div>
+<div class="delta"><b>Evento novo:</b> Discussões e relatos de 15/09 a 13/10/2026 apresentam devoluções como inventário, decisão de disposição e oportunidade de recuperação de valor.</div>
+   <div class="diversity-gate"><b>Gate de diversidade:</b> APROVADO<br><b>Distância:</b> 8.5/10<br><b>Mínimo:</b> 7/10<br><b>Mais próximos:</b> <code>topic_20261014_02, topic_20260915_03</code><br><b>Dimensões coincidentes:</b> actor<br>Mecanismo, contexto de fluxo e mudança diferem dos tópicos históricos de entrega; distância manual conservadora de 8.5/10.</div>
+   <div class="bars"><div class="bar"><span>freshness</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>relevance</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>debate</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>evidence</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>author_fit</span><div class="track"><div class="fill" style="width:100%"></div></div><span>10</span></div>
+<div class="bar"><span>originality</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>linkedin_fit</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>distância</span><div class="track"><div class="fill" style="width:85%"></div></div><span>8.5</span></div></div>
+  <div class="meta">
+    <span><b>4</b> sinais</span>
+    <span>conexão: <b>strong</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261014_005</code><div class="src-body"><div class="src-title">A returned product is inventory awaiting a disposition decision</div><div class="src-meta"><a href="https://www.linkedin.com/posts/devaraj-balakrishnan-ab730288_reverselogistics-logistics-supplychainmanagement-activity-7513983808296140800-5p-N" target="_blank" rel="noopener">Devaraj Balakrishnan</a> · 2026-10-08 · <span class="src-type">linkedin</span></div></div></li><li class="src"><code>signal_20261014_006</code><div class="src-body"><div class="src-title">A returned item may retain recoverable value</div><div class="src-meta"><a href="https://www.linkedin.com/posts/bharat-msme-forum_bharatmsmeforum-msmes-reverselogistics-activity-7513587494446292993-eAaR" target="_blank" rel="noopener">Bharat MSME Forum</a> · 2026-10-07 · <span class="src-type">linkedin</span></div></div></li><li class="src"><code>signal_20261014_007</code><div class="src-body"><div class="src-title">USPS discusses returns as a strategic part of online retail</div><div class="src-meta"><a href="https://www.youtube.com/watch?v=pN4oOqUgIig" target="_blank" rel="noopener">U.S. Postal Service / Mailin&#x27; It podcast</a> · 2026-09-29 · <span class="src-type">youtube</span></div></div></li><li class="src"><code>signal_20261014_008</code><div class="src-body"><div class="src-title">Reverse-supply-chain interview asks what value can be recovered from returns</div><div class="src-meta"><a href="https://www.youtube.com/watch?v=31v3bgDByk0" target="_blank" rel="noopener">Value Creation Nation</a> · 2026-09-29 · <span class="src-type">youtube</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="research/topics/topics_20261014.yaml">topics yaml</a><a href="research/signals/signals_20261014.yaml">signals yaml</a><a href="content/backlog.md">backlog</a></div>
+</article>
+
+<article class="card ready" id="topic_20261014_203">
+  <header class="card-head">
+    <div class="score">84.8</div>
+    <div class="head-main">
+      <h3>Quando a refrigeração conectada cai, o incidente digital vira perda física</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261014_203</code>
+        <span class="status ready">ready_for_research</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">Riscos, compliance e resiliência</span><span class="pill">Alimentos, consumo e sustentabilidade</span></div>
+  <p class="thesis">A segurança operacional de uma cadeia fria inclui os controles digitais que governam temperatura e recebimento; conter o incidente não basta se a loja deixa de preservar ou aceitar o produto.</p>
+  <p class="q">Como uma falha ou ataque a sistemas digitais de supermercado interrompe a conservação e o fluxo físico de alimentos?</p>
+   <div class="nov"><span class="verdict revisited">Revisitado</span> <span class="vs">vs. <code>topic_20260923_12, topic_20261014_03</code></span></div>
+<div class="delta"><b>Delta:</b> Os tópicos históricos tratavam de registros de rastreabilidade para recall e de reconfiguração de fornecedores. Este recorte desloca o mecanismo para controles de refrigeração e sistemas logísticos conectados que podem interromper a operação física de supermercados; não é uma discussão sobre documentação de lote ou sourcing.</div>
+<div class="delta"><b>Evento novo:</b> Cobertura de 12 a 14/10/2026 sobre refrigeração de supermercados franceses e paralisação preventiva de sistemas de logística de um varejista neerlandês; as fontes dizem que não há confirmação de que os incidentes estejam conectados.</div>
+   <div class="diversity-gate"><b>Gate de diversidade:</b> APROVADO<br><b>Distância:</b> 8.5/10<br><b>Mínimo:</b> 7/10<br><b>Mais próximos:</b> <code>topic_20260923_12, topic_20261014_03</code><br><b>Dimensões coincidentes:</b> actor<br>Diferencia-se de rastreabilidade documental e diversificação de fornecedores por mecanismo, subsistema e tipo de falha; comparação conservadora: 8.5/10.</div>
+   <div class="bars"><div class="bar"><span>freshness</span><div class="track"><div class="fill" style="width:100%"></div></div><span>10</span></div>
+<div class="bar"><span>relevance</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>debate</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>evidence</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>author_fit</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>originality</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>linkedin_fit</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>distância</span><div class="track"><div class="fill" style="width:85%"></div></div><span>8.5</span></div></div>
+  <div class="meta">
+    <span><b>4</b> sinais</span>
+    <span>conexão: <b>medium</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261014_009</code><div class="src-body"><div class="src-title">Reuters reports cyberattack affecting French supermarket refrigeration</div><div class="src-meta"><a href="https://www.reuters.com/business/retail-consumer/french-supermarket-chain-intermarche-hit-by-cyberattack-150-stories-targeted-2026-10-12/" target="_blank" rel="noopener">Reuters</a> · 2026-10-12 · <span class="src-type">article</span></div></div></li><li class="src"><code>signal_20261014_010</code><div class="src-body"><div class="src-title">Technical reporting details the refrigeration-incident impact and limits of attribution</div><div class="src-meta"><a href="https://industrialcyber.co/industrial-cyber-attacks/intermarche-cyberattack-exposes-refrigeration-security-risks-as-french-supermarkets-face-operational-disruption/" target="_blank" rel="noopener">Industrial Cyber</a> · 2026-10-13 · <span class="src-type">article</span></div></div></li><li class="src"><code>signal_20261014_011</code><div class="src-body"><div class="src-title">Ahold Delhaize shut some systems as a precaution, interrupting online grocery deliveries</div><div class="src-meta"><a href="https://trans.info/en/cyberattacks-disrupt-cold-storage-and-deliveries-508635" target="_blank" rel="noopener">Trans.info</a> · 2026-10-14 · <span class="src-type">article</span></div></div></li><li class="src"><code>signal_20261014_012</code><div class="src-body"><div class="src-title">Cyber incidents may require rerouting temperature-sensitive deliveries</div><div class="src-meta"><a href="https://trans.info/en/cyberattacks-disrupt-cold-storage-and-deliveries-508635" target="_blank" rel="noopener">Trans.info</a> · 2026-10-14 · <span class="src-type">article</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="research/topics/topics_20261014.yaml">topics yaml</a><a href="research/signals/signals_20261014.yaml">signals yaml</a><a href="content/backlog.md">backlog</a></div>
+</article>
+
+<article class="card ready" id="topic_20261014_204">
+  <header class="card-head">
+    <div class="score">80.5</div>
+    <div class="head-main">
+      <h3>Resiliência de cabos submarinos depende de rota, reparo e coordenação no mar</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261014_204</code>
+        <span class="status ready">ready_for_research</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">Riscos, compliance e resiliência</span></div>
+  <p class="thesis">Capacidade nova não basta para resiliência: a continuidade também depende de rotas realmente diversas, capacidade de reparo e coordenação entre operadores e usuários do mesmo espaço marítimo.</p>
+  <p class="q">O que mantém conectividade quando um cabo falha: capacidade adicional, rotas independentes ou prontidão para reparo?</p>
+   <div class="nov"><span class="verdict new">Novo</span></div>
+<div class="delta"><b>Delta:</b> O histórico trata de sourcing e reconfiguração de cadeias comerciais; não encontrei tópico sobre infraestrutura submarina de telecom, reparo de cabos ou coordenação no leito marinho.</div>
+<div class="delta"><b>Evento novo:</b> Interrupção de cabo entre Filipinas e Singapura em 04/10/2026, reportada com reroteamento de tráfego, combinada com análise recente de riscos e anúncio de nova infraestrutura transoceânica.</div>
+   <div class="diversity-gate"><b>Gate de diversidade:</b> APROVADO<br><b>Distância:</b> 10/10<br><b>Mínimo:</b> 7/10<br><b>Mais próximos:</b> <code>topic_20261014_03, topic_20261014_05</code><br>Sem dimensões coincidentes com os tópicos históricos mais próximos; distância 10/10 pela classificação específica de contexto, mecanismo, ator e mudança.</div>
+   <div class="bars"><div class="bar"><span>freshness</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>relevance</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>debate</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>evidence</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>author_fit</span><div class="track"><div class="fill" style="width:60%"></div></div><span>6</span></div>
+<div class="bar"><span>originality</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>linkedin_fit</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>distância</span><div class="track"><div class="fill" style="width:100%"></div></div><span>10</span></div></div>
+  <div class="meta">
+    <span><b>4</b> sinais</span>
+    <span>conexão: <b>medium</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261014_013</code><div class="src-body"><div class="src-title">Globe rerouted traffic after a submarine cable between the Philippines and Singapore was cut</div><div class="src-meta"><a href="https://bworldonline.com/corporate/2026/10/04/784204/globe-restores-internet-services-after-subsea-cable-disruption/" target="_blank" rel="noopener">BusinessWorld Online</a> · 2026-10-04 · <span class="src-type">article</span></div></div></li><li class="src"><code>signal_20261014_014</code><div class="src-body"><div class="src-title">Subsea cable damage has natural, accidental, and potentially deliberate causes</div><div class="src-meta"><a href="https://arstechnica.com/gadgets/2026/10/the-internets-undersea-backbone-is-slipping-into-to-the-danger-zone/" target="_blank" rel="noopener">Ars Technica</a> · 2026-10-14 · <span class="src-type">article</span></div></div></li><li class="src"><code>signal_20261014_015</code><div class="src-body"><div class="src-title">Subsea-cable guidance links cable protection with maritime safety and shared-space coordination</div><div class="src-meta"><a href="https://www.supplychain-outlook.com/supply-chain-spotlights/european-subsea-cables-association-spotlight" target="_blank" rel="noopener">Supply Chain Outlook / European Subsea Cables Association</a> · 2026-09-29 · <span class="src-type">article</span></div></div></li><li class="src"><code>signal_20261014_016</code><div class="src-body"><div class="src-title">Meta announced a planned transoceanic cable with higher stated capacity</div><div class="src-meta"><a href="https://about.fb.com/news/2026/09/announcing-petal-meta-petabit-transoceanic-cable/" target="_blank" rel="noopener">Meta Newsroom</a> · 2026-09-21 · <span class="src-type">article</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="research/topics/topics_20261014.yaml">topics yaml</a><a href="research/signals/signals_20261014.yaml">signals yaml</a><a href="content/backlog.md">backlog</a></div>
+</article>
+
+<article class="card ready" id="topic_20261014_205">
+  <header class="card-head">
+    <div class="score">88.8</div>
+    <div class="head-main">
+      <h3>Automação pode reduzir passos do fulfillment sem eliminar a equipe</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261014_205</code>
+        <span class="status ready">ready_for_research</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">Logística, last mile e CX</span></div>
+  <p class="thesis">Uma instalação automatizada precisa ser avaliada pelo fluxo que redesenha: menos manuseio repetitivo e mais capacidade podem coexistir com uma equipe grande, novas tarefas e exigências de qualificação.</p>
+  <p class="q">O que muda na operação e no trabalho quando automação de armazenagem encurta o processo de fulfillment?</p>
+   <div class="nov"><span class="verdict new">Novo</span></div>
+<div class="delta"><b>Delta:</b> Os tópicos históricos de logística tratam de promessa, velocidade, margem e desenho de rede; não encontrei um tópico sobre automação de armazenamento goods-to-person e redução de etapas dentro de um centro de fulfillment.</div>
+<div class="delta"><b>Evento novo:</b> Abertura do centro de fulfillment de Stockton anunciada pela Walmart em 08/10/2026; a empresa e a cobertura setorial descrevem redução de 12 para 5 etapas e criação de mais de 1.000 empregos.</div>
+   <div class="diversity-gate"><b>Gate de diversidade:</b> APROVADO<br><b>Distância:</b> 8.5/10<br><b>Mínimo:</b> 7/10<br><b>Mais próximos:</b> <code>topic_20261014_06, topic_20261014_04</code><br><b>Dimensões coincidentes:</b> actor<br>O mecanismo físico de armazenamento automatizado e o contexto de fulfillment center diferem de rede last-mile e adoção de IA em equipes; comparação manual conservadora: 8.5/10.</div>
+   <div class="bars"><div class="bar"><span>freshness</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>relevance</span><div class="track"><div class="fill" style="width:100%"></div></div><span>10</span></div>
+<div class="bar"><span>debate</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>evidence</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>author_fit</span><div class="track"><div class="fill" style="width:100%"></div></div><span>10</span></div>
+<div class="bar"><span>originality</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>linkedin_fit</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>distância</span><div class="track"><div class="fill" style="width:85%"></div></div><span>8.5</span></div></div>
+  <div class="meta">
+    <span><b>2</b> sinais</span>
+    <span>conexão: <b>strong</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261014_021</code><div class="src-body"><div class="src-title">Walmart opens a next-generation fulfillment center in Stockton</div><div class="src-meta"><a href="https://corporate.walmart.com/news/2026/10/stockton-next-generation-fulfillment-center" target="_blank" rel="noopener">Walmart Corporate</a> · 2026-10-08 · <span class="src-type">article</span></div></div></li><li class="src"><code>signal_20261014_022</code><div class="src-body"><div class="src-title">Walmart&#x27;s fulfillment-center announcement frames automation as people-led work redesign</div><div class="src-meta"><a href="https://www.supplychain-outlook.com/supply-chain-insights/walmart-opens-automated-fulfilment-centre-to-accelerate-us-west-coast-deliveries" target="_blank" rel="noopener">Supply Chain Outlook</a> · 2026-10-13 · <span class="src-type">article</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="research/topics/topics_20261014.yaml">topics yaml</a><a href="research/signals/signals_20261014.yaml">signals yaml</a><a href="content/backlog.md">backlog</a></div>
+</article>
+
+<article class="card ready" id="topic_20261014_206">
+  <header class="card-head">
+    <div class="score">87.5</div>
+    <div class="head-main">
+      <h3>Tarifa variável transforma a análise de compras em cálculo de custo por produto e data</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261014_206</code>
+        <span class="status ready">ready_for_research</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">Riscos, compliance e resiliência</span></div>
+  <p class="thesis">Uma tarifa anunciada não altera automaticamente a rede: a decisão exige mapear classificação do produto, custo posto, data de entrada e pedido aberto antes de trocar fornecedor ou margem.</p>
+  <p class="q">Como recalcular sourcing e purchase orders quando listas de tarifas e datas de vigência mudam?</p>
+   <div class="nov"><span class="verdict revisited">Revisitado</span> <span class="vs">vs. <code>topic_20261014_03, topic_20261014_05</code></span></div>
+<div class="delta"><b>Delta:</b> O histórico tratou reconfiguração de fornecedores por resiliência e risco de agentes em cadeias críticas. Este tema desloca o mecanismo para tarifas, classificação de produtos, custo posto e purchase orders abertos, com decisão dependente da data em que a regra entra em vigor; não propõe diversificação geográfica como resposta geral.</div>
+<div class="delta"><b>Evento novo:</b> Listas de alívio tarifário EUA-China publicadas em setembro de 2026 e comentários de logística sobre pedidos abertos e implementação ainda pendente.</div>
+   <div class="diversity-gate"><b>Gate de diversidade:</b> APROVADO<br><b>Distância:</b> 10/10<br><b>Mínimo:</b> 7/10<br><b>Mais próximos:</b> <code>topic_20261014_03, topic_20261014_05</code><br>Contexto de custo tarifário em importação, mecanismo de classificação/PO e atores de compras/finanças diferem dos tópicos de sourcing resiliente; distância manual: 10/10.</div>
+   <div class="bars"><div class="bar"><span>freshness</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>relevance</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>debate</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>evidence</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>author_fit</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>originality</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>linkedin_fit</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>distância</span><div class="track"><div class="fill" style="width:100%"></div></div><span>10</span></div></div>
+  <div class="meta">
+    <span><b>3</b> sinais</span>
+    <span>conexão: <b>strong</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261014_023</code><div class="src-body"><div class="src-title">Tariff relief changes product-level landed-cost calculations but does not necessarily restore the old sourcing network</div><div class="src-meta"><a href="https://logisticsviewpoints.com/2026/09/30/us-china-tariff-relief-changes-the-logistics-math-not-the-supply-chain-strategy/" target="_blank" rel="noopener">Logistics Viewpoints / ARC Advisory Group</a> · 2026-09-30 · <span class="src-type">article</span></div></div></li><li class="src"><code>signal_20261014_024</code><div class="src-body"><div class="src-title">Business owners discuss how tariff and trade shifts affect supplier selection and margins</div><div class="src-meta"><a href="https://dynamicbusiness.com/leadership-2/lets-talk-business/let-s-talk-how-do-global-trade-shifts-and-tariffs-affect-my-prices-and-supplier-choices.html" target="_blank" rel="noopener">Dynamic Business</a> · 2026-09-15 · <span class="src-type">article</span></div></div></li><li class="src"><code>signal_20261014_025</code><div class="src-body"><div class="src-title">A logistics executive argues that tariff volatility is becoming a variable operating cost</div><div class="src-meta"><a href="https://www.supplychain-outlook.com/supply-chain-insights/opinion-how-dynamic-tariffs-are-reshaping-global-trade" target="_blank" rel="noopener">Supply Chain Outlook / Mark 3 International</a> · 2026-10-14 · <span class="src-type">article</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="research/topics/topics_20261014.yaml">topics yaml</a><a href="research/signals/signals_20261014.yaml">signals yaml</a><a href="content/backlog.md">backlog</a></div>
+</article>
+<h2>Rejeitados pelos gates — não elegíveis ao Bloco 2</h2>
+
+<article class="card blocked" id="topic_20261014_201">
+  <header class="card-head">
+    <div class="score">74.5</div>
+    <div class="head-main">
+      <h3>Escala flexível pode deslocar o custo de previsibilidade para o trabalhador</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261014_201</code>
+        <span class="status blocked">blocked</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">Liderança em operações</span></div>
+  <p class="thesis">Uma escala pode parecer mais flexível para a operação e menos previsível para quem precisa aceitar o turno; a política só funciona quando cobertura e vida do trabalhador cabem no mesmo desenho.</p>
+  <p class="q">Quem absorve o custo operacional quando a empresa troca horários previsíveis por flexibilidade de escala?</p>
+   <div class="nov"><span class="verdict revisited">Revisitado</span> <span class="vs">vs. <code>topic_20261014_01</code></span></div>
+<div class="delta"><b>Delta:</b> O tópico arquivado tratava de desenhar zonas de decisão e autoridade para a linha de frente. Este recorte muda o mecanismo para previsibilidade de horários e rotação de turnos no varejo, com relatos recentes sobre mudanças de escala e impacto em quem combina trabalho, estudo e cuidado; não trata de delegação de julgamento.</div>
+<div class="delta"><b>Evento novo:</b> Discussões datadas de 26 a 29/09/2026 sobre o fim de escalas fixas e discrepância entre rotação prometida e recebida.</div>
+   <div class="diversity-gate"><b>Gate de diversidade:</b> REJEITADO<br><b>Distância:</b> 5.0/10<br><b>Mínimo:</b> 7/10<br><b>Mais próximos:</b> <code>topic_20261014_01</code><br><b>Dimensões coincidentes:</b> context, actor<br><b>Motivo:</b> <code>below_minimum_distance</code><br>Rejeitado para esta leva por proximidade com o tópico arquivado de autonomia frontline. Não entra no backlog e não conta para a meta.</div>
+   <div class="bars"><div class="bar"><span>freshness</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>relevance</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>debate</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>evidence</span><div class="track"><div class="fill" style="width:60%"></div></div><span>6</span></div>
+<div class="bar"><span>author_fit</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>originality</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>linkedin_fit</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>distância</span><div class="track"><div class="fill" style="width:50%"></div></div><span>5.0</span></div></div>
+  <div class="meta">
+    <span><b>4</b> sinais</span>
+    <span>conexão: <b>strong</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261014_001</code><div class="src-body"><div class="src-title">Walmart workers discuss removal of fixed schedules</div><div class="src-meta"><a href="https://www.reddit.com/r/walmart/comments/1wti2q8/company_wide_no_more_fixed_scheduling/" target="_blank" rel="noopener">r/walmart</a> · 2026-09-29 · <span class="src-type">reddit</span></div></div></li><li class="src"><code>signal_20261014_002</code><div class="src-body"><div class="src-title">A frontline shift rotation reportedly differed from the promised mix</div><div class="src-meta"><a href="https://www.reddit.com/r/WalmartEmployees/comments/1wqyr69/team_lead_here_new_scheduling_makes_me_want_to/" target="_blank" rel="noopener">r/WalmartEmployees</a> · 2026-09-26 · <span class="src-type">reddit</span></div></div></li><li class="src"><code>signal_20261014_003</code><div class="src-body"><div class="src-title">A roster is framed as a frequent interaction between employer and frontline worker</div><div class="src-meta"><a href="https://www.linkedin.com/posts/workforceoptimizer_employeeexperience-workforcemanagement-activity-7511329957554524160-ZeOR" target="_blank" rel="noopener">Workforce Optimizer</a> · 2026-10-01 · <span class="src-type">linkedin</span></div></div></li><li class="src"><code>signal_20261014_004</code><div class="src-body"><div class="src-title">Josh Bersin announces research on pay, automation, and frontline jobs</div><div class="src-meta"><a href="https://www.linkedin.com/posts/bersin_on-monday-we-present-our-new-research-on-activity-7515046051112943616-5OJY" target="_blank" rel="noopener">Josh Bersin / Workday Frontline Summit</a> · 2026-10-11 · <span class="src-type">linkedin</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="research/topics/topics_20261014.yaml">topics yaml</a><a href="research/signals/signals_20261014.yaml">signals yaml</a><a href="content/backlog.md">backlog</a></div>
+</article>
+
+<article class="card blocked" id="topic_20261014_207">
+  <header class="card-head">
+    <div class="score">75.5</div>
+    <div class="head-main">
+      <h3>IA pode apoiar compras, mas a fronteira de negociação continua humana</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261014_207</code>
+        <span class="status blocked">blocked</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">IA Aplicada</span></div>
+  <p class="thesis">Comparações e papelada são candidatas a assistência; negociar exceções exige contexto comercial e responsabilidade que um demo não prova que o agente possui.</p>
+  <p class="q">Quais tarefas de procurement podem ser automatizadas sem transferir a decisão sobre exceções e relações com fornecedores?</p>
+   <div class="nov"><span class="verdict revisited">Revisitado</span> <span class="vs">vs. <code>topic_20261014_04, topic_20260915_01</code></span></div>
+<div class="delta"><b>Delta:</b> Os tópicos anteriores tratavam redesenho amplo do trabalho com IA e passagem de insight para execução. Este recorte se limita à fronteira funcional em procurement entre comparações/documentos e negociação de exceções com fornecedores, ancorada em relatos recentes de compradores e em uma demonstração de produto.</div>
+<div class="delta"><b>Evento novo:</b> Discussões de 09 e 12/10/2026 em comunidades de supply chain/procurement e demonstração de plataforma em 13/10/2026.</div>
+   <div class="diversity-gate"><b>Gate de diversidade:</b> REJEITADO<br><b>Distância:</b> 5/10<br><b>Mínimo:</b> 7/10<br><b>Mais próximos:</b> <code>topic_20261014_04, topic_20260915_01</code><br><b>Dimensões coincidentes:</b> context, mechanism, actor<br><b>Motivo:</b> <code>below_minimum_distance</code><br>Rejeitado por proximidade com temas históricos de trabalho com IA e insight→execução. Não entra no backlog e não conta para a meta.</div>
+   <div class="bars"><div class="bar"><span>freshness</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>relevance</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>debate</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>evidence</span><div class="track"><div class="fill" style="width:60%"></div></div><span>6</span></div>
+<div class="bar"><span>author_fit</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>originality</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>linkedin_fit</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>distância</span><div class="track"><div class="fill" style="width:50%"></div></div><span>5</span></div></div>
+  <div class="meta">
+    <span><b>4</b> sinais</span>
+    <span>conexão: <b>strong</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261014_017</code><div class="src-body"><div class="src-title">Procurement professionals discuss AI support for comparisons and paperwork</div><div class="src-meta"><a href="https://www.reddit.com/r/procurement/comments/1x4d0wx/procurement_professionals_are_you_worried_about/" target="_blank" rel="noopener">r/procurement</a> · 2026-10-12 · <span class="src-type">reddit</span></div></div></li><li class="src"><code>signal_20261014_018</code><div class="src-body"><div class="src-title">Practitioners question what it means for AI to optimize supplier negotiations</div><div class="src-meta"><a href="https://www.reddit.com/r/supplychain/comments/1x1vr68/how_is_ai_impacting_supply_chain_jobs/" target="_blank" rel="noopener">r/supplychain</a> · 2026-10-09 · <span class="src-type">reddit</span></div></div></li><li class="src"><code>signal_20261014_019</code><div class="src-body"><div class="src-title">A supply-chain interview discusses AI scaling data problems humans used to catch</div><div class="src-meta"><a href="https://www.youtube.com/watch?v=uNwQuTZJkn4" target="_blank" rel="noopener">Tom Raftery: Sustainability &amp; Climate Talks</a> · 2026-10-12 · <span class="src-type">youtube</span></div></div></li><li class="src"><code>signal_20261014_020</code><div class="src-body"><div class="src-title">A procurement vendor presents an exception-based AI agent demo</div><div class="src-meta"><a href="https://www.youtube.com/watch?v=EJCi09K9TIM" target="_blank" rel="noopener">Zycus Inc.</a> · 2026-10-13 · <span class="src-type">youtube</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="research/topics/topics_20261014.yaml">topics yaml</a><a href="research/signals/signals_20261014.yaml">signals yaml</a><a href="content/backlog.md">backlog</a></div>
+</article>
+<h2>Candidatos ainda não aprovados</h2>
+<div class="note">Nenhum tema candidato.</div>
+<h2>Como ler esta página</h2>
+<div class="note">
+  Cada card traz o <code>topic_id</code> (copiável) e a <b>origem</b>: os signals que
+  compõem o tema, com título, fonte e link. O bloco <b>novidade</b> mostra o veredito do
+  gate: <b>Novo</b> (fenômeno inédito), <b>Revisitado</b> (com delta declarado) ou
+  <b>Duplicado</b> (bloqueado). O gate é fail-closed: sem veredito válido, o tema não
+  entra no Bloco 2.
+</div>
+</main>
+</body>
+</html>

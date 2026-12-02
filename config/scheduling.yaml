@@ -19,3 +19,6 @@ exceptions:
   - topic_id: topic_20260915_06
     date: "2026-09-26"
     reason: "Agendamento de sábado decidido pelo autor; exceção pontual, não sistemática."
+  - topic_id: topic_20261016_meta_ai_assimetria
+    date: "2026-10-16"
+    reason: "Exceção autorizada pelo autor: o calor do tema e o tempo necessário para organizar o post impediram o agendamento na janela da manhã; a janela existe para disciplina de processo, mas admite exceções pontuais."

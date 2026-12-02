@@ -18,19 +18,20 @@ Core principle: levar conteúdo APROVADO (marco lógico `approved`) de `content/
 
 - "Publica content/drafts/<arquivo>.md agora"
 - "Publica content/drafts/<arquivo>.md amanhã às 9h"
-- Validar que o arquivo EXISTE em content/drafts/ e que tem marco `approved`.
+- Validar que o arquivo existe em `content/drafts/`, tem marco `approved` e resolve para um topic em `status: approved` (via `draft_file` para topics autorais).
 
 ## Fluxo (passos numerados)
 
-1. Localizar arquivo em content/drafts/ (valida existência e marco approved; se não existir ou não tiver aprovação, parar e informar).
-2. Ler o arquivo Markdown e converter para texto LinkedIn (opção B): remover `# ` de título, converter/remover `**`/`__`/`*` sem vazar literal, manter quebras de linha, emojis e hashtags (`#palavra` preservadas).
-3. **Obrigatoriamente iniciar pela rota visual do CUA embedded browser:** usar `browser.open_url` para criar/selecionar a aba, guardar `browser_url` e `target_id`, e capturar screenshot antes de tentar Playwright.
-4. Usar **visão nativa** para localizar texto, botões, ícones, campos, menus e coordenadas no screenshot. Interagir pelo alvo correto da aba, inclusive atravessando `#interop-outlet.shadowRoot` quando a interface estiver encapsulada. Não inferir posições sem screenshot.
-5. Se o modelo não tiver visão nativa, invocar `image-analyzer` com o screenshot e `reason: no_native_vision`. Se a visão nativa falhar, usar `image-analyzer` com `reason: native_failed`.
-6. **Fallback para Playwright MCP:** se uma ação CUA falhar antes de ser enviada (`dispatched: false` e `mayHaveChangedState: false`), verificar `playwright_browser_tabs`/a lista do MCP. Se o recibo não esclarecer se houve envio, fazer até duas observações novas; só trocar de rota para mutar se elas confirmarem que nenhuma mutação ocorreu. Se as ferramentas Playwright MCP estiverem expostas (inclusive como wrappers `playwright_browser_*`) e a lista confirmar a mesma aba LinkedIn da tarefa, continuar nessa sessão autenticada. Não concluir que o MCP está indisponível só porque o nome da ferramenta não é literalmente `playwright_mcp`.
-   - Ao trocar de rota, capturar screenshot e snapshot novos, redescobrir os controles e usar referências geradas pelo próprio Playwright MCP. Referências do CUA e do Playwright não são intercambiáveis.
-   - O Playwright MCP pode interagir e mutar a página, mas só após a tentativa CUA e conforme a autorização explícita já dada para aquela operação. Cada clique, preenchimento e tecla continua sujeito à confirmação do browser.
-   - Se não houver Playwright MCP exposto ou a aba não for a sessão autenticada correta, parar e informar a limitação.
+1. Localizar arquivo em `content/drafts/` e **sempre resolver o topic pelo `draft_file`** para topics `origin: author_material`; para topics legados sem `draft_file`, manter o vínculo por stem. Exigir associação única, topic correspondente em `approved` e marco `<!-- approved -->` no arquivo; se faltar ou estiver ambíguo/desatualizado, parar.
+2. Ler o arquivo Markdown, **remover integralmente o bloco interno de fontes** (delimitado por `<!-- fontes: registro interno, nao publicar -->` e `<!-- fim do bloco de fontes -->`) e converter o restante para texto LinkedIn (opção B): remover `# ` de título, converter/remover `**`/`__`/`*` sem vazar literal, manter quebras de linha, emojis e hashtags (`#palavra` preservadas).
+3. **Detectar a rota disponível antes de agir.** A cadeia é `browser_native → agent_desktop → playwright_mcp → stop`.
+   - Se `browser.open_url`/`browser_observe` existirem, abrir ou selecionar a aba, guardar `browser_url` e `target_id` e capturar screenshot.
+   - Se as ferramentas do navegador embutido não existirem ou tiverem sido renomeadas na migração do OpenCode v2, registrar `browser_native: unavailable` e seguir para `agent_desktop`; isso não é falha de mutação.
+4. **`agent_desktop`:** usar a CLI `agent-desktop` no Chrome já aberto. Antes da primeira mutação, ler o nome da conta LinkedIn visível e confirmar com o autor; se não for a conta esperada, parar. Usar a árvore de acessibilidade (`snapshot`/`find`/`get`) quando não houver screenshot; não inferir posições sem observação.
+5. Se o modelo não tiver visão nativa e houver screenshot, invocar `image-analyzer` com `reason: no_native_vision`; se a visão nativa falhar, usar `native_failed`. Sem screenshot, registrar `vision: accessibility_tree` com `reason: screen_recording_denied` ou `no_screenshot_support`.
+6. **`playwright_mcp` como último recurso de mutação:** usar o MCP com perfil Chrome próprio e persistente, sem apontar para o CDP do OpenWork. Se a página abrir em login ou `authwall`, parar com `auth_required`, informar que é preciso fazer login manual uma vez na janela do Playwright e não tentar credenciais.
+   - Ao trocar de rota, capturar snapshot/screenshot novos, redescobrir os controles e usar somente referências geradas pela rota atual. Referências do CUA, do agent-desktop e do Playwright não são intercambiáveis.
+   - Se a ação anterior puder ter sido enviada, inspecionar o estado antes de qualquer mutação; não repetir por outra rota.
 7. **Playwright CDP de diagnóstico** (`npm run linkedin:check` ou `node scripts/linkedin_browser_check.js`) é read-only. Não o confundir com o Playwright MCP nem usá-lo para clicar, preencher ou agendar.
 8. Se uma ação puder ter sido enviada ou o resultado for incerto (`mayHaveChangedState: true`, timeout após envio ou equivalente), primeiro inspecionar a confirmação e a lista de agendamentos. Não repetir a mutação por outra rota; se o estado continuar ambíguo, aplicar `fail_closed`.
 9. Colar o conteúdo no campo de texto.
@@ -38,7 +39,7 @@ Core principle: levar conteúdo APROVADO (marco lógico `approved`) de `content/
    - Envio "agora": colar conteúdo, PAUSAR antes do clique final, informar que a pessoa pode anexar imagem manualmente, e aguardar o comando para concluir.
    - Agendado: abrir o seletor de agendamento e preencher data/hora conforme o caso (ver "Agendamento — detalhes").
 11. Verificar o agendamento (ver "Verificação pós-agendamento").
-12. Somente depois da verificação, registrar o agendamento no arquivo (ver "Registro do agendamento").
+12. Somente depois da verificação, registrar o agendamento no arquivo e atualizar o `draft_file` para o caminho em `content/published/` no topic correspondente (ver "Registro do agendamento"). O `topic_id` e o nome do arquivo permanecem iguais.
 
 ## Conversão Markdown → texto LinkedIn (OBRIGATÓRIA, antes da colagem)
 
@@ -133,6 +134,7 @@ Após agendar com sucesso, anotar no arquivo do post (em `content/drafts/<arquiv
 - Usar o dia/horário EXATO que foi preenchido no LinkedIn.
 - Se o arquivo já tiver um bloco `<!-- agendado: ... -->` anterior, substituir pelo novo.
 - Isso garante rastreabilidade de "o que está agendado para quando" sem depender de memória de conversa.
+- Registrar também `status: published` e o novo `draft_file: content/published/<arquivo>.md` no topic YAML correspondente, usando o `topic_id` resolvido pela associação original. O nome do arquivo permanece igual; só a pasta e o caminho apontado por `draft_file` mudam.
 
 ## Movimentação do arquivo (OBRIGATÓRIA após confirmação)
 
@@ -145,6 +147,7 @@ git mv content/drafts/<arquivo>.md content/published/<arquivo>.md
 ```
 
 - O bloco `<!-- agendado: ... -->` registrado acima **acompanha o arquivo** na movimentação (fica em `content/published/<arquivo>.md`).
+- Para topics `origin: author_material`, o nome do arquivo permanece igual; o `draft_file` muda de `content/drafts/` para `content/published/`, preservando o mesmo `topic_id`. Nunca deduzir o ID pelo stem quando houver associação explícita.
 - A aprovação editorial é um marco lógico (`approved`), não uma pasta: o post vem de `content/drafts/`, nunca de `content/approved/`.
 - O estado correto de cada pasta é sempre: `drafts/` = posts ainda não agendados; `published/` = posts já agendados ou com publicação disparada; `arquived/` = descartados (decisão humana); `approved/` = vazia.
 - Um arquivo de post vive em **exatamente uma** pasta de `content/` por vez.
@@ -222,22 +225,25 @@ O contrato compartilhado está em `docs/browser-route-contract.md`. A cadeia de
 browser é sequencial e o modo de visão é ortogonal a ela:
 
 ```text
-browser_native → playwright_mcp → playwright → stop
+browser_native → agent_desktop → playwright_mcp → stop
 ```
 
-1. Abrir ou selecionar a aba com `browser.open_url`, guardar exatamente `browser_url` e `target_id`, e capturar screenshot.
+1. Verificar se as ferramentas do navegador embutido existem. Se existirem, abrir ou selecionar a aba com `browser.open_url`, guardar `browser_url` e `target_id` e capturar screenshot. Se não existirem, registrar `unavailable` e seguir.
 2. Usar visão nativa para resumir conteúdo, data, hora, botões e prévia a partir do screenshot; os cliques devem seguir a localização visual confirmada.
-3. Se não houver visão nativa, delegar ao `image-analyzer` com `reason: no_native_vision`; se a visão nativa falhar, usar `reason: native_failed`, sempre passando o screenshot. O `image-analyzer` é um **modo de visão**, não uma rota de browser: ele lê o screenshot de qualquer rota que tenha funcionado.
-4. Usar **Playwright MCP** (`@playwright/mcp --cdp-endpoint http://127.0.0.1:9223` ou wrappers `playwright_browser_*` do host) se não houver browser embutido **ou** se a ação CUA falhar comprovadamente antes do envio (`dispatched: false`, `mayHaveChangedState: false`). Antes de mutar, confirmar pela lista de abas que o MCP alcança a mesma aba LinkedIn autenticada.
-5. Ao trocar para Playwright MCP, capturar screenshot/snapshot novos, redescobrir os controles e usar somente refs dessa rota. O Playwright MCP é mutável; confirme a autorização da operação e verifique cada resultado.
-6. Se uma ação puder ter sido enviada ou o resultado for incerto, inspecionar o estado antes de qualquer mutação. Não repetir por outra rota; persistindo ambiguidade, aplicar `fail_closed`.
-7. O script **Playwright read-only** (`npm run linkedin:check` ou `node scripts/linkedin_browser_check.js`) serve só para diagnóstico; não é o Playwright MCP e nunca é rota de mutação.
-8. Se nenhuma rota de mutação segura funcionar ou a imagem estiver ilegível, registrar `stop`, relatar a limitação e não inferir o estado da tela.
+3. Sem visão nativa, delegar ao `image-analyzer` (`no_native_vision` ou `native_failed`). Sem screenshot, usar a árvore de acessibilidade do `agent-desktop` e registrar `vision: accessibility_tree` com o motivo da limitação. O modo de visão não é uma rota de browser.
+4. Usar **`agent_desktop`** no Chrome aberto quando o navegador embutido não estiver disponível ou falhar antes do envio. Confirmar a conta LinkedIn com o autor antes da primeira mutação. A CLI opera por acessibilidade e não lê credenciais.
+5. Usar **`playwright_mcp`** com perfil Chrome próprio somente se o Chrome externo não puder ser usado. Se aparecer login/`authwall`, parar com `auth_required` e pedir login manual na janela do Playwright; não tentar credenciais.
+6. Ao trocar de rota, capturar screenshot/snapshot novos, redescobrir os controles e usar somente refs dessa rota. Cada clique, preenchimento e tecla continua sujeito à confirmação do browser.
+7. Se uma ação puder ter sido enviada ou o resultado for incerto, inspecionar o estado antes de qualquer mutação. Não repetir por outra rota; persistindo ambiguidade, aplicar `fail_closed`.
+8. O script **Playwright read-only** (`npm run linkedin:check` ou `node scripts/linkedin_browser_check.js`) serve só para diagnóstico; não é o Playwright MCP e nunca é rota de mutação.
+9. Se nenhuma rota de mutação segura funcionar ou a imagem estiver ilegível, registrar `stop`, relatar a limitação e não inferir o estado da tela.
 
 Cada execução deve preservar a operação, alvo, rota tentada, rota efetiva, modo de
-visão, resultado, razão de fallback visual (`no_native_vision` ou `native_failed`)
-e, quando houver, razão de fallback de rota (por exemplo, CUA falhou sem despacho),
-evidência de verificação e classificação final. Para publicar, agendar, reagendar
+visão (`native`, `image-analyzer` ou `accessibility_tree`), resultado, razão de
+fallback visual (`no_native_vision`, `native_failed`, `screen_recording_denied` ou
+`no_screenshot_support`) e, quando houver, razão de fallback de rota (por exemplo,
+CUA indisponível ou falhou sem despacho), evidência de verificação e classificação
+final. Para publicar, agendar, reagendar
 ou excluir, confirmar alvo e intenção antes do envio; após o envio, verificar o
 estado independente. Em `ambiguous_mutation`, aplicar fail-closed: não repetir,
 não avançar e nunca abrir um novo composer.
@@ -246,20 +252,25 @@ Siga `.agents/skills/visao-nativa-primeiro/SKILL.md` como protocolo complementar
 
 ### Contrato comportamental
 
-Uma execução válida usa estes eventos na ordem indicada; `playwright_mcp_attempt`
-e `playwright_attempt` só aparecem depois da tentativa visual:
+Uma execução válida usa estes eventos na ordem indicada; `agent_desktop_attempt`,
+`playwright_mcp_attempt` e `playwright_attempt` só aparecem depois da tentativa
+visual e na ordem da cadeia:
 
 ```text
 approved_file → markdown_converted → browser_attempt → screenshot → visual_route → date_selected → time_selected → summary_confirmed → advance → final_preview_confirmed → schedule → confirmation → scheduled_list_confirmed → timestamp_registered
 ```
 
-O screenshot é obrigatório na primeira rota; não autoriza inferência sem evidência. As rotas são `browser_native`, `playwright_mcp`, `playwright` e `stop`: `browser_native` é sempre a primeira tentativa; `playwright_mcp` entra quando não há browser embutido ou após falha CUA comprovadamente anterior ao envio; `playwright` é read-only e só diagnóstico; `stop` encerra quando não há rota de mutação segura disponível. Registre ambas as rotas quando houver fallback. O modo de visão (`native` ou `image-analyzer`) é registrado à parte da rota.
+O screenshot é obrigatório quando a rota oferece screenshot; sem essa permissão, use `accessibility_tree` e registre o motivo. As rotas são `browser_native`, `agent_desktop`, `playwright_mcp`, `playwright` e `stop`: `browser_native` é a primeira tentativa; `agent_desktop` entra quando o navegador embutido estiver indisponível ou falhar antes do envio; `playwright_mcp` é o último recurso de mutação; `playwright` é read-only e só diagnóstico; `stop` encerra quando não há rota de mutação segura disponível. Registre todas as rotas tentadas quando houver fallback. O modo de visão (`native`, `image-analyzer` ou `accessibility_tree`) é registrado à parte da rota.
 
 Para reagendamento, a sequência é `existing_post_menu → alter_schedule → date_selected → time_selected`. O fluxo não contém `new_composer`: divergências usam a publicação existente.
 
-## Credenciais
+## Credenciais e autenticação
 
 - NUNCA guardar/ler e-mail, senha, token ou cookie. Usar apenas a sessão já logada do browser.
+- Se qualquer rota abrir o LinkedIn em tela de login, `authwall` ou “Entrar”, classificar como `auth_required`, parar antes de qualquer mutação e informar exatamente o que fazer:
+  - `agent_desktop`: fazer login manualmente no Chrome aberto e confirmar a conta antes de repetir.
+  - `playwright_mcp`: fazer login uma vez na janela do Chrome controlada pelo Playwright; o perfil próprio persiste para as próximas execuções.
+- Não tratar `auth_required` como falha genérica, `ambiguous_mutation` ou motivo para tentar outra conta.
 
 ## Erros comuns (Common Mistakes)
 
@@ -270,9 +281,11 @@ Para reagendamento, a sequência é `existing_post_menu → alter_schedule → d
  - Não validar que o arquivo está em `content/drafts/` e com marco `approved` — bloquear se não estiver.
 - Agendar sem confirmar o valor exibido no seletor — o LinkedIn pode manter data/hora padrão; confirmar antes de clicar em "Agendar".
 - Concluir como sucesso sem verificar "Ver publicações agendadas" — o agendamento pode ter falhado silenciosamente.
-- Pular o navegador embutido e começar por Playwright — CUA embedded browser + screenshot + visão é a rota obrigatória inicial.
-- Declarar Playwright indisponível sem consultar as ferramentas MCP/wrappers e a lista de abas. Se `playwright_browser_*` estiver exposto e enxergar a mesma aba autenticada, pode ser o fallback MCP após falha CUA segura.
-- Reusar no Playwright uma referência obtida pelo CUA, ou vice-versa. Após trocar de rota, capturar snapshot e refs novos.
+- Pular direto para Playwright quando `agent_desktop` está disponível — a ordem é `browser_native → agent_desktop → playwright_mcp`.
+- Tratar ferramenta do navegador embutido ausente como falha fatal — na v2 ela pode estar ausente/renomeada; registrar `unavailable` e seguir.
+- Usar `agent_desktop` sem confirmar a conta LinkedIn visível — confirmar com o autor antes da primeira mutação.
+- Tratar tela de login do Playwright como erro genérico — parar com `auth_required`, pedir login manual na janela do Playwright e não tentar credenciais.
+- Reusar no Playwright uma referência obtida pelo CUA ou pelo agent-desktop, ou vice-versa. Após trocar de rota, capturar snapshot e refs novos.
 - Usar o script Playwright CDP read-only para mutar. Scripts de diagnóstico não são o Playwright MCP.
 - Tratar a confirmação visual como fallback — screenshot/AX (ou image-analyzer) é a primeira evidência.
 - Não selecionar novamente o horário depois de trocar a data.

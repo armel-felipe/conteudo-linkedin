@@ -24,6 +24,13 @@ frentes:
       - AI data quality supply chain
       - AI automation failure operations
       - AI adoption barriers enterprise
+      # Modelos locais, roteamento e custo por tarefa.
+      - local LLM benchmark business tasks
+      - small language model classification accuracy
+      - model routing triage classification operations
+      - cost per task local model vs API
+      - specialized decision model vs small language model benchmark
+      - benchmark realism operational task evaluation
     research_questions:
       - "Quem está usando IA em produção, e para quê?"
       - "Que ganhos estão sendo relatados: tempo, custo, qualidade ou receita?"
@@ -42,6 +49,10 @@ frentes:
       - "Onde eficiência e qualidade entram em conflito quando uma equipe usa IA?"
       - "Quem ganhou ou perdeu poder de decisão depois da automação?"
       - "Que setor resolveu um problema operacional com IA de maneira contraintuitiva?"
+      - "Quando um modelo menor e mais barato resolve uma tarefa operacional melhor que o modelo grande?"
+      - "Que benchmark de modelo realmente prediz desempenho em triagem, roteamento e classificação?"
+      - "Quando uma ferramenta especializada perde para um modelo geral pequeno na tarefa real?"
+      - "Que teste prova que um modelo é melhor na minha operação, e não no benchmark do fornecedor?"
 
   logistica_last_mile_cx:
     name: Logística, last mile e experiência do cliente

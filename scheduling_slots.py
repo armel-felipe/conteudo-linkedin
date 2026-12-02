@@ -35,6 +35,8 @@ from pathlib import Path
 
 import yaml
 
+from topic_artifacts import resolve_topic_id_for_inventory
+
 ROOT = Path(__file__).resolve().parent
 CONTENT = ROOT / "content"
 CONFIG = ROOT / "config" / "scheduling.yaml"
@@ -149,9 +151,15 @@ def parse_timestamp(raw: str) -> tuple[date, time] | None:
     return day, at
 
 
-def scan_scheduled(content_dir: Path | None = None) -> list[dict]:
+def scan_scheduled(
+    content_dir: Path | None = None,
+    *,
+    topics_dir: Path | None = None,
+) -> list[dict]:
     """Posts com marker de agendamento, em content/."""
     content = content_dir or CONTENT
+    root = content.resolve().parent
+    topic_directory = topics_dir or root / "research" / "topics"
     posts = []
     for folder in ("drafts", "published", "approved", "arquived"):
         directory = content / folder
@@ -164,8 +172,13 @@ def scan_scheduled(content_dir: Path | None = None) -> list[dict]:
                 if not parsed:
                     continue
                 day, at = parsed
+                topic_id = resolve_topic_id_for_inventory(
+                    path,
+                    topics_dir=topic_directory,
+                    root=root,
+                )
                 posts.append({
-                    "topic_id": path.stem,
+                    "topic_id": topic_id,
                     "folder": folder,
                     "file": str(path.relative_to(content.parent)),
                     "date": day,

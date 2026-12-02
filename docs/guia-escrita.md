@@ -4,20 +4,27 @@ Fonte única de regras editoriais. As skills e o `AGENTS.md` referenciam este ar
 
 ## 1. Formato
 
-- 900–1500 caracteres / 150–250 palavras como faixa preferencial.
-- Folga até ~1600 caracteres / ~270 palavras quando a narrativa pedir e as marcas de voz do autor valerem mais que o teto exato; nunca estourar por prolixidade ou repetição.
-- Teto absoluto: 3000 caracteres totais, incluindo a seção `## Fontes`.
+- 1.800–2.500 caracteres / 300–420 palavras como faixa preferencial, nunca como mínimo, máximo ou gate de aprovação.
+- A referência antiga de ~1600 caracteres deixa de funcionar como teto intermediário; versões publicáveis acima de 2.500 são válidas quando contexto ou evidências exigirem.
+- O antigo teto de aproximadamente 1.600 caracteres deixa de funcionar como teto intermediário.
+- Teto absoluto da versão pronta para publicação: 3.000 caracteres de texto, sem contar o bloco interno de fontes.
+- A versão de desenvolvimento não tem teto de caracteres: construir primeiro o argumento e contexto completos; condensar depois, sem cortar silenciosamente uma ideia central. Se ela não couber, apresentar duas opções concretas de corte ao autor.
+- A versão de desenvolvimento é etapa de trabalho, não uma entrega longa adicional por padrão.
 - Formato de publicação: texto + imagem (anexo manual na publicação).
 
-## 2. Esqueleto obrigatório
+## 2. Estrutura e fecho
 
-1. ABERTURA — frase forte e específica (nunca genérica).
-2. SITUAÇÃO — contexto real, concreto.
-3. APLICAÇÃO — ferramenta/aplicação específica.
-4. PROBLEMA — o que deu errado / o limite encontrado.
-5. DECISÃO — o que foi feito (com critério).
-6. APRENDIZADO — o insight operacional.
-7. PERGUNTA — fechamento que convida à conversa.
+- A arquitetura do post é escolhida depois da pesquisa, quando as evidências disponíveis e o objetivo do autor já estão claros.
+- A pergunta final é opcional. O fecho pode ser uma conclusão, uma implicação operacional ou uma pergunta genuína que abra conversa; não acrescentar pergunta só para cumprir um formato.
+- O critério legado `pergunta final` no schema de revisão mede a adequação do fecho — conclusão, implicação ou pergunta — e não exige que o post termine com uma pergunta.
+
+## 2b. Etapas de desenvolvimento e publicação
+
+**Etapa de desenvolvimento:** depois da pesquisa, montar o raciocínio completo, com contexto e evidências, sem aplicar o limite de 3.000 caracteres. Preservar títulos, ordem, tese e voz do autor por padrão. Revisar o argumento completo antes de decidir o que condensar; não corte silenciosamente uma ideia central.
+
+**Etapa de publicação:** preparar a versão final para LinkedIn, com no máximo 3.000 caracteres de texto; o bloco interno de fontes não entra na contagem. A faixa preferencial de 1.800–2.500 caracteres / 300–420 palavras não bloqueia uma versão mais longa. Informar as nuances ou evidências relevantes que ficaram de fora; se a condensação exigir remover uma ideia central, oferecer duas opções ao autor. Não entregar a versão longa além da final por padrão.
+
+No lote de topics, `write-post` faz internamente a versão contextual antes da condensação. Isso não cria stage ou persistência adicional e não altera a seleção `ready_for_research`, a fila congelada ou os checkpoints de `run-editorial-batch`. `critique-post` e as revisões humanas avaliam a versão pronta para publicação.
 
 ## 3. Leitor-alvo e premissas
 
@@ -26,30 +33,31 @@ Fonte única de regras editoriais. As skills e o `AGENTS.md` referenciam este ar
 - Escrever para esse leitor significa: nenhum caso, número ou termo de mercado entra sem contexto mínimo para ser entendido de primeira.
 - Contexto sem metadiscurso: explique o caso diretamente na narrativa. Não escreva “para quem não viu a fonte”, “para quem não acompanhou” ou equivalentes; essas frases denunciam o andaime do processo.
 
-## 4. Completude narrativa (regra dos 4 batimentos)
+## 4. Completude narrativa e evidências
 
-Todo caso citado é autocontido e responde, nesta ordem:
-
-1. **A promessa** — o que o sistema/produto deveria fazer (o que a automação ou a decisão "vendia").
-2. **A quebra** — o que aconteceu de fato.
-3. **A reação** — o que o cliente ou o operador fez.
-4. **O custo** — o que isso custou, e para quem.
-
-Caso que não responde os 4 batimentos vira referência solta: ou completa, ou sai do post. Detalhes concretos capturados na pesquisa (horários, valores, citações literais do cliente, sequência de eventos) são batidas de história e devem ser usados, não comprimidos em números soltos — sempre com origem no brief, nunca inventados.
+O caso precisa se sustentar para um leitor que não conhece as fontes. Use os quatro batimentos — promessa → quebra → reação → custo — somente quando houver evidência para cada etapa relevante. Eles são uma opção de narrativa de caso, não uma obrigação para todo post. Se uma etapa não estiver sustentada, marque-a como desconhecida ou não aplicável, ou escolha outra arquitetura; nunca preencha a lacuna por inferência nem invente detalhes para completar uma sequência. Detalhes concretos da pesquisa podem dar corpo à narrativa quando sua origem estiver no brief.
 
 ## 5. Fio narrativo
 
-- A regra do autor abre o post; o caso de mercado entra como prova da regra, não como notícia comentada com opinião carimbada no fim.
-- Cada parágrafo puxa o próximo por causa e efeito (situação → por que importa → o que quebra → o que fazer → pergunta), não por justaposição de evidências.
+- A abertura segue a arquitetura escolhida: em posts de tese ou análise, pode começar pela regra do autor; em posts guiados por caso ou decisão, pode começar por um fato ou decisão verificados e derivar depois a leitura de liderança. No segundo caminho, estabeleça já na abertura a tensão analítica que torna o caso relevante — ele não deve virar notícia isolada com opinião carimbada no fim.
+- Cada parágrafo puxa o próximo por uma progressão adequada à arquitetura escolhida, não por justaposição de evidências.
 - Evitar carimbo recorrente de opinião ("A leitura que eu faço:") em todo post: o aprendizado deve ser consequência natural da história. O carimbo pode aparecer, mas não como fórmula fixa de fechamento.
 
 ## 6. Seleção da estrutura narrativa
 
-- Escolher o motor narrativo pela evidência dominante do tema, e não por um molde fixo: caso com promessa/quebra/reação/custo; conflito entre objetivos; contraste verificável; métrica mal interpretada; experiência concreta; ou movimento de mercado/plataforma/regra.
-- Em empate, priorizar a evidência que contém uma decisão real e uma consequência observável.
-- A abertura pode declarar a conclusão. O desenvolvimento precisa demonstrar a tese por causa e efeito, respondendo qual decisão está em jogo, o que ela otimiza, qual custo ou risco cria e qual critério orienta a escolha.
-- Cada evidência deve ter uma função narrativa explícita: provar, complicar ou resolver o conflito. Não incluir dados apenas por serem interessantes.
-- Variar o motor, a entrada, os conectores e o fechamento entre posts; a regra orienta o diagnóstico e não deve produzir uma sequência repetida de parágrafos.
+Depois de inspecionar as evidências, escolha a arquitetura que melhor acompanha o material e o objetivo do autor. As sete opções iniciais e seus gatilhos são:
+
+1. **Narrativa de caso** — há um caso concreto cuja expectativa, ruptura, resposta e consequência podem ser sustentadas. Use os quatro batimentos apenas quando todos forem evidenciados; etapas sem suporte ficam desconhecidas/não aplicáveis ou são omitidas.
+2. **Decisão sob pressão** — o material documenta uma decisão em contexto de incerteza, incluindo informação disponível ou lacunas, opções/trade-offs, decisão e consequência.
+3. **Mecanismo operacional** — a contribuição está em explicar como algo funciona e onde ocorre uma mudança ou falha, quem é afetado e qual consequência observável decorre.
+4. **Conflito de interesses** — evidências mostram atores com posições ou incentivos diferentes; explicite quem controla, paga ou ganha, inclua contraponto e derive uma implicação sustentada.
+5. **Número com contexto** — uma métrica é central e requer esclarecer o que mede, o que exclui, qual recorte/comparação permite e que conclusão limitada autoriza.
+6. **Antes/depois** — há estados anterior e posterior comparáveis, uma intervenção identificável, mecanismo plausível e resultado observado com seus limites.
+7. **Tese analítica** — evidências diversas sustentam uma afirmação; organize-as com objeção ou limites pertinentes e uma conclusão calibrada.
+
+São arquiteturas, não templates para preencher. Outras estruturas são válidas quando nenhuma opção se ajusta: escolha a que serve à evidência e justifique brevemente. Não complete lacunas com suposições para encaixar o material. Cada evidência deve ter função narrativa (provar, complicar ou resolver); dados interessantes sem função não bastam.
+
+Varie aberturas, organização do corpo e fechos quando isso couber, e observe padrões recentes para evitar repetição. Essa variação formal não é rotação mecânica: nunca troque uma arquitetura apropriada apenas para alternar formatos. A abertura pode antecipar a conclusão, desde que o desenvolvimento a sustente.
 
 ## 7. Critérios de qualidade
 
@@ -66,8 +74,21 @@ Caso que não responde os 4 batimentos vira referência solta: ou completa, ou s
 - Primeira pessoa quando a experiência ou a conclusão é do autor: "na prática, esbarro", "a leitura que eu faço".
 - Tom profissional, direto e analítico, com marcas coloquiais pontuais: "Olha, acho...", "Sei lá", "isso é ouro", "Bora pra frente".
 - Parágrafos curtos a médios, com progressão de situação para análise, decisão e aprendizado.
-- Fechamento frequente com pergunta direta ao leitor.
+- O fecho pode ser conclusão, implicação ou pergunta genuína; a pergunta final é opcional.
 - Contrastes são usados para organizar o raciocínio, mas devem carregar uma diferença real, não virar fórmula automática.
+
+## 8b. Coerência e acabamento de estilo
+
+Como diagnóstico editorial, verificar se:
+
+- Há um fecho principal por texto; evitar conclusões múltiplas que repetem a tese.
+- Contrastes substantivos foram preservados; revisar contrastes repetidos usados apenas para ênfase ou ritmo.
+- Transições que anunciam ou resumem sem avançar contexto, evidência ou raciocínio podem ser cortadas.
+- Vocabulário, cadência, opiniões e estrutura deliberados do autor foram preservados. Em rascunhos de material autoral, manter tese e ordem por padrão.
+
+Edits de estilo não devem alterar fatos, tese, estrutura central, contexto ou evidências apenas para obter concisão estética.
+
+Este diagnóstico é apenas consultivo: não cria gate, nota mínima, retry ou bloqueio, e não exige edição em todo draft. O feedback deve citar o trecho específico e oferecer uma sugestão proporcional.
 
 ## 9. Ajustes aprendidos em revisão humana (2026-09-14, topic_20260914_04)
 
@@ -97,14 +118,14 @@ O revisor deve apontar como falha qualquer percentual com denominador implícito
 
 - Frases genéricas de IA: "Em um mundo cada vez mais...", "A inteligência artificial veio para...", "Mais do que nunca...", "Não é sobre X, é sobre Y...".
 - Posts conceituais sem experiência concreta.
-- Afirmações sem evidência no brief.
+- Afirmações sem evidência: em drafts de topics, toda afirmação factual deve estar sustentada pelo brief; em material autoral, só pode ser usada se for rastreável ao registro de evidências da skill `develop-author-material`. Sinalizar ao autor lacunas, contradições e incertezas para decisão, sem apresentá-las como fatos confirmados.
 - Frases de efeito que substituem uma decisão, um mecanismo ou uma consequência operacional.
 - Transformar toda publicação em uma sequência previsível de tese, contraponto e pergunta sem preservar a experiência concreta.
 - Post longo sem promessa explícita.
 
 ## 10b. Hashtags (obrigatório)
 
-Todo draft aprovado termina com **3 a 5 hashtags**, logo após a seção `## Fontes`.
+Todo draft aprovado termina com **3 a 5 hashtags**, ao final do texto publicado, antes do bloco interno de fontes.
 
 - **Trazidas pelas fontes.** As hashtags vêm do material pesquisado: cada sinal carrega `source.source_hashtags`, extraídas do post/artigo original. O gerador prioriza essas hashtags reais — não inventa vocabulário próprio.
 - **Fallback só quando a fonte não traz.** Se os sinais do topic não tiverem hashtags, o gerador deriva do tema (mecanismo central e pilar). Nesse caso, a origem fica registrada como `mecanismo` ou `pilar`, não como `fonte`.
@@ -126,8 +147,8 @@ Exemplo (topic de última milha, hashtags trazidas pelas fontes):
 
 ## 11. Fontes e não-invenção
 
-- Todo fato do post tem origem no brief, com fonte/URL/data.
-- Todo post em `content/drafts/` deve terminar com uma seção `## Fontes` listando as fontes usadas (título, URL, data), herdadas do brief.
+- Todo fato de draft originado de topic tem origem no brief, com fonte/URL/data. Em material autoral, os fatos usados devem ser rastreáveis ao registro de evidências da skill `develop-author-material`, com fonte/URL/data.
+- Todo draft deve registrar as fontes efetivamente usadas, com título, URL e data, em um bloco interno delimitado por `<!-- fontes: registro interno, nao publicar -->` e `<!-- fim do bloco de fontes -->`. Esse bloco não faz parte do texto publicado e é removido no Bloco 3. Para drafts de topics, as fontes vêm do brief; para material autoral, vêm do registro de evidências, sem exigir brief inexistente.
 - Não generalizar números de pesquisa além do que a fonte afirma; não tratar pesquisa de empresa como consenso de mercado.
 
 ## 12. Revisão e QA
@@ -136,3 +157,12 @@ Exemplo (topic de última milha, hashtags trazidas pelas fontes):
 - Contrato de revisão: `docs/schemas/gauntlet-review.json`.
 - Aprovação de artefato exige `coverage >= 0.99`, todos os critérios `>=9/10`, `hard_failures` vazio e `evidence` com contexto do leitor, cadeia causal, decisão, consequência, limites e anchors literais.
 - `approved` é marco editorial humano, carimbado no `qa-draft`; o arquivo permanece em `content/drafts/` até o Bloco 3.
+
+## 13. Material fornecido pelo autor
+
+Há duas entradas explícitas, detalhadas operacionalmente em `.agents/skills/develop-author-material/SKILL.md`:
+
+- **Rascunho integral:** pesquisar afirmações factuais e contexto do texto; buscar fontes primárias e independentes quando disponíveis; enriquecer com contexto pertinente e rastreável. Preservar títulos, ordem e tese por padrão. Não remover títulos, reordenar ou alterar a tese sem pedido explícito. Distinguir fatos confirmados, afirmações sem suporte e incertezas para decisão do autor; afirmações factuais citadas no draft devem ser rastreáveis pelo registro de evidências, e as fontes registradas no bloco interno são as efetivamente usadas, não necessariamente herdadas de brief. Revisar o texto conforme este guia. Após crítica, revalidação e humanização, termina em draft `drafted` e convite ao QA humano posterior, sem executá-lo automaticamente. A entrega padrão é na conversa, fora do pipeline e sem persistência. Só salvar em `content/drafts/` mediante pedido explícito; se o autor pedir que o rascunho vire post, também criar topic `origin: author_material` ligado por `draft_file` e brief de evidências.
+- **Consulta parcial:** pesquisar a dúvida ou trecho delimitado e responder ao autor de forma concisa, com fontes, datas e incertezas. Não editar, substituir nem criar versão modificada do draft, nem persistir alteração. Só incorporar a resposta ao texto após pedido explícito; nesse caso, seguir a entrada de rascunho integral e seus gates de revisão.
+
+Material autoral convertido explicitamente em post não passa pela busca de keywords, geração de signals, clustering, score-opportunities ou backlog do Bloco 1. Modo A ainda pesquisa as afirmações e o contexto; a conversão cria um topic de origem autoral em `drafted` somente após os gates fail-closed de novidade e diversidade. O topic não conta para a meta de cinco nem entra em `content/backlog.md`. A pesquisa não autoriza aprovação: o QA humano marca `approved`; só depois o Bloco 3 pode agendar ou publicar. Material autoral sem pedido de conversão continua fora do fluxo de topics e sem persistência padrão.

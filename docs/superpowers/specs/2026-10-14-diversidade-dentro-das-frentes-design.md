@@ -1,7 +1,7 @@
 # Design: diversidade dentro das frentes editoriais
 
 **Data:** 2026-10-14  
-**Status:** proposta aprovada para especificação; implementação ainda não iniciada
+**Status:** proposta aprovada; contrato operacional atualizado em 2026-10-14; implementação do gate e reposição da meta pendente
 
 ## Objetivo
 
@@ -42,7 +42,9 @@ diversity:
 
 As listas devem usar vocabulário controlado configurado no projeto, com possibilidade de mais de um valor por dimensão. A classificação descreve o recorte do signal/topic; não substitui `pillars`, `novelty` ou `scores`.
 
-Um novo topic deve ser considerado semanticamente repetitivo quando mantém o mesmo mecanismo e o mesmo recorte de contexto, ou quando mantém a mesma tese e pergunta central mesmo com título diferente. A distância não deve ser um bloqueio absoluto por si só: ela alimenta o score e só bloqueia quando o topic também falha no gate de novidade existente.
+Um novo topic deve ser considerado semanticamente repetitivo quando mantém o mesmo mecanismo e o mesmo recorte de contexto, ou quando mantém a mesma tese e pergunta central mesmo com título diferente. Avaliar também ator, tipo de mudança e os sinais/evidências que sustentam a tese. Termos ou pilar compartilhados, isoladamente, não bastam para reprovar; trocar título, fonte ou exemplo sem mudar mecanismo e implicação não basta para aprovar.
+
+A distância é um gate eliminatório independente do gate de novidade. Topic abaixo do mínimo configurado é reprovado para a leva, fica fora de `ready_for_research`, backlog e Bloco 2, com dimensões coincidentes, topic mais próximo e razão registrados. Candidatos da mesma leva também são comparados entre si; dois candidatos abaixo do mínimo não podem contar como dois slots. Um topic reprovado não é reavaliado como elegível para completar a meta.
 
 ## Scoring e seleção
 
@@ -56,7 +58,9 @@ O critério deve considerar, em ordem:
 4. repetição de tese/pergunta central;
 5. repetição do tipo de evidência ou caso.
 
-O score agregado deve aumentar o peso efetivo de originalidade/diversidade sem apagar `author_fit` e relevância. A primeira configuração recomendada é manter os pesos existentes como referência, adicionar o novo critério com peso de 0,15 e reduzir proporcionalmente `relevance`, `author_fit` e `linkedin_fit`, sem permitir que a diversidade sozinha faça uma pauta fraca entrar no backlog.
+Aplicar o gate eliminatório antes do ranking. Entre os tópicos aprovados, `distance_from_recent_topics` também pode contribuir ao score agregado para ordenar oportunidades, sem substituir evidência, relevância ou conexão com o autor. Nenhum score alto compensa reprovação em novidade ou diversidade.
+
+A meta operacional da leva do Bloco 1 é cinco topics distintos aprovados pelos dois gates, um draft por topic no Bloco 2. Manter no backlog 5–10 oportunidades elegíveis quando houver volume. Se houver menos de cinco aprovados, voltar à descoberta para coletar sinais novos e repetir clusterização e os dois gates. Não afrouxar critérios, reverter tópicos reprovados nem substituí-los por outros candidatos que falharam. Encerrar abaixo de cinco somente quando novas buscas não trouxerem evidência suficiente, registrando tentativas e causa.
 
 O score deve registrar também uma explicação curta, por exemplo:
 
@@ -104,6 +108,8 @@ O relatório deve tornar visível quando uma leva parece diversificada por títu
 - Se o histórico não estiver disponível, o scoring deve falhar fechado para o bônus de diversidade, sem inventar distância.
 - O gate de novidade (`new`, `revisited`, `duplicate`) permanece obrigatório e independente.
 - A ausência de variedade não deve ser corrigida removendo ou rebaixando artificialmente signals válidos; deve aparecer como alerta de cobertura.
+- A fila padrão do Bloco 2 contém cinco topics aprovados pelos dois gates; toda seleção contém no máximo um post por topic.
+- A reposição da meta acontece pela descoberta de novos sinais e criação de novos candidatos, nunca pela reabilitação de topics reprovados.
 
 ## Critérios de sucesso
 
@@ -123,4 +129,3 @@ Após três levas do modo diversidade:
 4. Adicionar geração de queries exploratórias por frente.
 5. Exibir a distribuição no HTML e validar com fixtures de temas repetidos e temas realmente distintos.
 6. Rodar três levas em modo diversidade e revisar os thresholds antes de torná-lo padrão.
-

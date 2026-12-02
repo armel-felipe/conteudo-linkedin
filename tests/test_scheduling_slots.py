@@ -16,6 +16,7 @@ from scheduling_slots import (
     load_config,
     occupied_days,
     parse_timestamp,
+    scan_scheduled,
     validate_slot,
     valid_times,
 )
@@ -141,6 +142,46 @@ def test_parse_timestamp_with_timezone():
 
 def test_parse_timestamp_invalid_returns_none():
     assert parse_timestamp("amanhã às 10h") is None
+
+
+def test_scan_scheduled_resolves_author_topic_id_from_draft_file(tmp_path):
+    content = tmp_path / "content"
+    draft = content / "published" / "rascunho-autoral.md"
+    draft.parent.mkdir(parents=True)
+    draft.write_text(
+        "Texto\n<!-- agendado: 2026-10-30T10:00 America/Sao_Paulo -->\n\n## Fontes\n- Fonte\n",
+        encoding="utf-8",
+    )
+    topics_dir = tmp_path / "research" / "topics"
+    topics_dir.mkdir(parents=True)
+    (topics_dir / "topics_2026-10-30.yaml").write_text(
+        "topics:\n"
+        "- id: topic_author_20261030_decision_latency\n"
+        "  origin: author_material\n"
+        "  status: published\n"
+        "  draft_file: content/published/rascunho-autoral.md\n",
+        encoding="utf-8",
+    )
+
+    posts = scan_scheduled(content_dir=content, topics_dir=topics_dir)
+
+    assert posts[0]["topic_id"] == "topic_author_20261030_decision_latency"
+    assert posts[0]["file"] == "content/published/rascunho-autoral.md"
+
+
+def test_scan_scheduled_keeps_legacy_published_posts_without_topic_mapping(tmp_path):
+    content = tmp_path / "content"
+    legacy_post = content / "published" / "post_pipeline_linkedin.md"
+    legacy_post.parent.mkdir(parents=True)
+    legacy_post.write_text(
+        "Texto legado\n<!-- agendado: 2026-10-30T10:00 America/Sao_Paulo -->\n\n## Fontes\n- Fonte\n",
+        encoding="utf-8",
+    )
+
+    posts = scan_scheduled(content_dir=content, topics_dir=tmp_path / "research" / "topics")
+
+    assert posts[0]["topic_id"] == "post_pipeline_linkedin"
+    assert posts[0]["file"] == "content/published/post_pipeline_linkedin.md"
 
 
 # --- slots disponíveis ----------------------------------------------------

@@ -709,61 +709,88 @@ Estrutura:
 ```markdown
 # Research Brief
 
-## Tema
+## Cobertura da pesquisa
 
-...
+Locale (`primary_language`, `target_region`, `additional_languages`): [preencher idioma principal, região-alvo e idiomas adicionais]
+Janela (`window_start`, `window_end`, `as_of`): [preencher datas verificadas]
+
+Queries planejadas (`planned_queries`):
+| query | tool | providers | language | region | purpose | category |
+|---|---|---|---|---|---|---|
+| [preencher consulta planejada; remover linha se não usada] | [preencher last30days ou host_search] | [preencher IDs reais; usar [] se host_search não expõe provider] | [preencher idioma] | [preencher região] | [preencher supporting ou disconfirming] | [preencher categoria ou not applicable] |
+
+Queries executadas (`executed_queries`):
+| query | tool | providers | language | region | purpose | category |
+|---|---|---|---|---|---|---|
+| [preencher consulta realmente executada; remover linha se não usada] | [preencher last30days ou host_search] | [preencher IDs reais; usar [] se host_search não expõe provider] | [preencher idioma] | [preencher região] | [preencher supporting ou disconfirming] | [preencher categoria ou not applicable] |
+
+Rotas/status (`route_status`):
+| tool | provider | status | category |
+|---|---|---|---|
+| [preencher last30days ou host_search; remover linha se não usada] | [preencher provider real ou unknown] | [preencher available, used, no_results, partial, unavailable ou failed] | [preencher categoria ou not applicable] |
+
+Gaps de cobertura (`coverage_gaps`): [preencher lista de lacunas verificadas; usar `[]` quando vazia]
+
+Categorias manuais usadas (`manual_categories_used`): [preencher categorias host_search realmente pesquisadas; usar `[]` quando vazia]
+
+Categorias indisponíveis (`unavailable_categories`): [preencher categorias sem rota disponível; usar `[]` quando vazia]
+
+`research_coverage.runs[]` é salvo junto dos signals em `research/signals/signals_YYYY-MM-DD.yaml`. Este brief registra os dados de cobertura da execução. `tool` identifica a ferramenta (`last30days` ou `host_search`); `providers` contém IDs reais de providers/fontes, nunca o nome da ferramenta `last30days` nem de outra ferramenta. Para busca manual, cada linha planejada/executada usa `tool: host_search`, `providers: []` se o backend não for identificável (ou o ID real se exposto) e sua categoria na coluna `category`. Em `route_status`, registre `tool: host_search`, `provider: unknown` se não houver ID verificável, o `status` da rota e a `category` separadamente. Nunca usar `host_search` como provider. Status de rota não é status de claim.
+
+## Tema
+[preencher tema do topic]
 
 ## Pergunta
-
-...
+[preencher pergunta central]
 
 ## Tese potencial
-
-...
+[preencher tese provisória]
 
 ## O que está acontecendo
-
-...
+[preencher contexto factual verificado]
 
 ## Evidências
-
-### Evidência 1
-
-Fonte:
-URL:
-Data:
-
-Resumo:
-
-### Evidência 2
-
-...
+Source registry das origens efetivamente consultadas; atribua IDs estáveis (`source_01`, `source_02` etc.) e use-os no Claim ledger. Remova linhas não utilizadas; não salve placeholders.
+`source_class` usa um destes valores: `primary`, `independent_reporting`, `research`, `company_statement`, `marketing_sponsored`, `opinion`, `community`, `other` ou `unknown`.
+| source_id | title | url | date | source_class | independence_group | language/region | sponsored/ownership | summary/limitations |
+|---|---|---|---|---|---|---|---|---|
+| source_01 | [preencher título] | [preencher URL] | [preencher data] | [preencher classe controlada] | [preencher grupo ou unknown] | [preencher idioma/região ou unknown] | [preencher vínculo ou unknown] | [preencher resumo e limites] |
 
 ## Argumentos favoráveis
-
-...
+[preencher argumentos sustentados pelas evidências]
 
 ## Argumentos contrários
-
-...
+[preencher contrapontos sustentados pelas evidências]
 
 ## Pontos ainda incertos
-
-...
+[preencher incertezas verificadas]
 
 ## Conexão com experiência profissional
+[preencher conexão com experiência real do autor]
 
-...
+## Research questions da frente
+[preencher respostas às perguntas de pesquisa da frente; registrar quando não respondida]
+
+## Claim ledger
+| claim_id | claim | status | source IDs | source class | independence group | language/region | sponsored/ownership | limitations/contradictions |
+|---|---|---|---|---|---|---|---|---|
+| [preencher ID da claim] | [preencher afirmação material; remover linha se não usada] | [preencher confirmada, contradita, não localizada ou incerta] | [preencher source_ids do registry ou []] | [preencher classe da fonte ou unknown] | [preencher grupo de independência ou unknown] | [preencher idioma/região ou unknown] | [preencher patrocínio/ownership ou unknown] | [preencher limitações/contradições ou none] |
+
+No status da claim, `não localizada` significa ausência de resultado na busca, não prova de falsidade; `incerta` inclui conflito/ambiguidade. Os estados de rota (`available`, `used`, `no_results`, `partial`, `unavailable`, `failed`) pertencem somente à coluna `route_status`, são distintos dos status da claim e nunca se convertem automaticamente em status da claim.
+
+## Limitações da pesquisa
+[preencher limitações, lacunas, conflitos entre fontes e grau de confiança]
 
 ## Possíveis ângulos
-
-1.
-2.
-3.
+[preencher ângulo 1 baseado em evidência]
+[preencher ângulo 2 baseado em evidência]
+[preencher ângulo 3 baseado em evidência]
+Substituir as linhas por ângulos baseados em evidência e remover slots não utilizados.
 
 ## Riscos de afirmações não verificadas
+[preencher afirmações de risco e como qualificá-las]
 
-...
+Antes de salvar o brief, substituir ou remover todo marcador `[preencher ...]`; nenhum marcador template pode permanecer no arquivo persistido.
 ```
 
 ---

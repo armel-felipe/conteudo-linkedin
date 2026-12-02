@@ -71,6 +71,51 @@ def test_reconcile_reports_mismatched_topic_status(tmp_path):
     assert any(p["type"] == "topic_status_mismatch" for p in result["problems"])
 
 
+def test_reconcile_resolves_author_topic_by_draft_file(tmp_path):
+    content = make_content(tmp_path)
+    post = content / "drafts" / "rascunho-autoral.md"
+    post.write_text("Texto autoral\n\n## Fontes\n- Fonte\n", encoding="utf-8")
+    topic_file = tmp_path / "research" / "topics" / "topics_2026-10-30.yaml"
+    topic_file.parent.mkdir(parents=True)
+    topic_file.write_text(
+        "topics:\n"
+        "- id: topic_author_20261030_decision_latency\n"
+        "  origin: author_material\n"
+        "  draft_file: content/drafts/rascunho-autoral.md\n"
+        "  status: drafted\n",
+        encoding="utf-8",
+    )
+
+    result = reconcile_local_state(content, topic_files=[topic_file])
+
+    assert result["problems"] == []
+
+
+def test_reconcile_resolves_published_author_topic_after_move(tmp_path):
+    content = make_content(tmp_path)
+    post = content / "published" / "rascunho-autoral.md"
+    post.write_text(
+        "Texto autoral\n"
+        "<!-- agendado: 2026-10-30T10:00 America/Sao_Paulo -->\n\n"
+        "## Fontes\n- Fonte\n",
+        encoding="utf-8",
+    )
+    topic_file = tmp_path / "research" / "topics" / "topics_2026-10-30.yaml"
+    topic_file.parent.mkdir(parents=True)
+    topic_file.write_text(
+        "topics:\n"
+        "- id: topic_author_20261030_decision_latency\n"
+        "  origin: author_material\n"
+        "  draft_file: content/published/rascunho-autoral.md\n"
+        "  status: published\n",
+        encoding="utf-8",
+    )
+
+    result = reconcile_local_state(content, topic_files=[topic_file])
+
+    assert result["problems"] == []
+
+
 def test_reconcile_reports_nonempty_approved_folder_but_accepts_scheduled_post(tmp_path):
     content = make_content(tmp_path)
     (content / "approved" / "orphan.md").write_text("Texto\n\n## Fontes\n- Fonte\n")

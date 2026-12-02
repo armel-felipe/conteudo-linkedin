@@ -18,12 +18,9 @@ def test_current_browser_docs_use_visual_route_before_playwright():
         text = path.read_text()
         lowered = text.lower()
         assert "browser_native" in text, path
-        visual = text.index("browser_native")
-        playwright_mcp = text.find("playwright_mcp", visual)
-        playwright = lowered.find("playwright", playwright_mcp + len("playwright_mcp"))
-        stop = lowered.find("stop", playwright)
-
-        assert visual < playwright_mcp < playwright < stop, path
+        assert (
+            "browser_native → agent_desktop → playwright_mcp → stop" in text
+        ), path
         assert "image-analyzer" in text, path
         assert "registr" in lowered, path
         assert "motivo" in lowered or "raz" in lowered, path
@@ -33,7 +30,7 @@ def test_current_browser_docs_use_visual_route_before_playwright():
 def test_route_files_name_real_embedded_browser():
     for path in ROUTE_FILES:
         text = path.read_text()
-        assert "CUA embedded browser" in text, path
+        assert "navegador embutido" in text, path
         assert "read-only" in text, path
 
 

@@ -10,16 +10,18 @@ def contract_text():
 
 def test_contract_declares_exact_route_sequence():
     text = contract_text()
-    assert "browser_native → playwright_mcp → playwright → stop" in text
+    assert "browser_native → agent_desktop → playwright_mcp → stop" in text
 
 
 def test_contract_names_normative_routes_and_safe_stop():
     text = contract_text()
     for phrase in (
+        "agent_desktop",
         "playwright_mcp",
         "playwright",
-        "screenshot+nativa",
+        "accessibility_tree",
         "image-analyzer",
+        "auth_required",
         "ambiguous_mutation",
         "fail-closed",
         "nunca abrir novo composer",
@@ -29,15 +31,18 @@ def test_contract_names_normative_routes_and_safe_stop():
 
 def test_fallback_is_allowed_only_before_confirmed_mutation():
     text = contract_text()
-    assert "somente antes de uma mutação ser confirmada" in text
-    assert "fallback não é permitido" in text
-    assert "repetir" in text and "a ação" in text
+    assert "antes do envio" in text
+    assert "dispatched: false" in text
+    assert "mayHaveChangedState: false" in text
+    assert "não como autorização para repetir" in text
 
 
 def test_ambiguous_mutation_requires_state_verification_and_fail_closed():
     text = contract_text()
+    normalized = " ".join(text.split())
     assert "ambiguous_mutation" in text
-    assert "verificar o estado resultante" in text
+    assert "após o envio, verificar o estado no navegador" in text
+    assert "interromper novas ações e não presumir sucesso" in normalized
     assert "aplicar `fail_closed`" in text
 
 

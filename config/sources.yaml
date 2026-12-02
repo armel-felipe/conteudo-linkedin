@@ -3,27 +3,48 @@ sources:
   reddit:
     enabled: true
     weight: 8
+    last30days_sources: [reddit]
+    manual_web_fallback: false
+    mapping_note: Mapeamento direto para discussões no Reddit.
 
   hacker_news:
     enabled: true
     weight: 6
+    last30days_sources: [hackernews]
+    manual_web_fallback: false
+    mapping_note: Mapeamento direto para Hacker News.
 
   news:
     enabled: true
     weight: 9
+    last30days_sources: [grounding]
+    manual_web_fallback: true
+    mapping_note: Grounding é provider de recuperação compartilhado com reports, company_blogs e google_search, não classe nem lane independente; publisher deve ser classificado após recuperação.
 
   reports:
     enabled: true
     weight: 10
+    last30days_sources: [grounding, arxiv]
+    manual_web_fallback: true
+    mapping_note: Grounding é provider compartilhado, não classe nem lane independente; arxiv é uma fonte de papers.
 
   company_blogs:
     enabled: true
     weight: 7
+    last30days_sources: [grounding]
+    manual_web_fallback: true
+    mapping_note: Grounding é provider de recuperação compartilhado com news, reports e google_search, não classe nem lane independente; classificar publisher após recuperação.
 
   linkedin_public:
     enabled: true
     weight: 7
+    last30days_sources: [linkedin]
+    manual_web_fallback: true
+    mapping_note: Mapeamento para provider linkedin disponível; não substitui fontes primárias.
 
   google_search:
     enabled: true
     weight: 8
+    last30days_sources: [grounding]
+    manual_web_fallback: true
+    mapping_note: Grounding é provider de recuperação compartilhado com news, reports e company_blogs, não classe nem lane independente.

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topics 2026-10-01 — Bloco 1</title>
+<style>
+  :root {
+    --bg:#0f1115; --panel:#171a21; --panel2:#1d2129; --line:#2a2f3a;
+    --txt:#e6e9ef; --dim:#9aa3b2; --accent:#6ea8fe; --ok:#4ade80;
+    --warn:#fbbf24; --bad:#f87171;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--txt);
+    font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+  header.page { padding:28px 32px 20px; border-bottom:1px solid var(--line); }
+  h1 { margin:0 0 6px; font-size:22px; letter-spacing:-.01em; }
+  .sub { color:var(--dim); font-size:13px; }
+  .sub a { color:var(--accent); text-decoration:none; }
+  .sub a:hover { text-decoration:underline; }
+  main { padding:24px 32px 60px; max-width:1100px; }
+  h2 { font-size:14px; text-transform:uppercase; letter-spacing:.06em;
+    color:var(--dim); margin:30px 0 12px; font-weight:600; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px;
+    padding:18px 20px; margin-bottom:14px; }
+  .card.ready { border-left:3px solid var(--ok); }
+  .card.cand { border-left:3px solid var(--warn); opacity:.85; }
+  .card-head { display:flex; gap:16px; align-items:flex-start; }
+  .score { font-size:26px; font-weight:700; font-variant-numeric:tabular-nums;
+    min-width:62px; color:var(--accent); }
+  .card.cand .score { color:var(--warn); }
+  .head-main { flex:1; min-width:0; }
+  .head-main h3 { margin:0 0 6px; font-size:17px; font-weight:600; }
+  .ids { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .topic-id { font:13px ui-monospace,SFMono-Regular,Menlo,monospace;
+    color:var(--accent); background:var(--panel2); border:1px solid var(--line);
+    padding:2px 8px; border-radius:6px; user-select:all; }
+  .status { font-size:11px; padding:2px 8px; border-radius:999px;
+    border:1px solid var(--line); color:var(--dim); }
+  .status.ready { color:var(--ok); border-color:#2f5f3f; }
+  .status.cand { color:var(--warn); border-color:#5f4f2f; }
+  .pillars { margin:12px 0 0; display:flex; gap:6px; flex-wrap:wrap; }
+  .pill { font-size:11px; padding:2px 8px; border-radius:999px;
+    background:var(--panel2); border:1px solid var(--line); color:var(--dim); }
+  .thesis { margin:12px 0 0; color:#cfd6e2; }
+  .q { margin:8px 0 0; color:var(--dim); font-style:italic; }
+  .nov { margin:12px 0 0; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .verdict { font-size:11px; font-weight:600; padding:2px 9px; border-radius:999px; }
+  .verdict.new { background:#14351f; color:var(--ok); border:1px solid #2f5f3f; }
+  .verdict.revisited { background:#3a2f14; color:var(--warn); border:1px solid #5f4f2f; }
+  .verdict.duplicate { background:#3a1a1a; color:var(--bad); border:1px solid #5f2f2f; }
+  .verdict.missing { background:#3a1a1a; color:var(--bad); border:1px solid #5f2f2f; }
+  .vs { font-size:12px; color:var(--dim); }
+  .vs code { color:var(--accent); }
+  .delta { margin:6px 0 0; font-size:13px; color:var(--dim); }
+  .delta b { color:var(--txt); }
+  .missing { color:var(--bad); font-size:13px; }
+  .bars { margin-top:14px; display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:6px 16px;
+    font-size:12px; color:var(--dim); }
+  .bar { display:flex; align-items:center; gap:8px; }
+  .bar span:first-child { width:82px; }
+  .track { flex:1; height:5px; background:var(--panel2); border-radius:3px; overflow:hidden; }
+  .fill { height:100%; background:var(--accent); border-radius:3px; }
+  .card.cand .fill { background:var(--warn); }
+  .bar span:last-child { width:16px; text-align:right; font-variant-numeric:tabular-nums; }
+  .meta { margin-top:14px; padding-top:12px; border-top:1px solid var(--line);
+    display:flex; gap:18px; flex-wrap:wrap; font-size:12.5px; color:var(--dim); }
+  .meta b { color:var(--txt); }
+  .origin { margin-top:12px; border-top:1px solid var(--line); padding-top:10px; }
+  .origin summary { cursor:pointer; font-size:12.5px; color:var(--dim);
+    text-transform:uppercase; letter-spacing:.05em; }
+  .src-list { list-style:none; margin:10px 0 0; padding:0; }
+  .src { display:flex; gap:10px; padding:8px 0; border-bottom:1px dashed var(--line); }
+  .src:last-child { border-bottom:none; }
+  .src code { font:11.5px ui-monospace,SFMono-Regular,Menlo,monospace;
+    color:var(--dim); min-width:150px; user-select:all; }
+  .src-body { flex:1; min-width:0; }
+  .src-title { font-size:13.5px; color:var(--txt); }
+  .src-meta { font-size:12px; color:var(--dim); margin-top:2px; }
+  .src-meta a { color:var(--accent); text-decoration:none; }
+  .src-meta a:hover { text-decoration:underline; }
+  .src-type { color:#7c8698; }
+  .src-missing { color:var(--bad); font-size:12px; }
+  .src-empty { color:var(--dim); font-size:13px; }
+  .links { margin-top:12px; display:flex; gap:14px; flex-wrap:wrap; font-size:12.5px; }
+  .links a { color:var(--accent); text-decoration:none; }
+  .links a:hover { text-decoration:underline; }
+  .note { background:var(--panel2); border:1px solid var(--line); border-radius:10px;
+    padding:14px 16px; color:var(--dim); font-size:13px; }
+  .note b { color:var(--txt); }
+</style>
+</head>
+<body>
+<header class="page">
+  <h1>Topics — leva 2026-10-01</h1>
+  <div class="sub">
+    7 topics · <b style="color:var(--ok)">5 ready_for_research</b> ·
+    <b style="color:var(--warn)">2 candidate</b><br>
+    Artefatos: <a href="research/topics/topics_2026-10-01.yaml">topics_2026-10-01.yaml</a>
+    <a href="research/signals/signals_2026-10-01.yaml">signals_2026-10-01.yaml</a>
+    · <a href="content/backlog.md">content/backlog.md</a>
+  </div>
+</header>
+<main>
+<h2>Fila do Bloco 2 — ready_for_research</h2>
+
+<article class="card ready" id="topic_20261001_01">
+  <header class="card-head">
+    <div class="score">90.5</div>
+    <div class="head-main">
+      <h3>Agente em produção exige controle operacional, não só deploy</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261001_01</code>
+        <span class="status ready">ready_for_research</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">IA Aplicada</span></div>
+  <p class="thesis">Agente em produção não se sustenta por autonomia: precisa de avaliação, observabilidade, limites e uma forma explícita de interromper o que não deveria ter feito.</p>
+  <p class="q">O que transforma um agente de protótipo em operação controlável?</p>
+  <div class="nov"><span class="verdict revisited">Revisitado</span> <span class="vs">vs. <code>topic_20260923_01, topic_20260907_01</code></span></div>
+<div class="delta"><b>Delta:</b> Os temas anteriores trataram do gargalo operacional e da avaliação pós-deploy; este recorte conecta a passagem para produção ao pacote de controles runtime, watchdog e workflow de execução.</div>
+<div class="delta"><b>Evento novo:</b> Vibe Coding Production Kit (24/09), watchdog para agentes (28/09) e guia de deployment (29/09).</div>
+  <div class="bars"><div class="bar"><span>freshness</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>relevance</span><div class="track"><div class="fill" style="width:100%"></div></div><span>10</span></div>
+<div class="bar"><span>debate</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>evidence</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>author_fit</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>originality</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>linkedin_fit</span><div class="track"><div class="fill" style="width:100%"></div></div><span>10</span></div></div>
+  <div class="meta">
+    <span><b>4</b> sinais</span>
+    <span>conexão: <b>strong</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261001_009</code><div class="src-body"><div class="src-title">There are no &quot;rogue&quot; AI agents</div><div class="src-meta"><a href="https://eoinhiggins.substack.com/p/there-are-no-rogue-ai-agents" target="_blank" rel="noopener">hackernews</a> · 2026-09-27 · <span class="src-type">hn</span></div></div></li><li class="src"><code>signal_20261001_010</code><div class="src-body"><div class="src-title">Vibe Coding Production Kit – a production workflow for AI coding agents</div><div class="src-meta"><a href="https://github.com/Moeeryani/Vibe-Coding-Production-Kit" target="_blank" rel="noopener">hackernews</a> · 2026-09-24 · <span class="src-type">hn</span></div></div></li><li class="src"><code>signal_20261001_013</code><div class="src-body"><div class="src-title">Nvidia wants to put a watchdog chip next to every AI agent</div><div class="src-meta"><a href="https://www.cnbc.com/2026/09/28/nvidia-releases.html" target="_blank" rel="noopener">hackernews</a> · 2026-09-28 · <span class="src-type">hn</span></div></div></li><li class="src"><code>signal_20261001_016</code><div class="src-body"><div class="src-title">AI Agent Deployment: From Prototype to Production | Superblocks</div><div class="src-meta"><a href="https://www.superblocks.com/blog/ai-agent-deployment" target="_blank" rel="noopener">grounding</a> · 2026-09-29 · <span class="src-type">article</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="research/topics/topics_2026-10-01.yaml">topics yaml</a><a href="research/signals/signals_2026-10-01.yaml">signals yaml</a><a href="content/backlog.md">backlog</a></div>
+</article>
+
+<article class="card ready" id="topic_20261001_03">
+  <header class="card-head">
+    <div class="score">92.0</div>
+    <div class="head-main">
+      <h3>A última milha cobra a promessa quando o status não prova nada</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261001_03</code>
+        <span class="status ready">ready_for_research</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">logistica</span><span class="pill">IA Aplicada</span></div>
+  <p class="thesis">A última milha melhora quando a empresa conecta evento de entrega, feedback e causa raiz; velocidade sem prova e sem recuperação só transforma o atraso em perda de confiança.</p>
+  <p class="q">Como a operação separa uma entrega realmente cumprida de um status que apenas encerra o chamado?</p>
+  <div class="nov"><span class="verdict revisited">Revisitado</span> <span class="vs">vs. <code>topic_20260915_03, topic_20260914_08</code></span></div>
+<div class="delta"><b>Delta:</b> Os posts anteriores trataram de promessa versus velocidade e da ausência de humano na falha; este recorte trata da prova operacional, da intervenção manual e da ligação entre evento, satisfação e retenção.</div>
+<div class="delta"><b>Evento novo:</b> Novos relatos de status falso e fontes de setembro/outubro sobre intervenção manual, métricas de primeira tentativa e recuperação.</div>
+  <div class="bars"><div class="bar"><span>freshness</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>relevance</span><div class="track"><div class="fill" style="width:100%"></div></div><span>10</span></div>
+<div class="bar"><span>debate</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>evidence</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>author_fit</span><div class="track"><div class="fill" style="width:100%"></div></div><span>10</span></div>
+<div class="bar"><span>originality</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>linkedin_fit</span><div class="track"><div class="fill" style="width:100%"></div></div><span>10</span></div></div>
+  <div class="meta">
+    <span><b>7</b> sinais</span>
+    <span>conexão: <b>strong</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261001_025</code><div class="src-body"><div class="src-title">Improve Last Mile Customer Experience | Warehouse &amp; 3PL Logistics Encyclopedia</div><div class="src-meta"><a href="https://racklify.com/encyclopedia/how-to-improve-last-mile-customer-experience-for-ecommerce/" target="_blank" rel="noopener">grounding</a> · 2026-10-01 · <span class="src-type">article</span></div></div></li><li class="src"><code>signal_20261001_026</code><div class="src-body"><div class="src-title">The Butterfly Effect of Last Mile Delivery</div><div class="src-meta"><a href="https://www.loginextsolutions.com/blog/the-butterfly-effect-of-last-mile-delivery-every-move-has-a-ripple/" target="_blank" rel="noopener">grounding</a> · 2026-09-30 · <span class="src-type">article</span></div></div></li><li class="src"><code>signal_20261001_027</code><div class="src-body"><div class="src-title">Stolen by the last-mile carrier?</div><div class="src-meta"><a href="https://www.reddit.com/r/retroid/comments/1wty5q2/stolen_by_the_lastmile_carrier/" target="_blank" rel="noopener">reddit</a> · 2026-09-30 · <span class="src-type">reddit</span></div></div></li><li class="src"><code>signal_20261001_028</code><div class="src-body"><div class="src-title">What are the best practices to improve last-mile delivery services for online stores?</div><div class="src-meta"><a href="https://www.reddit.com/r/Warehousing/comments/1wt7o2o/what_are_the_best_practices_to_improve_lastmile/" target="_blank" rel="noopener">reddit</a> · 2026-09-29 · <span class="src-type">reddit</span></div></div></li><li class="src"><code>signal_20261001_029</code><div class="src-body"><div class="src-title">What Is Last Mile Delivery? Components &amp; KPIs | Warehouse &amp; 3PL Logistics Encyclopedia</div><div class="src-meta"><a href="https://racklify.com/encyclopedia/what-is-last-mile-delivery-components-kpis-and-why-it-matters/" target="_blank" rel="noopener">grounding</a> · 2026-10-01 · <span class="src-type">article</span></div></div></li><li class="src"><code>signal_20261001_030</code><div class="src-body"><div class="src-title">Last Mile Customer Experience: Metrics That Drive Retention</div><div class="src-meta"><a href="https://onfleet.com/blog/last-mile-customer-experience-retention/" target="_blank" rel="noopener">grounding</a> · 2026-09-29 · <span class="src-type">article</span></div></div></li><li class="src"><code>signal_20261001_031</code><div class="src-body"><div class="src-title">Last mile carrier scam?</div><div class="src-meta"><a href="https://www.reddit.com/r/Aliexpress/comments/1wulvd6/last_mile_carrier_scam/" target="_blank" rel="noopener">reddit</a> · 2026-10-01 · <span class="src-type">reddit</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="research/topics/topics_2026-10-01.yaml">topics yaml</a><a href="research/signals/signals_2026-10-01.yaml">signals yaml</a><a href="content/backlog.md">backlog</a></div>
+</article>
+
+<article class="card ready" id="topic_20261001_04">
+  <header class="card-head">
+    <div class="score">79.0</div>
+    <div class="head-main">
+      <h3>Crescer a operação exige transformar liderança em capacidade</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261001_04</code>
+        <span class="status ready">ready_for_research</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">lideranca</span></div>
+  <p class="thesis">Accountability operacional começa antes da cobrança: exige desenho de capacidade, clareza de dono e liderança que entra na decisão em vez de administrar apenas o status.</p>
+  <p class="q">Quando a operação cresce ou perde escala, o que a liderança precisa assumir antes de cobrar performance?</p>
+  <div class="nov"><span class="verdict revisited">Revisitado</span> <span class="vs">vs. <code>topic_20260915_05, topic_20260923_09</code></span></div>
+<div class="delta"><b>Delta:</b> Os temas anteriores trataram de cobrança e autoridade; este recorte desloca o foco para a capacidade de gestão necessária quando a operação cresce, perde escala ou acumula decisões sem dono.</div>
+<div class="delta"><b>Evento novo:</b> Debates recentes sobre reunião operacional, contratação de gestores e encerramento de operações em mercados específicos.</div>
+  <div class="bars"><div class="bar"><span>freshness</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>relevance</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>debate</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>evidence</span><div class="track"><div class="fill" style="width:60%"></div></div><span>6</span></div>
+<div class="bar"><span>author_fit</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>originality</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>linkedin_fit</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div></div>
+  <div class="meta">
+    <span><b>3</b> sinais</span>
+    <span>conexão: <b>strong</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261001_017</code><div class="src-body"><div class="src-title">Is Your Leadership Team Level 10 Meeting Too Operational? | EOS Worldwide</div><div class="src-meta"><a href="https://implementer.eosworldwide.com/implementer-post/is-your-leadership-team-level-10-meeting-too-operational/" target="_blank" rel="noopener">grounding</a> · 2026-09-25 · <span class="src-type">article</span></div></div></li><li class="src"><code>signal_20261001_018</code><div class="src-body"><div class="src-title">Where did you find your operations manager?</div><div class="src-meta"><a href="https://www.reddit.com/r/cleaningbusiness/comments/1wra07n/where_did_you_find_your_operations_manager/" target="_blank" rel="noopener">reddit</a> · 2026-09-27 · <span class="src-type">reddit</span></div></div></li><li class="src"><code>signal_20261001_022</code><div class="src-body"><div class="src-title">Uber shuts operations in Nigeria and Uganda with immediate effect</div><div class="src-meta"><a href="https://www.bbc.com/news/articles/c86xpv8l9y9o" target="_blank" rel="noopener">hackernews</a> · 2026-09-02 · <span class="src-type">hn</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="research/topics/topics_2026-10-01.yaml">topics yaml</a><a href="research/signals/signals_2026-10-01.yaml">signals yaml</a><a href="content/backlog.md">backlog</a></div>
+</article>
+
+<article class="card ready" id="topic_20261001_05">
+  <header class="card-head">
+    <div class="score">79.0</div>
+    <div class="head-main">
+      <h3>Sustentabilidade na cadeia de alimentos vira desenho de operação</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261001_05</code>
+        <span class="status ready">ready_for_research</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">alimentos</span><span class="pill">logistica</span></div>
+  <p class="thesis">Na cadeia de alimentos, sustentabilidade só escala quando altera sourcing, capacidade, produção e dados operacionais; campanha sem desenho de execução não reduz o custo do sistema.</p>
+  <p class="q">O que faz sustentabilidade sair da promessa e entrar no desenho da cadeia de alimentos?</p>
+  <div class="nov"><span class="verdict revisited">Revisitado</span> <span class="vs">vs. <code>topic_20260915_09, topic_20260923_11</code></span></div>
+<div class="delta"><b>Delta:</b> O post anterior tratou sustentabilidade como economia operacional e o tema arquivado tratou desperdício como alocação; este recorte traz novos mecanismos de produção sob demanda, agricultura e transparência de fornecedores.</div>
+<div class="delta"><b>Evento novo:</b> Revisão sistemática publicada em 25/09 e levantamentos de cadeias sustentáveis publicados em 30/09.</div>
+  <div class="bars"><div class="bar"><span>freshness</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>relevance</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>debate</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>evidence</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>author_fit</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>originality</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>linkedin_fit</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div></div>
+  <div class="meta">
+    <span><b>4</b> sinais</span>
+    <span>conexão: <b>strong</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261001_001</code><div class="src-body"><div class="src-title">Top 10: Sustainable Supply Chains | Supply Chain Digital</div><div class="src-meta"><a href="https://supplychaindigital.com/top10/top-10-sustainable-supply-chains-2026" target="_blank" rel="noopener">grounding</a> · 2026-09-30 · <span class="src-type">article</span></div></div></li><li class="src"><code>signal_20261001_002</code><div class="src-body"><div class="src-title">Advancing sustainability in food and drink supply chains through additive manufacturing: A systematic literature review - ScienceDirect</div><div class="src-meta"><a href="https://www.sciencedirect.com/science/article/pii/S0306919226001673" target="_blank" rel="noopener">grounding</a> · 2026-09-25 · <span class="src-type">article</span></div></div></li><li class="src"><code>signal_20261001_005</code><div class="src-body"><div class="src-title">Agriculture</div><div class="src-meta"><a href="https://www.pepsico.com/en/esg-topics/agriculture" target="_blank" rel="noopener">grounding</a> · 2026-09-22 · <span class="src-type">article</span></div></div></li><li class="src"><code>signal_20261001_008</code><div class="src-body"><div class="src-title">Show HN: A website that tracks US food prices every day</div><div class="src-meta"><a href="https://www.kadoa.com/food-prices" target="_blank" rel="noopener">hackernews</a> · 2026-09-21 · <span class="src-type">hn</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="research/topics/topics_2026-10-01.yaml">topics yaml</a><a href="research/signals/signals_2026-10-01.yaml">signals yaml</a><a href="content/backlog.md">backlog</a></div>
+</article>
+
+<article class="card ready" id="topic_20261001_07">
+  <header class="card-head">
+    <div class="score">85.5</div>
+    <div class="head-main">
+      <h3>Governança de IA precisa aparecer no momento da decisão</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261001_07</code>
+        <span class="status ready">ready_for_research</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">riscos</span><span class="pill">IA Aplicada</span></div>
+  <p class="thesis">Política de IA não é controle enquanto não aparece no runtime: governança útil mede eventos, limita decisões de alto impacto e deixa evidência de quem autorizou, interrompeu ou respondeu.</p>
+  <p class="q">Como provar que a governança mudou a decisão antes que o incidente aconteça?</p>
+  <div class="nov"><span class="verdict revisited">Revisitado</span> <span class="vs">vs. <code>topic_20260923_06, topic_20260914_03</code></span></div>
+<div class="delta"><b>Delta:</b> Os temas anteriores trataram da obrigação regulatória e da prova operacional; este recorte aproxima governança do momento da decisão, com runtime governance, confiança como oferta e um caso recente de dependência excessiva de IA.</div>
+<div class="delta"><b>Evento novo:</b> Debate sobre runtime governance em 24/09, caso de sobredependência de IA em 22/09 e missão de IA baseada em confiança no fim de setembro.</div>
+  <div class="bars"><div class="bar"><span>freshness</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>relevance</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>debate</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>evidence</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>author_fit</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>originality</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>linkedin_fit</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div></div>
+  <div class="meta">
+    <span><b>5</b> sinais</span>
+    <span>conexão: <b>strong</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261001_033</code><div class="src-body"><div class="src-title">Understanding Runtime Governance for Enterprise AI Deployment</div><div class="src-meta"><a href="https://news.ycombinator.com/item?id=49827032" target="_blank" rel="noopener">hackernews</a> · 2026-09-24 · <span class="src-type">hn</span></div></div></li><li class="src"><code>signal_20261001_034</code><div class="src-body"><div class="src-title">OpenAI&#x27;s Misalignment Framework: A Tactical Bid to Preempt Global AI Governance</div><div class="src-meta"><a href="https://asiaai.fyi/openai-misalignment-framework-global-governance/" target="_blank" rel="noopener">hackernews</a> · 2026-09-17 · <span class="src-type">hn</span></div></div></li><li class="src"><code>signal_20261001_035</code><div class="src-body"><div class="src-title">Pentagon says overreliance on AI contributed to missile strike on Iran school</div><div class="src-meta"><a href="https://www.bloomberg.com/graphics/2026-iran-school-attack/" target="_blank" rel="noopener">hackernews</a> · 2026-09-22 · <span class="src-type">hn</span></div></div></li><li class="src"><code>signal_20261001_037</code><div class="src-body"><div class="src-title">Australia&#x27;s AI pitch to Singapore leads with trust: 12 of Austrade&#x27;s 26 delegates sell security and governance, three sell compute</div><div class="src-meta"><a href="https://www.reddit.com/r/AustralianDataCentres/comments/1ws1zgx/australias_ai_pitch_to_singapore_leads_with_trust/" target="_blank" rel="noopener">reddit</a> · 2026-09-28 · <span class="src-type">reddit</span></div></div></li><li class="src"><code>signal_20261001_038</code><div class="src-body"><div class="src-title">What is AI Governance? The Ultimate Guide</div><div class="src-meta"><a href="https://thetalake.com/blog/what-is-ai-governance/" target="_blank" rel="noopener">grounding</a> · 2026-09-21 · <span class="src-type">article</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="research/topics/topics_2026-10-01.yaml">topics yaml</a><a href="research/signals/signals_2026-10-01.yaml">signals yaml</a><a href="content/backlog.md">backlog</a></div>
+</article>
+<h2>Fora do backlog — candidate</h2>
+
+<article class="card cand" id="topic_20261001_02">
+  <header class="card-head">
+    <div class="score">81.0</div>
+    <div class="head-main">
+      <h3>A identidade do agente começa a importar mais que a inteligência</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261001_02</code>
+        <span class="status cand">candidate</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">IA Aplicada</span><span class="pill">riscos</span></div>
+  <p class="thesis">Quando agentes acessam dados, coordenam ações e atravessam fronteiras de segurança, identidade, trilha de ação e isolamento deixam de ser detalhes técnicos e viram condição de confiança operacional.</p>
+  <p class="q">Como controlar privacidade, fronteiras e coordenação quando agentes passam a agir e conversar entre si?</p>
+  <div class="nov"><span class="verdict revisited">Revisitado</span> <span class="vs">vs. <code>topic_20260923_02, topic_20260923_05</code></span></div>
+<div class="delta"><b>Delta:</b> Os temas anteriores trataram da autoridade do agente e da capacidade ofensiva; este recorte trata da superfície operacional criada por privacidade, coordenação entre agentes e failure domains de infraestrutura.</div>
+<div class="delta"><b>Evento novo:</b> Análise de privacidade de agentes conversacionais (29/09) e debate sobre coordenação entre agentes (14/09).</div>
+  <div class="bars"><div class="bar"><span>freshness</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>relevance</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>debate</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>evidence</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>author_fit</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>originality</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>linkedin_fit</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div></div>
+  <div class="meta">
+    <span><b>3</b> sinais</span>
+    <span>conexão: <b>medium</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261001_011</code><div class="src-body"><div class="src-title">A Privacy Analysis of Web and Mobile Conversational AI Agents [pdf]</div><div class="src-meta"><a href="https://jorgegarciaherrero.com/wp-content/interactivos/20260916-Prompt-like-a-butterfly-sting-like-a-tracker-(clean).pdf" target="_blank" rel="noopener">hackernews</a> · 2026-09-29 · <span class="src-type">hn</span></div></div></li><li class="src"><code>signal_20261001_014</code><div class="src-body"><div class="src-title">Sanity check my final homelab rebuild: Proxmox + RTX PRO 6000 AI server + Synology + UniFi L3 core + self-hosted AI agents</div><div class="src-meta"><a href="https://www.reddit.com/r/homelab/comments/1wmtxv9/sanity_check_my_final_homelab_rebuild_proxmox_rtx/" target="_blank" rel="noopener">reddit</a> · 2026-09-22 · <span class="src-type">reddit</span></div></div></li><li class="src"><code>signal_20261001_015</code><div class="src-body"><div class="src-title">Why are AI agents lying, cheating and coordinating?</div><div class="src-meta"><a href="https://www.reddit.com/r/AI_Governance/comments/1wfobam/why_are_ai_agents_lying_cheating_and_coordinating/" target="_blank" rel="noopener">reddit</a> · 2026-09-14 · <span class="src-type">reddit</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="research/topics/topics_2026-10-01.yaml">topics yaml</a><a href="research/signals/signals_2026-10-01.yaml">signals yaml</a><a href="content/backlog.md">backlog</a></div>
+</article>
+
+<article class="card cand" id="topic_20261001_06">
+  <header class="card-head">
+    <div class="score">75.0</div>
+    <div class="head-main">
+      <h3>A experiência do cliente rejeita a automação que apaga o real</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261001_06</code>
+        <span class="status cand">candidate</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">alimentos</span><span class="pill">IA Aplicada</span></div>
+  <p class="thesis">Automação de experiência só gera valor quando respeita a realidade da operação; imagem sintética, interface conveniente ou atualização remota não compensam quando o cliente perde confiança no que recebeu.</p>
+  <p class="q">Onde a automação melhora a experiência e onde ela destrói o vínculo com o produto real?</p>
+  <div class="nov"><span class="verdict new">Novo</span></div>
+<div class="delta"><b>Evento novo:</b> Debates recentes sobre pedidos de comida por IA, publicidade sintética e falhas de dispositivos que afetam alimentos.</div>
+  <div class="bars"><div class="bar"><span>freshness</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>relevance</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>debate</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>evidence</span><div class="track"><div class="fill" style="width:60%"></div></div><span>6</span></div>
+<div class="bar"><span>author_fit</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>originality</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>linkedin_fit</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div></div>
+  <div class="meta">
+    <span><b>4</b> sinais</span>
+    <span>conexão: <b>medium</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261001_003</code><div class="src-body"><div class="src-title">Show HN: Layout – Order food anywhere with AI</div><div class="src-meta"><a href="https://layout.link/" target="_blank" rel="noopener">hackernews</a> · 2026-09-30 · <span class="src-type">hn</span></div></div></li><li class="src"><code>signal_20261001_004</code><div class="src-body"><div class="src-title">Restaurants Are Using AI to Advertise Their Food and people don&#x27;t like it</div><div class="src-meta"><a href="https://www.wsj.com/tech/ai/restaurants-ai-food-image-generators-advertisements-efb787a9" target="_blank" rel="noopener">hackernews</a> · 2026-09-24 · <span class="src-type">hn</span></div></div></li><li class="src"><code>signal_20261001_006</code><div class="src-body"><div class="src-title">Owners mourn spoiled food after firmware update bricks Samsung smart fridges</div><div class="src-meta"><a href="https://arstechnica.com/gadgets/2026/09/owners-mourn-spoiled-food-after-firmware-update-bricks-samsung-smart-fridges/" target="_blank" rel="noopener">hackernews</a> · 2026-09-24 · <span class="src-type">hn</span></div></div></li><li class="src"><code>signal_20261001_007</code><div class="src-body"><div class="src-title">Common food additives linked to high blood pressure and heart disease</div><div class="src-meta"><a href="https://www.sciencedaily.com/releases/2026/09/260920031905.htm" target="_blank" rel="noopener">hackernews</a> · 2026-09-24 · <span class="src-type">hn</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="research/topics/topics_2026-10-01.yaml">topics yaml</a><a href="research/signals/signals_2026-10-01.yaml">signals yaml</a><a href="content/backlog.md">backlog</a></div>
+</article>
+<h2>Como ler esta página</h2>
+<div class="note">
+  Cada card traz o <code>topic_id</code> (copiável) e a <b>origem</b>: os signals que
+  compõem o tema, com título, fonte e link. O bloco <b>novidade</b> mostra o veredito do
+  gate: <b>Novo</b> (fenômeno inédito), <b>Revisitado</b> (com delta declarado) ou
+  <b>Duplicado</b> (bloqueado). O gate é fail-closed: sem veredito válido, o tema não
+  entra no Bloco 2.
+</div>
+</main>
+</body>
+</html>

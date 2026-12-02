@@ -1,0 +1,55 @@
+topics:
+- id: topic_author_20261115_a_ia_muda_a_estrutura_das_organizacoes_nao_so_as_tarefas
+  origin: author_material
+  title: A IA muda a estrutura das organizações, não só as tarefas
+  pillars:
+  - ia_aplicada
+  - lideranca_operacoes
+  signals: []
+  central_question: Como a adoção de agentes de IA pode alterar a estrutura das equipes
+    e a distribuição de responsabilidade nas organizações?
+  possible_thesis: Agentes de IA podem ampliar a capacidade operacional sem reproduzir
+    a estrutura hierárquica tradicional; isso exige redesenhar tarefas e coordenação
+    sem diluir a responsabilidade humana pelos resultados.
+  author_connection: 'Forte: conecta a experiência documentada do autor como Diretor
+    de Operações, em logística e CX, e sua experimentação prática com IA e agentes
+    à questão de desenho operacional e liderança. O draft não atribui ao autor experiência
+    na Accenture nem na Korn Ferry.'
+  novelty:
+    verdict: new
+    new_case: 'Publicações de 10 e 13/11/2026: a Korn Ferry discute organogramas com
+      meio mais amplo e faixa de funções de entrada menor diante de agentes de IA;
+      Rodolfo Eschenbach relata mais de 2 mil agentes na Accenture com trabalho estimado
+      em cerca de 10 mil pessoas. O recorte é desenho organizacional e responsabilidade,
+      não só adoção técnica.'
+  diversity:
+    context:
+    - enterprise_organizational_design_under_ai_agent_adoption
+    mechanism:
+    - redistribution_of_tasks_management_layers_and_accountability_between_people_and_ai_agents
+    actor:
+    - ai_agents
+    - employees
+    - enterprise_leaders
+    change_type:
+    - organizational_structure_and_workforce_redesign
+  draft_file: content/drafts/author_material_20261115_ia_estrutura_organizacional.md
+  evidence_brief: research/briefs/author_material_20261115_ia_estrutura_organizacional.md
+  diversity_score:
+    distance_from_recent_topics: 8.5
+    closest_topics: &id001
+    - topic_20261022_03
+    - topic_20261109_01
+    - topic_20261109_03
+    overlap: &id002
+    - actor
+    explanation: 'Sobreposição recente em: actor.'
+  diversity_gate:
+    decision: pass
+    minimum_distance: 7.0
+    distance: 8.5
+    distance_from_recent_topics: 8.5
+    closest_topics: *id001
+    overlap: *id002
+    explanation: 'Sobreposição recente em: actor.'
+  status: drafted

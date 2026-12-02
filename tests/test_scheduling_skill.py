@@ -22,6 +22,7 @@ BASE_EVENTS = [
 def schedule_events(route="browser_native"):
     branches = {
         "browser_native": [],
+        "agent_desktop": ["agent_desktop_attempt"],
         "playwright_mcp": ["playwright_mcp_attempt"],
         "playwright": ["playwright_attempt"],
     }
@@ -132,9 +133,32 @@ def real_receipt(**overrides):
     return receipt
 
 
-@pytest.mark.parametrize("route", ["browser_native", "playwright_mcp", "playwright"])
+@pytest.mark.parametrize(
+    "route", ["browser_native", "agent_desktop", "playwright_mcp", "playwright"]
+)
 def test_validate_schedule_events_accepts_valid_routes(route):
     assert validate_schedule_events(schedule_events(route), route) is True
+
+
+def test_agent_desktop_accepts_accessibility_evidence_without_screenshot():
+    events = [
+        "approved_file",
+        "markdown_converted",
+        "browser_attempt",
+        "accessibility_evidence",
+        "visual_route",
+        "agent_desktop_attempt",
+        "date_selected",
+        "time_selected",
+        "summary_confirmed",
+        "advance",
+        "final_preview_confirmed",
+        "schedule",
+        "confirmation",
+        "scheduled_list_confirmed",
+        "timestamp_registered",
+    ]
+    assert validate_schedule_events(events, "agent_desktop") is True
 
 
 def test_validate_schedule_events_rejects_image_analyzer_as_route():
@@ -320,6 +344,78 @@ def test_playwright_mcp_route_requires_attempt_evidence():
         playwright_mcp_attempted=True,
     )
     assert validate_receipt(receipt) is True
+
+
+def test_agent_desktop_route_requires_attempt_evidence():
+    receipt = real_receipt(
+        route="agent_desktop",
+        fallback="agent_desktop",
+        route_attempted=["browser_native", "agent_desktop"],
+        route_reasons={
+            "browser_native": "no_embedded_browser",
+            "agent_desktop": "account confirmed and page inspected",
+        },
+        browser_attempted=True,
+        agent_desktop_attempted=True,
+    )
+    assert validate_receipt(receipt) is True
+
+
+def test_agent_desktop_route_rejects_missing_attempt_evidence():
+    receipt = real_receipt(
+        route="agent_desktop",
+        fallback="agent_desktop",
+        route_attempted=["browser_native", "agent_desktop"],
+        route_reasons={
+            "browser_native": "no_embedded_browser",
+            "agent_desktop": "account confirmed and page inspected",
+        },
+        browser_attempted=True,
+        agent_desktop_attempted=False,
+    )
+    with pytest.raises(ValueError, match="agent_desktop"):
+        validate_receipt(receipt)
+
+
+def test_agent_desktop_accepts_accessibility_tree_evidence():
+    receipt = real_receipt(
+        route="agent_desktop",
+        fallback="agent_desktop",
+        vision="accessibility_tree",
+        vision_fallback_reason="screen_recording_denied",
+        route_attempted=["browser_native", "agent_desktop"],
+        route_reasons={
+            "browser_native": "no_embedded_browser",
+            "agent_desktop": "account confirmed and page inspected",
+        },
+        browser_attempted=True,
+        agent_desktop_attempted=True,
+    )
+    assert validate_receipt(receipt) is True
+
+
+def test_playwright_mcp_accepts_agent_desktop_prefix():
+    receipt = real_receipt(
+        route="playwright_mcp",
+        fallback="playwright_mcp",
+        route_attempted=["browser_native", "agent_desktop", "playwright_mcp"],
+        route_reasons={
+            "browser_native": "no_embedded_browser",
+            "agent_desktop": "chrome_unavailable",
+            "playwright_mcp": "mcp inspection completed",
+        },
+        browser_attempted=True,
+        agent_desktop_attempted=True,
+        playwright_mcp_attempted=True,
+    )
+    assert validate_receipt(receipt) is True
+
+
+def test_route_history_rejects_playwright_before_agent_desktop():
+    receipt = real_receipt()
+    receipt["route_attempted"] = ["browser_native", "playwright_mcp", "agent_desktop"]
+    with pytest.raises(ValueError):
+        validate_receipt(receipt)
 
 
 def test_image_analyzer_is_a_vision_mode_not_a_route():

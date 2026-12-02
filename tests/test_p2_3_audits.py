@@ -1,5 +1,6 @@
 import hashlib
 from pathlib import Path
+import subprocess
 
 import yaml
 
@@ -7,8 +8,22 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def load_yaml(relative_path: str):
-    return yaml.safe_load((ROOT / relative_path).read_text(encoding="utf-8"))
+def git_bytes(revision: str, relative_path: str) -> bytes:
+    return subprocess.run(
+        ["git", "show", f"{revision}:{relative_path}"],
+        cwd=ROOT,
+        check=True,
+        capture_output=True,
+    ).stdout
+
+
+def load_yaml(relative_path: str, *, revision: str | None = None):
+    content = (
+        git_bytes(revision, relative_path).decode("utf-8")
+        if revision
+        else (ROOT / relative_path).read_text(encoding="utf-8")
+    )
+    return yaml.safe_load(content)
 
 
 def test_scoring_inventory_has_formula_weights_and_fingerprint():
@@ -33,22 +48,27 @@ def test_scoring_inventory_has_formula_weights_and_fingerprint():
         "linkedin_fit": 0.10,
     }
     assert inventory["sample_paths"] == inventory["inputs"][2:]
-    assert all((ROOT / path).is_file() for path in inventory["sample_paths"])
+    revision = inventory["sample_revision"]
 
     digest = hashlib.sha256()
     for path in inventory["sample_paths"]:
-        digest.update((ROOT / path).read_bytes())
+        digest.update(git_bytes(revision, path))
     assert inventory["sample_fingerprint"] == f"sha256:{digest.hexdigest()}"
     assert inventory["reproduction"]
     assert inventory["conclusion"]
 
 
 def test_source_audit_classifies_every_sampled_signal():
-    signals = load_yaml("research/signals/signals_2026-09-01.yaml")["signals"]
-    signal_by_id = {signal["id"]: signal for signal in signals}
-    topics = load_yaml("research/topics/topics_2026-09-01.yaml")["topics"]
-    topic = next(item for item in topics if item["id"] == "topic_20260901_04")
     audit = load_yaml("research/audits/source-quality-2026-09-06.yaml")
+    revision = audit["sample_revision"]
+    signals = load_yaml(
+        "research/signals/signals_2026-09-01.yaml", revision=revision
+    )["signals"]
+    signal_by_id = {signal["id"]: signal for signal in signals}
+    topics = load_yaml(
+        "research/topics/topics_2026-09-01.yaml", revision=revision
+    )["topics"]
+    topic = next(item for item in topics if item["id"] == "topic_20260901_04")
 
     assert audit["status"] in {"complete", "inconclusive"}
     assert audit["sources"]
@@ -101,6 +121,7 @@ def test_source_audit_classifies_every_sampled_signal():
 
 def test_scoring_comparison_is_frozen_and_labels_uncertainty():
     comparison = load_yaml("research/audits/scoring-comparison-2026-09-06.yaml")
+    revision = comparison["sample_revision"]
     allowed_statuses = {
         "discovered",
         "clustered",
@@ -117,11 +138,10 @@ def test_scoring_comparison_is_frozen_and_labels_uncertainty():
 
     assert comparison["status"] in {"complete", "inconclusive"}
     assert comparison["sample_paths"]
-    assert all((ROOT / path).is_file() for path in comparison["sample_paths"])
 
     digest = hashlib.sha256()
     for path in comparison["sample_paths"]:
-        digest.update((ROOT / path).read_bytes())
+        digest.update(git_bytes(revision, path))
     assert comparison["sample_fingerprint"] == f"sha256:{digest.hexdigest()}"
 
     assert comparison["topics"]
@@ -154,7 +174,7 @@ def test_scoring_comparison_is_frozen_and_labels_uncertainty():
         for ref in item["evidence_refs"]:
             if "://" not in ref:
                 referenced_path = ref.split(":", 1)[0]
-                assert (ROOT / referenced_path).is_file()
+                git_bytes(revision, referenced_path)
         if item["classification"] == "inconclusive":
             has_brief_or_audit = any(
                 ref.split(":", 1)[0].startswith(("research/briefs/", "research/audits/"))

@@ -2,9 +2,13 @@ approved_file: true
 content_converted: true
 browser_attempted: true
 route_attempted:
-- playwright_mcp
-browser_route: playwright_mcp
-fallback_used: none
+  - browser_native
+  - agent_desktop
+browser_route: agent_desktop
+fallback_used: browser_native_unavailable
+fallback_reason: ferramentas do navegador embutido indisponíveis na sessão OpenCode v2
+vision_mode: accessibility_tree
+vision_fallback_reason: screen_recording_denied
 date_time_confirmed: true
 summary_confirmed: true
 final_preview_confirmed: true
@@ -13,6 +17,6 @@ scheduled_list_confirmed: true
 reschedule_existing_post: false
 timestamp_registered: true
 receipt_valid: true
-requested_timestamp: '2026-10-01T10:00:00-03:00'
-displayed_timestamp: '2026-10-01T10:00:00-03:00'
+requested_timestamp: '2026-11-17T10:00:00-03:00'
+displayed_timestamp: '2026-11-17T10:00:00-03:00'
 failure_state: null

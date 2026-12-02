@@ -1,0 +1,297 @@
+target_ready_topics: 5
+discovery_shortfall:
+  reason: "A janela pesquisada gerou três temas distintos que passaram por novidade e diversidade. A busca adicional trouxe evidência forte sobre cupons e custos, agrupada ao tema de controle comercial do restaurante; as demais oportunidades ficaram próximas do histórico ou com evidência insuficiente."
+  attempted_queries:
+    - "iFood vs Keeta vs 99Food (Meituan) vs Rappi food delivery Brazil"
+    - "notícias brasileiras recentes sobre iFood, Keeta, 99Food e Rappi"
+    - "entregadores, motoboys, restaurantes e delivery por plataforma no Brasil"
+    - "Keeta/99Food cupons, descontos, comissão e quem financia promoções"
+    - "iFood comissões, restaurantes, Rappi incentivos e condição de entregadores"
+  coverage_limits:
+    - "Last30Days reportou falhas em GitHub (403), Instagram (404) e Polymarket (DNS); X/Twitter não estava autenticado."
+    - "Foram excluídos resultados fora do Brasil, não relacionados a delivery, duplicatas do mesmo anúncio e itens cujo resultado de busca trazia apenas título sem evidência verificável."
+  observed_ready_count: 3
+topics:
+- id: topic_20261022_01
+  title: Contratos, listagens e cupons definem quanto controle o restaurante mantém na plataforma
+  pillars:
+  - riscos_compliance_resiliencia
+  - logistica_last_mile_cx
+  signals:
+  - signal_20261022_001
+  - signal_20261022_003
+  - signal_20261022_011
+  central_question: 'Quais decisões sobre presença no app, exclusividade e financiamento de cupons precisam continuar sob controle explícito do restaurante?'
+  possible_thesis: 'Ser listado ou receber pedidos não equivale a consentir com toda condição comercial: restaurantes precisam de transparência sobre representação, exclusividade e quem financia promoções, porque essas regras afetam tanto a experiência do cliente quanto a margem do estabelecimento.'
+  author_connection: strong
+  novelty:
+    verdict: revisited
+    vs_published: [topic_20260914_07, topic_20260915_03]
+    delta: "Os temas publicados trataram do custo unitário da última milha e da promessa de velocidade ao consumidor. Este recorte muda a unidade de análise para os direitos comerciais do restaurante: consentimento para listagem/intermediação e divisão do custo de cupons, com novos casos legais e dados de notas fiscais de São Paulo em outubro de 2026."
+    new_case: "Ação da ANR contra compra intermediada sem autorização em 21/10/2026 e levantamento publicado em 20/10/2026 sobre quem financiou cupons da 99Food e da Keeta."
+  diversity:
+    context: [restaurant_platform_commercial_terms]
+    mechanism: [listing_consent_exclusivity_and_coupon_cost_allocation]
+    actor: [restaurants, delivery_platforms, consumers, regulators]
+    change_type: [merchant_rights_and_promotion_cost_transfer]
+  scores:
+    freshness: 10
+    relevance: 10
+    debate: 9
+    evidence: 9
+    author_fit: 10
+    originality: 9
+    linkedin_fit: 9
+    distance_from_recent_topics: 8.5
+    total: 93.75
+  status: archived
+  diversity_score:
+    distance_from_recent_topics: 8.5
+    closest_topics: [topic_20260914_07, topic_20260915_03]
+    overlap: [actor]
+    explanation: "Os tópicos publicados cobriram custo e promessa de entrega; o mecanismo atual é controle comercial e financiamento de promoção pelo restaurante. A proximidade ampla é o ator plataforma."
+  diversity_gate: {decision: pass, minimum_distance: 7, distance: 8.5, closest_topics: [topic_20260914_07, topic_20260915_03], overlap: [actor], explanation: "O delta está na permissão de listagem/exclusividade e na transferência mensurada dos custos de cupons; não repete a tese de velocidade versus custo de entrega."}
+- id: topic_20261022_02
+  title: A logística do iFood começa a atender pedidos que nasceram fora do marketplace
+  pillars:
+  - logistica_last_mile_cx
+  signals:
+  - signal_20261022_004
+  central_question: O que muda quando uma plataforma usa sua rede logística para pedidos
+    recebidos nos canais próprios do restaurante?
+  possible_thesis: 'Levar entregas para fora do marketplace pode ampliar vendas do
+    restaurante e utilização da rede, mas muda o papel do iFood: a promessa passa
+    a depender também da integração de pedidos e da execução de uma venda que a plataforma
+    não originou.'
+  author_connection: strong
+  novelty:
+    verdict: new
+    vs_published: []
+    delta: ''
+    new_case: Lançamento do Entrega Dedicada em 13/10/2026, com janela programada
+      de entregadores e integração de canais próprios via tecnologia da Pick n Go.
+  diversity:
+    context:
+    - restaurant_owned_sales_channels
+    mechanism:
+    - shared_courier_network_and_order_routing
+    actor:
+    - restaurants
+    - couriers
+    - platform_logistics
+    change_type:
+    - external_channel_fulfillment_service
+  scores:
+    freshness: 9
+    relevance: 10
+    debate: 8
+    evidence: 8
+    author_fit: 10
+    originality: 8
+    linkedin_fit: 9
+    distance_from_recent_topics: 5
+    total: 83.5
+  status: blocked
+  block_reason: diversity_below_minimum
+  diversity_score:
+    distance_from_recent_topics: 5
+    closest_topics: [topic_20261014_102]
+    overlap: [context, actor]
+    explanation: "Serviço para canais próprios e rede compartilhada de entregadores se aproxima do tema de last mile entre empresas em contexto e atores, embora o produto e o fluxo de pedidos sejam específicos."
+  diversity_gate:
+    decision: reject
+    reason: below_minimum_distance
+    minimum_distance: 7
+    distance: 5
+    closest_topics: [topic_20261014_102]
+    overlap: [context, actor]
+    explanation: "Rejeitado para esta leva por proximidade com o tópico de operação B2B de última milha; não conta para a meta."
+- id: topic_20261022_03
+  title: A compra da Caju testa até onde o iFood pode diversificar além da entrega
+  pillars:
+  - logistica_last_mile_cx
+  signals:
+  - signal_20261022_006
+  central_question: Que sinergia operacional justificaria a entrada do iFood em benefícios
+    corporativos por aquisição?
+  possible_thesis: Uma aquisição adjacente pode ampliar o ecossistema do iFood, mas
+    investimento e escala anunciados não demonstram sinergia; o teste é se a nova
+    operação compartilha capacidades sem perder foco ou retorno.
+  author_connection: strong
+  novelty:
+    verdict: new
+    vs_published: []
+    delta: ''
+    new_case: Anúncio da compra da Caju em 20/10/2026, sujeito a aprovações do Banco
+      Central e do Cade.
+  diversity:
+    context:
+    - corporate_employee_benefits
+    mechanism:
+    - acquisition_and_adjacent_market_expansion
+    actor:
+    - iFood
+    - Caju
+    - employers
+    - employees
+    - regulators
+    change_type:
+    - corporate_business_diversification
+  scores:
+    freshness: 10
+    relevance: 8
+    debate: 8
+    evidence: 8
+    author_fit: 9
+    originality: 8
+    linkedin_fit: 8
+    distance_from_recent_topics: 8.5
+    total: 85.25
+  status: published
+  diversity_score:
+    distance_from_recent_topics: 8.5
+    closest_topics:
+    - topic_20261014_204
+    overlap:
+    - actor
+    explanation: 'Sobreposição recente em: actor.'
+  diversity_gate:
+    decision: pass
+    minimum_distance: 7
+    distance: 8.5
+    closest_topics: [topic_20261014_204]
+    overlap: [actor]
+    explanation: "A aquisição de benefícios corporativos difere do tópico de infraestrutura; compartilha somente a presença ampla de reguladores."
+- id: topic_20261022_04
+  title: O quick commerce da Rappi depende de estoque perto do consumidor, não só
+    de velocidade
+  pillars:
+  - logistica_last_mile_cx
+  signals:
+  - signal_20261022_007
+  central_question: Que desenho de rede sustenta a promessa de entrega em dez minutos
+    da Rappi?
+  possible_thesis: A promessa de dez minutos começa na localização do estoque e no
+    tempo de separação; dark stores podem aproximar produtos do consumidor, mas a
+    entrevista não comprova custo, cobertura ou rentabilidade dessa promessa.
+  author_connection: strong
+  novelty:
+    verdict: new
+    vs_published: []
+    delta: ''
+    new_case: Entrevista publicada em 23/09/2026 descreve a operação Turbo da Rappi,
+      dark stores em São Paulo e outras cidades e uma meta de dez minutos.
+  diversity:
+    context:
+    - quick_commerce_dark_stores
+    mechanism:
+    - local_inventory_and_fast_picking
+    actor:
+    - Rappi
+    - store_teams
+    - couriers
+    - consumers
+    change_type:
+    - ultrafast_retail_promise
+  scores:
+    freshness: 8
+    relevance: 9
+    debate: 8
+    evidence: 7
+    author_fit: 10
+    originality: 8
+    linkedin_fit: 9
+    distance_from_recent_topics: 8.5
+    total: 84.75
+  status: published
+  diversity_score:
+    distance_from_recent_topics: 8.5
+    closest_topics: [topic_20261014_205]
+    overlap: [context]
+    explanation: "Quick commerce com dark stores aproxima-se de fulfillment em contexto de estoque, mas seu mecanismo de proximidade e roteamento e a promessa ao consumidor diferem de automação de armazenagem."
+  diversity_gate:
+    decision: pass
+    minimum_distance: 7
+    distance: 8.5
+    closest_topics: [topic_20261014_205]
+    overlap: [context]
+    explanation: "O mecanismo de estoque próximo e picking rápido difere de armazenamento automatizado; somente o contexto amplo de fulfillment coincide."
+- id: topic_20261022_05
+  title: Programas para entregadores ampliam o papel do parceiro, mas não provam melhora
+    de renda
+  pillars:
+  - lideranca_operacoes
+  signals:
+  - signal_20261022_008
+  - signal_20261022_009
+  central_question: Cursos de conteúdo e educação financeira mudam a experiência do
+    entregador ou apenas acrescentam novas tarefas e mensagens à relação com a plataforma?
+  possible_thesis: Programas de formação podem oferecer repertório útil, mas seus
+    títulos não demonstram adesão, remuneração ou impacto; para avaliar valor ao entregador,
+    é preciso separar apoio verificável de comunicação promocional.
+  author_connection: strong
+  novelty:
+    verdict: new
+    vs_published: []
+    delta: ''
+    new_case: Notícias de 28/09 e 05/10/2026 sobre conteúdo financeiro da 99 e curso
+      de criação de conteúdo da Keeta para entregadores.
+  diversity:
+    context:
+    - gig_courier_development_programs
+    mechanism:
+    - financial_education_and_content_creation
+    actor:
+    - couriers
+    - delivery_platforms
+    - content_creators
+    change_type:
+    - partner_role_and_skill_support
+  scores:
+    freshness: 8
+    relevance: 7
+    debate: 8
+    evidence: 4
+    author_fit: 9
+    originality: 8
+    linkedin_fit: 7
+    distance_from_recent_topics: 5
+    total: 71.0
+  status: blocked
+  block_reason: insufficient_evidence
+  diversity_score:
+    distance_from_recent_topics: 5
+    closest_topics: [topic_20261014_01, topic_20261001_04]
+    overlap: [context, actor]
+    explanation: "Programas para entregadores se aproximam de temas históricos de trabalho frontline e construção de capacidade; as fontes atuais trazem apenas títulos das iniciativas."
+  diversity_gate:
+    decision: reject
+    reason: insufficient_evidence_and_below_minimum_distance
+    minimum_distance: 7
+    distance: 5
+    closest_topics: [topic_20261014_01, topic_20261001_04]
+    overlap: [context, actor]
+    explanation: "Não conta para a meta: há proximidade em contexto e atores com temas frontline, e as fontes não trazem dados de adesão, remuneração ou impacto."
+
+- id: topic_20261022_06
+  title: "A expansão da 99Food e da Keeta depende de transformar acesso jurídico em oferta local"
+  pillars: [riscos_compliance_resiliencia, logistica_last_mile_cx]
+  signals: [signal_20261022_002, signal_20261022_005, signal_20261022_010]
+  central_question: "Depois de decisões judiciais e anúncios de novas praças, o que mostra que uma plataforma realmente formou um mercado local de delivery?"
+  possible_thesis: "Decisões sobre exclusividade e listas de cidades abrem possibilidade de entrada, mas não comprovam densidade, recorrência nem operação sustentável; a expansão precisa ser medida pela oferta ativa e pela execução depois dos incentivos."
+  author_connection: strong
+  novelty:
+    verdict: new
+    vs_published: []
+    delta: ""
+    new_case: "Decisão do TJ-SP de 29/09, anúncio da Keeta em 06/10 e lançamentos da 99Food em Teresina e Belém em outubro de 2026."
+  diversity:
+    context: [food_delivery_city_market_entry]
+    mechanism: [geographic_rollout_and_launch_incentives]
+    actor: [restaurants, couriers, consumers, delivery_platforms]
+    change_type: [regional_market_entry]
+  scores: {freshness: 10, relevance: 9, debate: 9, evidence: 8, author_fit: 10, originality: 8, linkedin_fit: 9, distance_from_recent_topics: 5, total: 85}
+  status: blocked
+  block_reason: diversity_below_minimum
+  diversity_score: {distance_from_recent_topics: 5, closest_topics: [topic_20261014_102], overlap: [context, actor], explanation: "Expansão da rede e formação de oferta local compartilham contexto e atores com o tema de operação B2B de última milha."}
+  diversity_gate: {decision: reject, reason: below_minimum_distance, minimum_distance: 7, distance: 5, closest_topics: [topic_20261014_102, topic_20261022_01], overlap: [context, actor], explanation: "Também é muito próximo do candidato sobre controle de acesso e participação de restaurantes nesta leva; rejeitado sem substituição automática."}

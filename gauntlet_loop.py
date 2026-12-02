@@ -29,6 +29,10 @@ NORMATIVE_CRITERIA = (
     "rastreabilidade das fontes",
 )
 NORMATIVE_CRITERIA_SET = set(NORMATIVE_CRITERIA)
+REVIEW_SCOPES = {"strict", "factual", "editorial"}
+FACTUAL_CRITERIA = {
+    "credibilidade", "uso de evidências", "risco de alucinação", "rastreabilidade das fontes",
+}
 
 
 def _number(value):
@@ -36,13 +40,18 @@ def _number(value):
 
 
 def validate_review(review):
-    """Return strict validation details without coercing reviewer output."""
+    """Validate legacy strict and current scoped review contracts."""
     errors = []
     quality_feedback = []
     if not isinstance(review, dict):
-        return {"valid": False, "terminal": True, "errors": ["root must be an object"]}
+        return {"valid": False, "terminal": True, "errors": ["root must be an object"],
+                "quality_feedback": [], "review_scope": "strict", "gate_passed": False}
 
-    unknown_fields = set(review) - REQUIRED_FIELDS - {"evidence"}
+    review_scope = review.get("review_scope", "strict")
+    if not isinstance(review_scope, str) or review_scope not in REVIEW_SCOPES:
+        errors.append("review_scope must be strict, factual, or editorial")
+
+    unknown_fields = set(review) - REQUIRED_FIELDS - {"evidence", "review_scope", "coverage_gaps"}
     if unknown_fields or not REQUIRED_FIELDS.issubset(review):
         errors.append("fields must match the review contract exactly")
 
@@ -54,9 +63,7 @@ def validate_review(review):
         errors.append("coverage must be finite and between 0 and 1")
 
     criteria = review.get("criteria")
-    if not isinstance(criteria, dict) or not criteria:
-        errors.append("criteria must be a non-empty object")
-    elif set(criteria) != NORMATIVE_CRITERIA_SET:
+    if not isinstance(criteria, dict) or set(criteria) != NORMATIVE_CRITERIA_SET:
         errors.append("criteria must match the normative allowlist exactly")
     elif any(not _number(value) or not 0 <= value <= 10 for value in criteria.values()):
         errors.append("criteria values must be finite numbers from 0 to 10")
@@ -66,32 +73,95 @@ def validate_review(review):
         errors.append("hard_failures must be a list of strings")
 
     feedback = review.get("feedback")
+    blocking_feedback = []
     if not isinstance(feedback, list):
         errors.append("feedback must be a list")
     else:
         for item in feedback:
-            if not isinstance(item, dict) or set(item) != {"criterion", "message"}:
+            if not isinstance(item, dict) or not {"criterion", "message"}.issubset(item):
                 errors.append("feedback entries must contain criterion and message")
                 continue
+            if set(item) - {"criterion", "message", "kind"}:
+                errors.append("feedback entries contain an unknown field")
+                continue
+            kind = item.get("kind", "required_fix" if review_scope == "strict" else None)
             if not isinstance(item["criterion"], str) or not item["criterion"]:
                 errors.append("feedback criterion must be a non-empty string")
             if not isinstance(item["message"], str) or not item["message"].strip():
                 errors.append("feedback message must be a non-empty string")
-            if isinstance(criteria, dict) and item["criterion"] not in criteria:
+            if (
+                isinstance(item["criterion"], str)
+                and isinstance(criteria, dict)
+                and item["criterion"] not in criteria
+            ):
                 errors.append("feedback criterion must match a criterion")
+            if not isinstance(kind, str) or kind not in {"required_fix", "optional_suggestion"}:
+                errors.append("scoped feedback requires kind required_fix or optional_suggestion")
+            elif review_scope == "strict" and kind != "required_fix":
+                errors.append("strict reviews cannot contain optional_suggestion feedback")
+            elif (
+                review_scope == "factual"
+                and isinstance(item["criterion"], str)
+                and item["criterion"] in FACTUAL_CRITERIA
+                and kind != "required_fix"
+            ):
+                errors.append("factual evidence feedback must be required_fix")
+            elif kind == "required_fix":
+                blocking_feedback.append(item["criterion"])
+
+    coverage_gaps = review.get("coverage_gaps")
+    if coverage_gaps is not None and (
+        not isinstance(coverage_gaps, list)
+        or any(not isinstance(item, str) or item not in NORMATIVE_CRITERIA_SET for item in coverage_gaps)
+        or len(coverage_gaps) != len(set(coverage_gaps))
+    ):
+        errors.append("coverage_gaps must be a unique list of normative criteria")
+    if (
+        review_scope in {"factual", "editorial"}
+        and _number(coverage)
+        and coverage < 0.99
+        and not coverage_gaps
+    ):
+        errors.append("scoped reviews below 0.99 coverage must declare coverage_gaps")
 
     artifact = review.get("artifact")
     if not isinstance(artifact, str) or not artifact.strip():
         errors.append("artifact must be a non-empty string")
 
-    if not errors:
-        quality_feedback.extend(name for name, score in criteria.items() if score < 9)
+    if not errors and isinstance(criteria, dict):
+        if review_scope == "strict":
+            quality_feedback = [name for name, score in criteria.items() if score < 9]
+        elif review_scope == "factual":
+            quality_feedback = [name for name in FACTUAL_CRITERIA if criteria[name] < 9]
+        else:
+            quality_feedback = list(dict.fromkeys(blocking_feedback))
+        quality_feedback.extend(name for name in blocking_feedback if name not in quality_feedback)
+
+    if not errors and review_scope == "editorial" and isinstance(criteria, dict):
+        feedback_criteria = {
+            item["criterion"] for item in feedback
+            if isinstance(item, dict) and isinstance(item.get("criterion"), str)
+        }
+        if any(score < 9 and name not in feedback_criteria for name, score in criteria.items()):
+            errors.append("editorial scores below 9 require feedback for each criterion")
+
+    if review_scope in {"factual", "editorial"} and review.get("decision") == "feedback" and not blocking_feedback:
+        errors.append(f"{review_scope} feedback decision requires a required_fix")
+
+    gate_passed = (
+        not errors and _number(coverage) and coverage >= 0.99
+        and not quality_feedback and not review.get("hard_failures")
+        and not blocking_feedback and review.get("decision") == "approved"
+        and (review_scope != "strict" or not feedback)
+    )
 
     return {
         "valid": not errors,
         "terminal": bool(errors),
         "errors": errors,
         "quality_feedback": quality_feedback,
+        "review_scope": review_scope,
+        "gate_passed": gate_passed,
     }
 
 
@@ -137,6 +207,10 @@ def _blocked(
         }
         feedback = []
         failed_criteria = []
+    else:
+        feedback = [item for item in last_review["feedback"]
+                    if item.get("kind", "required_fix") == "required_fix"]
+        failed_criteria = validate_review(last_review)["quality_feedback"]
     if not isinstance(feedback, list):
         feedback = []
     if not isinstance(failed_criteria, list) or any(not isinstance(item, str) for item in failed_criteria):
@@ -261,7 +335,8 @@ def _validate_terminal_state(state, artifact_path, root):
         not isinstance(feedback, list)
         or any(
             not isinstance(item, dict)
-            or set(item) != {"criterion", "message"}
+            or set(item) - {"criterion", "message", "kind"}
+            or not {"criterion", "message"} <= set(item)
             or not isinstance(item["criterion"], str)
             or not item["criterion"]
             or item["criterion"] not in last_review["criteria"]
@@ -269,11 +344,14 @@ def _validate_terminal_state(state, artifact_path, root):
             or not item["message"].strip()
             for item in feedback
         )
-        or feedback != last_review["feedback"]
+        or feedback != [
+            item for item in last_review["feedback"]
+            if item.get("kind", "required_fix") == "required_fix"
+        ]
     ):
         raise ValueError("state feedback is invalid")
     failed_criteria = state["failed_criteria"]
-    expected_failed = sorted(name for name, score in last_review["criteria"].items() if score < 9)
+    expected_failed = sorted(validate_review(last_review)["quality_feedback"])
     if (
         not isinstance(failed_criteria, list)
         or any(not isinstance(item, str) for item in failed_criteria)
@@ -281,11 +359,7 @@ def _validate_terminal_state(state, artifact_path, root):
     ):
         raise ValueError("state failed criteria are invalid")
     if state["status"] == "approved" and (
-        last_review["decision"] != "approved"
-        or last_review["coverage"] < 0.99
-        or expected_failed
-        or last_review["hard_failures"]
-        or feedback
+        not validate_review(last_review)["gate_passed"]
     ):
         raise ValueError("approved state does not pass acceptance gates")
     checks = _artifact_checks(root, artifact_path, artifact_path)
@@ -367,6 +441,143 @@ def _partial_review(directory, run_id, artifact, cycle):
     if not validation["valid"] or review.get("artifact") != artifact:
         return None, ["partial cycle payload divergent"]
     return review, []
+
+
+def _classify_cycle(result, validation, cycle, max_cycles, artifact_path, directory, root):
+    last_artifact = artifact_path
+    last_review = result
+    blocked = lambda *args: _blocked(*args, workspace_root=root)
+    if result["hard_failures"]:
+        return _terminal(directory, blocked(cycle, result["hard_failures"], last_artifact, last_review, result["feedback"]), root)
+
+    failed_criteria = set(validation["quality_feedback"])
+    provided_criteria = {item["criterion"] for item in result["feedback"]}
+    if result.get("review_scope", "strict") == "strict" and result["feedback"]:
+        failed_criteria.update(item["criterion"] for item in result["feedback"])
+    quality_failed = bool(failed_criteria) or result["coverage"] < 0.99
+    if quality_failed:
+        scoped_review = result.get("review_scope", "strict") in {"factual", "editorial"}
+        coverage_gaps = set(result.get("coverage_gaps", []))
+        coverage_fixes = [
+            item for item in result["feedback"]
+            if item.get("kind", "required_fix") == "required_fix"
+            and (not scoped_review or item.get("criterion") in coverage_gaps)
+        ]
+        if result["coverage"] < 0.99 and not coverage_fixes:
+            return _terminal(
+                directory,
+                blocked(
+                    cycle,
+                    ["coverage below 0.99 requires required_fix feedback associated with a declared coverage_gap"],
+                    last_artifact,
+                    last_review,
+                    result["feedback"],
+                    sorted(failed_criteria),
+                ),
+                root,
+            )
+        if not failed_criteria <= provided_criteria:
+            return _terminal(directory, blocked(cycle, ["feedback missing for failed criterion"], last_artifact, last_review, result["feedback"], sorted(failed_criteria)), root)
+        if cycle == max_cycles:
+            return _terminal(directory, blocked(cycle, ["quality gates not met"], last_artifact, last_review, result["feedback"], sorted(failed_criteria)), root)
+        return {"status": "retry", "cycles": cycle, "cycle_count": cycle,
+                "feedback": deepcopy(result["feedback"]), "last_review": deepcopy(result),
+                "failed_criteria": sorted(failed_criteria), "failure_reasons": []}
+
+    if result["decision"] == "feedback":
+        if not result["feedback"]:
+            return _terminal(directory, blocked(cycle, ["feedback decision has no actionable feedback"], last_artifact, last_review, result["feedback"]), root)
+        if cycle == max_cycles:
+            return _terminal(directory, blocked(cycle, ["feedback remained unresolved"], last_artifact, last_review, result["feedback"]), root)
+        return {"status": "retry", "cycles": cycle, "cycle_count": cycle,
+                "feedback": deepcopy(result["feedback"]), "last_review": deepcopy(result),
+                "failed_criteria": [], "failure_reasons": []}
+
+    try:
+        artifact_fingerprint = "sha256:" + sha256((root / last_artifact).read_bytes()).hexdigest()
+    except (UnicodeDecodeError, OSError) as error:
+        return _terminal(
+            directory,
+            blocked(
+                cycle,
+                [f"artifact fingerprint failed: {error}"],
+                last_artifact,
+                last_review,
+                [],
+            ),
+            root,
+        )
+    return _terminal(directory, {
+        "status": "approved", "cycle_count": cycle, "cycles": cycle,
+        "last_artifact": last_artifact, "last_review": last_review,
+        "feedback": [], "failed_criteria": [], "failure_reasons": ["approved"],
+        "artifact_fingerprint": artifact_fingerprint,
+    }, root)
+
+
+def _journal_review(directory, run_id, artifact_path, cycle, result):
+    _atomic_json(directory / f"cycle-{cycle:02d}.yaml", {
+        "idempotency_key": [run_id, artifact_path, cycle], "review": result})
+    _persist_event(directory, run_id, artifact_path, cycle, "review", {"review": result})
+
+
+def evaluate_cycle(review, *, cycle, artifact_path, workspace_root, max_cycles=5):
+    """Classify an existing review without writing any journal files."""
+    validation = validate_review(review)
+    if not validation["valid"] or review.get("artifact") != artifact_path:
+        raise ValueError("invalid review or artifact")
+    return _classify_cycle(review, validation, cycle, max_cycles, artifact_path,
+                           None, Path(workspace_root).resolve())
+
+
+def record_cycle(review, *, cycle, artifact_path, persistence_dir, run_id="run",
+                 workspace_root=None, max_cycles=5):
+    """Record one completed cycle using the native journal and Gauntlet gates.
+
+    The caller must ensure the artifact exists before calling. Incomplete or
+    inconsistent journals are rejected without attempting recovery writes.
+    """
+    if (isinstance(cycle, bool) or not isinstance(cycle, int) or
+            isinstance(max_cycles, bool) or not isinstance(max_cycles, int) or
+            not 1 <= cycle <= max_cycles <= 5):
+        raise ValueError("cycle or max_cycles is invalid")
+    root = Path.cwd().resolve() if workspace_root is None else Path(workspace_root).resolve()
+    directory = Path(persistence_dir)
+    validation = validate_review(review)
+    if not validation["valid"] or review.get("artifact") != artifact_path:
+        raise ValueError("invalid review or artifact")
+    checks = _artifact_checks(root, artifact_path, artifact_path)
+    if checks:
+        raise ValueError("; ".join(checks))
+    if directory.exists():
+        if not directory.is_dir() or any(p.is_symlink() for p in directory.iterdir()):
+            raise ValueError("invalid journal directory")
+        if (directory / "state.yaml").exists():
+            raise ValueError("journal already terminal")
+    events = _load_events(directory / "events.yaml")
+    paths = sorted(directory.glob("cycle-*.yaml")) if directory.exists() else []
+    if len(paths) != cycle - 1 or len(events) != 3 * (cycle - 1):
+        raise ValueError("journal cycle history is incomplete")
+    for index in range(1, cycle):
+        stored, errors = _partial_review(directory, run_id, artifact_path, index)
+        expected = [
+            {"type": "cycle-start", "idempotency_key": [run_id, artifact_path, index, "cycle-start"], "cycle": index},
+            {"type": "deterministic-checks", "idempotency_key": [run_id, artifact_path, index, "deterministic-checks"], "checks": []},
+            {"type": "review", "idempotency_key": [run_id, artifact_path, index, "review"], "review": stored},
+        ]
+        if (paths[index - 1].name != f"cycle-{index:02d}.yaml" or errors or stored is None
+                or events[(index - 1) * 3:index * 3] != expected
+                or evaluate_cycle(stored, cycle=index, max_cycles=max_cycles,
+                                  artifact_path=artifact_path, workspace_root=root)["status"] != "retry"):
+            raise ValueError("journal history is divergent")
+    _persist_event(directory, run_id, artifact_path, cycle, "cycle-start", {"cycle": cycle})
+    _persist_event(directory, run_id, artifact_path, cycle, "deterministic-checks", {"checks": []})
+    _journal_review(directory, run_id, artifact_path, cycle, review)
+    outcome = _classify_cycle(review, validation, cycle, max_cycles, artifact_path, directory, root)
+    if any(reason.startswith(("persistence ", "artifact fingerprint failed"))
+           for reason in outcome["failure_reasons"]):
+        raise OSError("Gauntlet persistence failed: " + "; ".join(outcome["failure_reasons"]))
+    return outcome
 
 
 def run_gauntlet(executor, reviewer, max_cycles=5, *, artifact_path, persistence_dir=None, run_id="run", workspace_root=None):
@@ -456,53 +667,13 @@ def run_gauntlet(executor, reviewer, max_cycles=5, *, artifact_path, persistence
         last_review = result
         if directory is not None:
             try:
-                _atomic_json(directory / f"cycle-{cycle:02d}.yaml", {"idempotency_key": [run_id, artifact_path, cycle], "review": result})
-                _persist_event(directory, run_id, artifact_path, cycle, "review", {"review": result})
+                _journal_review(directory, run_id, artifact_path, cycle, result)
             except (UnicodeDecodeError, OSError) as error:
                 return blocked(cycle, [f"persistence error: {error}"], last_artifact, last_review, result["feedback"])
-        if result["hard_failures"]:
-            return _terminal(directory, blocked(cycle, result["hard_failures"], last_artifact, last_review, result["feedback"]), root)
-
-        failed_criteria = set(validation["quality_feedback"])
-        provided_criteria = {item["criterion"] for item in result["feedback"]}
-        quality_failed = bool(failed_criteria) or result["coverage"] < 0.99
-        if quality_failed:
-            if result["coverage"] < 0.99 and not result["feedback"]:
-                return _terminal(directory, blocked(cycle, ["feedback missing for coverage gate"], last_artifact, last_review, result["feedback"], sorted(failed_criteria)), root)
-            if not failed_criteria <= provided_criteria:
-                return _terminal(directory, blocked(cycle, ["feedback missing for failed criterion"], last_artifact, last_review, result["feedback"], sorted(failed_criteria)), root)
-            if cycle == max_cycles:
-                return _terminal(directory, blocked(cycle, ["quality gates not met"], last_artifact, last_review, result["feedback"], sorted(failed_criteria)), root)
-            feedback = deepcopy(result["feedback"])
-            continue
-
-        if result["decision"] == "feedback":
-            if not result["feedback"]:
-                return _terminal(directory, blocked(cycle, ["feedback decision has no actionable feedback"], last_artifact, last_review, result["feedback"]), root)
-            if cycle == max_cycles:
-                return _terminal(directory, blocked(cycle, ["feedback remained unresolved"], last_artifact, last_review, result["feedback"]), root)
-            feedback = deepcopy(result["feedback"])
-            continue
-
-        try:
-            artifact_fingerprint = "sha256:" + sha256((root / last_artifact).read_bytes()).hexdigest()
-        except (UnicodeDecodeError, OSError) as error:
-            return _terminal(
-                directory,
-                blocked(
-                    cycle,
-                    [f"artifact fingerprint failed: {error}"],
-                    last_artifact,
-                    last_review,
-                    [],
-                ),
-                root,
-            )
-        return _terminal(directory, {
-            "status": "approved", "cycle_count": cycle, "cycles": cycle,
-            "last_artifact": last_artifact, "last_review": last_review,
-            "feedback": [], "failed_criteria": [], "failure_reasons": ["approved"],
-            "artifact_fingerprint": artifact_fingerprint,
-        }, root)
+        outcome = _classify_cycle(result, validation, cycle, max_cycles, last_artifact, directory, root)
+        if outcome["status"] != "retry":
+            return outcome
+        feedback = deepcopy([item for item in outcome["feedback"]
+                             if item.get("kind", "required_fix") == "required_fix"])
 
     return _terminal(directory, blocked(max_cycles, ["maximum cycles exhausted"], last_artifact, last_review, feedback), root)

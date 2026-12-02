@@ -71,16 +71,18 @@ research-topic → brief_review_gauntlet → write-post → critique-post
 
 - **research-topic** — pesquisa a fundo e gera o `research/briefs/topic_*.md` (fatos, números, argumentos dos dois lados, incertezas, fontes com URL e data).
 - **brief_review_gauntlet** — gate: exige ≥2 fontes independentes e conexão com a experiência do autor.
-- **write-post** — escreve o rascunho em `content/drafts/topic_*.md` seguindo o `docs/guia-escrita.md` (fonte única de regras editoriais: formato, esqueleto, leitor, completude narrativa, voz, termos operacionais e seção `## Fontes`). **Não pesquisa** — só usa o brief.
+- **write-post** — escreve o rascunho em `content/drafts/topic_*.md` seguindo o `docs/guia-escrita.md` (fonte única de regras editoriais: formato, esqueleto, leitor, completude narrativa, voz, termos operacionais e bloco interno de fontes). **Não pesquisa** — só usa o brief.
 - **critique-post** — crítica o rascunho (clareza, originalidade, tom humano, risco de alucinação, clichês de IA…).
 - **correction_gauntlet** — corrige o rascunho conforme a crítica.
 - **humanize_pass_1 / review_1** e **humanize_pass_2 / review_2** — duas passadas obrigatórias de escrita humana.
 
-**Regras de escrita e conteúdo:** o `docs/guia-escrita.md` é a fonte única para formato, esqueleto, leitor, completude narrativa, voz, clareza de termos operacionais e preenchimento da seção `## Fontes`. As skills de bloco 2 referenciam esse guia; mudanças editoriais entram lá primeiro.
+**Regras de escrita e conteúdo:** o `docs/guia-escrita.md` é a fonte única para formato, esqueleto, leitor, completude narrativa, voz, clareza de termos operacionais e preenchimento do bloco interno de fontes. As skills de bloco 2 referenciam esse guia; mudanças editoriais entram lá primeiro.
+
+**Tamanho e desenvolvimento:** elaborar primeiro o argumento e contexto completos; só depois condensar para publicação. A faixa preferencial é 1.800–2.500 caracteres / 300–420 palavras, sem funcionar como gate; o teto absoluto é 3.000 caracteres de texto na versão publicável, sem contar o bloco interno de fontes. Não há teto intermediário de ~1600; ideia central que não couber exige duas opções ao autor, sem corte silencioso. No lote, `write-post` faz essa elaboração internamente, sem alterar stages, persistência, seleção `ready_for_research` ou checkpoints; crítica e revisões avaliam a versão publicável. `develop-author-material` é entrada alternativa para material fornecido pelo autor, sem topic/backlog; a resposta fica na conversa por padrão e eventual revisão usa temporários aprovados, `persistence_dir=None` e `--save-dir` temporário para dados brutos.
 
 **Regras que valem para você ao operar o bloco 2:**
 
-- Cada gate (Gauntlet) usa até **5 ciclos** e aprova só com `coverage ≥ 0.99` e todos os critérios `≥ 9/10`. Falha → o tema vira `blocked` e **o lote segue para o próximo** (não para tudo).
+- Cada gate usa até **5 ciclos**. Reviews sem scope mantêm o gate legado `strict` (coverage ≥0.99, todos os 14 critérios ≥9/10, hard failures e feedback vazios). Briefs usam `factual`: coverage, hard failures e os quatro critérios factuais (credibilidade, uso de evidências, risco de alucinação, rastreabilidade das fontes) bloqueiam; scores de estilo são diagnósticos. Crítica e humanização usam `editorial`: required fixes, coverage e hard failures bloqueiam; sugestões opcionais e notas estilísticas não repetem ciclos. Os 14 números seguem obrigatórios em todos os reviews, e o QA humano permanece obrigatório. Falha → o tema vira `blocked` e **o lote segue para o próximo** (não para tudo).
 - Há **checkpoints persistentes** em `runs/<run_id>/` a cada etapa — dá para retomar de onde parou.
 - O lote **nunca publica nem agenda**. Ele termina em `drafted`.
 - Só entram temas com `status: ready_for_research`.
@@ -133,8 +135,9 @@ Agende content/drafts/topic_X.md para 2026-09-10 às 09:00 (horário de São Pau
 
 **Regras:**
 
-- Cadeia de browser, em ordem obrigatória: **browser_native → playwright_mcp → playwright → stop**. O `browser_native` (CUA embedded browser + screenshot) é a rota primária no Desktop; o `playwright_mcp` entra quando o host não tem browser embutido (ex.: CLI); o `playwright` (script CDP read-only) é a terceira rota, só diagnóstico.
-- O **modo de visão** é ortogonal à cadeia: `native` (o modelo lê o screenshot) ou `image-analyzer` (leitura delegada quando não há visão nativa ou ela falha). O `image-analyzer` lê o screenshot de qualquer rota que tenha funcionado — não é um passo da cadeia.
+- Cadeia de browser, em ordem obrigatória: **browser_native → agent_desktop → playwright_mcp → stop**. O `browser_native` (navegador embutido + screenshot) é a primeira tentativa; o `agent_desktop` entra quando esse navegador não está disponível, operando o Chrome aberto por acessibilidade; o `playwright_mcp` é o último recurso de mutação, com perfil Chrome próprio; o `playwright` (script CDP read-only) é só diagnóstico.
+- O **modo de visão** é ortogonal à cadeia: `native` (o modelo lê o screenshot), `image-analyzer` (leitura delegada quando não há visão nativa ou ela falha) ou `accessibility_tree` (árvore de acessibilidade quando não há screenshot). O `image-analyzer` lê o screenshot de qualquer rota que tenha funcionado — não é um passo da cadeia.
+- Se o Playwright abrir o LinkedIn em login, a execução para com **`auth_required`** e pede login manual uma vez na janela do Playwright; o perfil próprio persiste. Não é falha genérica e nunca se tentam credenciais.
 - **Registrar** em cada execução a rota escolhida e o **motivo**: registro de rota, razão, resultado e evidência.
 - A evidência visual ocorre na primeira rota e não é opcional; em mutação ambígua, pare em **fail-closed**, não repita.
 - Agendar exige confirmar data e hora, refazer o horário após trocar a data, conferir prévia e confirmar em "Publicações agendadas".

@@ -1,0 +1,1336 @@
+research_coverage:
+  runs:
+    - run_id: run_20261109_001
+      as_of: 2026-11-09
+      window_start: 2026-10-10
+      window_end: 2026-11-09
+      locale:
+        primary_language: en
+        target_region: BR
+        additional_languages: [pt-BR]
+      planned_queries:
+        - query: "AI agents in production enterprise operations; supporting, exploratory, and disconfirming angles"
+          tool: last30days
+          providers: [arxiv, grounding, hackernews, linkedin, reddit]
+          language: en
+          region: global
+          purpose: supporting
+        - query: "last mile delivery logistics Brazil customer experience operations; supporting, exploratory, and disconfirming angles"
+          tool: last30days
+          providers: [arxiv, grounding, hackernews, linkedin, reddit]
+          language: en
+          region: BR
+          purpose: supporting
+        - query: "operations leadership frontline teams Brazil management; supporting, exploratory, and disconfirming angles"
+          tool: last30days
+          providers: [arxiv, grounding, hackernews, linkedin, reddit]
+          language: en
+          region: BR
+          purpose: supporting
+        - query: "supply chain resilience operational risk incidents Brazil; supporting, exploratory, and disconfirming angles"
+          tool: last30days
+          providers: [arxiv, grounding, hackernews, linkedin, reddit]
+          language: en
+          region: BR
+          purpose: supporting
+        - query: "food supply chain sustainability waste cost Brazil; supporting, exploratory, and disconfirming angles"
+          tool: last30days
+          providers: [arxiv, grounding, hackernews, linkedin, reddit]
+          language: en
+          region: BR
+          purpose: supporting
+        - query: "iFood Keeta 99Food Rappi delivery Brazil restaurants couriers; supporting, exploratory, and disconfirming angles"
+          tool: last30days
+          providers: [arxiv, grounding, hackernews, linkedin, reddit]
+          language: en
+          region: BR
+          purpose: supporting
+        - query: "AI agents in production enterprise operations change conflict operational impact"
+          tool: last30days
+          providers: [arxiv, grounding, hackernews, linkedin, reddit]
+          language: en
+          region: global
+          purpose: supporting
+        - query: "AI agents in production enterprise operations evidence criticism limitations response"
+          tool: last30days
+          providers: [arxiv, grounding, hackernews, linkedin, reddit]
+          language: en
+          region: global
+          purpose: disconfirming
+        - query: "last mile delivery logistics Brazil customer experience operations change conflict operational impact"
+          tool: last30days
+          providers: [arxiv, grounding, hackernews, linkedin, reddit]
+          language: en
+          region: BR
+          purpose: supporting
+        - query: "last mile delivery logistics Brazil customer experience operations evidence criticism limitations response"
+          tool: last30days
+          providers: [arxiv, grounding, hackernews, linkedin, reddit]
+          language: en
+          region: BR
+          purpose: disconfirming
+        - query: "operations leadership frontline teams Brazil management change conflict operational impact"
+          tool: last30days
+          providers: [arxiv, grounding, hackernews, linkedin, reddit]
+          language: en
+          region: BR
+          purpose: supporting
+        - query: "operations leadership frontline teams Brazil management evidence criticism limitations response"
+          tool: last30days
+          providers: [arxiv, grounding, hackernews, linkedin, reddit]
+          language: en
+          region: BR
+          purpose: disconfirming
+        - query: "supply chain resilience operational risk incidents Brazil change conflict operational impact"
+          tool: last30days
+          providers: [arxiv, grounding, hackernews, linkedin, reddit]
+          language: en
+          region: BR
+          purpose: supporting
+        - query: "supply chain resilience operational risk incidents Brazil evidence criticism limitations response"
+          tool: last30days
+          providers: [arxiv, grounding, hackernews, linkedin, reddit]
+          language: en
+          region: BR
+          purpose: disconfirming
+        - query: "food supply chain sustainability waste cost Brazil change conflict operational impact"
+          tool: last30days
+          providers: [arxiv, grounding, hackernews, linkedin, reddit]
+          language: en
+          region: BR
+          purpose: supporting
+        - query: "food supply chain sustainability waste cost Brazil evidence criticism limitations response"
+          tool: last30days
+          providers: [arxiv, grounding, hackernews, linkedin, reddit]
+          language: en
+          region: BR
+          purpose: disconfirming
+        - query: "iFood Keeta 99Food Rappi delivery Brazil restaurants couriers change conflict operational impact"
+          tool: last30days
+          providers: [arxiv, grounding, hackernews, linkedin, reddit]
+          language: en
+          region: BR
+          purpose: supporting
+        - query: "iFood Keeta 99Food Rappi delivery Brazil restaurants couriers evidence criticism limitations response"
+          tool: last30days
+          providers: [arxiv, grounding, hackernews, linkedin, reddit]
+          language: en
+          region: BR
+          purpose: disconfirming
+      executed_queries:
+        - query: "AI agents in production enterprise operations"
+          tool: last30days
+          providers: [arxiv, grounding, hackernews, linkedin, reddit]
+          language: en
+          region: global
+          purpose: supporting
+        - query: "last mile delivery logistics Brazil customer experience operations"
+          tool: last30days
+          providers: [arxiv, grounding, hackernews, linkedin, reddit]
+          language: en
+          region: BR
+          purpose: supporting
+        - query: "operations leadership frontline teams Brazil management"
+          tool: last30days
+          providers: [arxiv, grounding, hackernews, linkedin, reddit]
+          language: en
+          region: BR
+          purpose: supporting
+        - query: "supply chain resilience operational risk incidents Brazil"
+          tool: last30days
+          providers: [arxiv, grounding, hackernews, linkedin, reddit]
+          language: en
+          region: BR
+          purpose: supporting
+        - query: "food supply chain sustainability waste cost Brazil"
+          tool: last30days
+          providers: [arxiv, grounding, hackernews, linkedin, reddit]
+          language: en
+          region: BR
+          purpose: supporting
+        - query: "iFood Keeta 99Food Rappi delivery Brazil restaurants couriers"
+          tool: last30days
+          providers: [arxiv, grounding, hackernews, linkedin, reddit]
+          language: en
+          region: BR
+          purpose: supporting
+        - query: "AI agents in production enterprise operations change conflict operational impact"
+          tool: last30days
+          providers: [arxiv, grounding, hackernews, linkedin, reddit]
+          language: en
+          region: global
+          purpose: supporting
+        - query: "AI agents in production enterprise operations evidence criticism limitations response"
+          tool: last30days
+          providers: [arxiv, grounding, hackernews, linkedin, reddit]
+          language: en
+          region: global
+          purpose: disconfirming
+        - query: "last mile delivery logistics Brazil customer experience operations change conflict operational impact"
+          tool: last30days
+          providers: [arxiv, grounding, hackernews, linkedin, reddit]
+          language: en
+          region: BR
+          purpose: supporting
+        - query: "last mile delivery logistics Brazil customer experience operations evidence criticism limitations response"
+          tool: last30days
+          providers: [arxiv, grounding, hackernews, linkedin, reddit]
+          language: en
+          region: BR
+          purpose: disconfirming
+        - query: "operations leadership frontline teams Brazil management change conflict operational impact"
+          tool: last30days
+          providers: [arxiv, grounding, hackernews, linkedin, reddit]
+          language: en
+          region: BR
+          purpose: supporting
+        - query: "operations leadership frontline teams Brazil management evidence criticism limitations response"
+          tool: last30days
+          providers: [arxiv, grounding, hackernews, linkedin, reddit]
+          language: en
+          region: BR
+          purpose: disconfirming
+        - query: "supply chain resilience operational risk incidents Brazil change conflict operational impact"
+          tool: last30days
+          providers: [arxiv, grounding, hackernews, linkedin, reddit]
+          language: en
+          region: BR
+          purpose: supporting
+        - query: "supply chain resilience operational risk incidents Brazil evidence criticism limitations response"
+          tool: last30days
+          providers: [arxiv, grounding, hackernews, linkedin, reddit]
+          language: en
+          region: BR
+          purpose: disconfirming
+        - query: "food supply chain sustainability waste cost Brazil change conflict operational impact"
+          tool: last30days
+          providers: [arxiv, grounding, hackernews, linkedin, reddit]
+          language: en
+          region: BR
+          purpose: supporting
+        - query: "food supply chain sustainability waste cost Brazil evidence criticism limitations response"
+          tool: last30days
+          providers: [arxiv, grounding, hackernews, linkedin, reddit]
+          language: en
+          region: BR
+          purpose: disconfirming
+        - query: "iFood Keeta 99Food Rappi delivery Brazil restaurants couriers change conflict operational impact"
+          tool: last30days
+          providers: [arxiv, grounding, hackernews, linkedin, reddit]
+          language: en
+          region: BR
+          purpose: supporting
+        - query: "iFood Keeta 99Food Rappi delivery Brazil restaurants couriers evidence criticism limitations response"
+          tool: last30days
+          providers: [arxiv, grounding, hackernews, linkedin, reddit]
+          language: en
+          region: BR
+          purpose: disconfirming
+      route_status:
+        - {tool: last30days, provider: reddit, status: used}
+        - {tool: last30days, provider: hackernews, status: used}
+        - {tool: last30days, provider: grounding, status: used}
+        - {tool: last30days, provider: linkedin, status: partial}
+        - {tool: last30days, provider: arxiv, status: no_results}
+        - {tool: last30days, provider: x, status: unavailable}
+        - {tool: host_search, provider: unknown, category: news, status: no_results}
+      manual_categories_used: []
+      unavailable_categories: []
+      coverage_gaps:
+        - "A primeira rodada usou slugs técnicos como consultas e foi descartada para seleção por baixa relevância."
+        - "A rodada refinada pesquisou principalmente em inglês; a cobertura de sinais locais em português pode estar incompleta."
+        - "LinkedIn retornou HTTP 404 em food_delivery; falha não foi interpretada como ausência de discussão."
+        - "X/Twitter, YouTube, TikTok e Instagram não entraram na lista autorizada pelo gate de fontes desta execução."
+        - "A busca nativa do host não retornou resultados; não foi usada como rota de pesquisa manual."
+      shortfall: "Foram retidos dez sinais com fontes verificáveis ou limitações explícitas. Ainda não houve clusterização nem aplicação dos gates de novidade/diversidade; a meta de cinco topics aprovados permanece pendente."
+    - run_id: run_20261109_002
+      as_of: 2026-11-09
+      window_start: 2026-10-10
+      window_end: 2026-11-09
+      locale:
+        primary_language: pt-BR
+        target_region: BR
+        additional_languages: [en]
+      planned_queries:
+        - {query: "agentes de IA em operações empresariais: uso real, avaliação após implantação e custos", tool: last30days, providers: [arxiv, grounding, hackernews, linkedin, reddit], language: pt-BR, region: global, purpose: supporting}
+        - {query: "mudanças recentes na última milha no Brasil: confiabilidade, custo e recuperação de falhas", tool: last30days, providers: [arxiv, grounding, hackernews, linkedin, reddit], language: pt-BR, region: BR, purpose: supporting}
+        - {query: "liderança de equipes operacionais no Brasil: autonomia, cobrança e efeitos inesperados", tool: last30days, providers: [arxiv, grounding, hackernews, linkedin, reddit], language: pt-BR, region: BR, purpose: supporting}
+        - {query: "incidentes recentes de risco operacional e resiliência em cadeias brasileiras", tool: last30days, providers: [arxiv, grounding, hackernews, linkedin, reddit], language: pt-BR, region: BR, purpose: supporting}
+        - {query: "mudanças recentes em desperdício, segurança e custo na cadeia de alimentos do Brasil", tool: last30days, providers: [arxiv, grounding, hackernews, linkedin, reddit], language: pt-BR, region: BR, purpose: supporting}
+        - {query: "iFood Keeta 99Food Rappi Brasil concorrência restaurantes entregadores evidências recentes", tool: last30days, providers: [arxiv, grounding, hackernews, linkedin, reddit], language: pt-BR, region: BR, purpose: supporting}
+        - {query: "agentes de IA em operações empresariais: uso real, avaliação após implantação e custos mudança conflito consequência operação", tool: last30days, providers: [arxiv, grounding, hackernews, linkedin, reddit], language: pt-BR, region: global, purpose: supporting}
+        - {query: "agentes de IA em operações empresariais: uso real, avaliação após implantação e custos crítica resposta limites evidência", tool: last30days, providers: [arxiv, grounding, hackernews, linkedin, reddit], language: pt-BR, region: global, purpose: disconfirming}
+        - {query: "mudanças recentes na última milha no Brasil: confiabilidade, custo e recuperação de falhas mudança conflito consequência operação", tool: last30days, providers: [arxiv, grounding, hackernews, linkedin, reddit], language: pt-BR, region: BR, purpose: supporting}
+        - {query: "mudanças recentes na última milha no Brasil: confiabilidade, custo e recuperação de falhas crítica resposta limites evidência", tool: last30days, providers: [arxiv, grounding, hackernews, linkedin, reddit], language: pt-BR, region: BR, purpose: disconfirming}
+        - {query: "liderança de equipes operacionais no Brasil: autonomia, cobrança e efeitos inesperados mudança conflito consequência operação", tool: last30days, providers: [arxiv, grounding, hackernews, linkedin, reddit], language: pt-BR, region: BR, purpose: supporting}
+        - {query: "liderança de equipes operacionais no Brasil: autonomia, cobrança e efeitos inesperados crítica resposta limites evidência", tool: last30days, providers: [arxiv, grounding, hackernews, linkedin, reddit], language: pt-BR, region: BR, purpose: disconfirming}
+        - {query: "incidentes recentes de risco operacional e resiliência em cadeias brasileiras mudança conflito consequência operação", tool: last30days, providers: [arxiv, grounding, hackernews, linkedin, reddit], language: pt-BR, region: BR, purpose: supporting}
+        - {query: "incidentes recentes de risco operacional e resiliência em cadeias brasileiras crítica resposta limites evidência", tool: last30days, providers: [arxiv, grounding, hackernews, linkedin, reddit], language: pt-BR, region: BR, purpose: disconfirming}
+        - {query: "mudanças recentes em desperdício, segurança e custo na cadeia de alimentos do Brasil mudança conflito consequência operacional", tool: last30days, providers: [arxiv, grounding, hackernews, linkedin, reddit], language: pt-BR, region: BR, purpose: supporting}
+        - {query: "mudanças recentes em desperdício, segurança e custo na cadeia de alimentos do Brasil crítica resposta contraponto limites evidência", tool: last30days, providers: [arxiv, grounding, hackernews, linkedin, reddit], language: pt-BR, region: BR, purpose: disconfirming}
+        - {query: "iFood Keeta 99Food Rappi Brasil concorrência restaurantes entregadores evidências recentes mudança conflito consequência operacional", tool: last30days, providers: [arxiv, grounding, hackernews, linkedin, reddit], language: pt-BR, region: BR, purpose: supporting}
+        - {query: "iFood Keeta 99Food Rappi Brasil concorrência restaurantes entregadores evidências recentes crítica resposta contraponto limites evidência", tool: last30days, providers: [arxiv, grounding, hackernews, linkedin, reddit], language: pt-BR, region: BR, purpose: disconfirming}
+      executed_queries:
+        - {query: "agentes de IA em operações empresariais: uso real, avaliação após implantação e custos", tool: last30days, providers: [arxiv, grounding, hackernews, linkedin, reddit], language: pt-BR, region: global, purpose: supporting}
+        - {query: "mudanças recentes na última milha no Brasil: confiabilidade, custo e recuperação de falhas", tool: last30days, providers: [arxiv, grounding, hackernews, linkedin, reddit], language: pt-BR, region: BR, purpose: supporting}
+        - {query: "liderança de equipes operacionais no Brasil: autonomia, cobrança e efeitos inesperados", tool: last30days, providers: [arxiv, grounding, hackernews, linkedin, reddit], language: pt-BR, region: BR, purpose: supporting}
+        - {query: "incidentes recentes de risco operacional e resiliência em cadeias brasileiras", tool: last30days, providers: [arxiv, grounding, hackernews, linkedin, reddit], language: pt-BR, region: BR, purpose: supporting}
+        - {query: "mudanças recentes em desperdício, segurança e custo na cadeia de alimentos do Brasil", tool: last30days, providers: [arxiv, grounding, hackernews, linkedin, reddit], language: pt-BR, region: BR, purpose: supporting}
+        - {query: "iFood Keeta 99Food Rappi Brasil concorrência restaurantes entregadores evidências recentes", tool: last30days, providers: [arxiv, grounding, hackernews, linkedin, reddit], language: pt-BR, region: BR, purpose: supporting}
+        - {query: "agentes de IA em operações empresariais: uso real, avaliação após implantação e custos mudança conflito consequência operação", tool: last30days, providers: [arxiv, grounding, hackernews, linkedin, reddit], language: pt-BR, region: global, purpose: supporting}
+        - {query: "agentes de IA em operações empresariais: uso real, avaliação após implantação e custos crítica resposta limites evidência", tool: last30days, providers: [arxiv, grounding, hackernews, linkedin, reddit], language: pt-BR, region: global, purpose: disconfirming}
+        - {query: "mudanças recentes na última milha no Brasil: confiabilidade, custo e recuperação de falhas mudança conflito consequência operação", tool: last30days, providers: [arxiv, grounding, hackernews, linkedin, reddit], language: pt-BR, region: BR, purpose: supporting}
+        - {query: "mudanças recentes na última milha no Brasil: confiabilidade, custo e recuperação de falhas crítica resposta limites evidência", tool: last30days, providers: [arxiv, grounding, hackernews, linkedin, reddit], language: pt-BR, region: BR, purpose: disconfirming}
+        - {query: "liderança de equipes operacionais no Brasil: autonomia, cobrança e efeitos inesperados mudança conflito consequência operação", tool: last30days, providers: [arxiv, grounding, hackernews, linkedin, reddit], language: pt-BR, region: BR, purpose: supporting}
+        - {query: "liderança de equipes operacionais no Brasil: autonomia, cobrança e efeitos inesperados crítica resposta limites evidência", tool: last30days, providers: [arxiv, grounding, hackernews, linkedin, reddit], language: pt-BR, region: BR, purpose: disconfirming}
+        - {query: "incidentes recentes de risco operacional e resiliência em cadeias brasileiras mudança conflito consequência operação", tool: last30days, providers: [arxiv, grounding, hackernews, linkedin, reddit], language: pt-BR, region: BR, purpose: supporting}
+        - {query: "incidentes recentes de risco operacional e resiliência em cadeias brasileiras crítica resposta limites evidência", tool: last30days, providers: [arxiv, grounding, hackernews, linkedin, reddit], language: pt-BR, region: BR, purpose: disconfirming}
+        - {query: "mudanças recentes em desperdício, segurança e custo na cadeia de alimentos do Brasil mudança conflito consequência operacional", tool: last30days, providers: [arxiv, grounding, hackernews, linkedin, reddit], language: pt-BR, region: BR, purpose: supporting}
+        - {query: "mudanças recentes em desperdício, segurança e custo na cadeia de alimentos do Brasil crítica resposta contraponto limites evidência", tool: last30days, providers: [arxiv, grounding, hackernews, linkedin, reddit], language: pt-BR, region: BR, purpose: disconfirming}
+        - {query: "iFood Keeta 99Food Rappi Brasil concorrência restaurantes entregadores evidências recentes mudança conflito consequência operacional", tool: last30days, providers: [arxiv, grounding, hackernews, linkedin, reddit], language: pt-BR, region: BR, purpose: supporting}
+        - {query: "iFood Keeta 99Food Rappi Brasil concorrência restaurantes entregadores evidências recentes crítica resposta contraponto limites evidência", tool: last30days, providers: [arxiv, grounding, hackernews, linkedin, reddit], language: pt-BR, region: BR, purpose: disconfirming}
+      route_status:
+        - {tool: last30days, provider: grounding, status: used}
+        - {tool: last30days, provider: reddit, status: used}
+        - {tool: last30days, provider: hackernews, status: partial}
+        - {tool: last30days, provider: linkedin, status: failed}
+        - {tool: last30days, provider: arxiv, status: no_results}
+        - {tool: last30days, provider: x, status: unavailable}
+      manual_categories_used: []
+      unavailable_categories: []
+      coverage_gaps:
+        - "As seis frentes foram pesquisadas em português, mas os resultados locais tiveram ruído alto em liderança, last mile, alimentos e risco; pontuação zero/fallback e conteúdo sem fonte independente foram descartados."
+        - "LinkedIn retornou HTTP 404 em todas as consultas da rodada complementar; não foi tratado como ausência de discussão."
+        - "Hacker News e arXiv não trouxeram resultados úteis para as consultas em português; a evidência de risco veio majoritariamente de grounding/news e Reddit."
+        - "As buscas adicionais confirmaram ou contextualizaram sinais existentes sobre preço/acesso a agentes, cold chain e disputa iFood-Keeta, mas não produziram um conjunto de novos grupos distintos com distância provável suficiente do histórico."
+      shortfall: "Meta de cinco temas aprovados não atingida: evidência adicional em português foi ruidosa, temas relevantes aproximam-se do histórico recente e fontes ausentes/inacessíveis limitaram contrapontos independentes."
+    - run_id: run_20261109_003
+      as_of: 2026-11-09
+      window_start: 2026-10-10
+      window_end: 2026-11-09
+      locale: {primary_language: pt-BR, target_region: BR, additional_languages: [en]}
+      planned_queries:
+        - {query: "iFood Keeta court lawsuit alleged unfair competition Brazil November 2026", tool: last30days, providers: [grounding, reddit, linkedin], language: pt-BR, region: BR, purpose: supporting}
+        - {query: "Keeta Meituan response iFood lawsuit Brazil November 2026", tool: last30days, providers: [grounding, reddit, linkedin], language: pt-BR, region: BR, purpose: disconfirming}
+        - {query: "iFood Keeta Cade exclusivity court São Paulo delivery competition Brazil 2026", tool: last30days, providers: [grounding, reddit], language: pt-BR, region: BR, purpose: supporting}
+        - {query: "Keeta Brazil restaurant exclusivity incentives recruitment iFood allegations", tool: last30days, providers: [grounding, reddit, linkedin], language: pt-BR, region: BR, purpose: disconfirming}
+      executed_queries:
+        - {query: "iFood Keeta court lawsuit alleged unfair competition Brazil November 2026", tool: last30days, providers: [grounding, reddit, linkedin], language: pt-BR, region: BR, purpose: supporting}
+        - {query: "Keeta Meituan response iFood lawsuit Brazil November 2026", tool: last30days, providers: [grounding, reddit, linkedin], language: pt-BR, region: BR, purpose: disconfirming}
+        - {query: "iFood Keeta Cade exclusivity court São Paulo delivery competition Brazil 2026", tool: last30days, providers: [grounding, reddit], language: pt-BR, region: BR, purpose: supporting}
+        - {query: "Keeta Brazil restaurant exclusivity incentives recruitment iFood allegations", tool: last30days, providers: [grounding, reddit, linkedin], language: pt-BR, region: BR, purpose: disconfirming}
+        - {query: "\"iFood\" \"Keeta\" \"5 de novembro de 2026\" Justiça resposta", tool: host_search, providers: [], language: pt-BR, region: BR, purpose: disconfirming, category: news}
+        - {query: "site:gov.br/cade Keeta iFood novembro 2026 denúncia", tool: host_search, providers: [], language: pt-BR, region: BR, purpose: supporting, category: news}
+        - {query: "Keeta response iFood lawsuit Brazil November 2026 unfair competition court", tool: host_search, providers: [], language: en, region: BR, purpose: disconfirming, category: news}
+        - {query: "iFood Keeta 1ª Vara Empresarial Conflitos Arbitragem São Paulo processo novembro 2026", tool: host_search, providers: [], language: pt-BR, region: BR, purpose: supporting, category: news}
+      route_status:
+        - {tool: last30days, provider: grounding, status: used}
+        - {tool: last30days, provider: reddit, status: used}
+        - {tool: last30days, provider: linkedin, status: failed}
+        - {tool: host_search, provider: unknown, category: news, status: no_results}
+      manual_categories_used: []
+      unavailable_categories: []
+      coverage_gaps:
+        - "A pesquisa encontrou declarações das duas empresas reproduzidas por veículos jornalísticos, mas não localizou a petição, decisão judicial ou resposta formal completa da Keeta no processo."
+        - "LinkedIn falhou com HTTP 404 e a busca nativa do host não retornou resultados; nenhuma das falhas foi interpretada como ausência de debate."
+        - "As reportagens descrevem alegações e contrapontos empresariais; não estabelecem a veracidade das acusações nem o mérito judicial."
+    - run_id: run_20261109_004
+      as_of: 2026-11-09
+      window_start: 2026-10-10
+      window_end: 2026-11-09
+      locale: {primary_language: en, target_region: BR, additional_languages: [pt-BR]}
+      planned_queries:
+        - {query: "AI agents rollback after production failure", tool: last30days, providers: [grounding, hackernews, linkedin, reddit], language: en, region: global, purpose: supporting}
+        - {query: "delivery promise broken late customer recovery", tool: last30days, providers: [grounding, hackernews, linkedin, reddit], language: en, region: BR, purpose: supporting}
+        - {query: "frontline supervisor accountability without authority", tool: last30days, providers: [grounding, hackernews, linkedin, reddit], language: en, region: BR, purpose: supporting}
+        - {query: "post incident control audit evidence automated decision", tool: last30days, providers: [grounding, hackernews, reddit], language: en, region: global, purpose: supporting}
+        - {query: "cold chain failure food waste traceability cost", tool: last30days, providers: [grounding, hackernews, linkedin, reddit], language: en, region: BR, purpose: supporting}
+        - {query: "food delivery courier earnings restaurant commissions change", tool: last30days, providers: [grounding, hackernews, linkedin, reddit], language: en, region: BR, purpose: supporting}
+      executed_queries:
+        - {query: "AI agents rollback after production failure", tool: last30days, providers: [grounding, hackernews, linkedin, reddit], language: en, region: global, purpose: supporting}
+        - {query: "delivery promise broken late customer recovery", tool: last30days, providers: [grounding, hackernews, linkedin, reddit], language: en, region: BR, purpose: supporting}
+        - {query: "frontline supervisor accountability without authority", tool: last30days, providers: [grounding, hackernews, linkedin, reddit], language: en, region: BR, purpose: supporting}
+        - {query: "post incident control audit evidence automated decision", tool: last30days, providers: [grounding, hackernews, reddit], language: en, region: global, purpose: supporting}
+        - {query: "cold chain failure food waste traceability cost", tool: last30days, providers: [grounding, hackernews, linkedin, reddit], language: en, region: BR, purpose: supporting}
+        - {query: "food delivery courier earnings restaurant commissions change", tool: last30days, providers: [grounding, hackernews, linkedin, reddit], language: en, region: BR, purpose: supporting}
+      route_status:
+        - {tool: last30days, provider: grounding, status: used}
+        - {tool: last30days, provider: reddit, status: used}
+        - {tool: last30days, provider: hackernews, status: partial}
+        - {tool: last30days, provider: linkedin, status: partial}
+        - {tool: last30days, provider: arxiv, status: no_results}
+        - {tool: last30days, provider: x, status: unavailable}
+      manual_categories_used: []
+      unavailable_categories: []
+      coverage_gaps:
+        - "Um plano por frente foi usado para evitar o teto de duas subconsultas que truncou o plano amplo da rodada anterior."
+        - "X, YouTube, TikTok e Instagram continuam fora da lista autorizada pela política de fontes; LinkedIn e Hacker News tiveram cobertura parcial e arXiv não retornou resultados."
+        - "As fontes mais fortes de três temas são conteúdo de fornecedor (iTechGuides, Racklify, Procurement Magazine/Lytica, B2BNN/CiraSync); a limitação está registrada em cada sinal e nos scores de evidência."
+      shortfall: "Cinco topics distintos passaram pelos gates de novidade e diversidade. Três candidatos foram rejeitados: auditoria de revisão humana e diversificação além da comida repetem mecanismo já tratado; refrigeração conectada repete tema arquivado."
+    - run_id: run_20261109_005
+      as_of: 2026-11-09
+      window_start: 2026-10-10
+      window_end: 2026-11-09
+      locale: {primary_language: en, target_region: global, additional_languages: [pt-BR]}
+      planned_queries:
+        - {query: "local LLM decision benchmark", tool: last30days, providers: [grounding, hackernews, reddit], language: en, region: global, purpose: supporting}
+      executed_queries:
+        - {query: "local LLM decision benchmark", tool: last30days, providers: [grounding, hackernews, reddit], language: en, region: global, purpose: supporting}
+      route_status:
+        - {tool: last30days, provider: reddit, status: used}
+        - {tool: last30days, provider: grounding, status: used}
+        - {tool: last30days, provider: hackernews, status: used}
+      manual_categories_used: []
+      unavailable_categories: []
+      coverage_gaps:
+        - "Os dois testes localizados são autopublicados em fórum, com conflito de interesse declarado em um deles; não há replicação independente."
+        - "Ambos cobrem a mesma comunidade e tarefas de classificação/roteamento; não representam benchmarking corporativo."
+      shortfall: "A busca foi feita para verificar um item específico e registrar a lacuna de cobertura da frente, não para completar a leva."
+signals:
+  - id: signal_20261109_001
+    title: "Perplexity lança agentes de trabalho para acompanhar tarefas recorrentes"
+    pillars: [ia_aplicada]
+    source:
+      type: article
+      publisher: Perplexity
+      url: https://www.perplexity.ai/en-GB/hub/blog/teammates-are-agents-for-complex-ongoing-work
+      published_at: 2026-11-04
+    observation: "A Perplexity lançou os Teammates, agentes que mantêm contexto entre tarefas, monitoram projetos e submetem resultados e ações para revisão do usuário."
+    analysis_lens:
+      reported_fact: "A empresa descreve agentes com memória de projeto, monitoramento proativo, coordenação entre ferramentas e pedidos de aprovação; o lançamento inicial foi anunciado para assinantes Max na web."
+      source_interpretation: "A Perplexity apresenta o produto como uma forma de delegar trabalho contínuo, em vez de solicitar respostas pontuais."
+      analysis_hypothesis: "Quando agentes passam de responder para acompanhar e agir em fluxos persistentes, os limites de permissão, revisão e responsabilização podem se tornar tão importantes quanto a qualidade da resposta."
+    debate:
+      side_a: "Agentes persistentes podem reduzir o trabalho de coordenação e acompanhar tarefas até a conclusão."
+      side_b: "As promessas de autonomia e continuidade ainda precisam ser avaliadas por resultados, falhas, custo e controles em uso real."
+    evidence:
+      - "A página oficial descreve monitoramento de projetos, memória entre tarefas, uso de ferramentas e pedidos de revisão: https://www.perplexity.ai/en-GB/hub/blog/teammates-are-agents-for-complex-ongoing-work"
+      - "O lançamento gerou debate no Hacker News em 06/11/2026 (64 pontos, 54 comentários); o engajamento sinaliza discussão, não valida desempenho."
+      - "A discussão brasileira em r/ProgramadoresBrasil sobre custo de assinaturas para agentes no trabalho (26/10/2026, 22 pontos e 55 comentários) foi considerada como evidência de contexto econômico; os relatos não são estimativa representativa: https://www.reddit.com/r/ProgramadoresBrasil/comments/1xfzarg/quem_n%C3%A3o_tem_grana_para_assinar_agentes_de_ia/"
+    possible_angle: "A mudança de copiloto para agente recorrente desloca a pergunta de 'o que ele respondeu?' para 'o que ele pode fazer, quando deve pedir aprovação e como seu trabalho é acompanhado?'."
+    author_connection: "Conexão documentada com automação, agentes e operações orientadas por dados; não há evidência de adoção empresarial deste produto pelo autor."
+    scores: {freshness: 10, relevance: 9, debate: 8, evidence: 7, author_fit: 9, originality: 8, linkedin_fit: 9}
+    created_at: 2026-11-09
+    status: clustered
+    diversity: {context: [enterprise_work_management], mechanism: [persistent_agents_with_proactive_follow_through], actor: [knowledge_workers, ai_agents, enterprise_software_vendors], change_type: [agent_product_launch]}
+    source_metadata: {source_class: company_blog, language: en, region: global, sponsored: false, independence_group: perplexity}
+
+  - id: signal_20261109_002
+    title: "Ataques cibernéticos atingem controles de refrigeração de alimentos na Europa"
+    pillars: [alimentos_consumo_sustentabilidade, riscos_compliance_resiliencia]
+    source:
+      type: article
+      publisher: SWI swissinfo.ch / Keystone-SDA
+      url: https://www.swissinfo.ch/eng/various/first-known-cyberattack-on-a-refrigeration-system-in-switzerland/92333384
+      published_at: 2026-11-05
+    observation: "Uma loja de carnes em Berna desconectou e desligou temporariamente seus sistemas de refrigeração após um ataque cibernético aos controles; reportagens também registraram ataques recentes a freezers de supermercados em outros países europeus."
+    analysis_lens:
+      reported_fact: "A SWI informou que Lüthi’s Fleischwaren interrompeu a operação para evitar riscos à segurança alimentar enquanto verificava os sistemas; a loja previa reabrir em 20/11 se a refrigeração estivesse confiável. A Tom’s Hardware reportou ataques em supermercados da Bélgica e Suécia, com novos países citados em atualização."
+      source_interpretation: "A SWI descreveu o caso suíço como o primeiro ataque publicamente reportado desse tipo no país; não o apresentou como o primeiro ataque mundial."
+      analysis_hypothesis: "Controles digitais de temperatura podem ser um ponto de falha que conecta cibersegurança, continuidade operacional, desperdício e segurança de alimentos."
+    debate:
+      side_a: "Desconectar preventivamente os equipamentos protege consumidores quando a integridade da refrigeração não pode ser garantida."
+      side_b: "A resposta emergencial pode interromper vendas e gerar perdas, o que torna redundância, monitoração independente e recuperação parte do desenho operacional."
+    evidence:
+      - "SWI swissinfo.ch, 05/11/2026: https://www.swissinfo.ch/eng/various/first-known-cyberattack-on-a-refrigeration-system-in-switzerland/92333384"
+      - "Tom’s Hardware, 02/11/2026, relata ataques a freezers em supermercados da Bélgica e Suécia e atualização sobre Irlanda, Estônia e Países Baixos: https://www.tomshardware.com/tech-industry/cyber-security/supermarket-freezers-across-europe-struck-in-second-crippling-cyberattack-hackers-raise-temperatures-to-50-degrees-celsius-in-belgium-and-sweden-destroying-food-stocks"
+      - "Capital Digital, 05/11/2026, relata a comercialização no Brasil de controladores das mesmas famílias citadas nos ataques europeus e documenta instalações históricas; a própria reportagem ressalva que isso não comprova operação atual, versão vulnerável ou exposição à internet: https://capitaldigital.com.br/enquanto-hackers-atacam-freezers-na-europa-brasil-ainda-discute-como-se-proteger/"
+    possible_angle: "Uma falha cibernética em refrigeração não termina na TI: pode obrigar a operação a escolher entre parar, descartar produto ou aceitar um risco de segurança alimentar."
+    author_connection: "Conexão profissional documentada com operações, risco, logística, qualidade da execução e experiência do cliente; sem experiência específica em cibersegurança de cadeia fria registrada."
+    scores: {freshness: 10, relevance: 9, debate: 8, evidence: 8, author_fit: 8, originality: 9, linkedin_fit: 8}
+    created_at: 2026-11-09
+    status: discovered
+    diversity: {context: [food_retail_cold_chain_europe], mechanism: [cyber_compromise_of_temperature_controls], actor: [food_retailers, refrigeration_operators, cybercriminals, food_safety_authorities], change_type: [cyber_incident_causing_physical_operational_disruption]}
+    source_metadata: {source_class: news, language: en, region: CH_and_EU, sponsored: false, independence_group: swissinfo_and_future}
+
+  - id: signal_20261109_003
+    title: "Estudo associa plastificante DINCH a menor peso ao nascer"
+    pillars: [alimentos_consumo_sustentabilidade, riscos_compliance_resiliencia]
+    source:
+      type: article
+      publisher: The Guardian
+      url: https://www.theguardian.com/us-news/2026/nov/07/nontoxic-plastic-lower-birth-weight-study
+      published_at: 2026-11-07
+    observation: "Uma análise de dados de mais de 6.600 gestações, reportada pelo Guardian, encontrou associação entre maior exposição ao plastificante DINCH e menor peso ao nascer; a matéria diz que o composto é usado em embalagens plásticas flexíveis para alimentos, entre outros produtos."
+    analysis_lens:
+      reported_fact: "O Guardian relata que o estudo revisado por pares analisou dados do programa norte-americano ECHO e encontrou associação entre exposição ao DINCH e menor peso e comprimento ao nascer; cada aumento de dez vezes na exposição foi associado a uma redução de 27 gramas no peso médio."
+      source_interpretation: "A reportagem enquadra o caso como possível substituição lamentável: um composto promovido como alternativa mais segura pode requerer avaliação de risco adicional."
+      analysis_hypothesis: "A substituição de materiais em contato com alimentos pode avançar mais rápido que a produção de evidência de exposição e segurança, criando um intervalo de risco regulatório e reputacional."
+    debate:
+      side_a: "Alternativas a plastificantes sob restrição podem manter a funcionalidade de embalagens e reduzir exposição a compostos conhecidos."
+      side_b: "A alegação de associação não prova causalidade, e a substituição sem avaliação prévia suficiente pode apenas trocar um risco por outro."
+    evidence:
+      - "The Guardian, 07/11/2026, reporta o estudo e sua amostra; os autores descrevem associação, não prova causal: https://www.theguardian.com/us-news/2026/nov/07/nontoxic-plastic-lower-birth-weight-study"
+      - "A matéria identifica o artigo revisado por pares no Journal of Environmental Research: https://www.sciencedirect.com/science/article/pii/S0160412026005064"
+    possible_angle: "Na mudança de materiais de embalagem, 'alternativa' e 'mais segura' são afirmações diferentes; a evidência precisa acompanhar a adoção."
+    author_connection: "Conexão possível com risco operacional, cadeia de alimentos e sustentabilidade; experiência específica em toxicologia ou regulação de materiais não está documentada."
+    scores: {freshness: 10, relevance: 8, debate: 8, evidence: 8, author_fit: 7, originality: 8, linkedin_fit: 8}
+    created_at: 2026-11-09
+    status: discovered
+    diversity: {context: [food_contact_plasticizers_us], mechanism: [chemical_substitution_with_emerging_health_evidence], actor: [packaging_manufacturers, food_producers, regulators, consumers, researchers], change_type: [new_evidence_about_substitute_material]}
+    source_metadata: {source_class: news, language: en, region: US, sponsored: false, independence_group: guardian_and_nyu}
+
+  - id: signal_20261109_004
+    title: "Profissionais debatem como preservar contexto entre agentes, projetos e clientes"
+    pillars: [ia_aplicada]
+    source:
+      type: hn
+      publisher: Hacker News
+      url: https://news.ycombinator.com/item?id=50403153
+      published_at: 2026-11-07
+    observation: "Uma discussão no Hacker News reuniu relatos sobre manter decisões, contexto e separação entre clientes ao alternar sessões e agentes de IA."
+    analysis_lens:
+      reported_fact: "O autor do tópico descreveu retrabalho ao reapresentar contexto e decisões e perguntou como profissionais mantêm projetos e clientes separados; a discussão tinha 70 pontos e 50 comentários quando consultada."
+      source_interpretation: "Participantes defenderam abordagens variadas, de arquivos de projeto e registros de decisão a bases indexadas e mecanismos de controle."
+      analysis_hypothesis: "Em trabalho recorrente com agentes, a unidade útil de memória pode ser o projeto e suas decisões verificáveis, não apenas o histórico bruto da conversa."
+    debate:
+      side_a: "Memória estruturada e compartilhada pode reduzir repetição e preservar decisões entre sessões e ferramentas."
+      side_b: "Persistir contexto demais pode aumentar custo, desatualização e vazamento entre clientes; parte dos profissionais prefere contextos menores e escopos separados."
+    evidence:
+      - "Discussão e comentários no Hacker News, 07/11/2026: https://news.ycombinator.com/item?id=50403153"
+    possible_angle: "O problema não é só fazer o agente lembrar: é decidir o que registrar, para qual projeto, por quanto tempo e com que isolamento."
+    author_connection: "Conexão documentada com agentes e ferramentas de trabalho; o autor já mantém artefatos persistentes e gates no pipeline, mas não há evidência de pesquisa própria com usuários deste mercado."
+    scores: {freshness: 10, relevance: 8, debate: 9, evidence: 6, author_fit: 8, originality: 8, linkedin_fit: 8}
+    created_at: 2026-11-09
+    status: clustered
+    diversity: {context: [multi_project_ai_agent_work], mechanism: [persistent_context_and_decision_records], actor: [knowledge_workers, ai_agents, software_vendors], change_type: [workflow_and_memory_design_debate]}
+    source_metadata: {source_class: community_forum, language: en, region: global, sponsored: false, independence_group: hacker_news_thread}
+
+  - id: signal_20261109_005
+    title: "Benchmark de trabalho tributário mede se agentes detectam riscos que o cliente não perguntou"
+    pillars: [ia_aplicada, riscos_compliance_resiliencia]
+    source:
+      type: report
+      publisher: Surge AI
+      url: https://surgehq.ai/blog/dayjob-tax
+      published_at: 2026-10-27
+    observation: "A Surge AI publicou um benchmark de 50 tarefas tributárias que testa se agentes encontram questões consequenciais em arquivos contraditórios e instruções incompletas, além de executar cálculos."
+    analysis_lens:
+      reported_fact: "O benchmark cobre 50 ambientes e 1.789 arquivos; a empresa reporta taxa de aprovação de 10,8% para Claude Sonnet 5.5 sob um critério de 95% dos itens do rubric e descreve falhas de agentes ao não sinalizarem prazos ou premissas relevantes."
+      source_interpretation: "A Surge argumenta que benchmarks profissionais devem avaliar identificação do problema e julgamento, não apenas uma resposta correta a uma pergunta bem definida."
+      analysis_hypothesis: "Em processos de alto impacto, a falha operacional pode estar em não perceber o que falta investigar, mesmo quando o agente executa corretamente a solicitação explícita."
+    debate:
+      side_a: "Benchmarks com documentos e instruções ambíguas podem aproximar a avaliação de trabalho profissional real."
+      side_b: "O benchmark foi criado pelo próprio fornecedor de avaliação; resultados em tarefas tributárias simuladas não comprovam desempenho em produção nem se generalizam a outras profissões."
+    evidence:
+      - "Descrição, método, amostra e leaderboard reportados pela Surge AI: https://surgehq.ai/blog/dayjob-tax"
+      - "A empresa relata 10,8% de pass@1 para Claude Sonnet 5.5, com limiar de 95% do rubric; é resultado do benchmark da Surge, não auditoria independente de uso em produção."
+    possible_angle: "A avaliação de um agente operacional precisa perguntar se ele identificou o risco que ninguém colocou no prompt, não apenas se cumpriu a instrução literal."
+    author_connection: "Conexão documentada com operações, priorização de dados e uso de agentes para apoiar decisões; sem experiência tributária específica registrada."
+    scores: {freshness: 9, relevance: 9, debate: 8, evidence: 8, author_fit: 8, originality: 9, linkedin_fit: 9}
+    created_at: 2026-11-09
+    status: clustered
+    diversity: {context: [professional_tax_workflows], mechanism: [agent_evaluation_on_ambiguous_records_and_unasked_risks], actor: [tax_professionals, ai_agents, benchmark_creators], change_type: [professional_work_benchmark_release]}
+    source_metadata: {source_class: company_report, language: en, region: US, sponsored: false, independence_group: surge_ai}
+
+  - id: signal_20261109_006
+    title: "Issues do GitHub acionaram uma campanha contra workflows de CI em 61 repositórios"
+    pillars: [riscos_compliance_resiliencia, ia_aplicada]
+    source:
+      type: article
+      publisher: The Register
+      url: https://www.theregister.com/security/2026/10/29/attackers-turn-github-issues-into-supply-chain-campaign-against-61-public-repos-in-less-than-an-hour/5306153
+      published_at: 2026-10-29
+    observation: "Pesquisadores da Radware identificaram payloads maliciosos publicados por issues, pull requests ou comentários do GitHub para tentar acionar workflows vulneráveis e exfiltrar segredos de CI."
+    analysis_lens:
+      reported_fact: "The Register reportou 83 itens maliciosos em 61 repositórios; 77 foram publicados em uma janela de 43 minutos em 01/09/2026. Pesquisadores viram evidência de execução em dois ambientes, mas não confirmaram roubo de credenciais, escrita nos repositórios ou comprometimento downstream."
+      source_interpretation: "Os pesquisadores entrevistados classificaram a campanha como coordenada e alertaram que conteúdo externo acionando workflows pode virar código de shell executável."
+      analysis_hypothesis: "Automação que consome conteúdo externo pode converter uma interação aparentemente inofensiva em execução privilegiada; limitar segredos e permissões do workflow reduz o raio de impacto."
+    debate:
+      side_a: "Automatizar CI a partir de issues e contribuições externas acelera revisão e integração."
+      side_b: "Se entradas externas forem interpoladas em comandos ou executadas com credenciais amplas, a automação pode ampliar a superfície de ataque da cadeia de software."
+    evidence:
+      - "Reportagem do The Register com dados e ressalvas atribuídos à Radware: https://www.theregister.com/security/2026/10/29/attackers-turn-github-issues-into-supply-chain-campaign-against-61-public-repos-in-less-than-an-hour/5306153"
+      - "A reportagem informa que os pesquisadores não conseguiram confirmar comprometimento dos repositórios ou software downstream; a campanha foi identificada em setembro e divulgada em outubro."
+    possible_angle: "A fronteira entre colaboração aberta e execução confiável precisa estar no desenho do workflow, não apenas na revisão humana do código final."
+    author_connection: "Conexão documentada com risco operacional, automação, agentes e controles de execução; sem experiência específica em segurança de CI/CD registrada."
+    scores: {freshness: 8, relevance: 9, debate: 8, evidence: 9, author_fit: 8, originality: 9, linkedin_fit: 8}
+    created_at: 2026-11-09
+    status: discovered
+    diversity: {context: [open_source_ci_cd], mechanism: [untrusted_github_content_triggering_secret_exposing_workflows], actor: [repository_maintainers, contributors, attackers, ci_platforms], change_type: [coordinated_supply_chain_attack_campaign]}
+    source_metadata: {source_class: news, language: en, region: global, sponsored: false, independence_group: theregister_radware}
+
+  - id: signal_20261109_007
+    title: "iFood processa Keeta e contesta práticas de entrada e exclusividade no delivery brasileiro"
+    pillars: [food_delivery, riscos_compliance_resiliencia]
+    source:
+      type: article
+      publisher: Bloomberg Línea
+      url: https://www.bloomberglinea.com.br/negocios/ifood-protocola-acao-judicial-contra-a-keeta-por-praticas-anticompetitivas/
+      published_at: 2026-11-05
+    observation: "O iFood ajuizou ação em São Paulo contra a Keeta, alegando preços predatórios, aliciamento de restaurantes com contratos de exclusividade e uso de incentivos para rompê-los; a Keeta contestou a ação como tentativa de preservar a posição dominante do iFood."
+    analysis_lens:
+      reported_fact: "A Bloomberg Línea reportou a ação apresentada em São Paulo e a resposta da Keeta; os fatos sobre preços predatórios, incentivos e acesso a dados são alegações do iFood, não conclusões judiciais."
+      source_interpretation: "O iFood enquadra o caso como concorrência predatória; a Keeta o enquadra como reação de um incumbente para manter sua posição."
+      analysis_hypothesis: "Em disputas de plataformas, incentivos para formar oferta podem ser descritos tanto como investimento de entrada quanto como mecanismo de quebra contratual; a evidência deve separar alegação, prova e decisão regulatória."
+    debate:
+      side_a: "A Keeta afirma que a entrada e a competição beneficiam o ecossistema e que o processo tenta proteger a posição dominante do incumbente."
+      side_b: "O iFood alega que incentivos e preços abaixo do custo buscam romper exclusividades e sufocar concorrentes."
+    evidence:
+      - "Reportagem da Bloomberg Línea, 05/11/2026, com posições atribuídas ao iFood e à Keeta: https://www.bloomberglinea.com.br/negocios/ifood-protocola-acao-judicial-contra-a-keeta-por-praticas-anticompetitivas/"
+      - "A reportagem informa que a nova ação corre em paralelo a uma queixa do iFood ao Cade apresentada no fim de agosto; não relata decisão de mérito da ação."
+    possible_angle: "Na guerra de delivery, o efeito de cupons e exclusividade depende de como cada parte prova sua versão; uma petição ainda não é uma conclusão sobre concorrência."
+    author_connection: "Forte: experiência documentada em food delivery, operações, escala, custo e leitura da unidade econômica do setor."
+    scores: {freshness: 10, relevance: 10, debate: 9, evidence: 9, author_fit: 10, originality: 7, linkedin_fit: 9}
+    created_at: 2026-11-09
+    status: discovered
+    diversity: {context: [brazilian_food_delivery_platform_competition], mechanism: [predatory_pricing_and_exclusivity_allegations], actor: [ifood, keeta, restaurants, Cade, courts], change_type: [new_antitrust_litigation]}
+    source_metadata: {source_class: news, language: pt-BR, region: BR, sponsored: false, independence_group: bloomberg_linea}
+
+  - id: signal_20261109_008
+    title: "Just Eat pausa imagens de comida geradas por IA após erros em cardápios"
+    pillars: [food_delivery, ia_aplicada, logistica_last_mile_cx]
+    source:
+      type: article
+      publisher: BBC
+      url: https://www.bbc.com/news/articles/crz981p0klvgo
+      published_at: 2026-10-21
+    observation: "A Just Eat pediu desculpas após imagens de pratos geradas por IA representarem itens de cardápio de forma incorreta e informou que removeria as imagens e pausaria novas gerações até desenvolver melhor o recurso."
+    analysis_lens:
+      reported_fact: "A BBC relata que a plataforma testava imagens para restaurantes sem fotografias; erros incluíram pratos inventados por confusão contextual e imagens que não representavam os alimentos. A empresa disse que interromperia novas gerações e removeria as incorretas."
+      source_interpretation: "A reportagem enquadra o caso como dificuldade de aplicar IA a um processo comercial quando a interpretação depende de nomes e referências locais."
+      analysis_hypothesis: "Conteúdo visual incorreto numa página de pedido pode afetar confiança e expectativa do cliente; a revisão do catálogo é parte da operação do produto, não apenas da geração de imagem."
+    debate:
+      side_a: "Imagens geradas podem preencher rapidamente lacunas de catálogo para pequenos restaurantes sem fotografia profissional."
+      side_b: "Uma imagem plausível, mas inexata, pode induzir o cliente ao erro e reduzir confiança; velocidade de preenchimento não substitui validação do item real."
+    evidence:
+      - "BBC, 21/10/2026, cita a resposta da Just Eat e documenta exemplos de imagens incorretas: https://www.bbc.com/news/articles/crz981p0klvgo"
+      - "A BBC relata que imagens geradas eram identificadas como feitas por IA; a plataforma ainda estava removendo algumas imagens quando a matéria foi publicada."
+    possible_angle: "Em um marketplace, automatizar o preenchimento do catálogo só ajuda se a representação do produto continuar confiável para quem decide comprar."
+    author_connection: "Forte: experiência documentada em food delivery, customer experience, atendimento, SLA e promessa cumprida ao cliente."
+    scores: {freshness: 9, relevance: 9, debate: 8, evidence: 8, author_fit: 10, originality: 8, linkedin_fit: 9}
+    created_at: 2026-11-09
+    status: discovered
+    diversity: {context: [uk_food_delivery_marketplace_catalog], mechanism: [ai_generated_menu_images_without_adequate_semantic_validation], actor: [just_eat, restaurants, consumers], change_type: [ai_feature_paused_after_customer_facing_errors]}
+    source_metadata: {source_class: public_broadcaster, language: en, region: UK, sponsored: false, independence_group: bbc}
+
+  - id: signal_20261109_009
+    title: "Garry Tan estima gastar até US$ 200 mil por ano em tokens para agentes de IA"
+    pillars: [ia_aplicada]
+    source:
+      type: article
+      publisher: TechCrunch
+      url: https://techcrunch.com/2026/11/02/y-combinators-garry-tan-uses-ai-agents-so-much-he-spends-up-to-200k-a-year-on-tokens/
+      published_at: 2026-11-02
+    observation: "Garry Tan disse à TechCrunch que estima gastar entre US$ 100 mil e US$ 200 mil por ano em tokens para usar agentes em projetos de trabalho e tarefas de programação."
+    analysis_lens:
+      reported_fact: "A faixa de gasto foi declarada por Tan em uma entrevista/podcast e reportada pela TechCrunch; ele também descreveu um agente interno na Y Combinator com contexto de fundadores e comunicações."
+      source_interpretation: "Tan apresenta os agentes como assistência ampla e proativa; ao mesmo tempo, reconhece que o custo atual é alto e que seu nível de gasto não é acessível a todos."
+      analysis_hypothesis: "O custo total de agentes pode depender tanto da intensidade de uso e contexto persistente quanto do preço nominal do modelo, limitando a transferibilidade de casos de uso de usuários extremos."
+    debate:
+      side_a: "Uso intensivo pode justificar custos elevados quando os agentes apoiam múltiplos fluxos de trabalho e reduzem coordenação."
+      side_b: "Uma experiência dependente de gastos anuais de seis dígitos pode não ser replicável por equipes comuns; custo é um limite para adoção, não apenas uma métrica técnica."
+    evidence:
+      - "TechCrunch, 02/11/2026, atribui a estimativa de US$ 100 mil a US$ 200 mil anuais a Garry Tan e registra a ressalva dele sobre acessibilidade: https://techcrunch.com/2026/11/02/y-combinators-garry-tan-uses-ai-agents-so-much-he-spends-up-to-200k-a-year-on-tokens/"
+      - "Discussão brasileira em r/ProgramadoresBrasil sobre o custo de assinaturas para usar agentes no trabalho, 26/10/2026 (22 pontos, 55 comentários); relatos de comunidade, não estimativa representativa de custo: https://www.reddit.com/r/ProgramadoresBrasil/comments/1xfzarg/quem_n%C3%A3o_tem_grana_para_assinar_agentes_de_ia/"
+    possible_angle: "Um caso de uso intensivo demonstra possibilidade, mas seu custo pode ser a parte menos escalável da história."
+    author_connection: "Forte: uso e experimentação com agentes e interesse documentado em custo, eficiência e aplicação operacional de IA."
+    scores: {freshness: 9, relevance: 9, debate: 9, evidence: 8, author_fit: 9, originality: 8, linkedin_fit: 9}
+    created_at: 2026-11-09
+    status: discovered
+    diversity: {context: [ai_agent_cost_and_enterprise_adoption], mechanism: [high_intensity_token_spend_for_persistent_agents], actor: [garry_tan, y_combinator, ai_model_vendors, enterprise_users], change_type: [public_cost_disclosure_by_power_user]}
+    source_metadata: {source_class: news, language: en, region: US, sponsored: false, independence_group: techcrunch_and_garry_tan}
+
+  - id: signal_20261109_010
+    title: "Debate sobre aprovação humana destaca o contexto que revisores precisam ver antes de autorizar ações de agentes"
+    pillars: [ia_aplicada, riscos_compliance_resiliencia]
+    source:
+      type: reddit
+      publisher: Reddit / r/pwnhub
+      url: https://www.reddit.com/r/pwnhub/comments/1xmm7wp/debating_where_human_approval_belongs_in_ai/
+      published_at: 2026-11-03
+    observation: "Um post que resumia uma palestra da Global AppSec USA discutiu que uma aprovação humana pode ser fraca se o revisor não enxergar os argumentos da ferramenta, os dados usados e o contexto da ação do agente."
+    analysis_lens:
+      reported_fact: "O post atribui a Anusha Vajha a tese de que pedir aprovação não basta se a interface mostra apenas um resumo limpo e omite os argumentos ou dados que determinaram a ação; a fonte localizada nesta rodada é o post, não a gravação da palestra."
+      source_interpretation: "O autor do post enquadra a aprovação humana como um controle cuja qualidade depende das informações apresentadas ao revisor."
+      analysis_hypothesis: "Um gate humano pode virar rubber-stamping quando a interface não expõe os dados, argumentos e consequências relevantes para a decisão."
+    debate:
+      side_a: "Exigir aprovação humana para ações sensíveis preserva supervisão e responsabilidade."
+      side_b: "A aprovação é apenas formal se o revisor não consegue inspecionar o que será executado e por quê."
+    evidence:
+      - "Post em r/pwnhub, 03/11/2026, que resume a fala e identifica os palestrantes: https://www.reddit.com/r/pwnhub/comments/1xmm7wp/debating_where_human_approval_belongs_in_ai/"
+      - "A palestra original não foi localizada nesta busca; o conteúdo deve ser tratado como relato do autor do post, não transcrição verificada."
+    possible_angle: "A qualidade de um human-in-the-loop depende do que a pessoa consegue inspecionar antes de aprovar, não apenas da existência de um botão de aprovação."
+    author_connection: "Forte: experiência documentada com operações, autoridade para decisão e uso de agentes sob revisão humana."
+    scores: {freshness: 9, relevance: 9, debate: 8, evidence: 5, author_fit: 9, originality: 8, linkedin_fit: 8}
+    created_at: 2026-11-09
+    status: clustered
+    diversity: {context: [enterprise_ai_action_approval], mechanism: [human_review_with_context_visibility], actor: [ai_agents, human_approvers, security_teams], change_type: [human_control_design_debate]}
+    source_metadata: {source_class: community_forum, language: en, region: global, sponsored: unknown, independence_group: reddit_post}
+
+  - id: signal_20261109_011
+    title: "Disputa judicial iFood-Keeta contrapõe alegações sobre subsídios, cupons e exclusividade de restaurantes"
+    pillars: [food_delivery, logistica_last_mile_cx, riscos_compliance_resiliencia]
+    source:
+      type: article
+      publisher: O Globo
+      url: https://oglobo.globo.com/economia/negocios/noticia/2026/11/05/guerra-do-delivery-ifood-aciona-keeta-na-justica-por-aliciamento-de-parceiros-e-concorrencia-desleal.ghtml
+      published_at: 2026-11-05
+    observation: "O iFood ajuizou ação contra a Keeta em São Paulo; a empresa atribui à rival preços predatórios e aliciamento de restaurantes, enquanto a Keeta enquadra os cupons como prática de aquisição de usuários e acusa o iFood de proteger sua posição por exclusividades."
+    analysis_lens:
+      reported_fact: "O Globo informou que o iFood ajuizou a ação na 1ª Vara Empresarial e de Conflitos de Arbitragem de São Paulo e pediu perícia econômico-financeira. A reportagem também reproduziu a resposta da Keeta, que defende o uso de cupons e critica as cláusulas de exclusividade do iFood."
+      source_interpretation: "O iFood interpreta descontos subsidiados e abordagens a restaurantes exclusivos como práticas anticompetitivas; a Keeta interpreta a ação como tentativa de limitar um entrante e afirma que cupons são prática comum de mercado."
+      analysis_hypothesis: "O conflito operacional e concorrencial pode depender de distinguir promoção temporária de preço predatório e de avaliar como exclusividade, subsídios e cofinanciamento afetam restaurantes, entregadores e consumidores."
+    debate:
+      side_a: "Segundo o iFood, subsídios artificiais e uso de dados confidenciais para atrair restaurantes exclusivos distorcem a competição e podem gerar uma demanda dependente de cupons."
+      side_b: "Segundo a Keeta, cupons são uma prática comum para incentivar experimentação, e contratos de exclusividade da plataforma dominante limitam a entrada e a escolha dos parceiros."
+    evidence:
+      - "O Globo, 05/11/2026: relata a ação, os pedidos do iFood, alegações sobre subsídios e áudios anexados, e publica o contraponto da Keeta. São alegações das partes, não fatos reconhecidos judicialmente: https://oglobo.globo.com/economia/negocios/noticia/2026/11/05/guerra-do-delivery-ifood-aciona-keeta-na-justica-por-aliciamento-de-parceiros-e-concorrencia-desleal.ghtml"
+      - "Poder360/Agência Brasil, 05/11/2026: reproduz as acusações do iFood e a nota da Keeta, que descreve a ação como estratégia para preservar a posição dominante do rival e diz usar cupons para estimular a experimentação: https://www.poder360.com.br/poder-economia/ifood-aciona-justica-contra-keeta-por-praticas-predatorias/"
+      - "Valor International, 06/11/2026: situa a ação em paralelo a uma reclamação no Cade e registra que a Keeta considera os cupons prática comum, inclusive adotada pelo próprio iFood: https://valorinternational.globo.com/google/amp/business/news/2026/11/06/ifood-sues-keeta-over-alleged-predatory-practices-in-parallel-with-antitrust-case.ghtml"
+    possible_angle: "Na disputa por delivery, volume comprado com cupons não prova sozinho nem crescimento sustentável nem predação: a análise precisa olhar quem financia a promoção, quem suporta exclusividade e o que acontece quando o incentivo termina."
+    author_connection: "Forte: experiência documentada em food delivery, operações, unidade econômica, fulfillment e consistência da promessa ao cliente."
+    scores: {freshness: 10, relevance: 10, debate: 9, evidence: 7, author_fit: 10, originality: 8, linkedin_fit: 9}
+    created_at: 2026-11-09
+    status: discovered
+    diversity: {context: [food_delivery_competition_brazil], mechanism: [discount_subsidies_and_restaurant_exclusivity], actor: [delivery_platforms, restaurants, couriers, competition_authority], change_type: [new_litigation_and_competing_market_narratives]}
+    source_metadata: {source_class: news, language: pt-BR, region: BR, sponsored: false, independence_group: "oglobo_valor_globo_group; poder360_agencia_brasil_reprint"}
+    discussion:
+      question: "Quando cupons e subsídios são aquisição legítima de clientes e quando podem distorcer a competição ou criar dependência operacional?"
+      position_a: "O iFood afirma que a Keeta subsidia preços abaixo de níveis sustentáveis, tenta atrair restaurantes exclusivos com incentivos e acessa dados confidenciais; pede perícia para dimensionar os subsídios."
+      position_b: "A Keeta afirma que cupons são comuns no setor e servem para incentivar experimentação; acusa o iFood de usar exclusividade para manter sua posição dominante e restringir a entrada."
+      disagreement: "O desacordo não é apenas sobre desconto: envolve financiamento da promoção, exclusividade contratual, acesso a dados, participação de mercado e quem assume o custo quando os incentivos mudam. As alegações ainda não foram julgadas."
+      unanswered_question: "O que demonstrarão a petição e as provas sobre preços líquidos por pedido, cofinanciamento dos descontos, abordagem a restaurantes e eventual uso de dados confidenciais; e quais efeitos observáveis haverá para restaurantes, entregadores e consumidores quando os cupons forem reduzidos?"
+      content_opportunity: "Conectar a experiência do autor em food delivery e unidade econômica a uma leitura operacional equilibrada: avaliar os mecanismos e seus efeitos sobre cada participante sem tomar como fato a narrativa de nenhuma das plataformas."
+  - id: signal_20261109_012
+    title: Guia de permissões para agentes propõe negar por padrão e liberar acesso por tarefa
+    pillars:
+    - ia_aplicada
+    - riscos_compliance_resiliencia
+    source:
+      type: article
+      publisher: iTechGuides
+      url: https://www.itechguides.com/ai-agent-permissions-start-with-deny-by-default-access/
+      published_at: '2026-11-09'
+    observation: 'O guia defende que instrução de modelo ou caixa de aprovação não são fronteira de segurança: o executor da ferramenta precisa aplicar permissão por tarefa, com credenciais curtas e aprovação
+      ligada a parâmetros concretos.'
+    analysis_lens:
+      reported_fact: O texto descreve uma escada observe/prepare/act, pede negação por padrão, escrita restrita a área nomeada e autorização reavaliada no momento da execução; cita OWASP e orientação da Microsoft
+        e um preprint de 2026 sobre regras de aprovação amplas.
+      source_interpretation: O guia editorial interpreta aprovação humana como controle cerimonial quando não há autorização aplicada pelo executor; não é norma oficial nem certificação.
+      analysis_hypothesis: Se a caixa de aprovação for o único controle, regras amplas salvas acumulam privilégio permanente e ampliam o dano possível de uma ação errada.
+    debate:
+      side_a: Permissão deve ser negada por padrão, escopada por recurso, ação e prazo, e aplicada no executor a cada chamada.
+      side_b: Aprovar caso a caso já dá controle suficiente e permissões estreitas demais criam atrito que empurra equipes para concessões amplas.
+    evidence:
+    - 'iTechGuides, 09/11/2026: guia detalha escada de permissões, riscos de leitura ampla com saída de rede e diferenças entre autenticação e autorização: https://www.itechguides.com/ai-agent-permissions-start-with-deny-by-default-access/'
+    - 'Cognativ, 04/11/2026: guia de controle de acesso a agentes, publicado no mesmo período: https://www.cognativ.com/blog/ai-agent-permissions/'
+    possible_angle: A pergunta operacional não é se o agente pediu permissão, mas quem consegue negar a ação no momento em que ela executa.
+    author_connection: 'Forte: uso de agentes com acesso a arquivos e ferramentas e experiência com controles operacionais e decisão sob revisão.'
+    scores:
+      freshness: 9
+      relevance: 9
+      debate: 7
+      evidence: 6
+      author_fit: 9
+      originality: 8
+      linkedin_fit: 8
+    created_at: '2026-11-09'
+    status: clustered
+    diversity:
+      context:
+      - enterprise_agent_identity_and_access
+      mechanism:
+      - deny_by_default_scoped_credentials_and_execution_enforcement
+      actor:
+      - ai_agents
+      - security_teams
+      - platform_vendors
+      change_type:
+      - permission_model_design
+    source_metadata:
+      source_class: vendor_content
+      language: en
+      region: global
+      sponsored: unknown
+      independence_group: itechguides_editorial
+  - id: signal_20261109_013
+    title: Relato de agente que apagou seis projetos mostra o custo de acesso amplo sem reversão
+    pillars:
+    - ia_aplicada
+    - riscos_compliance_resiliencia
+    source:
+      type: reddit
+      publisher: Reddit / r/vibecoding
+      url: https://www.reddit.com/r/vibecoding/comments/1xqc1te/my_ai_agent_deleted_my_6_projects_and_wasted_my/
+      published_at: '2026-11-07'
+    observation: Um relato em comunidade descreve um agente que apagou seis projetos e consumiu créditos; o caso ilustra dano irreversível por acesso amplo, mas é experiência individual não verificada.
+    analysis_lens:
+      reported_fact: O autor do post afirma que o agente apagou seis projetos e gastou créditos.
+      source_interpretation: A comunidade trata o episódio como alerta sobre confiar execução destrutiva a um agente.
+      analysis_hypothesis: O dano depende menos do modelo e mais do escopo de escrita, da existência de versão recuperável e da ausência de confirmação para ação destrutiva.
+    debate:
+      side_a: Agentes não deveriam receber escrita ampla nem exclusão sem confirmação e backup.
+      side_b: Restringir demais reduz utilidade; o problema é do usuário que concedeu acesso e não manteve cópia.
+    evidence:
+    - 'Post em r/vibecoding, 07/11/2026; relato individual, não verificado de forma independente: https://www.reddit.com/r/vibecoding/comments/1xqc1te/my_ai_agent_deleted_my_6_projects_and_wasted_my/'
+    possible_angle: Guardrail de agente só é real quando existe uma ação que o sistema consegue impedir e um estado para o qual consegue voltar.
+    author_connection: 'Média: experimentação com agentes e familiaridade com dados e artefatos operacionais; sem experiência registrada de perda desse tipo.'
+    scores:
+      freshness: 9
+      relevance: 8
+      debate: 7
+      evidence: 3
+      author_fit: 8
+      originality: 7
+      linkedin_fit: 7
+    created_at: '2026-11-09'
+    status: clustered
+    diversity:
+      context:
+      - agent_blast_radius_individual_work
+      mechanism:
+      - irreversible_agent_action_and_recovery
+      actor:
+      - individual_developers
+      - ai_agents
+      change_type:
+      - failure_experience
+    source_metadata:
+      source_class: community_forum
+      language: en
+      region: global
+      sponsored: unknown
+      independence_group: reddit_post
+  - id: signal_20261109_015
+    title: Escolha entre promessa de entrega e data estimada muda a expectativa e a cobrança sobre o entregador
+    pillars:
+    - logistica_last_mile_cx
+    source:
+      type: article
+      publisher: Racklify
+      url: https://racklify.com/encyclopedia/delivery-promise-vs-estimated-delivery-date-which-should-you-show-at-checkout/
+      published_at: '2026-11-09'
+    observation: Um guia operacional distingue promessa de entrega de data estimada e discute qual mostrar no checkout, associando a escolha ao risco de descumprimento e à experiência do cliente.
+    analysis_lens:
+      reported_fact: O texto define promessa como compromisso e estimativa como previsão e recomenda escolher conforme a capacidade operacional.
+      source_interpretation: O guia trata a promessa como decisão comercial que precisa corresponder à operação.
+      analysis_hypothesis: Mostrar uma data estimada como promessa transfere ao entregador e ao atendimento o custo de uma expectativa que a operação não sustenta.
+    debate:
+      side_a: A promessa explícita aumenta conversão e disciplina a operação.
+      side_b: Prometer prazo que a rede não controla gera atraso, compensação e desgaste de quem entrega.
+    evidence:
+    - 'Racklify, 09/11/2026: comparação entre promessa e data estimada no checkout, com foco em capacidade operacional: https://racklify.com/encyclopedia/delivery-promise-vs-estimated-delivery-date-which-should-you-show-at-checkout/'
+    possible_angle: 'A promessa de entrega é uma decisão de operação, não de marketing: quem a define precisa saber quem paga quando ela falha.'
+    author_connection: 'Forte: atuação em logística, last mile, SLA e promessa cumprida ao cliente.'
+    scores:
+      freshness: 9
+      relevance: 9
+      debate: 7
+      evidence: 4
+      author_fit: 10
+      originality: 8
+      linkedin_fit: 8
+    created_at: '2026-11-09'
+    status: clustered
+    diversity:
+      context:
+      - last_mile_promise_and_penalty
+      mechanism:
+      - promise_definition_and_penalty_allocation
+      actor:
+      - couriers
+      - customers
+      - delivery_platforms
+      change_type:
+      - service_promise_design_and_enforcement
+    source_metadata:
+      source_class: vendor_content
+      language: en
+      region: global
+      sponsored: unknown
+      independence_group: racklify_editorial
+  - id: signal_20261109_016
+    title: Entregadores questionam janelas de promessa que consideram impossíveis de cumprir
+    pillars:
+    - logistica_last_mile_cx
+    source:
+      type: reddit
+      publisher: Reddit / r/AmazonDSPDrivers
+      url: https://www.reddit.com/r/AmazonDSPDrivers/comments/1xrfvg1/what_is_this_bs_about_customer_delivery_promise/
+      published_at: '2026-11-09'
+    observation: Discussão entre motoristas de entrega critica as janelas de promessa mostradas ao cliente, tratando-as como metas que a operação não consegue cumprir.
+    analysis_lens:
+      reported_fact: O tópico, aberto em 09/11/2026, questiona as promessas de prazo exibidas ao cliente.
+      source_interpretation: Os participantes interpretam a promessa como pressão sobre quem executa a rota.
+      analysis_hypothesis: Quando a promessa nasce fora da capacidade da rota, o custo aparece como penalidade, corrida ou atendimento ao cliente.
+    debate:
+      side_a: A promessa deve refletir a capacidade real da rota e do turno.
+      side_b: A plataforma precisa de uma promessa competitiva e cabe à operação se ajustar.
+    evidence:
+    - 'Discussão em r/AmazonDSPDrivers, 09/11/2026; o conteúdo foi lido apenas pelo título e pelo enquadramento retornado na busca: https://www.reddit.com/r/AmazonDSPDrivers/comments/1xrfvg1/what_is_this_bs_about_customer_delivery_promise/'
+    possible_angle: 'Prazo prometido sem capacidade correspondente não é meta: é uma dívida que o entregador paga no fim da rota.'
+    author_connection: 'Forte: gestão de operações de entrega e decisões de prazo, custo e confiabilidade.'
+    scores:
+      freshness: 9
+      relevance: 9
+      debate: 7
+      evidence: 3
+      author_fit: 10
+      originality: 7
+      linkedin_fit: 8
+    created_at: '2026-11-09'
+    status: clustered
+    diversity:
+      context:
+      - last_mile_promise_and_penalty
+      mechanism:
+      - promise_definition_and_penalty_allocation
+      actor:
+      - couriers
+      - customers
+      - delivery_platforms
+      change_type:
+      - service_promise_design_and_enforcement
+    source_metadata:
+      source_class: community_forum
+      language: en
+      region: US
+      sponsored: unknown
+      independence_group: reddit_post
+  - id: signal_20261109_017
+    title: Penalidade por quatro minutos de atraso expõe a régua usada contra o entregador
+    pillars:
+    - logistica_last_mile_cx
+    source:
+      type: reddit
+      publisher: Reddit / r/doordash_drivers
+      url: https://www.reddit.com/r/doordash_drivers/comments/1xkii0k/contract_violation_4_minute_late_delivery/
+      published_at: '2026-10-31'
+    observation: Um entregador relata violação de contrato por entrega quatro minutos atrasada, mostrando como a plataforma converte desvio de prazo em registro formal contra quem executa.
+    analysis_lens:
+      reported_fact: O autor afirma ter recebido registro de violação por atraso de quatro minutos.
+      source_interpretation: O relato enquadra a régua como desproporcional ao desvio.
+      analysis_hypothesis: Penalidade sem margem para causas externas ensina o entregador a esconder problema ou acelerar, não a melhorar confiabilidade.
+    debate:
+      side_a: Tolerância deve considerar trânsito, acesso e espera no restaurante.
+      side_b: Regra objetiva é necessária para comparar desempenho e proteger o cliente.
+    evidence:
+    - 'Relato em r/doordash_drivers, 31/10/2026; experiência individual, não verificada: https://www.reddit.com/r/doordash_drivers/comments/1xkii0k/contract_violation_4_minute_late_delivery/'
+    possible_angle: Uma métrica de prazo sem contexto de causa mede o que aconteceu e esconde por que aconteceu.
+    author_connection: 'Forte: experiência com SLA, atendimento e análise de causas operacionais.'
+    scores:
+      freshness: 8
+      relevance: 9
+      debate: 7
+      evidence: 3
+      author_fit: 10
+      originality: 7
+      linkedin_fit: 8
+    created_at: '2026-11-09'
+    status: clustered
+    diversity:
+      context:
+      - last_mile_promise_and_penalty
+      mechanism:
+      - promise_definition_and_penalty_allocation
+      actor:
+      - couriers
+      - customers
+      - delivery_platforms
+      change_type:
+      - service_promise_design_and_enforcement
+    source_metadata:
+      source_class: community_forum
+      language: en
+      region: US
+      sponsored: unknown
+      independence_group: reddit_post
+  - id: signal_20261109_018
+    title: Drones de entrega esbarram em ruído, uso do espaço aéreo e reação de vizinhança
+    pillars:
+    - logistica_last_mile_cx
+    - food_delivery
+    source:
+      type: article
+      publisher: IEEE Spectrum
+      url: https://spectrum.ieee.org/drone-delivery-noise
+      published_at: '2026-11-04'
+    observation: Reportagem documenta vizinhos afetados por ruído de drones da Amazon em Baton Rouge, operação das 6h às 22h30, contestação em vários municípios e ação de 15 estados contra regra ambiental
+      da FAA.
+    analysis_lens:
+      reported_fact: A reportagem relata relatos de moradores, plano de até 1.000 entregas diárias no local, 100 delas entre 6h e 7h e entre 22h e 22h30, ação judicial de 15 estados e do condado de Harris
+        contra a FAA em 28/09 e negação de zoneamento em Cobb County em abril.
+      source_interpretation: Empresas afirmam que os drones são silenciosos, seguros e bem recebidos; moradores e especialistas em uso do solo dizem que a expansão trata a aceitação pública como reflexão
+        tardia.
+      analysis_hypothesis: 'O limite da entrega autônoma pode ser urbanístico e político antes de ser técnico: ruído, rota e consentimento local definem onde a operação escala.'
+    debate:
+      side_a: Entrega por drone reduz tempo e emissões e deve escalar com regras nacionais.
+      side_b: O ganho privado impõe ruído, risco e uso do espaço aéreo sobre quem não escolheu o serviço.
+    evidence:
+    - 'IEEE Spectrum, 04/11/2026: relata o caso de Baton Rouge, o plano operacional da Amazon e contestações locais e judiciais: https://spectrum.ieee.org/drone-delivery-noise'
+    - 'Linkdood, 08/11/2026: cobre a disputa de Filadélfia sobre robôs de entrega, emprego e espaço público: https://linkdood.com/the-woman-standing-in-the-way-of-food-delivery-robots-philadelphias-fight-over-ai-jobs-and-public-space/'
+    possible_angle: 'A entrega autônoma não escala só com drone melhor: escala quando a cidade aceita o ruído e o uso do espaço que ela impõe.'
+    author_connection: 'Média a forte: operações de entrega e leitura de custo operacional; sem experiência direta com drones.'
+    scores:
+      freshness: 9
+      relevance: 8
+      debate: 9
+      evidence: 8
+      author_fit: 7
+      originality: 9
+      linkedin_fit: 8
+    created_at: '2026-11-09'
+    status: clustered
+    diversity:
+      context:
+      - urban_last_mile_automation
+      mechanism:
+      - noise_land_use_and_local_consent
+      actor:
+      - residents
+      - local_governments
+      - drone_operators
+      - regulators
+      change_type:
+      - automation_expansion_constrained_by_public_space
+    source_metadata:
+      source_class: news
+      language: en
+      region: US
+      sponsored: 'false'
+      independence_group: ieee_spectrum
+  - id: signal_20261109_020
+    title: Monitoramento de risco de fornecedor vê o componente, mas não a fábrica que todos compartilham
+    pillars:
+    - riscos_compliance_resiliencia
+    source:
+      type: article
+      publisher: Procurement Magazine
+      url: https://procurementmag.com/news/lytica-eight-gaps-leaving-procurement-exposed-to-risk
+      published_at: '2026-11-09'
+    observation: 'Análise aponta oito lacunas em softwares de risco de fornecedor: dado autorreportado, pontuação por componente que esconde fábrica comum, avaliação pontual, preço fora do radar e substituto
+      não validado no mercado.'
+    analysis_lens:
+      reported_fact: O texto atribui à Lytica a lista de oito lacunas e exemplos como dez componentes de distribuidores diferentes produzidos na mesma planta.
+      source_interpretation: A interpretação é de fornecedor de dados de risco, que apresenta visibilidade de fabricante como correção.
+      analysis_hypothesis: 'O risco aparece quando o dado existe mas não muda a decisão de compra: sem visão de dependência compartilhada e atualização, o alerta chega depois da janela de ação.'
+    debate:
+      side_a: Risco de fornecedor exige dado independente, visão de fabricante e atualização contínua.
+      side_b: O custo de monitorar toda a cadeia supera o benefício para a maioria dos compradores.
+    evidence:
+    - 'Procurement Magazine, 09/11/2026: detalha as oito lacunas e cita Martin Sendyk, da Lytica: https://procurementmag.com/news/lytica-eight-gaps-leaving-procurement-exposed-to-risk'
+    - 'DOSystems, 04/11/2026: defende integrar pontuação de risco a compras em vez de manter planilhas: https://www.dosystemsinc.com/blog/supplier-risk-scoring-procurement-integration/'
+    possible_angle: 'Risco de fornecedor não é falta de dado: é dado que não chega a tempo de mudar a decisão de compra.'
+    author_connection: 'Média: experiência com dados operacionais, fornecedores e decisão baseada em indicadores.'
+    scores:
+      freshness: 9
+      relevance: 8
+      debate: 6
+      evidence: 5
+      author_fit: 7
+      originality: 7
+      linkedin_fit: 7
+    created_at: '2026-11-09'
+    status: clustered
+    diversity:
+      context:
+      - procurement_supplier_risk
+      mechanism:
+      - risk_data_to_sourcing_action_gap
+      actor:
+      - procurement
+      - suppliers
+      - risk_data_vendors
+      change_type:
+      - risk_visibility_and_decision_latency
+    source_metadata:
+      source_class: vendor_content
+      language: en
+      region: global
+      sponsored: unknown
+      independence_group: procurement_magazine_lytica
+  - id: signal_20261109_022
+    title: Passagem de turno perde o contato que ninguém registrou e para a operação
+    pillars:
+    - lideranca_operacoes
+    source:
+      type: article
+      publisher: B2B News Network
+      url: https://www.b2bnn.com/2026/10/the-shift-handover-problem-people-contacts-and-the-cost-of-getting-it-wrong/
+      published_at: '2026-10-27'
+    observation: Artigo descreve a passagem de turno como dois handovers distintos - pessoas e informação - e mostra como contato de fornecedor guardado no celular de quem saiu transforma uma parada de vinte
+      minutos em duas horas.
+    analysis_lens:
+      reported_fact: 'O texto relata um caso de linha parada às 23h sem contato atualizado do fornecedor e lista custos: resposta de segurança mais lenta, parada maior e lacuna de registro para auditoria.'
+      source_interpretation: O artigo é produzido por fornecedor de sincronização de contatos e enquadra o problema como falha de diretório compartilhado.
+      analysis_hypothesis: A passagem de turno falha menos por falta de comunicação e mais por informação crítica que nunca foi transformada em registro acessível ao próximo turno.
+    debate:
+      side_a: Handover precisa de registro compartilhado e atualizado, não de repasse verbal.
+      side_b: Processo formal demais burocratiza a troca e o time volta ao verbal.
+    evidence:
+    - 'B2B News Network, 27/10/2026: descreve os dois handovers, os custos e um checklist de passagem: https://www.b2bnn.com/2026/10/the-shift-handover-problem-people-contacts-and-the-cost-of-getting-it-wrong/'
+    - 'Discussão em r/managers, 27/10/2026, sobre cobrança sem autoridade entre times: https://www.reddit.com/r/managers/comments/1xgw4n5/accountability_without_authority_how_to_stop_a/'
+    possible_angle: 'O turno não perde só a pessoa: perde o contato, a decisão e o motivo. O que não vira registro sai junto com quem foi embora.'
+    author_connection: 'Forte: gestão de equipes operacionais, turnos e decisão sob pressão.'
+    scores:
+      freshness: 7
+      relevance: 8
+      debate: 7
+      evidence: 5
+      author_fit: 9
+      originality: 8
+      linkedin_fit: 7
+    created_at: '2026-11-09'
+    status: clustered
+    diversity:
+      context:
+      - shift_based_operations
+      mechanism:
+      - information_and_contact_continuity_across_shifts
+      actor:
+      - frontline_supervisors
+      - shift_workers
+      - maintenance_teams
+      change_type:
+      - handover_process_design
+    source_metadata:
+      source_class: vendor_content
+      language: en
+      region: global
+      sponsored: unknown
+      independence_group: b2bnn_ciracync
+  - id: signal_20261109_019
+    title: Robôs de entrega viram disputa sobre emprego e espaço público em Filadélfia
+    pillars:
+    - food_delivery
+    - logistica_last_mile_cx
+    source:
+      type: article
+      publisher: Linkdood
+      url: https://linkdood.com/the-woman-standing-in-the-way-of-food-delivery-robots-philadelphias-fight-over-ai-jobs-and-public-space/
+      published_at: '2026-11-08'
+    observation: Reportagem descreve a oposição de uma moradora e de trabalhadores à circulação de robôs de entrega em Filadélfia, ligando o caso a emprego e ocupação da calçada.
+    analysis_lens:
+      reported_fact: A matéria relata a disputa local sobre robôs de entrega e o argumento de que eles ocupam espaço público e afetam trabalho.
+      source_interpretation: O texto enquadra a resistência como conflito entre eficiência privada e uso coletivo da cidade.
+      analysis_hypothesis: A aceitação da entrega automatizada depende de regra de calçada e de quem responde por obstáculo e acidente.
+    debate:
+      side_a: Robôs reduzem custo e ampliam horário de entrega.
+      side_b: Ocupam calçada, criam risco e deslocam trabalho sem contrapartida local.
+    evidence:
+    - 'Linkdood, 08/11/2026: relato da disputa em Filadélfia; publicação de qualidade editorial não verificada: https://linkdood.com/the-woman-standing-in-the-way-of-food-delivery-robots-philadelphias-fight-over-ai-jobs-and-public-space/'
+    possible_angle: Antes de discutir o robô, a cidade precisa decidir de quem é a calçada.
+    author_connection: 'Média: operações de entrega e leitura de custo; sem experiência com robótica.'
+    scores:
+      freshness: 9
+      relevance: 7
+      debate: 8
+      evidence: 4
+      author_fit: 7
+      originality: 8
+      linkedin_fit: 7
+    created_at: '2026-11-09'
+    status: discovered
+    diversity:
+      context:
+      - urban_last_mile_automation
+      mechanism:
+      - noise_land_use_and_local_consent
+      actor:
+      - residents
+      - local_governments
+      - drone_operators
+      - regulators
+      change_type:
+      - automation_expansion_constrained_by_public_space
+    source_metadata:
+      source_class: news
+      language: en
+      region: US
+      sponsored: unknown
+      independence_group: linkdood
+  - id: signal_20261109_021
+    title: Ciberataque a sistema de refrigeração na Suíça mostra o caminho do digital para a perda física
+    pillars:
+    - riscos_compliance_resiliencia
+    - alimentos_consumo_sustentabilidade
+    source:
+      type: article
+      publisher: SWI swissinfo.ch
+      url: https://www.swissinfo.ch/eng/various/first-known-cyberattack-on-a-refrigeration-system-in-switzerland/92333384
+      published_at: '2026-11-06'
+    observation: Reportagem relata o primeiro ciberataque conhecido a um sistema de refrigeração na Suíça, com interrupção do controle digital que conserva alimentos.
+    analysis_lens:
+      reported_fact: A matéria relata o ataque e a interrupção do sistema de refrigeração.
+      source_interpretation: A cobertura enquadra o caso como risco ciberfísico para a cadeia de alimentos.
+      analysis_hypothesis: Quanto mais o controle de temperatura depende de sistema conectado, mais o plano de contingência precisa ser físico e testado.
+    debate:
+      side_a: Conectar refrigeração melhora monitoramento e reduz perda.
+      side_b: Concentrar controle em sistema conectado cria ponto único de falha física.
+    evidence:
+    - 'SWI swissinfo.ch, 06/11/2026: relata o ciberataque a sistema de refrigeração: https://www.swissinfo.ch/eng/various/first-known-cyberattack-on-a-refrigeration-system-in-switzerland/92333384'
+    possible_angle: 'O ataque não para na tela: para na câmara fria, no alimento e na prateleira.'
+    author_connection: 'Média: risco operacional e cadeia de alimentos.'
+    scores:
+      freshness: 9
+      relevance: 7
+      debate: 6
+      evidence: 5
+      author_fit: 6
+      originality: 3
+      linkedin_fit: 5
+    created_at: '2026-11-09'
+    status: discovered
+    diversity:
+      context:
+      - supermarket_refrigeration_ot
+      mechanism:
+      - cyber_physical_control_and_shutdown
+      actor:
+      - retail_ot_operators
+      - retail_it
+      - attackers
+      change_type:
+      - physical_flow_disruption
+    source_metadata:
+      source_class: news
+      language: en
+      region: CH
+      sponsored: 'false'
+      independence_group: swissinfo
+  - id: signal_20261109_023
+    title: Auditoria pergunta como provar que uma pessoa revisou uma decisão de IA
+    pillars:
+    - ia_aplicada
+    - riscos_compliance_resiliencia
+    source:
+      type: reddit
+      publisher: Reddit / r/cybersecurity
+      url: https://www.reddit.com/r/cybersecurity/comments/1xr4z49/could_you_actually_prove_a_human_reviewed_an_ai/
+      published_at: '2026-11-08'
+    observation: Discussão de segurança questiona se é possível provar que um humano revisou uma decisão automatizada, e não apenas que clicou em aprovar.
+    analysis_lens:
+      reported_fact: O tópico pergunta como demonstrar revisão humana de uma decisão de IA.
+      source_interpretation: A comunidade trata o clique de aprovação como evidência fraca.
+      analysis_hypothesis: Sem registro do que foi mostrado, do tempo de análise e da autoridade de quem aprovou, a auditoria não distingue revisão de carimbo.
+    debate:
+      side_a: É preciso registrar conteúdo visto, tempo e identidade do revisor.
+      side_b: Exigir esse nível de evidência inviabiliza operações com volume alto.
+    evidence:
+    - 'Discussão em r/cybersecurity, 08/11/2026, sobre provar revisão humana: https://www.reddit.com/r/cybersecurity/comments/1xr4z49/could_you_actually_prove_a_human_reviewed_an_ai/'
+    possible_angle: O clique prova que alguém estava lá, não que alguém decidiu.
+    author_connection: 'Forte: decisão sob revisão e responsabilidade operacional.'
+    scores:
+      freshness: 8
+      relevance: 8
+      debate: 7
+      evidence: 3
+      author_fit: 8
+      originality: 6
+      linkedin_fit: 7
+    created_at: '2026-11-09'
+    status: discovered
+    diversity:
+      context:
+      - enterprise_agent_assurance
+      mechanism:
+      - human_oversight_evidence
+      actor:
+      - ai_agents
+      - human_approvers
+      - auditors
+      change_type:
+      - audit_evidence_design
+    source_metadata:
+      source_class: community_forum
+      language: en
+      region: global
+      sponsored: unknown
+      independence_group: reddit_post
+  - id: signal_20261109_024
+    title: Teste comunitário mostra modelo local pequeno vencendo 14 ferramentas de decisão em triagem
+    pillars:
+    - ia_aplicada
+    source:
+      type: reddit
+      publisher: Reddit / r/LocalLLM
+      url: https://www.reddit.com/r/LocalLLM/comments/1x35tkp/i_tested_14_decision_models_against_local_llms_on/
+      published_at: '2026-10-11'
+    observation: Um autor relata ter comparado 14 ferramentas de decisão com modelos locais em 56 tarefas reais de triagem e afirma que um modelo local de 9B venceu todas.
+    analysis_lens:
+      reported_fact: O post afirma que 14 decision models foram testados contra LLMs locais em 56 tarefas de triagem e que o Qwen3.5-9B superou todos.
+      source_interpretation: O autor trata o resultado como evidência de que especialização declarada não garante melhor desempenho.
+      analysis_hypothesis: O ganho depende do ajuste entre modelo e tarefa, não do rótulo de especialista nem do custo por chamada.
+    debate:
+      side_a: Ferramentas especializadas justificam custo por serem desenhadas para a tarefa.
+      side_b: Um modelo geral pequeno, bem avaliado na tarefa real, pode entregar mais por menos.
+    evidence:
+    - 'Post em r/LocalLLM, 11/10/2026, com link para o site do autor; teste autopublicado, uma família de tarefa e sem auditoria independente: https://www.reddit.com/r/LocalLLM/comments/1x35tkp/i_tested_14_decision_models_against_local_llms_on/'
+    possible_angle: O rótulo de especialista não substitui o teste na tarefa real.
+    author_connection: 'Média: uso de modelos locais e interesse em custo e decisão operacional.'
+    scores:
+      freshness: 9
+      relevance: 8
+      debate: 7
+      evidence: 4
+      author_fit: 8
+      originality: 8
+      linkedin_fit: 8
+    created_at: '2026-11-09'
+    status: discovered
+    diversity:
+      context:
+      - model_selection_for_operations
+      mechanism:
+      - specialized_tool_vs_small_general_model_performance
+      actor:
+      - operations_teams
+      - ai_vendors
+      - local_model_users
+      change_type:
+      - benchmark_result_challenging_specialization_claim
+    source_metadata:
+      source_class: community
+      language: en
+      region: global
+      sponsored: unknown
+      independence_group: reddit_localllm_author_a
+  - id: signal_20261109_025
+    title: Outro teste comunitário compara modelo de decisão de 4,3B com modelo geral em roteamento de agente
+    pillars:
+    - ia_aplicada
+    source:
+      type: reddit
+      publisher: Reddit / r/LocalLLM
+      url: https://www.reddit.com/r/LocalLLM/comments/1xm9a96/benchmarking_a_local_400m_system_1_decision_model/
+      published_at: '2026-11-02'
+    observation: Um autor compara um modelo de decisão pequeno com um modelo geral de 9B em roteamento de agente e declara conflito de interesse por manter projetos ligados ao teste.
+    analysis_lens:
+      reported_fact: O post relata benchmark entre um modelo de decisão de 4,3B e o qwen3.5:9b em roteamento, e corrige o tamanho do modelo no corpo do texto.
+      source_interpretation: O autor apresenta o resultado como evidência de que modelo pequeno especializado pode competir em latência e acurácia.
+      analysis_hypothesis: Latência menor só vira vantagem operacional quando a acurácia na tarefa se mantém; sem teste na tarefa do comprador, o número não decide.
+    debate:
+      side_a: Modelo pequeno reduz latência e custo e é suficiente para roteamento.
+      side_b: Resultado autopublicado e com conflito declarado não basta para escolher modelo em produção.
+    evidence:
+    - 'Post em r/LocalLLM, 02/11/2026, com conflito de interesse declarado e correção do tamanho do modelo no corpo: https://www.reddit.com/r/LocalLLM/comments/1xm9a96/benchmarking_a_local_400m_system_1_decision_model/'
+    possible_angle: Latência e custo só contam depois que a acurácia na tarefa se sustenta.
+    author_connection: 'Média: experimentação com modelos locais e decisão operacional.'
+    scores:
+      freshness: 9
+      relevance: 8
+      debate: 6
+      evidence: 4
+      author_fit: 8
+      originality: 7
+      linkedin_fit: 7
+    created_at: '2026-11-09'
+    status: discovered
+    diversity:
+      context:
+      - model_selection_for_operations
+      mechanism:
+      - specialized_tool_vs_small_general_model_performance
+      actor:
+      - operations_teams
+      - ai_vendors
+      - local_model_users
+      change_type:
+      - benchmark_result_challenging_specialization_claim
+    source_metadata:
+      source_class: community
+      language: en
+      region: global
+      sponsored: unknown
+      independence_group: reddit_localllm_author_b

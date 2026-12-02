@@ -72,6 +72,244 @@ def test_validate_review_accepts_the_complete_normative_criteria_set():
     assert result["quality_feedback"] == []
 
 
+def test_legacy_review_without_scope_keeps_the_strict_gate():
+    payload = review()
+    payload["criteria"]["tom humano"] = 8
+    result = validate_review(payload)
+    assert result["valid"] is True
+    assert result["quality_feedback"] == ["tom humano"]
+    assert result["review_scope"] == "strict"
+    assert result["gate_passed"] is False
+
+
+def test_factual_scope_ignores_style_score_but_gates_source_traceability():
+    payload = review(review_scope="factual")
+    payload["criteria"]["força da abertura"] = 6
+    result = validate_review(payload)
+    assert result["gate_passed"] is True
+    assert result["quality_feedback"] == []
+
+    payload["criteria"]["rastreabilidade das fontes"] = 8
+    result = validate_review(payload)
+    assert result["gate_passed"] is False
+    assert "rastreabilidade das fontes" in result["quality_feedback"]
+
+
+def test_factual_evidence_feedback_cannot_be_optional():
+    payload = review(
+        review_scope="factual",
+        feedback=[{
+            "criterion": "rastreabilidade das fontes",
+            "message": "A afirmação principal não tem fonte rastreável.",
+            "kind": "optional_suggestion",
+        }],
+    )
+    payload["criteria"]["rastreabilidade das fontes"] = 8
+    result = validate_review(payload)
+    assert result["valid"] is False
+    assert "factual evidence feedback must be required_fix" in result["errors"]
+
+
+def test_editorial_optional_suggestion_passes_without_retry_payload(tmp_path):
+    artifact = tmp_path / "draft.md"
+    calls = []
+
+    def executor(feedback):
+        calls.append(feedback)
+        artifact.write_text("Draft com uma conclusão clara.", encoding="utf-8")
+        return "draft.md"
+
+    def reviewer(path, feedback):
+        result = review(artifact=path, review_scope="editorial")
+        result["criteria"]["força da abertura"] = 7
+        result["feedback"] = [{
+            "criterion": "força da abertura",
+            "message": "Uma abertura com dado local também poderia funcionar.",
+            "kind": "optional_suggestion",
+        }]
+        return result
+
+    result = run_gauntlet(executor, reviewer, artifact_path="draft.md", workspace_root=tmp_path)
+    assert result["status"] == "approved"
+    assert result["cycle_count"] == 1
+    assert calls == [[]]
+
+
+def test_editorial_low_score_requires_visible_feedback_without_retrying(tmp_path):
+    payload = review(review_scope="editorial", decision="approved")
+    payload["criteria"]["tom humano"] = 8
+    missing_feedback = validate_review(payload)
+    assert missing_feedback["valid"] is False
+
+    payload["feedback"] = [{
+        "criterion": "tom humano",
+        "message": "A variação de ritmo pode deixar a voz mais natural.",
+        "kind": "optional_suggestion",
+    }]
+    result = validate_review(payload)
+    assert result["valid"] is True
+    assert result["gate_passed"] is True
+    assert result["quality_feedback"] == []
+
+    artifact = tmp_path / "draft.md"
+    executor_calls = []
+
+    def executor(feedback):
+        executor_calls.append(feedback)
+        artifact.write_text("Draft revisado.", encoding="utf-8")
+        return "draft.md"
+
+    result = run_gauntlet(
+        executor,
+        lambda path, feedback: {**payload, "artifact": path},
+        artifact_path="draft.md",
+        workspace_root=tmp_path,
+    )
+    assert result["status"] == "approved"
+    assert result["cycle_count"] == 1
+    assert executor_calls == [[]]
+
+
+def test_low_coverage_with_optional_only_feedback_blocks_without_retry(tmp_path):
+    artifact = tmp_path / "draft.md"
+    calls = []
+
+    def executor(feedback):
+        calls.append(feedback)
+        artifact.write_text("Draft revisado.", encoding="utf-8")
+        return "draft.md"
+
+    def reviewer(path, feedback):
+        result = review(
+            artifact=path,
+            review_scope="editorial",
+            coverage=0.90,
+            coverage_gaps=["uso de evidências"],
+        )
+        result["feedback"] = [{
+            "criterion": "força da abertura",
+            "message": "Uma abertura mais concreta poderia funcionar.",
+            "kind": "optional_suggestion",
+        }]
+        return result
+
+    result = run_gauntlet(
+        executor,
+        reviewer,
+        artifact_path="draft.md",
+        workspace_root=tmp_path,
+    )
+    assert result["status"] == "blocked"
+    assert result["cycle_count"] == 1
+    assert len(calls) == 1
+    assert "coverage" in " ".join(result["failure_reasons"])
+
+
+def test_low_coverage_with_unrelated_required_fix_blocks_without_retry(tmp_path):
+    artifact = tmp_path / "draft.md"
+    calls = []
+
+    def executor(feedback):
+        calls.append(feedback)
+        artifact.write_text("Draft revisado.", encoding="utf-8")
+        return "draft.md"
+
+    def reviewer(path, feedback):
+        result = review(
+            artifact=path,
+            review_scope="editorial",
+            coverage=0.90,
+            coverage_gaps=["uso de evidências"],
+        )
+        result["feedback"] = [{
+            "criterion": "força da abertura",
+            "message": "Variar a abertura para melhorar o estilo.",
+            "kind": "required_fix",
+        }]
+        return result
+
+    result = run_gauntlet(
+        executor,
+        reviewer,
+        artifact_path="draft.md",
+        workspace_root=tmp_path,
+    )
+    assert result["status"] == "blocked"
+    assert result["cycle_count"] == 1
+    assert len(calls) == 1
+
+
+def test_low_coverage_retries_only_with_fix_for_declared_gap(tmp_path):
+    artifact = tmp_path / "draft.md"
+    calls = []
+    reviews = iter([
+        review(
+            artifact="draft.md",
+            review_scope="editorial",
+            decision="feedback",
+            coverage=0.90,
+            coverage_gaps=["uso de evidências"],
+            feedback=[{
+                "criterion": "uso de evidências",
+                "message": "Avalie o vínculo causal entre a afirmação e as fontes citadas.",
+                "kind": "required_fix",
+            }],
+        ),
+        review(artifact="draft.md", review_scope="editorial"),
+    ])
+
+    def executor(feedback):
+        calls.append(feedback)
+        artifact.write_text("Draft revisado.", encoding="utf-8")
+        return "draft.md"
+
+    result = run_gauntlet(
+        executor,
+        lambda path, feedback: next(reviews),
+        artifact_path="draft.md",
+        workspace_root=tmp_path,
+    )
+    assert result["status"] == "approved"
+    assert result["cycle_count"] == 2
+    assert len(calls) == 2
+
+
+def test_scoped_low_coverage_requires_nonempty_normative_coverage_gaps():
+    result = validate_review(review(
+        review_scope="editorial",
+        coverage=0.90,
+        coverage_gaps=[],
+    ))
+    assert result["valid"] is False
+    assert "scoped reviews below 0.99 coverage must declare coverage_gaps" in result["errors"]
+
+
+def test_editorial_required_fix_retries_executor(tmp_path):
+    artifact = "draft.md"
+    calls = []
+    reviews = iter([
+        review(artifact=artifact, review_scope="editorial", decision="feedback", feedback=[{
+            "criterion": "estrutura obrigatória",
+            "message": "Um título explícito foi removido.",
+            "kind": "required_fix",
+        }]),
+        review(artifact=artifact, review_scope="editorial"),
+    ])
+
+    def executor(feedback):
+        calls.append(feedback)
+        (tmp_path / artifact).write_text("Draft revisado.", encoding="utf-8")
+        return artifact
+
+    result = run_gauntlet(
+        executor, lambda path, feedback: next(reviews), artifact_path=artifact,
+        workspace_root=tmp_path,
+    )
+    assert result["status"] == "approved"
+    assert result["cycle_count"] == 2
+    assert calls[1][0]["kind"] == "required_fix"
+
+
 def test_editorial_gate_rejects_perfect_but_generic_review():
     result = validate_editorial_evidence(
         review(),
@@ -177,5 +415,5 @@ def test_human_writing_requires_two_reviewed_passes_and_hard_failure_gate():
     assert sequence in write.replace("`", "")
     assert write.index("humanize_review_1") < write.index("humanize_pass_2")
     assert "hard_failures" in write
-    assert "95%" in write
-    assert "bloqueiam a aprovação" in write
+    assert "review_scope: editorial" in write
+    assert "hard_failures" in write and "bloqueiam" in write

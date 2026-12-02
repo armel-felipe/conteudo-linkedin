@@ -24,6 +24,7 @@ from datetime import datetime
 from pathlib import Path
 
 from scheduling_slots import check_schedule
+from topic_artifacts import resolve_topic_id_for_inventory
 
 ROOT = Path(__file__).resolve().parent
 CONTENT = ROOT / "content"
@@ -49,11 +50,14 @@ def _parse_timestamp(raw: str):
     return datetime.fromisoformat(m.group(1))
 
 
-def scan_posts():
+def scan_posts(*, content_dir: str | Path | None = None, topics_dir: str | Path | None = None):
     """Varre content/ e retorna lista de posts com marker de agendamento."""
+    content = Path(content_dir) if content_dir is not None else CONTENT
+    root = content.resolve().parent
+    topic_directory = Path(topics_dir) if topics_dir is not None else root / "research" / "topics"
     posts = []
     for folder in ("drafts", "published", "approved", "arquived"):
-        dirpath = CONTENT / folder
+        dirpath = content / folder
         if not dirpath.exists():
             continue
         for f in sorted(dirpath.glob("*.md")):
@@ -61,11 +65,16 @@ def scan_posts():
             markers = MARKER_RE.findall(text)
             if not markers:
                 continue
+            topic_id = resolve_topic_id_for_inventory(
+                f,
+                topics_dir=topic_directory,
+                root=root,
+            )
             for marker in markers:
                 posts.append({
-                    "file": str(f.relative_to(ROOT)),
+                    "file": str(f.relative_to(root)),
                     "folder": folder,
-                    "topic_id": f.stem,
+                    "topic_id": topic_id,
                     "content_snippet": _first_line(text),
                     "raw_timestamp": marker.strip(),
                     "timestamp": _parse_timestamp(marker),

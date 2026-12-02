@@ -20,6 +20,7 @@ BASE_EVENTS = [
 def schedule_events(route="browser_native"):
     branches = {
         "browser_native": [],
+        "agent_desktop": ["agent_desktop_attempt"],
         "playwright_mcp": ["playwright_mcp_attempt"],
         "playwright": ["playwright_attempt"],
     }
@@ -64,7 +65,9 @@ def valid_receipt(**overrides):
     return receipt
 
 
-@pytest.mark.parametrize("route", ["browser_native", "playwright_mcp", "playwright"])
+@pytest.mark.parametrize(
+    "route", ["browser_native", "agent_desktop", "playwright_mcp", "playwright"]
+)
 def test_visual_first_schedule_is_valid(route):
     assert validate_schedule_events(schedule_events(route), route) is True
 

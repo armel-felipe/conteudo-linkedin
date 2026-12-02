@@ -11,6 +11,8 @@ from typing import Any
 
 import yaml
 
+from topic_artifacts import resolve_topic_for_draft
+
 ROOT = Path(__file__).resolve().parent
 AGENDADO_RE = re.compile(r"<!--\s*agendado:[^>]*-->", re.IGNORECASE)
 PUBLICADO_RE = re.compile(r"<!--\s*publicado:[^>]*-->", re.IGNORECASE)
@@ -66,11 +68,27 @@ def reconcile_local_state(
 
     topics_by_id = _load_topic_files(topic_files or [])
     if topics_by_id:
+        topic_paths = [Path(path) for path in (topic_files or [])]
         for folder in ("drafts", "published"):
             for post in files[folder]:
-                topic_id = post.stem
-                if topic_id not in topics_by_id:
-                    problems.append({"type": "topic_file_missing", "topic_id": topic_id, "file": str(post)})
+                try:
+                    topic_id, _, _ = resolve_topic_for_draft(
+                        post,
+                        topic_files=topic_paths,
+                        root=content.resolve().parent,
+                    )
+                except ValueError as error:
+                    problem_type = (
+                        "topic_file_missing"
+                        if str(error).startswith("no topic matches draft:")
+                        else "topic_file_link_invalid"
+                    )
+                    problems.append({
+                        "type": problem_type,
+                        "topic_id": post.stem,
+                        "file": str(post),
+                        "reason": str(error),
+                    })
                     continue
                 path, payload = topics_by_id[topic_id]
                 expected = EXPECTED_STATUS[folder]

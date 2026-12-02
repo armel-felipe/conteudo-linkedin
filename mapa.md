@@ -1,6 +1,10 @@
 # Mapa de Skills
 
-> **Escrita e conteúdo:** a fonte única de regras editoriais é `docs/guia-escrita.md` (formato, esqueleto, leitor, completude narrativa, voz, clareza de termos operacionais e seção `## Fontes`). Skills e `AGENTS.md` referenciam esse guia; mudanças editoriais entram lá primeiro.
+> **Escrita e conteúdo:** a fonte única de regras editoriais é `docs/guia-escrita.md` (formato, esqueleto, leitor, completude narrativa, voz, clareza de termos operacionais e bloco interno de fontes). Skills e `AGENTS.md` referenciam esse guia; mudanças editoriais entram lá primeiro.
+
+> **Tamanho:** 1.800–2.500 caracteres / 300–420 palavras é faixa preferencial, não gate; somente a versão pronta para publicação tem teto de 3.000 caracteres de texto, sem contar o bloco interno de fontes. Desenvolver o argumento completo antes da condensação. No batch, isso acontece dentro de `write-post`, sem stage/persistência extra; material autoral é uma entrada separada, conversacional por padrão, sem persistência padrão e sem topic/backlog.
+
+> **Reviews Gauntlet:** reviews sem scope são `strict` legado (14 notas >=9, coverage >=0.99, sem hard failures nem feedback). Briefs usam `factual` (gates factuais; estilo diagnóstico); crítica/humanização usam `editorial` (`required_fix` bloqueia, `optional_suggestion` não repete ciclo). Os 14 scores continuam obrigatórios; QA humano continua sendo gate.
 
 Guia de todas as skills do projeto: objetivo, vínculo com o pipeline e como invocar.
 Referenciado pelo `AGENTS.md`.
@@ -20,14 +24,15 @@ Referenciado pelo `AGENTS.md`.
 | `critique-post` | Criticar o draft antes da aprovação | Etapa 6 (ao publicar) | "critica o draft X" |
 | `gauntlet-loop` | Validar uma tarefa nova em ciclos isolados com gates determinísticos e bloqueio fail-closed | Procedimento transversal de revisão | "roda o gauntlet da tarefa X" |
 | `run-editorial-batch` | Selecionar e executar uma fila congelada de topics, sequencialmente, com checkpoints e bloqueio individual | Novo ponto de entrada para pesquisa e redação em lote | "roda um lote editorial com --topics N" |
-| `qa-draft` | Revisão humana de drafts: aprovar, pedir modificação ou editar direto antes do agendamento | Bloco 2.5, após os drafts e antes de publicar | "revisa os drafts", "aprova o topic X", "ajusta o draft X" |
+| `develop-author-material` | Pesquisar e revisar rascunho integral, entregue na conversa por padrão como `drafted`; com pedido explícito para virar post, cria topic de origem autoral ligado ao draft, sem busca de keywords nem backlog. Consulta parcial responde com fontes sem topic/persistência até pedido explícito de incorporação | Entrada alternativa do Bloco 2; topic autoral passa novidade/diversidade e segue direto a `drafted` e QA, sem alterar o lote/backlog | "pesquisa e transforma este rascunho em post" / "confere esta afirmação e me responde sem mexer no draft" |
+| `qa-draft` | Revisão humana de drafts; material autoral salvo sem conversão pode receber revisão textual, enquanto topic `origin: author_material` com `draft_file` passa pelo QA normal | Bloco 2.5, após drafts persistidos e antes de eventual publicação | "revisa os drafts", "aprova o topic X", "ajusta o draft X" |
 
 ## Skills mantidas (existentes)
 
 | Skill | Objetivo | Vínculo | Invocação |
 |---|---|---|---|
 | `last30days` | Pesquisar o que se discute nos últimos 30 dias (Reddit, HN, YouTube, etc.) | Ferramenta primária de pesquisa do `discover-signals` | "pesquisa last30days sobre X" |
-| `publicar-linkedin` | Publicar/agendar conteúdo aprovado no LinkedIn via browser logado; cadeia de browser `browser_native → playwright_mcp → playwright → stop` (o `playwright_mcp` cobre host sem browser embutido), com modo de visão ortogonal (`native` ou `image-analyzer`); registrar motivo, resultado e evidência, com fail-closed e `stop` se ilegível | Etapa final operacional, separada da aprovação editorial e do lote (`run-editorial-batch` não publica nem agenda) | "publica content/drafts/X.md amanhã às 9h" |
+| `publicar-linkedin` | Publicar/agendar conteúdo aprovado no LinkedIn via browser logado; topics autorais resolvem o arquivo por `draft_file`, não pelo stem. Cadeia de browser `browser_native → agent_desktop → playwright_mcp → stop`, com modo de visão ortogonal (`native`, `image-analyzer` ou `accessibility_tree`); registrar motivo, resultado e evidência, com fail-closed | Etapa final operacional, separada da aprovação editorial e do lote (`run-editorial-batch` não publica nem agenda) | "publica content/drafts/X.md amanhã às 10h" |
 | `visao-nativa-primeiro` | Política visual: visão nativa antes do fallback ao image-analyzer | Transversal (tarefas visuais) | Seguir sempre em tarefas visuais |
 | `escrita-humana` | Editar rascunhos para ficarem mais humanos, preservando a voz | Revisão obrigatória de todo post | "revisa com escrita-humana" |
 | `orquestrador-runtime` | Orquestrador do pipeline editorial antigo | LEGADO — fora do fluxo novo | Não invocar |

@@ -58,7 +58,9 @@ def _signature(topic: dict) -> set[str]:
 def load_published_topics(topics_dir) -> dict[str, dict]:
     """Topics com status `published` ou `archived` em `topics_*.yaml`."""
     published: dict[str, dict] = {}
-    for path in sorted(Path(topics_dir).glob("topics_*.yaml")):
+    # O histórico é arquivado em `research/topics/archive/`; limitar a busca à
+    # raiz fazia o gate ignorar justamente os topics publicados mais antigos.
+    for path in sorted(Path(topics_dir).rglob("topics_*.yaml")):
         document = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
         for topic in document.get("topics", []):
             if topic.get("status") in ("published", "archived"):

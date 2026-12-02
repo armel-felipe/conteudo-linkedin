@@ -10,3 +10,9 @@ weights:
 
 scale: 0-100
 # Escala: cada critério é avaliado de 0 a 10; o score final (soma ponderada × 10) vai de 0 a 100.
+
+# Diversidade é um gate de entrada, não apenas um desempate de ranking.
+# Topics abaixo desta distância retornam à descoberta e não entram no backlog.
+diversity_gate:
+  minimum_distance: 7
+  action_below_minimum: return_to_discovery

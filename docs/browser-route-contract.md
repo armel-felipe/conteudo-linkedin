@@ -4,27 +4,32 @@ Este documento define a rota normativa para qualquer skill ou script que opere
 um navegador no pipeline editorial. A cadeia de browser é sempre:
 
 ```text
-browser_native → playwright_mcp → playwright → stop
+browser_native → agent_desktop → playwright_mcp → stop
 ```
 
 O **modo de visão** é uma dimensão ortogonal à cadeia de browser: `native` (o
-modelo lê o screenshot direto) ou `image-analyzer` (leitura delegada quando não
-há visão nativa ou ela falha). O `image-analyzer` lê o screenshot de **qualquer**
-rota de browser que tenha funcionado; ele não é um passo da cadeia.
+modelo lê o screenshot direto), `image-analyzer` (leitura delegada quando não há
+visão nativa ou ela falha) ou `accessibility_tree` (leitura pela árvore de
+acessibilidade quando o host não oferece screenshot). O `image-analyzer` lê o
+screenshot de **qualquer** rota de browser que tenha funcionado; ele não é um
+passo da cadeia.
 
 Os nomes normativos das rotas de browser são:
 
-- `browser_native`: rota primária e obrigatória em host com browser embutido
+- `browser_native`: primeira tentativa em host com browser embutido
   (Desktop). Deve abrir ou selecionar a aba pelo CUA embedded browser, capturar
   screenshot e usar visão nativa para localizar, ler e confirmar elementos antes
   de qualquer mutação; ela também resume conteúdo, data, hora, botões, menus e
   prévia.
-- `playwright_mcp`: rota primária em host sem browser embutido (CLI) e fallback
-  de mutação após uma falha CUA comprovadamente anterior ao envio. Usa o
-  Playwright MCP (`@playwright/mcp --cdp-endpoint http://127.0.0.1:9223`) ou os
-  wrappers MCP `playwright_browser_*` expostos pelo host. Antes de mutar, confirmar
-  que a lista de abas mostra a mesma aba LinkedIn autenticada da tarefa. O MCP é
-  distinto do script `playwright` read-only abaixo.
+- `agent_desktop`: rota de mutação no desktop, executada pela CLI
+  `agent-desktop` sobre o Chrome já aberto e autenticado. Lê a árvore de
+  acessibilidade, confirma o nome da conta LinkedIn visível com o autor antes da
+  primeira mutação e nunca lê senha, cookie ou token. É a rota preferida quando o
+  navegador embutido não expõe ferramentas utilizáveis.
+- `playwright_mcp`: último recurso de mutação. Usa o Playwright MCP com perfil
+  Chrome próprio e persistente, distinto do CDP do OpenWork, que não suporta
+  criação de aba. Na primeira execução, se o perfil não estiver autenticado, a
+  rota para com `auth_required` e instrui o login manual; não tenta credenciais.
 - `playwright`: script read-only via CDP (`scripts/linkedin_browser_check.js`),
   somente diagnóstico. Nunca é rota de mutação.
 - `stop`: encerramento fail-closed quando nenhuma rota conclui a operação.
@@ -35,6 +40,10 @@ Os modos de visão normativos são:
 - `image-analyzer`: leitura delegada, usada quando o modelo não tem visão nativa
   (`no_native_vision`) ou quando a visão nativa falha (`native_failed`). Recebe o
   screenshot e retorna a leitura da tela.
+- `accessibility_tree`: leitura pela árvore de acessibilidade quando o host não
+  fornece screenshot (por exemplo, permissão de gravação de tela negada). Usa
+  `screen_recording_denied` ou `no_screenshot_support` como motivo e não substitui
+  a verificação de estado após a mutação.
 
 Termos de resultado:
 
@@ -43,20 +52,26 @@ Termos de resultado:
 - `fail_closed` (também referido como **fail-closed**): comportamento
   obrigatório diante de uma mutação ambígua: interromper novas ações e não
   presumir sucesso.
+- `auth_required`: a rota abriu o LinkedIn em tela de login ou `authwall`. Não é
+  falha genérica: interromper, informar qual janela precisa de login manual e
+  nunca tentar credenciais.
 
 ## Ordem e limite do fallback
 
-1. Registrar a intenção, abrir/selecionar a aba com o navegador embutido e
-   capturar `screenshot+nativa`.
-2. Se o host não tiver browser embutido, tentar `playwright_mcp`.
-3. Se o CUA falhar **antes do envio**, confirmado por `dispatched: false` e
-   `mayHaveChangedState: false`, e o host expuser Playwright MCP, confirmar pela
-   lista de abas que o MCP alcança a mesma sessão LinkedIn e continuar por ela.
-   Se o recibo não esclarecer se houve envio, fazer até duas observações novas;
-   só usar outra rota de mutação se elas confirmarem que nada mudou. Ao trocar
-   de rota, capturar screenshot/snapshot novos e usar refs recém-geradas pelo MCP.
-4. Se a ação puder ter sido enviada ou o resultado continuar incerto, não repetir
-   a mutação por outra rota. Registrar `ambiguous_mutation` e parar em
+1. Registrar a intenção, verificar se as ferramentas do navegador embutido
+   existem e, quando existirem, abrir/selecionar a aba e capturar
+   `screenshot+nativa`. Ferramenta ausente é `unavailable`, não falha de mutação.
+2. Se o navegador embutido não estiver disponível ou falhar **antes do envio**
+   (`dispatched: false` e `mayHaveChangedState: false`), usar `agent_desktop`
+   sobre o Chrome aberto. Antes de mutar, confirmar com o
+   autor o nome da conta LinkedIn visível; se não for a conta esperada, parar.
+   Ler a tela pela árvore de acessibilidade quando não houver screenshot.
+3. Se o Chrome externo não estiver disponível ou a conta não puder ser
+   confirmada, tentar `playwright_mcp` com o perfil próprio. Se a página abrir em
+   login/`authwall`, parar com `auth_required` e pedir login manual na janela do
+   Playwright; nunca tentar credenciais.
+4. Se uma ação puder ter sido enviada ou o resultado continuar incerto, não
+   repetir a mutação por outra rota. Registrar `ambiguous_mutation` e parar em
    `fail_closed`.
 5. O script `playwright` via CDP permanece read-only e serve apenas a diagnóstico;
    não o confundir com Playwright MCP nem usá-lo para mutação.
@@ -68,18 +83,22 @@ não alterou estado. Em especial, timeout, desconexão ou erro após o envio de 
 ação deve ser tratado como `ambiguous_mutation`, não como autorização para repetir.
 
 Toda operação deve registrar, no artefato ou log persistente, pelo menos a rota
-efetiva (`browser_native`, `playwright_mcp`, `playwright` ou `stop`), o modo de
-visão (`native` ou `image-analyzer`), o tipo de operação, o motivo, o resultado
-e, quando houver, a verificação do estado. A ausência de registro torna a
+efetiva (`browser_native`, `agent_desktop`, `playwright_mcp`, `playwright` ou
+`stop`), o modo de visão (`native`, `image-analyzer` ou `accessibility_tree`), o
+tipo de operação, o motivo, o resultado e, quando houver, a verificação do estado
+após a mutação. A ausência de registro torna a
 operação não auditável e impede sua aprovação.
 
 ## Leitura e inspeção
 
 Para abrir, ler, localizar elementos, capturar estado ou inspecionar uma tela:
 
-- usar `browser_native` primeiro;
-- usar `playwright_mcp` quando o host não tiver browser embutido ou quando o CUA
-  falhar comprovadamente antes do envio e o MCP conseguir reutilizar a mesma aba;
+- usar `browser_native` primeiro, tratando ferramenta ausente como
+  `unavailable` e seguindo para a próxima rota;
+- usar `agent_desktop` quando o navegador embutido não estiver disponível ou
+  falhar antes do envio;
+- usar `playwright_mcp` com perfil próprio quando o Chrome externo não puder ser
+  usado, parando em `auth_required` se o perfil não estiver autenticado;
 - permitir `playwright` somente como diagnóstico read-only, depois da tentativa visual;
 - delegar ao `image-analyzer` se o modelo não tiver visão nativa ou ela falhar;
 - registrar a rota efetiva mesmo quando a operação terminar sem dados;
@@ -95,10 +114,14 @@ Publicar, agendar, reagendar e excluir são mutações de alto risco. Para cada
 uma delas:
 
 - confirmar o alvo, o conteúdo e a intenção antes do envio;
-- usar `browser_native` como rota primária e obrigatória;
-- usar `playwright_mcp` quando o host não tiver browser embutido ou quando o CUA
-  falhar comprovadamente antes do envio e o MCP conseguir reutilizar a mesma aba;
-- usar `image-analyzer` quando não houver visão nativa ou ela falhar;
+- usar `browser_native` como primeira tentativa e `agent_desktop` quando ela não
+  estiver disponível ou falhar antes do envio;
+- confirmar o nome da conta LinkedIn visível antes da primeira mutação por
+  `agent_desktop`;
+- usar `playwright_mcp` com perfil próprio como último recurso, parando em
+  `auth_required` quando o login manual for necessário;
+- usar `image-analyzer` quando não houver visão nativa ou ela falhar; usar
+  `accessibility_tree` quando o host não fornecer screenshot;
 - usar `playwright` somente como diagnóstico read-only, nunca como rota de mutação;
 - após o envio, verificar o estado no navegador ou por uma leitura independente
   antes de registrar sucesso;
@@ -120,9 +143,10 @@ Cada execução deve preservar:
 
 - operação solicitada e alvo identificado;
 - rota tentada e rota efetiva;
-- modo de visão e, quando houver, a razão do fallback de visão (`no_native_vision`
-  ou `native_failed`) e a razão do fallback de rota (por exemplo, CUA falhou sem
-  despacho);
+- modo de visão e, quando houver, a razão do fallback de visão
+  (`no_native_vision`, `native_failed`, `screen_recording_denied` ou
+  `no_screenshot_support`) e a razão do fallback de rota (por exemplo, ferramenta
+  do navegador embutido indisponível ou CUA falhou sem despacho);
 - ponto em que a mutação foi ou não confirmada;
 - evidência da verificação de estado;
 - classificação final (`success`, `failed`, `ambiguous_mutation` ou `stop`);

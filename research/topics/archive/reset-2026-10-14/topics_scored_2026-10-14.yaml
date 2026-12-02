@@ -1,0 +1,308 @@
+topics:
+- id: topic_20261014_01
+  title: 'Autonomia não é delegar: é desenhar zonas de decisão'
+  pillars:
+  - lideranca_operacoes
+  signals:
+  - signal_20261014_007
+  - signal_20261014_008
+  central_question: Como transferir julgamento para a linha de frente sem transformar
+    autonomia em abandono?
+  possible_thesis: Delegação operacional só funciona quando contexto, autoridade,
+    limites e escalonamento são desenhados juntos; sem isso, o gestor continua sendo
+    o sistema de aprovação.
+  author_connection: strong
+  novelty:
+    verdict: revisited
+    vs_published:
+    - topic_20261013_04
+    delta: O recorte deixa de ser uma recomendação genérica sobre delegação e trata
+      a autonomia como arquitetura de zonas, guardrails e thresholds.
+    new_case: Relatos de 08 e 13/10/2026 descrevem decision zones e a combinação de
+      contexto, limites e autoridade como mecanismo de desbloqueio.
+  diversity:
+    context: frontline
+    mechanism: decision_rights
+    actor: managers_and_teams
+    change_type: role_shift
+  scores:
+    freshness: 9
+    relevance: 9
+    debate: 8
+    evidence: 6
+    author_fit: 9
+    originality: 8
+    linkedin_fit: 9
+    distance_from_recent_topics: 0.0
+    total: 71.0
+  status: archived
+  diversity_score:
+    distance_from_recent_topics: 0.0
+    closest_topics:
+    - topic_20260923_10
+    overlap:
+    - context
+    - mechanism
+    - actor
+    - change_type
+    explanation: 'Sobreposição recente em: context, mechanism, actor, change_type.'
+- id: topic_20261014_02
+  title: O cliente não vê a exceção, mas paga por ela
+  pillars:
+  - logistica_last_mile_cx
+  signals:
+  - signal_20261014_005
+  - signal_20261014_006
+  central_question: Como medir o trabalho invisível que transforma uma entrega aparentemente
+    simples em uma operação cara?
+  possible_thesis: 'A última milha não é apenas cumprir o prazo: é administrar exceções
+    de endereço, presença, estacionamento e informação sem esconder o custo real de
+    servir.'
+  author_connection: strong
+  novelty:
+    verdict: new
+    vs_published: []
+    delta: ''
+    new_case: As evidências de 09 e 13/10/2026 combinam causas de campo e perda de
+      confiança, deslocando o foco da velocidade para o trabalho invisível da exceção.
+  diversity:
+    context: field_operations
+    mechanism: exception_handling
+    actor: drivers
+    change_type: hidden_work
+  scores:
+    freshness: 9
+    relevance: 9
+    debate: 8
+    evidence: 7
+    author_fit: 10
+    originality: 9
+    linkedin_fit: 9
+    distance_from_recent_topics: 10
+    total: 89.5
+  status: archived
+  diversity_score:
+    distance_from_recent_topics: 10
+    closest_topics:
+    - topic_20260901_02
+    - topic_20260901_03
+    - topic_20260901_04
+    - topic_20260907_01
+    - topic_20260914_04
+    - topic_20260914_07
+    - topic_20260914_08
+    - topic_20260915_02
+    - topic_20260915_03
+    - topic_20260915_05
+    - topic_20260915_06
+    - topic_20260915_09
+    - topic_20260923_05
+    - topic_20260923_06
+    - topic_20260923_10
+    - topic_20261001_04
+    - topic_20261013_01
+    - topic_20261013_02
+    - topic_20261013_03
+    - topic_20261013_04
+    - topic_20261013_05
+    overlap: []
+    explanation: Nenhuma dimensão controlada coincide com os topics mais próximos.
+- id: topic_20261014_03
+  title: A cadeia resiliente precisa saber se reconfigurar
+  pillars:
+  - alimentos_consumo_sustentabilidade
+  - riscos_compliance_resiliencia
+  signals:
+  - signal_20261014_009
+  - signal_20261014_011
+  - signal_20261014_012
+  central_question: Resiliência é ter mais estoque ou conseguir mudar a configuração
+    da cadeia sem perder visibilidade?
+  possible_thesis: Resiliência operacional combina redundância com capacidade de reconfigurar
+    fornecedores, informação e fluxo; sustentabilidade entra como desenho de continuidade,
+    não como camada de comunicação.
+  author_connection: strong
+  novelty:
+    verdict: new
+    vs_published: []
+    delta: ''
+    new_case: Pesquisas e cobertura de 02 a 14/10/2026 conectam flexibilidade, rastreabilidade,
+      colaboração e diversificação de fornecedores.
+  diversity:
+    context: food_supply_chain
+    mechanism: reconfiguration
+    actor: suppliers_and_partners
+    change_type: resilience_shift
+  scores:
+    freshness: 9
+    relevance: 8
+    debate: 8
+    evidence: 7
+    author_fit: 8
+    originality: 9
+    linkedin_fit: 8
+    distance_from_recent_topics: 6.5
+    total: 79.25
+  status: archived
+  diversity_score:
+    distance_from_recent_topics: 6.5
+    closest_topics:
+    - topic_20260915_09
+    overlap:
+    - context
+    explanation: 'Sobreposição recente em: context.'
+- id: topic_20261014_04
+  title: Quando a IA entra no trabalho, o trabalho muda de forma
+  pillars:
+  - ia_aplicada
+  signals:
+  - signal_20261014_001
+  central_question: O que muda na operação quando a adoção de IA acontece em ritmos
+    diferentes dentro da mesma equipe?
+  possible_thesis: 'A adoção de IA não é um interruptor: ela redistribui contexto,
+    tarefas e poder de decisão, e exige redesenho do trabalho para não criar ilhas
+    de capacidade.'
+  author_connection: strong
+  novelty:
+    verdict: new
+    vs_published: []
+    delta: ''
+    new_case: Relato de 11/10/2026 descreve uma curva de adoção em que algumas pessoas
+      experimentam enquanto outras reconstroem seu trabalho.
+  diversity:
+    context: adoption
+    mechanism: work_redesign
+    actor: teams
+    change_type: unexpected_effect
+  scores:
+    freshness: 9
+    relevance: 8
+    debate: 8
+    evidence: 5
+    author_fit: 9
+    originality: 9
+    linkedin_fit: 8
+    distance_from_recent_topics: 10
+    total: 84.0
+  status: archived
+  diversity_score:
+    distance_from_recent_topics: 10
+    closest_topics:
+    - topic_20260901_02
+    - topic_20260901_03
+    - topic_20260901_04
+    - topic_20260907_01
+    - topic_20260914_04
+    - topic_20260914_07
+    - topic_20260914_08
+    - topic_20260915_02
+    - topic_20260915_03
+    - topic_20260915_05
+    - topic_20260915_06
+    - topic_20260915_09
+    - topic_20260923_05
+    - topic_20260923_06
+    - topic_20260923_10
+    - topic_20261001_04
+    - topic_20261013_01
+    - topic_20261013_02
+    - topic_20261013_03
+    - topic_20261013_04
+    - topic_20261013_05
+    overlap: []
+    explanation: Nenhuma dimensão controlada coincide com os topics mais próximos.
+- id: topic_20261014_05
+  title: O agente pode ser a nova superfície de risco da cadeia
+  pillars:
+  - riscos_compliance_resiliencia
+  - ia_aplicada
+  signals:
+  - signal_20261014_002
+  - signal_20261014_010
+  central_question: Como governar agentes que podem agir sobre sistemas críticos quando
+    a resposta rápida também amplia o raio de dano?
+  possible_thesis: 'Em operações críticas, autonomia de agente precisa ser tratada
+    como superfície de risco: autoridade, interrupção, evidência e testes adversariais
+    são parte do desenho, não uma etapa posterior.'
+  author_connection: strong
+  diversity:
+    context: security
+    mechanism: autonomous_action
+    actor: ai_agents
+    change_type: risk_escalation
+  novelty:
+    verdict: revisited
+    vs_published:
+    - topic_20260923_05
+    delta: O tema publicado tratou capacidade ofensiva como risco documentado. Este
+      recorte acrescenta a governança da ação autônoma em cadeia crítica, incluindo
+      moratória de contribuições e autoridade de interrupção.
+    new_case: Em outubro de 2026, um projeto aplicou moratória a contribuições de
+      IA e uma instituição relatou ataques de cadeia em simulações.
+  scores:
+    freshness: 9
+    relevance: 9
+    debate: 9
+    evidence: 7
+    author_fit: 8
+    originality: 9
+    linkedin_fit: 8
+    distance_from_recent_topics: 0.0
+    total: 72.5
+  status: archived
+  diversity_score:
+    distance_from_recent_topics: 0.0
+    closest_topics:
+    - topic_20260923_05
+    overlap:
+    - context
+    - mechanism
+    - actor
+    - change_type
+    explanation: 'Sobreposição recente em: context, mechanism, actor, change_type.'
+- id: topic_20261014_06
+  title: A estratégia de last mile começa antes do último quilômetro
+  pillars:
+  - logistica_last_mile_cx
+  signals:
+  - signal_20261014_004
+  central_question: Quando vale acelerar a entrega e quando vale redesenhar a rede?
+  possible_thesis: Velocidade é apenas uma variável da promessa; rede, cross-docking
+    e custo total podem criar mais valor do que comprimir o último trecho.
+  author_connection: strong
+  diversity:
+    context: network_design
+    mechanism: tradeoff
+    actor: operations_planners
+    change_type: strategic_shift
+  novelty:
+    verdict: revisited
+    vs_published:
+    - topic_20260914_07
+    - topic_20260915_03
+    delta: Os temas publicados trataram margem, velocidade e promessa cumprida. Este
+      recorte desloca a decisão para o desenho de rede, comparando last mile, direct
+      shipping e cross-docking como configurações de valor.
+    new_case: Discussão de 14/10/2026 compara last mile, direct shipping e cross-docking
+      como estratégias de valor.
+  scores:
+    freshness: 9
+    relevance: 9
+    debate: 8
+    evidence: 5
+    author_fit: 10
+    originality: 8
+    linkedin_fit: 9
+    distance_from_recent_topics: 0.0
+    total: 71.5
+  status: archived
+  diversity_score:
+    distance_from_recent_topics: 0.0
+    closest_topics:
+    - topic_20260914_07
+    overlap:
+    - context
+    - mechanism
+    - actor
+    - change_type
+    explanation: 'Sobreposição recente em: context, mechanism, actor, change_type.'

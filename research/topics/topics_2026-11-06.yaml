@@ -1,0 +1,54 @@
+topics:
+- id: topic_author_20261106_analise_dilema_de_lideranca_e_risco_operacional_na_decisao_eleit
+  origin: author_material
+  title: 'Análise: Dilema de Liderança e Risco Operacional na Decisão Eleitoral Brasileira'
+  pillars:
+  - lideranca_operacoes
+  signals: []
+  central_question: Como o intervalo entre uma decisão e sua execução pode limitar
+    o alcance de uma medida, e o que isso ensina sobre coordenação operacional sob
+    pressão?
+  possible_thesis: A prorrogação da votação foi uma decisão justa na leitura do autor,
+    mas seu alcance dependeu do estado de execução de cada seção. Em operações, decidir
+    também exige coordenar a comunicação e a execução dentro da janela disponível.
+  author_connection: 'Forte: conecta a experiência do autor em operações e liderança
+    sob pressão ao mecanismo de decisão, comunicação e execução, sem atribuir a ele
+    experiência pessoal no processo eleitoral.'
+  novelty:
+    verdict: new
+    new_case: 'Caso novo de 25/10/2026: STF prorrogou a votação nacionalmente até
+      19h após relatos de falhas de transporte; a medida foi limitada a seções cujas
+      urnas ainda estavam abertas, expondo uma janela concreta entre decisão e execução.'
+  diversity:
+    context:
+    - eleição brasileira e transporte público no dia da votação
+    mechanism:
+    - latência decisória e coordenação da execução em janela temporal fixa
+    actor:
+    - Justiça Eleitoral, STF, TSE, campanhas e eleitores
+    change_type:
+    - prorrogação emergencial aplicada somente a seções ainda abertas
+  draft_file: content/published/rascunho-prorrogacao-horario-votacao.md
+  evidence_brief: research/briefs/author_material_prorrogacao_horario_votacao.md
+  diversity_score:
+    distance_from_recent_topics: 10
+    closest_topics: &id001
+    - topic_20261014_202
+    - topic_20261014_203
+    - topic_20261014_204
+    - topic_20261014_205
+    - topic_20261014_206
+    - topic_20261022_01
+    - topic_20261022_03
+    - topic_20261022_04
+    overlap: &id002 []
+    explanation: Nenhuma dimensão controlada coincide com os topics mais próximos.
+  diversity_gate:
+    decision: pass
+    minimum_distance: 7.0
+    distance: 10
+    distance_from_recent_topics: 10
+    closest_topics: *id001
+    overlap: *id002
+    explanation: Nenhuma dimensão controlada coincide com os topics mais próximos.
+  status: published

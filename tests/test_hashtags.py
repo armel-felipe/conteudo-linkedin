@@ -19,6 +19,7 @@ from hashtags import (
     load_topics,
     source_hashtags,
 )
+import hashtags
 
 SIGNALS = {
     "signal_1": {
@@ -203,6 +204,40 @@ def test_real_topics_have_three_to_five_hashtags():
 def test_unknown_topic_raises():
     with pytest.raises(KeyError):
         hashtags_for_topic("topic_inexistente_999")
+
+
+def test_draft_cli_resolves_author_topic_from_explicit_draft_file(tmp_path, monkeypatch, capsys):
+    root = tmp_path
+    draft = root / "content" / "drafts" / "author-note.md"
+    draft.parent.mkdir(parents=True)
+    draft.write_text("Texto autoral.\n", encoding="utf-8")
+    topics_dir = root / "research" / "topics"
+    topics_dir.mkdir(parents=True)
+    (topics_dir / "topics_2026-10-30.yaml").write_text(
+        "topics:\n"
+        "- id: topic_author_20261030_note\n"
+        "  origin: author_material\n"
+        "  draft_file: content/drafts/author-note.md\n"
+        "  status: drafted\n"
+        "  title: Decisão operacional\n"
+        "  possible_thesis: O processo exige dono e prazo de execução.\n"
+        "  central_question: Quem deve decidir?\n"
+        "  pillars: [lideranca_operacoes]\n"
+        "  signals: []\n",
+        encoding="utf-8",
+    )
+    signals_dir = root / "research" / "signals"
+    signals_dir.mkdir(parents=True)
+    (signals_dir / "signals_2026-10-30.yaml").write_text("signals: []\n", encoding="utf-8")
+    monkeypatch.setattr(hashtags, "ROOT", root)
+    monkeypatch.setattr(hashtags, "TOPICS_DIR", topics_dir)
+    monkeypatch.setattr(hashtags, "SIGNALS_DIR", signals_dir)
+
+    code = hashtags.main(["--draft", str(draft)])
+
+    output = capsys.readouterr().out
+    assert code == 0
+    assert "#LiderancaOperacional" in output
 
 
 def test_food_delivery_pillar_has_domain_specific_fallback_tags():

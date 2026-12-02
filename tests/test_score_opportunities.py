@@ -1,5 +1,6 @@
 import hashlib
 from pathlib import Path
+import subprocess
 
 import pytest
 import yaml
@@ -62,6 +63,24 @@ def test_scoring_adds_distance_when_history_is_supplied():
     assert result[0]["diversity_score"]["closest_topics"] == ["old"]
 
 
+def test_scoring_blocks_topics_below_minimum_diversity_distance():
+    topic = {"id": "repeat", "status": "candidate", "diversity": {
+        "context": ["varejo"], "mechanism": ["custo"],
+        "actor": ["gestor"], "change_type": ["adocao"],
+    }, "scores": {
+        "freshness": 8, "relevance": 8, "debate": 8, "evidence": 8,
+        "author_fit": 8, "originality": 8, "linkedin_fit": 8,
+        "distance_from_recent_topics": 0,
+    }}
+    result = score_topics(
+        [topic], load_scoring_config(ROOT / "config/scoring.yaml"),
+        recent_topics=[{"id": "old", "diversity": topic["diversity"]}],
+        minimum_distance=7,
+    )
+    assert result[0]["status"] == "blocked"
+    assert result[0]["diversity_gate"]["reason"] == "below_minimum_distance"
+
+
 def test_legacy_scoring_without_history_uses_neutral_distance():
     topic = {"id": "legacy", "scores": {
         "freshness": 8, "relevance": 8, "debate": 8, "evidence": 8,
@@ -121,17 +140,28 @@ def test_run_scoring_rejects_invalid_weight_maps(weights):
 
 def test_parallel_scoring_uses_same_topics_and_reports_movements():
     report = load_yaml("research/audits/scoring-parallel-2026-09-06.yaml")
-    topics = load_yaml(report["method"]["sample_path"])["topics"]
-    config_path = ROOT / "config/scoring.yaml"
-    current_weights = load_scoring_config(config_path)
+    revision = report["sample_revision"]
+    sample_bytes = subprocess.run(
+        ["git", "show", f"{revision}:{report['method']['sample_path']}"],
+        cwd=ROOT,
+        check=True,
+        capture_output=True,
+    ).stdout
+    topics = yaml.safe_load(sample_bytes)["topics"]
+    historical_config = subprocess.run(
+        ["git", "show", f"{report['weights_revision']}:config/scoring.yaml"],
+        cwd=ROOT,
+        check=True,
+        capture_output=True,
+    ).stdout
+    current_weights = yaml.safe_load(historical_config)["weights"]
     alternative_weights = report["alternative_weights"]
 
     assert report["same_sample"] is True
     assert [topic["id"] for topic in topics] == report["method"]["sample_topic_ids"]
     assert report["current_weights"] == current_weights
-    assert hashlib.sha256(config_path.read_bytes()).hexdigest() == SCORING_CONFIG_SHA256
-    sample_path = ROOT / report["method"]["sample_path"]
-    sample_fingerprint = f"sha256:{hashlib.sha256(sample_path.read_bytes()).hexdigest()}"
+    assert hashlib.sha256(historical_config).hexdigest() == SCORING_CONFIG_SHA256
+    sample_fingerprint = f"sha256:{hashlib.sha256(sample_bytes).hexdigest()}"
     assert report["sample_fingerprint"] == sample_fingerprint
 
     current = run_scoring(topics, current_weights)

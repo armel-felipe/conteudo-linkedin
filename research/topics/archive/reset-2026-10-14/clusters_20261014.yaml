@@ -1,0 +1,326 @@
+clusters:
+- id: cluster_signal_20261014_101
+  signal_ids:
+  - signal_20261014_101
+  - signal_20261014_102
+  - signal_20261014_103
+  pillars:
+  - ia_aplicada
+  - riscos_compliance_resiliencia
+  signals:
+  - id: signal_20261014_101
+    title: A adoção de IA criou um imposto de verificação
+    pillars:
+    - ia_aplicada
+    source:
+      type: hackernews
+      publisher: The New York Times / Hacker News
+      url: https://www.nytimes.com/2026/10/10/business/dealbook/ai-verification-tax-rework.html
+      published_at: '2026-10-10'
+    observation: O debate chama de verification tax o retrabalho necessário para conferir
+      saídas de IA antes de usá-las.
+    debate:
+      side_a: Acelerar a produção com IA e revisar depois.
+      side_b: Medir a verificação como custo operacional da adoção, não como detalhe
+        do usuário.
+    evidence:
+    - O item é apresentado como What's Dragging Down AI Efficiency? The Verification
+      Tax.
+    possible_angle: 'A produtividade bruta da IA pode esconder uma segunda fila de
+      trabalho: conferir, corrigir e justificar o que ela produziu.'
+    author_connection: Conecta automação a qualidade, custo e desenho do processo.
+    scores:
+      freshness: 9
+      relevance: 9
+      debate: 8
+      evidence: 5
+      author_fit: 9
+      originality: 9
+      linkedin_fit: 8
+    diversity:
+      context: knowledge_work
+      mechanism: verification_tax
+      actor: finance_teams
+      change_type: quality_shift
+    created_at: '2026-10-14'
+    status: discovered
+  - id: signal_20261014_102
+    title: Quando humano e IA discordam, a decisão precisa de dono
+    pillars:
+    - ia_aplicada
+    - riscos_compliance_resiliencia
+    source:
+      type: reddit
+      publisher: r/AI_Governance
+      url: https://www.reddit.com/r/AI_Governance/comments/1x5l3li/when_an_ai_and_a_human_disagree_on_a_decision_who/
+      published_at: '2026-10-14'
+    observation: A pergunta da comunidade desloca a discussão de acurácia para propriedade
+      da decisão e o que acontece depois da divergência.
+    debate:
+      side_a: Seguir o modelo quando ele tem mais dados.
+      side_b: Definir autoridade, escalonamento e registro quando pessoa e modelo
+        discordam.
+    evidence:
+    - O título pergunta quem owns the call e o que acontece depois quando AI e humano
+      discordam.
+    possible_angle: O teste de governança não é evitar toda discordância, mas tornar
+      a divergência operável.
+    author_connection: Conecta IA a decisão operacional, responsabilidade e escalonamento.
+    scores:
+      freshness: 9
+      relevance: 9
+      debate: 9
+      evidence: 5
+      author_fit: 9
+      originality: 9
+      linkedin_fit: 8
+    diversity:
+      context: decision_governance
+      mechanism: escalation
+      actor: human_ai_pair
+      change_type: accountability_shift
+    created_at: '2026-10-14'
+    status: discovered
+  - id: signal_20261014_103
+    title: A adoção desigual cria workflows diferentes dentro da mesma equipe
+    pillars:
+    - ia_aplicada
+    source:
+      type: reddit
+      publisher: r/ExperiencedDevs
+      url: https://www.reddit.com/r/ExperiencedDevs/comments/1x5l4te/when_does_the_ai_reality_set_in_for_middle_and/
+      published_at: '2026-10-10'
+    observation: A discussão relata diferença entre equipes maduras em processos e
+      grupos que usam IA para mudanças de baixo impacto, com fluxos e confiança desiguais.
+    debate:
+      side_a: Cada pessoa encontra seu próprio modo de usar IA.
+      side_b: A organização precisa criar práticas comuns para não multiplicar workflows
+        incompatíveis.
+    evidence:
+    - O recorte contrapõe equipes com processos maduros a usos de alta velocidade
+      em tarefas pouco relevantes.
+    possible_angle: A adoção não se espalha como ferramenta; ela se espalha como diferença
+      de método entre equipes.
+    author_connection: Conecta adoção tecnológica a maturidade de processo e coordenação.
+    scores:
+      freshness: 9
+      relevance: 8
+      debate: 8
+      evidence: 5
+      author_fit: 9
+      originality: 8
+      linkedin_fit: 8
+    diversity:
+      context: team_coordination
+      mechanism: workflow_variance
+      actor: knowledge_workers
+      change_type: capability_gap
+    created_at: '2026-10-14'
+    status: discovered
+- id: cluster_signal_20261014_104
+  signal_ids:
+  - signal_20261014_104
+  pillars:
+  - logistica_last_mile_cx
+  signals:
+  - id: signal_20261014_104
+    title: A última milha está virando orquestração entre parceiros
+    pillars:
+    - logistica_last_mile_cx
+    source:
+      type: web
+      publisher: GlobeNewswire / Nucleus Research
+      url: https://www.globenewswire.com/news-release/2026/10/14/3380866/0/en/orchestrating-last-mile-operations-at-scale-nucleus-research-names-nuvizz-an-accelerator-in-the-2026-tms-value-matrix.html
+      published_at: '2026-10-14'
+    observation: A cobertura descreve operações de motorista e hub com rastreamento,
+      prova de entrega, retornos e exceções padronizados entre transportadoras e parceiros
+      heterogêneos.
+    debate:
+      side_a: Cada parceiro opera com seu próprio processo e tecnologia.
+      side_b: A operação precisa de workflows comuns mesmo com parceiros heterogêneos.
+    evidence:
+    - O texto cita live tracking, proof of delivery, returns, exception handling e
+      common workflows across heterogeneous carrier environments.
+    possible_angle: A escala da última milha depende menos de controlar todos os ativos
+      e mais de orquestrar eventos entre empresas diferentes.
+    author_connection: Conecta last mile, integração operacional e qualidade de execução.
+    scores:
+      freshness: 9
+      relevance: 9
+      debate: 8
+      evidence: 7
+      author_fit: 10
+      originality: 9
+      linkedin_fit: 9
+    diversity:
+      context: carrier_ecosystem
+      mechanism: workflow_standardization
+      actor: partners
+      change_type: coordination_shift
+    created_at: '2026-10-14'
+    status: discovered
+- id: cluster_signal_20261014_105
+  signal_ids:
+  - signal_20261014_105
+  pillars:
+  - logistica_last_mile_cx
+  signals:
+  - id: signal_20261014_105
+    title: Melhorar a entrega exige uma cadeia de prontidão, não só rota
+    pillars:
+    - logistica_last_mile_cx
+    source:
+      type: linkedin
+      publisher: Columat
+      url: https://www.linkedin.com/posts/columat_most-last-mile-problems-arent-delivery-problems-activity-7513913161335603200-E7Sy
+      published_at: '2026-10-08'
+    observation: O post afirma que muitos problemas atribuídos à entrega são problemas
+      de rede e que a operação precisa conectar fulfillment, endereço, serviço, rastreamento,
+      comunicação e primeira tentativa.
+    debate:
+      side_a: Acelerar rota e produtividade do motorista.
+      side_b: Corrigir dependências anteriores e posteriores que determinam se a entrega
+        pode dar certo.
+    evidence:
+    - O recorte lista fulfilment readiness, accurate addresses, tracking, customer
+      communication, first attempt e exception management.
+    possible_angle: A promessa de entrega começa antes do veículo sair e termina depois
+      da rota, na prova e na exceção.
+    author_connection: Conexão direta com fulfillment, promessa e recuperação operacional.
+    scores:
+      freshness: 8
+      relevance: 9
+      debate: 8
+      evidence: 6
+      author_fit: 10
+      originality: 9
+      linkedin_fit: 9
+    diversity:
+      context: service_system
+      mechanism: dependency_chain
+      actor: cross_functional_ops
+      change_type: metric_shift
+    created_at: '2026-10-14'
+    status: discovered
+- id: cluster_signal_20261014_106
+  signal_ids:
+  - signal_20261014_106
+  pillars:
+  - lideranca_operacoes
+  signals:
+  - id: signal_20261014_106
+    title: Autonomia funciona melhor quando existe intervenção contextual
+    pillars:
+    - lideranca_operacoes
+    source:
+      type: web
+      publisher: raw research / Netflix context-not-control discussion
+      url: https://www.reflector.com/news/national/ukg-advances-workforce-operations-leadership-with-expansion-of-ukg-frontline-worker-network/article_61bc7a6b-03f0-567a-b4ee-53e42a2387b5.html
+      published_at: '2026-10-08'
+    observation: O recorte de pesquisa associa autonomia a decisão e coaching, mas
+      preserva intervenção gerencial em crises, riscos éticos ou ausência de contexto.
+    debate:
+      side_a: Autonomia significa não interferir.
+      side_b: Autonomia exige contexto e intervenção em situações-limite.
+    evidence:
+    - O material distingue context, not control de intervenção em crises, riscos éticos
+      e falta de contexto.
+    possible_angle: 'A liderança madura não escolhe entre controle e abandono: define
+      quando a intervenção volta a ser necessária.'
+    author_connection: Conecta liderança operacional, autonomia e gestão por contexto.
+    scores:
+      freshness: 8
+      relevance: 8
+      debate: 8
+      evidence: 4
+      author_fit: 9
+      originality: 8
+      linkedin_fit: 8
+    diversity:
+      context: leadership_system
+      mechanism: contextual_intervention
+      actor: managers
+      change_type: autonomy_boundary
+    created_at: '2026-10-14'
+    status: discovered
+- id: cluster_signal_20261014_107
+  signal_ids:
+  - signal_20261014_107
+  - signal_20261014_108
+  pillars:
+  - alimentos_consumo_sustentabilidade
+  - riscos_compliance_resiliencia
+  signals:
+  - id: signal_20261014_107
+    title: Regionalizar fornecedores aparece como resposta a choques climáticos
+    pillars:
+    - alimentos_consumo_sustentabilidade
+    - riscos_compliance_resiliencia
+    source:
+      type: web
+      publisher: Infiniti Research
+      url: https://blog.infinitiresearch.com/thoughts/climate-resilient-crop-supply-chains
+      published_at: '2026-10-07'
+    observation: A análise recomenda encurtar linhas de fornecimento, desenvolver
+      fornecedores regionais e entender capacidades locais para reduzir exposição
+      a choques internacionais.
+    debate:
+      side_a: Manter sourcing global pela eficiência e escala.
+      side_b: Regionalizar parte da cadeia para ganhar capacidade de absorção de choques.
+    evidence:
+    - O texto associa shorten supply lines, regional supplier development e resiliência
+      contra international shocks.
+    possible_angle: 'Diversificação não é apenas ter dois fornecedores: pode ser mudar
+      a geografia da dependência.'
+    author_connection: Conecta cadeia de suprimentos, risco e sustentabilidade econômica.
+    scores:
+      freshness: 8
+      relevance: 8
+      debate: 8
+      evidence: 5
+      author_fit: 8
+      originality: 9
+      linkedin_fit: 8
+    diversity:
+      context: regional_sourcing
+      mechanism: localization
+      actor: suppliers
+      change_type: network_shift
+    created_at: '2026-10-14'
+    status: discovered
+  - id: signal_20261014_108
+    title: Resiliência alimentar é capacidade contínua de conectar produção e mercado
+    pillars:
+    - alimentos_consumo_sustentabilidade
+    source:
+      type: youtube
+      publisher: Berkeley Food Institute / Sustain
+      url: https://www.youtube.com/watch?v=Jm_XtXSV7aM
+      published_at: '2026-10-10'
+    observation: Webinars sobre resiliência alimentar destacam conexão entre agricultores
+      e mercados, infraestrutura e flexibilidade de cadeias.
+    debate:
+      side_a: Resiliência é manter estoque e proteger ativos.
+      side_b: Resiliência também é criar conexões e infraestrutura que permitam redirecionar
+        fluxo.
+    evidence:
+    - O destaque do webinar associa resilient food system a connecting farmers to
+      markets e flexible supply chains.
+    possible_angle: A capacidade de resposta de uma cadeia pode depender mais de suas
+      conexões do que de seu buffer isolado.
+    author_connection: Conecta operações, rede de fornecedores e sustentabilidade.
+    scores:
+      freshness: 8
+      relevance: 7
+      debate: 8
+      evidence: 5
+      author_fit: 8
+      originality: 9
+      linkedin_fit: 7
+    diversity:
+      context: food_system
+      mechanism: market_linkage
+      actor: farmers_and_markets
+      change_type: capability_shift
+    created_at: '2026-10-14'
+    status: discovered

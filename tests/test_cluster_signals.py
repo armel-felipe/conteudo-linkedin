@@ -1,6 +1,7 @@
 import pytest
+import yaml
 
-from cluster_signals import cluster_signals
+from cluster_signals import cluster_signals, load_signals
 
 
 def signal(signal_id, title, pillar, side_a, side_b):
@@ -34,3 +35,17 @@ def test_empty_input_is_valid_and_duplicate_ids_fail():
 def test_missing_required_signal_fields_fail():
     with pytest.raises(ValueError, match="required"):
         cluster_signals([{"id": "s1", "title": "missing fields"}])
+
+
+def test_load_signals_ignores_persisted_research_coverage(tmp_path):
+    first = signal("s1", "ERP e workflow", "ia_aplicada", "integrar", "substituir")
+    second = signal("s2", "Agentes e workflow", "ia_aplicada", "integrar", "substituir")
+    coverage = {"runs": [{"run_id": "run-1", "executed_queries": [{"query": "q"}]}]}
+    path = tmp_path / "signals.yaml"
+    path.write_text(yaml.safe_dump({"research_coverage": coverage, "signals": [first, second]}), encoding="utf-8")
+
+    loaded = load_signals(path)
+
+    assert loaded == [first, second]
+    assert len(cluster_signals(loaded)) == 1
+    assert cluster_signals(loaded)[0]["signal_ids"] == ["s1", "s2"]

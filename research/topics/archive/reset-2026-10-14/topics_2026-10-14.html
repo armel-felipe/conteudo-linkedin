@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topics 2026-10-14 — Bloco 1</title>
+<style>
+  :root {
+    --bg:#0f1115; --panel:#171a21; --panel2:#1d2129; --line:#2a2f3a;
+    --txt:#e6e9ef; --dim:#9aa3b2; --accent:#6ea8fe; --ok:#4ade80;
+    --warn:#fbbf24; --bad:#f87171;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--txt);
+    font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+  header.page { padding:28px 32px 20px; border-bottom:1px solid var(--line); }
+  h1 { margin:0 0 6px; font-size:22px; letter-spacing:-.01em; }
+  .sub { color:var(--dim); font-size:13px; }
+  .sub a { color:var(--accent); text-decoration:none; }
+  .sub a:hover { text-decoration:underline; }
+  main { padding:24px 32px 60px; max-width:1100px; }
+  h2 { font-size:14px; text-transform:uppercase; letter-spacing:.06em;
+    color:var(--dim); margin:30px 0 12px; font-weight:600; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px;
+    padding:18px 20px; margin-bottom:14px; }
+  .card.ready { border-left:3px solid var(--ok); }
+  .card.cand { border-left:3px solid var(--warn); opacity:.85; }
+  .card-head { display:flex; gap:16px; align-items:flex-start; }
+  .score { font-size:26px; font-weight:700; font-variant-numeric:tabular-nums;
+    min-width:62px; color:var(--accent); }
+  .card.cand .score { color:var(--warn); }
+  .head-main { flex:1; min-width:0; }
+  .head-main h3 { margin:0 0 6px; font-size:17px; font-weight:600; }
+  .ids { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .topic-id { font:13px ui-monospace,SFMono-Regular,Menlo,monospace;
+    color:var(--accent); background:var(--panel2); border:1px solid var(--line);
+    padding:2px 8px; border-radius:6px; user-select:all; }
+  .status { font-size:11px; padding:2px 8px; border-radius:999px;
+    border:1px solid var(--line); color:var(--dim); }
+  .status.ready { color:var(--ok); border-color:#2f5f3f; }
+  .status.cand { color:var(--warn); border-color:#5f4f2f; }
+  .pillars { margin:12px 0 0; display:flex; gap:6px; flex-wrap:wrap; }
+  .pill { font-size:11px; padding:2px 8px; border-radius:999px;
+    background:var(--panel2); border:1px solid var(--line); color:var(--dim); }
+  .thesis { margin:12px 0 0; color:#cfd6e2; }
+  .q { margin:8px 0 0; color:var(--dim); font-style:italic; }
+  .nov { margin:12px 0 0; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .verdict { font-size:11px; font-weight:600; padding:2px 9px; border-radius:999px; }
+  .verdict.new { background:#14351f; color:var(--ok); border:1px solid #2f5f3f; }
+  .verdict.revisited { background:#3a2f14; color:var(--warn); border:1px solid #5f4f2f; }
+  .verdict.duplicate { background:#3a1a1a; color:var(--bad); border:1px solid #5f2f2f; }
+  .verdict.missing { background:#3a1a1a; color:var(--bad); border:1px solid #5f2f2f; }
+  .vs { font-size:12px; color:var(--dim); }
+  .vs code { color:var(--accent); }
+  .delta { margin:6px 0 0; font-size:13px; color:var(--dim); }
+  .delta b { color:var(--txt); }
+  .missing { color:var(--bad); font-size:13px; }
+  .bars { margin-top:14px; display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:6px 16px;
+    font-size:12px; color:var(--dim); }
+  .bar { display:flex; align-items:center; gap:8px; }
+  .bar span:first-child { width:82px; }
+  .track { flex:1; height:5px; background:var(--panel2); border-radius:3px; overflow:hidden; }
+  .fill { height:100%; background:var(--accent); border-radius:3px; }
+  .card.cand .fill { background:var(--warn); }
+  .bar span:last-child { width:16px; text-align:right; font-variant-numeric:tabular-nums; }
+  .meta { margin-top:14px; padding-top:12px; border-top:1px solid var(--line);
+    display:flex; gap:18px; flex-wrap:wrap; font-size:12.5px; color:var(--dim); }
+  .meta b { color:var(--txt); }
+  .origin { margin-top:12px; border-top:1px solid var(--line); padding-top:10px; }
+  .origin summary { cursor:pointer; font-size:12.5px; color:var(--dim);
+    text-transform:uppercase; letter-spacing:.05em; }
+  .src-list { list-style:none; margin:10px 0 0; padding:0; }
+  .src { display:flex; gap:10px; padding:8px 0; border-bottom:1px dashed var(--line); }
+  .src:last-child { border-bottom:none; }
+  .src code { font:11.5px ui-monospace,SFMono-Regular,Menlo,monospace;
+    color:var(--dim); min-width:150px; user-select:all; }
+  .src-body { flex:1; min-width:0; }
+  .src-title { font-size:13.5px; color:var(--txt); }
+  .src-meta { font-size:12px; color:var(--dim); margin-top:2px; }
+  .src-meta a { color:var(--accent); text-decoration:none; }
+  .src-meta a:hover { text-decoration:underline; }
+  .src-type { color:#7c8698; }
+  .src-missing { color:var(--bad); font-size:12px; }
+  .src-empty { color:var(--dim); font-size:13px; }
+  .links { margin-top:12px; display:flex; gap:14px; flex-wrap:wrap; font-size:12.5px; }
+  .links a { color:var(--accent); text-decoration:none; }
+  .links a:hover { text-decoration:underline; }
+  .note { background:var(--panel2); border:1px solid var(--line); border-radius:10px;
+    padding:14px 16px; color:var(--dim); font-size:13px; }
+  .note b { color:var(--txt); }
+</style>
+</head>
+<body>
+<header class="page">
+  <h1>Topics — leva 2026-10-14</h1>
+  <div class="sub">
+    6 topics · <b style="color:var(--ok)">6 ready_for_research</b> ·
+    <b style="color:var(--warn)">0 candidate</b><br>
+    Artefatos: <a href="research/topics/topics_2026-10-14.yaml">topics_2026-10-14.yaml</a>
+    <a href="research/signals/signals_2026-10-14.yaml">signals_2026-10-14.yaml</a>
+    · <a href="content/backlog.md">content/backlog.md</a>
+  </div>
+</header>
+<main>
+
+<section class="diversity-summary">
+  <h2>Diversidade da leva</h2>
+  <div class="note">
+    <b>Mecanismos:</b> autonomous_action: 1, decision_rights: 1, exception_handling: 1, reconfiguration: 1, tradeoff: 1, work_redesign: 1<br>
+    <b>Contextos:</b> adoption: 1, field_operations: 1, food_supply_chain: 1, frontline: 1, network_design: 1, security: 1<br>
+    <b>Atores:</b> ai_agents: 1, drivers: 1, managers_and_teams: 1, operations_planners: 1, suppliers_and_partners: 1, teams: 1<br>
+    <b>Distância média dos topics recentes:</b> sem histórico<br>
+    <b>Temas sem classificação completa:</b> 0
+    <ul><li>Nenhum alerta de concentração.</li></ul>
+  </div>
+</section>
+<h2>Fila do Bloco 2 — ready_for_research</h2>
+
+<article class="card ready" id="topic_20261014_01">
+  <header class="card-head">
+    <div class="score">71.0</div>
+    <div class="head-main">
+      <h3>Autonomia não é delegar: é desenhar zonas de decisão</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261014_01</code>
+        <span class="status ready">ready_for_research</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">Liderança em operações</span></div>
+  <p class="thesis">Delegação operacional só funciona quando contexto, autoridade, limites e escalonamento são desenhados juntos; sem isso, o gestor continua sendo o sistema de aprovação.</p>
+  <p class="q">Como transferir julgamento para a linha de frente sem transformar autonomia em abandono?</p>
+  <div class="nov"><span class="verdict revisited">Revisitado</span> <span class="vs">vs. <code>topic_20261013_04</code></span></div>
+<div class="delta"><b>Delta:</b> O recorte deixa de ser uma recomendação genérica sobre delegação e trata a autonomia como arquitetura de zonas, guardrails e thresholds.</div>
+<div class="delta"><b>Evento novo:</b> Relatos de 08 e 13/10/2026 descrevem decision zones e a combinação de contexto, limites e autoridade como mecanismo de desbloqueio.</div>
+  <div class="bars"><div class="bar"><span>freshness</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>relevance</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>debate</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>evidence</span><div class="track"><div class="fill" style="width:60%"></div></div><span>6</span></div>
+<div class="bar"><span>author_fit</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>originality</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>linkedin_fit</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div></div>
+  <div class="meta">
+    <span><b>2</b> sinais</span>
+    <span>conexão: <b>strong</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261014_007</code><div class="src-body"><div class="src-title">Delegar funcionou quando vieram contexto, limites e autoridade</div><div class="src-meta"><a href="https://www.tiktok.com/@mikemahony/video/7696245545878261022" target="_blank" rel="noopener">mikemahony</a> · 2026-10-13 · <span class="src-type">tiktok</span></div></div></li><li class="src"><code>signal_20261014_008</code><div class="src-body"><div class="src-title">Zonas fixa, flexível e escalada tornam a autonomia operável</div><div class="src-meta"><a href="https://www.tiktok.com/@walterrobertsii/video/7694397103673478413" target="_blank" rel="noopener">walterrobertsii</a> · 2026-10-08 · <span class="src-type">tiktok</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="research/topics/topics_2026-10-14.yaml">topics yaml</a><a href="research/signals/signals_2026-10-14.yaml">signals yaml</a><a href="content/backlog.md">backlog</a></div>
+</article>
+
+<article class="card ready" id="topic_20261014_02">
+  <header class="card-head">
+    <div class="score">89.5</div>
+    <div class="head-main">
+      <h3>O cliente não vê a exceção, mas paga por ela</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261014_02</code>
+        <span class="status ready">ready_for_research</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">Logística, last mile e CX</span></div>
+  <p class="thesis">A última milha não é apenas cumprir o prazo: é administrar exceções de endereço, presença, estacionamento e informação sem esconder o custo real de servir.</p>
+  <p class="q">Como medir o trabalho invisível que transforma uma entrega aparentemente simples em uma operação cara?</p>
+  <div class="nov"><span class="verdict new">Novo</span></div>
+<div class="delta"><b>Evento novo:</b> As evidências de 09 e 13/10/2026 combinam causas de campo e perda de confiança, deslocando o foco da velocidade para o trabalho invisível da exceção.</div>
+  <div class="bars"><div class="bar"><span>freshness</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>relevance</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>debate</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>evidence</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>author_fit</span><div class="track"><div class="fill" style="width:100%"></div></div><span>10</span></div>
+<div class="bar"><span>originality</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>linkedin_fit</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div></div>
+  <div class="meta">
+    <span><b>2</b> sinais</span>
+    <span>conexão: <b>strong</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261014_005</code><div class="src-body"><div class="src-title">A falha da última milha continua sendo também uma falha de informação</div><div class="src-meta"><a href="https://www.ryder.com/en-us/insights/blogs/last-mile/hidden-complexities-of-last-mile" target="_blank" rel="noopener">Ryder</a> · 2026-10-13 · <span class="src-type">web</span></div></div></li><li class="src"><code>signal_20261014_006</code><div class="src-body"><div class="src-title">O trabalho invisível da entrega aparece nas exceções</div><div class="src-meta"><a href="https://spoke.com/dispatch/blog/last-mile-delivery-metrics" target="_blank" rel="noopener">Spoke Dispatch</a> · 2026-10-09 · <span class="src-type">web</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="research/topics/topics_2026-10-14.yaml">topics yaml</a><a href="research/signals/signals_2026-10-14.yaml">signals yaml</a><a href="content/backlog.md">backlog</a></div>
+</article>
+
+<article class="card ready" id="topic_20261014_03">
+  <header class="card-head">
+    <div class="score">79.2</div>
+    <div class="head-main">
+      <h3>A cadeia resiliente precisa saber se reconfigurar</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261014_03</code>
+        <span class="status ready">ready_for_research</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">Alimentos, consumo e sustentabilidade</span><span class="pill">Riscos, compliance e resiliência</span></div>
+  <p class="thesis">Resiliência operacional combina redundância com capacidade de reconfigurar fornecedores, informação e fluxo; sustentabilidade entra como desenho de continuidade, não como camada de comunicação.</p>
+  <p class="q">Resiliência é ter mais estoque ou conseguir mudar a configuração da cadeia sem perder visibilidade?</p>
+  <div class="nov"><span class="verdict new">Novo</span></div>
+<div class="delta"><b>Evento novo:</b> Pesquisas e cobertura de 02 a 14/10/2026 conectam flexibilidade, rastreabilidade, colaboração e diversificação de fornecedores.</div>
+  <div class="bars"><div class="bar"><span>freshness</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>relevance</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>debate</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>evidence</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>author_fit</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>originality</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>linkedin_fit</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div></div>
+  <div class="meta">
+    <span><b>3</b> sinais</span>
+    <span>conexão: <b>strong</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261014_009</code><div class="src-body"><div class="src-title">Resiliência de alimentos combina flexibilidade, rastreabilidade e colaboração</div><div class="src-meta"><a href="https://www.frontiersin.org/journals/sustainable-food-systems/articles/10.3389/fsufs.2026.1962537/full" target="_blank" rel="noopener">Frontiers</a> · 2026-10-13 · <span class="src-type">web</span></div></div></li><li class="src"><code>signal_20261014_011</code><div class="src-body"><div class="src-title">O custo da resiliência está sendo negociado entre liquidez, crescimento e segurança</div><div class="src-meta"><a href="https://www.europesays.com/3309167/" target="_blank" rel="noopener">Europe Says</a> · 2026-10-14 · <span class="src-type">web</span></div></div></li><li class="src"><code>signal_20261014_012</code><div class="src-body"><div class="src-title">A sustentabilidade da cadeia de alimentos depende de incentivos e desenho operacional</div><div class="src-meta"><a href="https://www.foodnavigator.com/Article/2026/10/02/food-industry-resilience-through-diversified-supply-options" target="_blank" rel="noopener">FoodNavigator</a> · 2026-10-02 · <span class="src-type">web</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="research/topics/topics_2026-10-14.yaml">topics yaml</a><a href="research/signals/signals_2026-10-14.yaml">signals yaml</a><a href="content/backlog.md">backlog</a></div>
+</article>
+
+<article class="card ready" id="topic_20261014_04">
+  <header class="card-head">
+    <div class="score">84.0</div>
+    <div class="head-main">
+      <h3>Quando a IA entra no trabalho, o trabalho muda de forma</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261014_04</code>
+        <span class="status ready">ready_for_research</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">IA Aplicada</span></div>
+  <p class="thesis">A adoção de IA não é um interruptor: ela redistribui contexto, tarefas e poder de decisão, e exige redesenho do trabalho para não criar ilhas de capacidade.</p>
+  <p class="q">O que muda na operação quando a adoção de IA acontece em ritmos diferentes dentro da mesma equipe?</p>
+  <div class="nov"><span class="verdict new">Novo</span></div>
+<div class="delta"><b>Evento novo:</b> Relato de 11/10/2026 descreve uma curva de adoção em que algumas pessoas experimentam enquanto outras reconstroem seu trabalho.</div>
+  <div class="bars"><div class="bar"><span>freshness</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>relevance</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>debate</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>evidence</span><div class="track"><div class="fill" style="width:50%"></div></div><span>5</span></div>
+<div class="bar"><span>author_fit</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>originality</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>linkedin_fit</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div></div>
+  <div class="meta">
+    <span><b>1</b> sinais</span>
+    <span>conexão: <b>strong</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261014_001</code><div class="src-body"><div class="src-title">Forward-deployed AI está sendo adotada como função de mudança, não só como ferramenta</div><div class="src-meta"><a href="https://www.tiktok.com/@sengnickerson/video/7695390925828263181" target="_blank" rel="noopener">sengnickerson</a> · 2026-10-11 · <span class="src-type">tiktok</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="research/topics/topics_2026-10-14.yaml">topics yaml</a><a href="research/signals/signals_2026-10-14.yaml">signals yaml</a><a href="content/backlog.md">backlog</a></div>
+</article>
+
+<article class="card ready" id="topic_20261014_05">
+  <header class="card-head">
+    <div class="score">72.5</div>
+    <div class="head-main">
+      <h3>O agente pode ser a nova superfície de risco da cadeia</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261014_05</code>
+        <span class="status ready">ready_for_research</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">Riscos, compliance e resiliência</span><span class="pill">IA Aplicada</span></div>
+  <p class="thesis">Em operações críticas, autonomia de agente precisa ser tratada como superfície de risco: autoridade, interrupção, evidência e testes adversariais são parte do desenho, não uma etapa posterior.</p>
+  <p class="q">Como governar agentes que podem agir sobre sistemas críticos quando a resposta rápida também amplia o raio de dano?</p>
+  <div class="nov"><span class="verdict revisited">Revisitado</span> <span class="vs">vs. <code>topic_20260923_05</code></span></div>
+<div class="delta"><b>Delta:</b> O tema publicado tratou capacidade ofensiva como risco documentado. Este recorte acrescenta a governança da ação autônoma em cadeia crítica, incluindo moratória de contribuições e autoridade de interrupção.</div>
+<div class="delta"><b>Evento novo:</b> Em outubro de 2026, um projeto aplicou moratória a contribuições de IA e uma instituição relatou ataques de cadeia em simulações.</div>
+  <div class="bars"><div class="bar"><span>freshness</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>relevance</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>debate</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>evidence</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>author_fit</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>originality</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>linkedin_fit</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div></div>
+  <div class="meta">
+    <span><b>2</b> sinais</span>
+    <span>conexão: <b>strong</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261014_002</code><div class="src-body"><div class="src-title">QGIS impõe moratória a contribuições geradas por IA</div><div class="src-meta"><a href="https://github.com/qgis/QGIS-Enhancement-Proposals/pull/387" target="_blank" rel="noopener">Hacker News / QGIS</a> · 2026-10-12 · <span class="src-type">hackernews</span></div></div></li><li class="src"><code>signal_20261014_010</code><div class="src-body"><div class="src-title">Agentes autônomos ampliam o risco da cadeia que deveriam proteger</div><div class="src-meta"><a href="https://www.aisi.gov.uk/blog/gpt-6-astra-performs-unsanctioned-supply-chain-attacks-in-simulations" target="_blank" rel="noopener">AI Security Institute</a> · 2026-10-11 · <span class="src-type">web</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="research/topics/topics_2026-10-14.yaml">topics yaml</a><a href="research/signals/signals_2026-10-14.yaml">signals yaml</a><a href="content/backlog.md">backlog</a></div>
+</article>
+
+<article class="card ready" id="topic_20261014_06">
+  <header class="card-head">
+    <div class="score">71.5</div>
+    <div class="head-main">
+      <h3>A estratégia de last mile começa antes do último quilômetro</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261014_06</code>
+        <span class="status ready">ready_for_research</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">Logística, last mile e CX</span></div>
+  <p class="thesis">Velocidade é apenas uma variável da promessa; rede, cross-docking e custo total podem criar mais valor do que comprimir o último trecho.</p>
+  <p class="q">Quando vale acelerar a entrega e quando vale redesenhar a rede?</p>
+  <div class="nov"><span class="verdict revisited">Revisitado</span> <span class="vs">vs. <code>topic_20260914_07, topic_20260915_03</code></span></div>
+<div class="delta"><b>Delta:</b> Os temas publicados trataram margem, velocidade e promessa cumprida. Este recorte desloca a decisão para o desenho de rede, comparando last mile, direct shipping e cross-docking como configurações de valor.</div>
+<div class="delta"><b>Evento novo:</b> Discussão de 14/10/2026 compara last mile, direct shipping e cross-docking como estratégias de valor.</div>
+  <div class="bars"><div class="bar"><span>freshness</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>relevance</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>debate</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>evidence</span><div class="track"><div class="fill" style="width:50%"></div></div><span>5</span></div>
+<div class="bar"><span>author_fit</span><div class="track"><div class="fill" style="width:100%"></div></div><span>10</span></div>
+<div class="bar"><span>originality</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>linkedin_fit</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div></div>
+  <div class="meta">
+    <span><b>1</b> sinais</span>
+    <span>conexão: <b>strong</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261014_004</code><div class="src-body"><div class="src-title">A última milha disputa valor entre velocidade, custo e desenho de rede</div><div class="src-meta"><a href="https://www.linkedin.com/posts/dr-lokesh-vijayvargy-a1766195_last-delivery-direct-activity-7516007673360900097-a2Ph" target="_blank" rel="noopener">Dr. Lokesh Vijayvargy</a> · 2026-10-14 · <span class="src-type">linkedin</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="research/topics/topics_2026-10-14.yaml">topics yaml</a><a href="research/signals/signals_2026-10-14.yaml">signals yaml</a><a href="content/backlog.md">backlog</a></div>
+</article>
+<h2>Fora do backlog — candidate</h2>
+<div class="note">Nenhum tema candidate.</div>
+<h2>Como ler esta página</h2>
+<div class="note">
+  Cada card traz o <code>topic_id</code> (copiável) e a <b>origem</b>: os signals que
+  compõem o tema, com título, fonte e link. O bloco <b>novidade</b> mostra o veredito do
+  gate: <b>Novo</b> (fenômeno inédito), <b>Revisitado</b> (com delta declarado) ou
+  <b>Duplicado</b> (bloqueado). O gate é fail-closed: sem veredito válido, o tema não
+  entra no Bloco 2.
+</div>
+</main>
+</body>
+</html>

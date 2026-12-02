@@ -95,11 +95,7 @@ def _review_passes(review, artifact_path):
         return False
     return (
         review.get("artifact") == artifact_path
-        and review.get("decision") == "approved"
-        and review.get("coverage", 0) >= 0.99
-        and all(score >= 9 for score in review["criteria"].values())
-        and review.get("hard_failures") == []
-        and review.get("feedback") == []
+        and validate_review(review)["gate_passed"]
     )
 
 
@@ -132,8 +128,9 @@ def _valid_commit_event(event, root=None):
     if (not _clean_relative_path(event.get("artifact_path"))
             or event["result_path"] != _canonical_result_path(*key)):
         return False
-    expected_review_path = str(Path("runs") / key[0] / "topics" / key[1] / "reviews" / f"cycle-{key[3]:02d}.yaml")
-    if event["review_path"] != expected_review_path:
+    expected_review_path = str(_canonical_review_path(key[0], key[1], key[2], key[3]))
+    legacy_review_path = str(_legacy_review_path(key[0], key[1], key[3]))
+    if event["review_path"] not in {expected_review_path, legacy_review_path}:
         return False
     if (not isinstance(event["result"], dict)
             or event["result"].get("artifact") != event["artifact_path"]
@@ -149,6 +146,20 @@ def _valid_commit_event(event, root=None):
         except ValueError:
             return False
     return True
+
+
+def _is_topic_blocked_event(event):
+    """Recognize legacy block records that used the commit phase historically."""
+    if not isinstance(event, dict) or event.get("type") != "topic_blocked" or event.get("phase") != "commit":
+        return False
+    key = event.get("idempotency_key")
+    return (
+        isinstance(key, list)
+        and len(key) == 4
+        and _valid_id(key[0], "run_")
+        and _valid_id(key[1], "topic_")
+        and key[2:] == ["blocked", 0]
+    )
 
 
 def _atomic_write(path, value):
@@ -283,7 +294,7 @@ def freeze_manifest(runs_dir, run_id, selection, topics):
     return manifest
 
 
-def checkpoint_valid(state, workspace_root):
+def checkpoint_valid(state, workspace_root, *, artifact_bytes=None):
     checkpoint = state.get("checkpoint", {})
     if (state.get("contract_version") != "1" or not _valid_id(state.get("run_id"), "run_")
             or not _valid_id(state.get("topic_id"), "topic_")):
@@ -317,10 +328,15 @@ def checkpoint_valid(state, workspace_root):
     if result.get("artifact") != checkpoint.get("last_artifact"):
         return False
     root = Path(workspace_root).resolve()
-    expected_review_path = str(Path("runs") / state["run_id"] / "topics" / state["topic_id"] / "reviews" / f"cycle-{checkpoint['cycle']:02d}.yaml")
+    expected_review_path = str(_canonical_review_path(
+        state["run_id"], state["topic_id"], stage, checkpoint["cycle"]
+    ))
+    legacy_review_path = str(_legacy_review_path(
+        state["run_id"], state["topic_id"], checkpoint["cycle"]
+    ))
     if checkpoint.get("result_path") != _canonical_result_path(
         state["run_id"], state["topic_id"], stage, checkpoint["cycle"]
-    ) or checkpoint.get("review_path") != expected_review_path:
+    ) or checkpoint.get("review_path") not in {expected_review_path, legacy_review_path}:
         return False
     paths = checkpoint.get("paths")
     if paths != [checkpoint["last_artifact"], checkpoint["result_path"], checkpoint["review_path"]]:
@@ -346,7 +362,8 @@ def checkpoint_valid(state, workspace_root):
             return False
     except ValueError:
         return False
-    artifact_bytes = (root / checkpoint["last_artifact"]).read_bytes()
+    if artifact_bytes is None:
+        artifact_bytes = (root / checkpoint["last_artifact"]).read_bytes()
     if fingerprint != "sha256:" + sha256(artifact_bytes).hexdigest():
         return False
     review_path_value = (root / checkpoint["review_path"]).resolve()
@@ -357,6 +374,78 @@ def checkpoint_valid(state, workspace_root):
     except ValueError:
         return False
     return True
+
+
+def _transition_backup(root, runs_dir, run_id, topic_id, state, events):
+    """Return validated prior bytes for the single in-flight same-path transition."""
+    checkpoint = state.get("checkpoint", {})
+    if not isinstance(checkpoint, dict):
+        return None
+    following = CANONICAL_STAGES.index(checkpoint.get("stage")) + 1 if checkpoint.get("stage") in CANONICAL_STAGES else len(CANONICAL_STAGES)
+    if following >= len(CANONICAL_STAGES):
+        return None
+    stage = CANONICAL_STAGES[following]
+    intents = [e for e in events if e.get("phase") == "intent"
+               and e.get("idempotency_key", [])[:3] == [run_id, topic_id, stage]]
+    if not intents:
+        return None
+    if len(intents) != 1:
+        raise ValueError("pending stage intent is divergent")
+    intent = intents[0]
+    backup_path = intent.get("previous_artifact_backup")
+    expected_path = f"runs/{run_id}/topics/{topic_id}/backups/{stage}-cycle-{intent.get('cycle', 0):02d}.bin"
+    if (intent.get("artifact_path") != checkpoint.get("last_artifact")
+            or backup_path != expected_path
+            or intent.get("previous_artifact_fingerprint") != checkpoint.get("input_fingerprint")
+            or not _valid_relative_file(root, backup_path)):
+        raise ValueError("same-path transition backup is missing or divergent")
+    previous = (root / backup_path).read_bytes()
+    current = (root / checkpoint["last_artifact"]).read_bytes()
+    if ("sha256:" + sha256(previous).hexdigest() != checkpoint.get("input_fingerprint")
+            or "sha256:" + sha256(current).hexdigest() != intent.get("artifact_fingerprint")):
+        raise ValueError("same-path transition artifacts are divergent")
+    return previous
+
+
+def _prior_stage_proves_artifact_evolution(
+    root, runs_dir, run_id, topic_id, stage, artifact_path, state=None
+):
+    """Prove that a differing artifact is the same topic's immediate prior checkpoint."""
+    if stage not in CANONICAL_STAGES or CANONICAL_STAGES.index(stage) == 0:
+        return False
+    root = Path(root).resolve()
+    if not _clean_relative_path(artifact_path):
+        return False
+    component = root
+    for part in Path(artifact_path).parts:
+        component = component / part
+        if component.is_symlink():
+            return False
+    if not _valid_relative_file(root, artifact_path):
+        return False
+    state_file = state_path(runs_dir, run_id, topic_id)
+    try:
+        prior = state if state is not None else _load_yaml(state_file, "state")
+        previous_stage = CANONICAL_STAGES[CANONICAL_STAGES.index(stage) - 1]
+        checkpoint = prior.get("checkpoint", {})
+        if (prior.get("run_id") != run_id or prior.get("topic_id") != topic_id
+                or checkpoint.get("stage") != previous_stage
+                or checkpoint.get("last_artifact") != artifact_path
+                or prior.get("completed_stages") != CANONICAL_STAGES[:CANONICAL_STAGES.index(stage)]
+                or not checkpoint_valid(prior, root)):
+            return False
+        events = _load_events(event_path(runs_dir, run_id))["events"]
+        key = [run_id, topic_id, previous_stage, checkpoint["cycle"]]
+        matching = [event for event in events
+                    if event.get("phase") == "commit" and event.get("idempotency_key") == key]
+        if (len(matching) != 1 or not _valid_commit_event(matching[0], root)
+                or matching[0].get("artifact_path") != artifact_path
+                or matching[0].get("result") != checkpoint.get("result")
+                or matching[0].get("review") != checkpoint.get("review")):
+            return False
+        return True
+    except (OSError, TypeError, ValueError, KeyError):
+        return False
 
 
 def _completed_integrity_reasons(state, queue_item, workspace_root, events):
@@ -626,8 +715,21 @@ def state_path(runs_dir, run_id, topic_id):
     return Path(runs_dir) / run_id / "topics" / topic_id / "state.yaml"
 
 
-def review_path(runs_dir, run_id, topic_id, cycle):
-    return Path(runs_dir) / run_id / "topics" / topic_id / "reviews" / f"cycle-{cycle:02d}.yaml"
+def _legacy_review_path(run_id, topic_id, cycle):
+    return Path("runs") / run_id / "topics" / topic_id / "reviews" / f"cycle-{cycle:02d}.yaml"
+
+
+def _canonical_review_path(run_id, topic_id, stage, cycle):
+    return Path("runs") / run_id / "topics" / topic_id / "reviews" / f"{stage}-cycle-{cycle:02d}.yaml"
+
+
+def review_path(runs_dir, run_id, topic_id, cycle, stage=None):
+    if stage is None:
+        # Backward compatibility for callers inspecting legacy run folders.
+        relative = _legacy_review_path(run_id, topic_id, cycle)
+    else:
+        relative = _canonical_review_path(run_id, topic_id, stage, cycle)
+    return Path(runs_dir) / relative.relative_to("runs")
 
 
 def _blocked_partial_cycle(
@@ -721,17 +823,30 @@ def persist_stage(
     if state.get("status") == "blocked":
         raise ValueError("terminal state cannot transition")
     existing = _load_events(events)
-    if any(event.get("phase") == "commit" and not _valid_commit_event(event) for event in existing["events"]):
+    if any(
+        event.get("phase") == "commit"
+        and not _is_topic_blocked_event(event)
+        and not _valid_commit_event(event)
+        for event in existing["events"]
+    ):
         raise ValueError("event commit is invalid")
     key = list(idempotency_key(run_id, topic_id, stage, cycle))
     result_file = Path(runs_dir) / run_id / "topics" / topic_id / "results" / f"{stage}-cycle-{cycle:02d}.yaml"
     result_relative = _canonical_result_path(run_id, topic_id, stage, cycle)
-    review_file = review_path(runs_dir, run_id, topic_id, cycle)
+    review_file = review_path(runs_dir, run_id, topic_id, cycle, stage=stage)
     review_relative = str(review_file.resolve().relative_to(root))
     pending_intent = next(
         (event for event in existing["events"] if event.get("idempotency_key") == key and event.get("phase") == "intent"),
         None,
     )
+    # Resume legacy intents using their original review path. New stages always
+    # use a stage-qualified path so cycle-01 from one stage cannot collide with
+    # cycle-01 from another stage.
+    legacy_review_file = review_path(runs_dir, run_id, topic_id, cycle)
+    legacy_review_relative = str(legacy_review_file.resolve().relative_to(root))
+    if pending_intent and pending_intent.get("review_path") == legacy_review_relative:
+        review_file = legacy_review_file
+        review_relative = legacy_review_relative
     expected_intent = {
         "idempotency_key": key, "stage": stage, "cycle": cycle,
         "artifact_path": artifact_path, "result_path": result_relative,
@@ -798,6 +913,7 @@ def persist_stage(
     if any(prerequisite not in state.get("completed_stages", []) for prerequisite in CANONICAL_STAGES[:CANONICAL_STAGES.index(stage)]):
         raise ValueError("stage prerequisites are incomplete")
     existing_paths = []
+    replace_prior_artifact = False
     for path in pending_paths:
         if not path.exists():
             continue
@@ -805,6 +921,10 @@ def persist_stage(
             try:
                 if (not pending_intent
                         and path.read_bytes() == str(artifact_content).encode()):
+                    continue
+                if (not pending_intent and _prior_stage_proves_artifact_evolution(
+                        root, runs_dir, run_id, topic_id, stage, artifact_path, state)):
+                    replace_prior_artifact = True
                     continue
             except OSError:
                 pass
@@ -818,10 +938,12 @@ def persist_stage(
             )
         try:
             complete_payload = (
-                all(path.is_file() for path in pending_paths)
+                artifact.is_file()
                 and pending_intent.get("artifact_fingerprint", "") == "sha256:" + sha256(artifact.read_bytes()).hexdigest()
-                and _load_yaml(result_file, "result") == stage_result
-                and _load_yaml(review_file, "review") == review
+                and (result_file.is_file() and _load_yaml(result_file, "result") == stage_result
+                     or pending_intent.get("previous_artifact_backup") and not result_file.exists())
+                and (review_file.is_file() and _load_yaml(review_file, "review") == review
+                     or pending_intent.get("previous_artifact_backup") and not review_file.exists())
             )
         except (OSError, UnicodeDecodeError, ValueError):
             complete_payload = False
@@ -839,12 +961,35 @@ def persist_stage(
         "review_path": review_relative, "result": stage_result, "review": review,
         "artifact_fingerprint": "sha256:" + sha256(str(artifact_content).encode()).hexdigest(),
     }
+    backup_path = None
+    previous_bytes = None
+    previous_fingerprint = None
+    if replace_prior_artifact or pending_intent and pending_intent.get("previous_artifact_backup"):
+        backup_path = f"runs/{run_id}/topics/{topic_id}/backups/{stage}-cycle-{cycle:02d}.bin"
+        if pending_intent:
+            if pending_intent.get("previous_artifact_backup") != backup_path:
+                raise ValueError("same-path transition backup path is divergent")
+            previous_fingerprint = pending_intent.get("previous_artifact_fingerprint")
+            backup = root / backup_path
+            if backup.exists():
+                previous_bytes = backup.read_bytes()
+            else:
+                raise ValueError("same-path transition backup is missing")
+        else:
+            previous_bytes = artifact.read_bytes()
+            previous_fingerprint = "sha256:" + sha256(previous_bytes).hexdigest()
+            intent["previous_artifact_backup"] = backup_path
+            intent["previous_artifact_fingerprint"] = previous_fingerprint
+        if "sha256:" + sha256(previous_bytes).hexdigest() != previous_fingerprint:
+            raise ValueError("same-path transition backup is divergent")
     if pending_intent is None:
         existing["events"].append(intent)
         _atomic_write(events, existing)
 
     state["status"] = "completed" if stage == TERMINAL_STAGE else "running"
-    if not artifact.exists():
+    if backup_path and not (root / backup_path).exists():
+        _atomic_write_bytes(root / backup_path, previous_bytes)
+    if not artifact.exists() or replace_prior_artifact:
         _atomic_write_bytes(artifact, str(artifact_content).encode())
     if not result_file.exists():
         _atomic_write(result_file, stage_result)
@@ -889,6 +1034,8 @@ def persist_stage(
     _update_metrics(manifest, existing["events"], root)
     _atomic_write(events, existing)
     _atomic_write(manifest_path, manifest)
+    if backup_path:
+        (root / backup_path).unlink()
     if usage is not None:
         logger = ExecutionLogger(Path(runs_dir) / run_id / "token-usage.jsonl", run_id=run_id)
         logger.finish(stage, "completed", **stage_result["usage"])

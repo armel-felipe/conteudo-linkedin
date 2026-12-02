@@ -6,14 +6,14 @@ description: Revisor do bloco B8 (Escrita) — valida texto e fontes.
 # Revisor B8 — Escrita
 
 ## O que validar
-- Texto entre 1500 e 2500 caracteres (sem contar as fontes).
-- Texto + fontes (com espaços e quebras de linha) abaixo de 3000 caracteres.
+- A faixa preferencial de 1.800–2.500 caracteres / 300–420 palavras não é mínimo nem gate.
+- A versão pronta para publicação tem no máximo 3.000 caracteres de texto publicado, sem o bloco interno de fontes.
 - Fontes ≤5, com peso, corretas e ancoradas nas pesquisas.
 - O draft está em content/drafts/ com status draft.
 
 ## Processo
-1. Verificar que o texto tem entre 1500 e 2500 caracteres (sem contar as fontes).
-2. Verificar que texto + fontes (com espaços e quebras de linha) ficam abaixo de 3000 caracteres.
+1. Não bloquear por estar fora da faixa preferencial de 1.800–2.500 caracteres / 300–420 palavras.
+2. Verificar que a versão pronta para publicação, o texto publicado não excede 3.000 caracteres.
 3. Conferir que as fontes são ≤5, com peso, corretas e ancoradas nas pesquisas.
 4. Conferir que o draft está em `content/drafts/` com status `draft`.
 5. Conferir que o registro editorial está em `content/drafts/`.
@@ -23,8 +23,8 @@ description: Revisor do bloco B8 (Escrita) — valida texto e fontes.
 - O runtime registra o resultado com `workflow-review`.
 
 ## Contrato
-- Texto no limite de 1500–2500 caracteres (sem contar as fontes).
-- Texto + fontes (com espaços e quebras de linha) abaixo de 3000 caracteres.
+- A faixa preferencial de 1.800–2.500 caracteres / 300–420 palavras não é mínimo nem gate.
+- A versão pronta para publicação tem no máximo 3.000 caracteres de texto publicado, sem o bloco interno de fontes.
 - Fontes corretas e ancoradas nas pesquisas.
 - Sem credenciais em chat, arquivos, banco ou commits.
 

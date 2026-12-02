@@ -19,6 +19,7 @@ const page = (url) => ({ url: () => url });
 test('declares the visual route as primary and Playwright as the last fallback', () => {
   assert.deepEqual(browserRouteOrder(), [
     'browser_native',
+    'agent_desktop',
     'playwright_mcp',
     'playwright',
     'stop',
@@ -44,6 +45,55 @@ test('executes the visual OpenWork route before Playwright fallback', async () =
 
   assert.deepEqual(calls, ['visual']);
   assert.equal(result.effective_route, 'browser_native');
+});
+
+test('uses agent desktop after an unavailable embedded browser and before Playwright', async () => {
+  const calls = [];
+  const result = await runBrowserCheck({
+    visualAdapter: {
+      inspect: async () => {
+        calls.push('visual');
+        return { ok: false, reason: 'unavailable' };
+      },
+    },
+    agentDesktopAdapter: {
+      inspect: async () => {
+        calls.push('agent_desktop');
+        return { ok: true, report: { visual_state: 'accessibility_tree' } };
+      },
+    },
+    playwrightMcpAdapter: {
+      inspect: async () => {
+        calls.push('playwright_mcp');
+        throw new Error('must not run');
+      },
+    },
+    playwrightAdapter: {
+      inspect: async () => {
+        calls.push('playwright');
+        throw new Error('must not run');
+      },
+    },
+  });
+  assert.deepEqual(calls, ['visual', 'agent_desktop']);
+  assert.equal(result.effective_route, 'agent_desktop');
+  assert.deepEqual(result.attempted_routes, ['browser_native', 'agent_desktop']);
+});
+
+test('stops and reports auth_required when the agent desktop page asks for login', async () => {
+  const result = await runBrowserCheck({
+    visualAdapter: { inspect: async () => ({ ok: false, reason: 'unavailable' }) },
+    agentDesktopAdapter: {
+      inspect: async () => {
+        const error = new Error('login required');
+        error.reason = 'auth_required';
+        throw error;
+      },
+    },
+    playwrightAdapter: { inspect: async () => ({ ok: true, report: {} }) },
+  });
+  assert.equal(result.effective_route, 'stop');
+  assert.equal(result.reason, 'auth_required');
 });
 
 test('logs Playwright execution after unavailable visual routes', async () => {
@@ -448,18 +498,31 @@ test('inspectPage fails closed for an about:blank Page fixture', async () => {
   );
 });
 
+test('reports auth_required instead of a generic failure on LinkedIn login pages', () => {
+  assert.throws(
+    () => selectLinkedInPage([page('https://www.linkedin.com/login')]),
+    (error) => error.reason === 'auth_required',
+  );
+  assert.throws(
+    () => selectLinkedInPage([page('https://www.linkedin.com/authwall?trk=abc')]),
+    (error) => error.reason === 'auth_required',
+  );
+});
+
 test('documents visual fallback downstream of the selected browser route', () => {
   const skill = fs.readFileSync(
     path.join(__dirname, '..', '.agents', 'skills', 'publicar-linkedin', 'SKILL.md'),
     'utf8',
   );
-  assert.ok(skill.indexOf('capturar screenshot e usar visão nativa') < skill.indexOf('delegar ao `image-analyzer`'));
-  assert.ok(skill.indexOf('reason: native_failed') >= 0);
+  assert.ok(skill.indexOf('capturar screenshot') < skill.indexOf('delegar ao `image-analyzer`'));
+  assert.ok(skill.indexOf('native_failed') >= 0);
+  assert.ok(skill.indexOf('accessibility_tree') >= 0);
 });
 
 test('keeps the visual fallback order explicit', () => {
   assert.deepEqual(visualFallbackOrder(), [
     'browser_native',
+    'agent_desktop',
     'playwright_mcp',
     'stop',
   ]);

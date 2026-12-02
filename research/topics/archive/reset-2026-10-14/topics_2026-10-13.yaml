@@ -1,0 +1,110 @@
+topics:
+  - id: topic_20261013_01
+    title: "Agente que executa sem erro ainda pode responder errado"
+    pillars: [ia_aplicada]
+    signals: [signal_20261013_001, signal_20261013_003, signal_20261013_004]
+    central_question: "Como avaliar um agente quando a consulta executa, mas a resposta pode estar errada?"
+    possible_thesis: "O sinal de maturidade não é a execução sem erro: é provar que o resultado resolve a tarefa e transformar falhas reais em regressões testáveis."
+    author_connection: strong
+    novelty:
+      verdict: revisited
+      vs_published: [topic_20260914_06, topic_20260923_01]
+      delta: "Os temas anteriores trataram de avaliação em produção e dos controles operacionais do agente. Este recorte separa sucesso técnico de correção da resposta e enfatiza os casos em que uma consulta válida retorna conclusão errada."
+      new_case: "Item do Hacker News de 08/10/2026 reporta 58% de respostas erradas em um teste de agente sobre warehouse, apesar de a SQL executar."
+    scores:
+      freshness: 9
+      relevance: 9
+      debate: 8
+      evidence: 6
+      author_fit: 9
+      originality: 8
+      linkedin_fit: 9
+      total: 84.5
+    status: archived
+  - id: topic_20261013_02
+    title: "O custo do agente não termina nos tokens"
+    pillars: [ia_aplicada]
+    signals: [signal_20261013_002, signal_20261013_005, signal_20261013_006]
+    central_question: "O que precisa entrar na conta antes de ampliar agentes em processos reais?"
+    possible_thesis: "Custo por tarefa inclui chamadas a ferramentas, retries, revisão humana e recuperação de falhas; escalar sem medir esse fluxo pode aumentar despesa sem provar valor."
+    author_connection: strong
+    novelty:
+      verdict: revisited
+      vs_published: [topic_20260914_05, topic_20260923_01]
+      delta: "Os recortes anteriores apontaram custo e infraestrutura como gargalos de produção. Este trata da unidade econômica da tarefa ponta a ponta, incluindo chamadas, retries, aprovações e investigação do erro, em vez de apenas custo do modelo."
+      new_case: "Thread de r/agenticAI de 12/10/2026 pergunta pelo custo de agentes em sistemas empresariais; reportagem de 08/10/2026 registra recuo na confiança em mudanças autônomas em produção."
+    scores:
+      freshness: 9
+      relevance: 9
+      debate: 8
+      evidence: 5
+      author_fit: 9
+      originality: 8
+      linkedin_fit: 8
+      total: 82.5
+    status: published
+  - id: topic_20261013_03
+    title: "A última milha também falha depois que o veículo chega"
+    pillars: [logistica_last_mile_cx]
+    signals: [signal_20261013_007, signal_20261013_009]
+    central_question: "Quem é dono da promessa quando o trajeto termina, mas o destinatário ou a instalação não estão prontos?"
+    possible_thesis: "A última milha não termina na chegada do veículo: slot, doca, destinatário e instalação fazem parte do desenho da promessa e da recuperação."
+    author_connection: strong
+    novelty:
+      verdict: revisited
+      vs_published: [topic_20260915_03, topic_20260923_07, topic_20260923_08]
+      delta: "Os temas anteriores trataram de promessa versus velocidade, custo e prova/status da entrega. Este desloca o foco para a prontidão do ponto de recebimento e a coordenação com instalação depois que o transporte chegou."
+      new_case: "Post de cora de 06/10/2026 descreve espera por slot, doca e destinatário; relato de 08/10/2026 conecta falha de carrier a reagendamento de instalação."
+    scores:
+      freshness: 8
+      relevance: 9
+      debate: 7
+      evidence: 5
+      author_fit: 10
+      originality: 8
+      linkedin_fit: 9
+      total: 82.5
+    status: archived
+  - id: topic_20261013_04
+    title: "Delegação sem zonas de decisão transforma gestor em gargalo"
+    pillars: [lideranca_operacoes]
+    signals: [signal_20261013_011, signal_20261013_012]
+    central_question: "Como distribuir decisões sem centralizar tudo nem perder controle sobre as exceções?"
+    possible_thesis: "Delegar não é apenas pedir autonomia: é explicitar o que a equipe decide, o que exige guardrail e o que deve ser escalado."
+    author_connection: strong
+    novelty:
+      verdict: revisited
+      vs_published: [topic_20261001_04, topic_20260923_09]
+      delta: "Os temas anteriores abordaram capacidade de liderança, cobrança e accountability. Este recorte foca a arquitetura cotidiana dos direitos de decisão — zonas, limites e escalonamento — que evita que toda exceção volte ao gestor."
+    scores:
+      freshness: 7
+      relevance: 7
+      debate: 6
+      evidence: 3
+      author_fit: 8
+      originality: 6
+      linkedin_fit: 7
+      total: 65.5
+    status: archived
+  - id: topic_20261013_05
+    title: "Reduzir perda de alimentos começa por localizar onde ela vira custo"
+    pillars: [alimentos_consumo_sustentabilidade, logistica_last_mile_cx]
+    signals: [signal_20261013_017, signal_20261013_018, signal_20261013_019]
+    central_question: "Como localizar a etapa da cadeia em que o descarte se torna a opção economicamente mais fácil?"
+    possible_thesis: "Campanha contra desperdício não muda a operação se o descarte continuar mais barato: é preciso localizar a perda e redesenhar incentivos, remarcação e fluxo de perecíveis."
+    author_connection: strong
+    novelty:
+      verdict: revisited
+      vs_published: [topic_20260915_09, topic_20260923_11]
+      delta: "Os temas anteriores trataram sustentabilidade como economia operacional e desperdício como custo da cadeia/capacidade. Este recorte aproxima a decisão no varejo: localizar perdas e explicar por que remarcação ou retirada antecipada podem continuar economicamente racionais."
+      new_case: "Matéria setorial publicada em 13/10/2026 trata shrink de perecíveis como custo controlável; publicação de 29/09/2026 discute por que desperdiçar pode sair mais barato do que recuperar."
+    scores:
+      freshness: 8
+      relevance: 7
+      debate: 6
+      evidence: 3
+      author_fit: 8
+      originality: 7
+      linkedin_fit: 7
+      total: 68.0
+    status: archived

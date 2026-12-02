@@ -1,0 +1,99 @@
+schema_version: 1
+pilot_id: pilot_f97ed78b4133
+frozen_manifest:
+  cases:
+    - case_id: case_story
+      mode: topic_batch
+      structure: narrative_case
+      target_region: unknown
+      source_classes: [unknown]
+      evidence_count: 4
+    - case_id: decision
+      mode: topic_batch
+      structure: decision_under_uncertainty
+      target_region: Brazil
+      source_classes: [unknown]
+      evidence_count: 4
+    - case_id: metric
+      mode: topic_batch
+      structure: metric_analysis
+      target_region: Brazil; India
+      source_classes: [unknown]
+      evidence_count: 5
+    - case_id: author_draft
+      mode: author_material
+      structure: author_defined_sections
+      target_region: Brazil; Salvador/Bahia
+      source_classes: [unknown]
+      evidence_count: 5
+cases:
+  - case_id: case_story
+    mode: topic_batch
+    structure: narrative_case
+    target_region: unknown
+    query_languages: [unknown]
+    source_classes: [unknown]
+    counter_search_run: null
+    unavailable_categories: null
+    claims_total: 6
+    claims_traced: 6
+    author_correction_categories: []
+    substantive_correction_count: null
+    review_cycles: null
+    final_characters: 2362
+  - case_id: decision
+    mode: topic_batch
+    structure: decision_under_uncertainty
+    target_region: Brazil
+    query_languages: [unknown]
+    source_classes: [unknown]
+    counter_search_run: null
+    unavailable_categories: null
+    claims_total: 7
+    claims_traced: null
+    author_correction_categories: []
+    substantive_correction_count: null
+    review_cycles: null
+    final_characters: 3027
+  - case_id: metric
+    mode: topic_batch
+    structure: metric_analysis
+    target_region: Brazil; India
+    query_languages: [unknown]
+    source_classes: [unknown]
+    counter_search_run: null
+    unavailable_categories: null
+    claims_total: null
+    claims_traced: null
+    author_correction_categories: []
+    substantive_correction_count: null
+    review_cycles: null
+    final_characters: 2812
+  - case_id: author_draft
+    mode: author_material
+    structure: author_defined_sections
+    target_region: Brazil; Salvador/Bahia
+    query_languages: [unknown]
+    source_classes: [unknown]
+    counter_search_run: null
+    unavailable_categories: null
+    claims_total: null
+    claims_traced: null
+    author_correction_categories:
+      - structure_drift
+      - overcompression
+      - weak_source
+      - unsupported_inference
+    substantive_correction_count: null
+    review_cycles: null
+    final_characters: null
+conclusions:
+  structure_library: inconclusive
+  source_coverage: inconclusive
+  enrich_then_cut: inconclusive
+  review_scopes: inconclusive
+  author_correction_category_counts:
+    structure_drift: 1
+    overcompression: 1
+    weak_source: 1
+    unsupported_inference: 1

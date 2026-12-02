@@ -9,6 +9,12 @@ _COMMON = (
     "browser_attempt",
     "screenshot",
 )
+_ACCESSIBILITY_COMMON = (
+    "approved_file",
+    "markdown_converted",
+    "browser_attempt",
+    "accessibility_evidence",
+)
 
 _SUCCESS = (
     "visual_route",
@@ -27,6 +33,7 @@ _SUCCESS = (
 # validated through the receipt `vision` field, never as a browser route.
 _BROWSER_BRANCHES = {
     "browser_native": (),
+    "agent_desktop": ("agent_desktop_attempt",),
     "playwright_mcp": ("playwright_mcp_attempt",),
     "playwright": ("playwright_attempt",),
 }
@@ -56,16 +63,22 @@ _RECEIPT_FIELDS = (
 )
 _RECEIPT_FALLBACK_FIELDS = {
     "image_analyzer_failure",
+    "agent_desktop_attempted",
     "playwright_attempted",
     "playwright_mcp_attempted",
     "playwright_failure",
     "fallback_reason",
 }
 
-_RECEIPT_ROUTES = {"browser_native", "playwright_mcp", "playwright", "stop"}
-_RECEIPT_FALLBACKS = {"none", "browser_native", "playwright_mcp", "playwright"}
-_VISION_MODES = {"native", "image-analyzer"}
-_VISION_FALLBACK_REASONS = {"no_native_vision", "native_failed"}
+_RECEIPT_ROUTES = {"browser_native", "agent_desktop", "playwright_mcp", "playwright", "stop"}
+_RECEIPT_FALLBACKS = {"none", "browser_native", "agent_desktop", "playwright_mcp", "playwright"}
+_VISION_MODES = {"native", "image-analyzer", "accessibility_tree"}
+_VISION_FALLBACK_REASONS = {
+    "no_native_vision",
+    "native_failed",
+    "screen_recording_denied",
+    "no_screenshot_support",
+}
 _EVIDENCE_STATUSES = {
     "real_non_destructive",
     "real_existing_post",
@@ -111,7 +124,8 @@ def validate_schedule_events(events, route):
             branch = _BROWSER_BRANCHES[route]
         except KeyError as error:
             raise ValueError(f"unknown route: {route}") from error
-        expected = _COMMON + ("visual_route",) + branch + _SUCCESS[1:]
+        common = _ACCESSIBILITY_COMMON if "accessibility_evidence" in observed else _COMMON
+        expected = common + ("visual_route",) + branch + _SUCCESS[1:]
     return _validate_exact(events, expected)
 
 
@@ -128,6 +142,11 @@ def validate_reschedule_events(
     if effective_route == "browser_native":
         if fallback != "none":
             raise ValueError("visual reschedule requires no fallback")
+    elif effective_route == "agent_desktop":
+        if fallback != "agent_desktop":
+            raise ValueError("agent_desktop reschedule requires fallback evidence")
+        if "agent_desktop_attempt" not in observed:
+            raise ValueError("agent_desktop reschedule requires attempt evidence")
     elif effective_route == "playwright_mcp":
         if fallback != "playwright_mcp":
             raise ValueError("playwright_mcp reschedule requires fallback evidence")
@@ -144,6 +163,7 @@ def validate_reschedule_events(
         observed,
         (
             "browser_attempt",
+            *(("agent_desktop_attempt",) if effective_route == "agent_desktop" else ()),
             *(("playwright_mcp_attempt",) if effective_route == "playwright_mcp" else ()),
             *(("playwright_attempt",) if effective_route == "playwright" else ()),
             "existing_post_menu",
@@ -256,8 +276,11 @@ def validate_receipt(receipt):
     if receipt["vision"] == "native":
         if vision_reason is not None:
             raise ValueError("native vision cannot declare a fallback reason")
+    elif receipt["vision"] == "accessibility_tree":
+        if vision_reason not in {"screen_recording_denied", "no_screenshot_support"}:
+            raise ValueError("accessibility_tree vision requires a screenshot limitation reason")
     else:
-        if vision_reason not in _VISION_FALLBACK_REASONS:
+        if vision_reason not in {"no_native_vision", "native_failed"}:
             raise ValueError("image-analyzer vision requires a fallback reason")
         if vision_reason == "native_failed" and receipt.get("image_analyzer_failure") is not True:
             raise ValueError("image-analyzer vision requires native failure evidence")
@@ -266,15 +289,25 @@ def validate_receipt(receipt):
     attempted = receipt["route_attempted"]
     expected_orders = {
         "browser_native": [["browser_native"]],
-        "playwright_mcp": [["browser_native", "playwright_mcp"]],
+        "agent_desktop": [["browser_native", "agent_desktop"]],
+        "playwright_mcp": [
+            ["browser_native", "agent_desktop", "playwright_mcp"],
+            ["browser_native", "playwright_mcp"],
+        ],
         "playwright": [
+            ["browser_native", "agent_desktop", "playwright_mcp", "playwright"],
+            ["browser_native", "agent_desktop", "playwright"],
             ["browser_native", "playwright_mcp", "playwright"],
             ["browser_native", "playwright"],
         ],
         "stop": [
             ["browser_native"],
+            ["browser_native", "agent_desktop"],
+            ["browser_native", "agent_desktop", "playwright_mcp"],
             ["browser_native", "playwright_mcp"],
+            ["browser_native", "agent_desktop", "playwright"],
             ["browser_native", "playwright"],
+            ["browser_native", "agent_desktop", "playwright_mcp", "playwright"],
             ["browser_native", "playwright_mcp", "playwright"],
         ],
     }
@@ -289,6 +322,11 @@ def validate_receipt(receipt):
     if receipt["route"] == "browser_native":
         if receipt["fallback"] != "none":
             raise ValueError("browser_native route requires no fallback")
+    if receipt["route"] == "agent_desktop":
+        if receipt.get("agent_desktop_attempted") is not True:
+            raise ValueError("agent_desktop route requires attempt evidence")
+        if receipt["fallback"] != "agent_desktop":
+            raise ValueError("receipt route and fallback are inconsistent")
     if receipt["route"] == "playwright_mcp":
         if receipt.get("playwright_mcp_attempted") is not True:
             raise ValueError("playwright_mcp route requires attempt evidence")

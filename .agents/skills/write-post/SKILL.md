@@ -31,19 +31,23 @@ Escrever o post a partir do brief e da memória do autor. O writer NÃO pesquisa
 
 Aplicar integralmente `docs/guia-escrita.md`, fonte única das regras editoriais. Usar também a voz e as opiniões de `memory/professional_experience.md`, `memory/opinions.md` e `memory/writing_style.md`.
 
-## Leitor-alvo e completude narrativa
+## Desenvolvimento e versão publicável
 
-Ver `docs/guia-escrita.md` (seções 3, 4, 5 e 9b) para leitor-alvo, completude narrativa, estrutura, variação de abertura, clareza operacional, percentuais e termos métricos.
+Depois de selecionar a arquitetura, escreva internamente primeiro a versão contextual completa do argumento, sem teto intermediário. Em seguida condense para a versão publicável de até 3.000 caracteres de texto, sem o bloco interno de fontes. A faixa de 1.800–2.500 caracteres / 300–420 palavras é preferência, não mínimo ou gate; se uma ideia central exigir corte, apresente duas opções concretas ao autor em vez de removê-la silenciosamente. Não entregue a versão longa adicional por padrão. No lote, essa elaboração é interna ao stage `write-post`: não cria stage nem persistência nova, não altera a seleção `ready_for_research` ou checkpoints. `critique-post` e revisões humanas avaliam a versão publicável.
+
+## Leitor-alvo e arquitetura narrativa
+
+Ver `docs/guia-escrita.md` (seções 3, 4, 5, 6 e 9b) para leitor-alvo, completude narrativa, biblioteca e gatilhos de seleção, variação formal, clareza operacional, percentuais e termos métricos. Depois da pesquisa, inspecionar as evidências e escolher a arquitetura que melhor as acompanha; se nenhuma das sete servir, usar outra com breve justificativa. Não forçar os quatro batimentos: são opção para caso em que todas as etapas relevantes têm evidência, e lacunas nunca são preenchidas por inferência. Variar a forma sem rotação mecânica. O fecho pode ser conclusão, implicação ou pergunta genuína; pergunta final é opcional.
 
 ## Contrato de revisão
 
-O revisor deve retornar um objeto JSON conforme `docs/schemas/gauntlet-review.json`, sem campos extras. Além dos critérios, uma aprovação de artefato editorial exige `evidence` com contexto do leitor, cadeia causal, decisão, consequência, limites e anchors literais do texto. Em aprovação, `coverage` deve ser `>= 0.99`, todos os critérios devem ser `>=9`, `hard_failures` deve ser uma lista vazia e `feedback` deve ser uma lista vazia. Qualquer `hard_failures` não vazio bloqueia.
+O revisor retorna o contrato JSON de `docs/schemas/gauntlet-review.json`, mantendo os 14 critérios numéricos para compatibilidade. Reviews novas declaram `review_scope`; omissão significa `strict` legado, que exige todas as notas >=9, coverage >=0.99, `hard_failures` vazio e feedback vazio. Escopo factual gates coverage, hard failures e notas >=9 somente em credibilidade, uso de evidências, risco de alucinação e rastreabilidade das fontes. Escopo editorial exige feedback visível para cada nota abaixo de 9; use `optional_suggestion` para feedback orientador, que não bloqueia, não provoca reescrita e não é enviado ao executor. Somente `required_fix` cria retry/correção. Se coverage ficar abaixo de 0.99, declare `coverage_gaps` e associe um `required_fix` acionável a um critério listado; sugestão opcional ou fix não relacionado bloqueia sem retry. Feedback scoped classifica cada item como `required_fix` ou `optional_suggestion`. A aprovação de artefato editorial também exige `evidence` com contexto do leitor, cadeia causal, decisão, consequência, limites e anchors literais do texto.
 
 ## Critérios normativos do post
 
-Usar os critérios, gates e evidências definidos em `docs/guia-escrita.md` e `docs/schemas/gauntlet-review.json`. O writer não pode avançar com critério abaixo do mínimo ou `hard_failures`.
+Usar os critérios, gates e evidências definidos em `docs/guia-escrita.md` e `docs/schemas/gauntlet-review.json`. Os 14 critérios são sempre entregues; somente os critérios factuais relevantes são gates no escopo factual, e itens editoriais required_fix são gates no escopo editorial.
 
-Depois da correção no Gauntlet, executar obrigatoriamente duas passagens separadas de `escrita-humana`: `humanize_pass_1` → `humanize_review_1` → `humanize_pass_2` → `humanize_review_2`. Cada passagem deve ter seu próprio revisor e retornar o mesmo contrato JSON, com `artifact` relativo ao draft da passagem. Cada passagem precisa de aprovação independente; `hard_failures` de escrita-humana sobrepõem a pontuação agregada de 95% e bloqueiam a aprovação.
+Depois da correção no Gauntlet, executar obrigatoriamente duas passagens separadas de `escrita-humana`: `humanize_pass_1` → `humanize_review_1` → `humanize_pass_2` → `humanize_review_2`. Cada passagem usa revisor próprio, `review_scope: editorial` e o contrato JSON, com `artifact` relativo ao draft. Deriva factual, alteração de tese/headings ou violação de instrução explícita são `hard_failures` e bloqueiam a aprovação; os 14 critérios são diagnósticos e sugestões opcionais não disparam outra edição.
 
 ## O que evitar
 
@@ -55,10 +59,10 @@ Depois da correção no Gauntlet, executar obrigatoriamente duas passagens separ
 
 1. Ler o brief e os 3 arquivos de memória.
 2. Escolher o ângulo (dos "Possíveis ângulos" do brief) com melhor conexão com a experiência do autor.
-3. Escrever o post seguindo o esqueleto e as regras.
-4. **Verificar completude narrativa:** cada caso citado responde os 4 batimentos (promessa → quebra → reação → custo) e se sustenta para um leitor que não conhece a fonte. Caso incompleto: completar com material do brief ou remover.
-5. Verificar tamanho: faixa preferencial de 900–1500 caracteres, aceitando até 3000 caracteres totais, incluindo `## Fontes`, quando o contexto exigir.
-6. Adicionar a seção `## Fontes` ao final do post, com as fontes usadas (título, URL, data) extraídas das evidências do brief.
-7. Adicionar **3 a 5 hashtags** após `## Fontes`, derivadas dos sinais indicadores do topic (pilares, fenômeno, mecanismo, novidade) — ver `docs/guia-escrita.md` seção 10b. Cada hashtag precisa ser rastreável a um sinal real do tema.
+3. Depois da pesquisa, inspecionar as evidências e selecionar a arquitetura narrativa pelo gatilho correspondente; se nenhuma das sete for adequada, escolher outra e justificar brevemente. Escrever sem preencher lacunas por inferência.
+4. **Verificar completude narrativa:** o caso se sustenta para um leitor que não conhece a fonte. Usar os quatro batimentos (promessa → quebra → reação → custo) somente quando houver evidência para todas as etapas relevantes; lacunas ficam explícitas/desconhecidas ou a etapa não se aplica, nunca se completa por invenção.
+5. Desenvolver o argumento e contexto completos antes de condensar; verificar apenas a versão pronta para publicação contra o teto absoluto de 3.000 caracteres de texto, sem o bloco interno de fontes. A faixa preferencial de 1.800–2.500 caracteres / 300–420 palavras não é gate.
+6. Registrar as fontes usadas (título, URL, data) em bloco interno delimitado por `<!-- fontes: registro interno, nao publicar -->` e `<!-- fim do bloco de fontes -->`, extraídas das evidências do brief. Esse bloco não faz parte do texto publicado.
+7. Adicionar **3 a 5 hashtags** ao final do texto publicado, antes do bloco interno de fontes, derivadas dos sinais indicadores do topic (pilares, fenômeno, mecanismo, novidade) — ver `docs/guia-escrita.md` seção 10b. Cada hashtag precisa ser rastreável a um sinal real do tema.
 8. Submeter o draft ao Gauntlet com os 14 critérios e só então executar as duas passagens obrigatórias de `escrita-humana`, com review após cada passagem.
 9. Salvar em `content/drafts/<topic_id>.md` e atualizar o status do topic para `drafted` no arquivo `research/topics/topics_*.yaml` correspondente apenas após os gates passarem. O draft **permanece `drafted`** — o writer não marca `approved` nem move o arquivo; isso cabe ao humano no QA (`qa-draft`).

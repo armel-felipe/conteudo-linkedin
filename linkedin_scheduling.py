@@ -15,6 +15,7 @@ from uuid import uuid4
 
 import yaml
 
+from topic_artifacts import resolve_topic_for_draft, update_topic_after_move
 from scheduling_contract import validate_dry_run_events, validate_receipt, validate_schedule_events
 
 ROOT = Path(__file__).resolve().parent
@@ -82,10 +83,23 @@ def validate_scheduling_request(
     *,
     approved: bool,
     now: str | None = None,
+    topics_dir: str | Path | None = None,
+    root: str | Path | None = None,
 ) -> dict[str, Any]:
     path = Path(file_path).resolve()
     if path.parent.name != "drafts" or path.parent.parent.name != "content":
         raise ValueError("post must be in content/drafts")
+    project_root = Path(root).resolve() if root else path.parent.parent.parent.resolve()
+    topic_directory = Path(topics_dir) if topics_dir else project_root / "research" / "topics"
+    if not topic_directory.is_absolute():
+        topic_directory = project_root / topic_directory
+    topic_id, topic, _ = resolve_topic_for_draft(
+        path,
+        topics_dir=topic_directory,
+        root=project_root,
+    )
+    if topic.get("status") != "approved":
+        raise ValueError("topic is not approved")
     text = path.read_text(encoding="utf-8")
     if "## Fontes" not in text:
         raise ValueError("post must end with ## Fontes")
@@ -100,7 +114,7 @@ def validate_scheduling_request(
     linkedin_text = convert_markdown_to_linkedin(text)
     return {
         "file": str(path.relative_to(ROOT)) if path.is_relative_to(ROOT) else str(path),
-        "topic_id": path.stem,
+        "topic_id": topic_id,
         "requested_timestamp": requested_timestamp,
         "markdown": text,
         "linkedin_text": linkedin_text,
@@ -136,6 +150,8 @@ AUDIT_RECEIPT_FIELDS = (
     "observed_state",
     "verification_evidence",
     "post_action_confirmation",
+    "agent_desktop_attempted",
+    "playwright_mcp_attempted",
 )
 
 
@@ -185,12 +201,30 @@ def load_receipt(path: str | Path) -> dict[str, Any]:
     return yaml.safe_load(Path(path).read_text(encoding="utf-8"))
 
 
+def _route_attempted(route: str) -> list[str]:
+    orders = {
+        "browser_native": ["browser_native"],
+        "agent_desktop": ["browser_native", "agent_desktop"],
+        "playwright_mcp": ["browser_native", "agent_desktop", "playwright_mcp"],
+        "playwright": ["browser_native", "agent_desktop", "playwright_mcp", "playwright"],
+    }
+    try:
+        return orders[route]
+    except KeyError as error:
+        raise ValueError(f"unknown receipt route: {route}") from error
+
+
 def complete_receipt(
     receipt_path: str | Path,
     *,
     displayed_timestamp: str,
     browser_state: dict[str, Any],
     events: list[str],
+    route: str = "browser_native",
+    fallback: str = "none",
+    vision: str = "native",
+    vision_fallback_reason: str | None = None,
+    route_reasons: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     path = Path(receipt_path)
     receipt = load_receipt(path)
@@ -199,18 +233,27 @@ def complete_receipt(
         raise ValueError("displayed_timestamp diverges")
     if browser_state.get("scheduled_list") != "confirmed":
         raise ValueError("scheduled_list was not confirmed")
-    if tuple(events) != SCHEDULE_EVENTS:
-        raise ValueError("invalid scheduling event sequence")
-    if not browser_state.get("screenshot_evidence"):
+    validate_schedule_events(events, route)
+    if vision == "accessibility_tree":
+        if not browser_state.get("accessibility_evidence"):
+            raise ValueError("accessibility_evidence is required")
+    elif not browser_state.get("screenshot_evidence"):
         raise ValueError("screenshot_evidence is required")
     if not browser_state.get("post_identity_evidence"):
         raise ValueError("post_identity_evidence is required")
+    attempted = _route_attempted(route)
     receipt.update(
         {
             "displayed_timestamp": displayed_timestamp,
-            "route_attempted": ["browser_native"],
+            "route": route,
+            "fallback": fallback,
+            "vision": vision,
+            "vision_fallback_reason": vision_fallback_reason,
+            "route_attempted": attempted,
             "browser_attempted": True,
-            "route_reasons": {"browser_native": "visual route confirmed"},
+            "route_reasons": route_reasons or {route: f"{route} route confirmed"},
+            "agent_desktop_attempted": "agent_desktop" in attempted,
+            "playwright_mcp_attempted": "playwright_mcp" in attempted,
             "evidence_status": "real_existing_post",
             "date_selected": "pass",
             "time_selected": "pass",
@@ -257,6 +300,8 @@ def move_after_confirmation(
     receipt_path: str | Path,
     *,
     destination: str | Path = ROOT / "content" / "published",
+    topics_dir: str | Path | None = None,
+    root: str | Path | None = None,
 ) -> Path:
     receipt_path = Path(receipt_path)
     receipt = load_receipt(receipt_path)
@@ -266,8 +311,19 @@ def move_after_confirmation(
     source = Path(file_path)
     if source.parent.name != "drafts" or source.parent.parent.name != "content":
         raise ValueError("post must be in content/drafts")
-    if source.stem != receipt.get("topic_id"):
+    project_root = Path(root).resolve() if root else source.parent.parent.parent.resolve()
+    topic_directory = Path(topics_dir) if topics_dir else project_root / "research" / "topics"
+    if not topic_directory.is_absolute():
+        topic_directory = project_root / topic_directory
+    topic_id, topic, topic_file = resolve_topic_for_draft(
+        source,
+        topics_dir=topic_directory,
+        root=project_root,
+    )
+    if topic_id != receipt.get("topic_id"):
         raise ValueError("receipt does not match post")
+    if topic.get("status") != "approved":
+        raise ValueError("topic is not approved for Block 3")
     text = source.read_text(encoding="utf-8")
     marker = f"<!-- agendado: {receipt['requested_timestamp']} -->"
     if SCHEDULED_MARKER_RE.search(text):
@@ -279,6 +335,13 @@ def move_after_confirmation(
     if target.exists():
         raise ValueError("target already exists")
     _git_mv(source, target)
+    update_topic_after_move(
+        topic_file,
+        topic_id,
+        expected_draft_file=source.relative_to(project_root).as_posix(),
+        published_file=target.relative_to(project_root).as_posix(),
+        root=project_root,
+    )
     return target
 
 

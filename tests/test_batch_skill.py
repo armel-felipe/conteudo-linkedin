@@ -22,8 +22,22 @@ from editorial_batch import (
     _valid_commit_event,
     batch_terminal_result,
     TerminalIntegrityError,
+    _review_passes,
 )
 from gauntlet_loop import NORMATIVE_CRITERIA
+
+
+def test_batch_skill_documents_runner_only_procedure():
+    text = (Path(__file__).resolve().parents[1] / ".agents/skills/run-editorial-batch/SKILL.md").read_text()
+    for command in ("prepare", "next", "attempt", "commit", "block"):
+        assert f"editorial_batch_runner {command}" in text
+    assert "Nunca escreva manualmente" in text
+    assert "executor e revisor" in text
+    assert "tarefas novas" in text
+    assert "JSON transitório" in text
+    assert "commit` somente" in text
+    assert "Escreva primeiro em arquivo temporário" not in text
+    assert "ou ser enviada ao executor" not in text
 
 
 def valid_review(artifact):
@@ -39,6 +53,18 @@ def valid_review(artifact):
 
 def valid_result(artifact):
     return {"artifact": artifact}
+
+
+def test_review_passes_accepts_advisory_scope_when_scoped_gate_passes():
+    review = valid_review("draft.md")
+    review["review_scope"] = "editorial"
+    review["criteria"]["força da abertura"] = 7
+    review["feedback"] = [{
+        "criterion": "força da abertura",
+        "message": "Uma alternativa opcional.",
+        "kind": "optional_suggestion",
+    }]
+    assert _review_passes(review, "draft.md") is True
 
 
 def write_fixture(root):
@@ -537,6 +563,35 @@ def test_failed_topic_is_blocked_before_continuing_to_next_queue_item(tmp_path):
     assert remaining == ["topic_d", "topic_a"]
 
 
+def test_persist_next_topic_ignores_prior_blocked_event_as_non_stage_commit(tmp_path):
+    write_fixture(tmp_path)
+    topics = load_and_select_topics(
+        tmp_path / "content" / "backlog.md", tmp_path / "research" / "topics", "all"
+    )
+    freeze_manifest(tmp_path / "runs", "run_001", "all", topics)
+    continue_after_failure(tmp_path / "runs", tmp_path, "run_001", "topic_c", "failed")
+
+    artifact = "research/briefs/topic_d.md"
+    manifest = persist_stage(
+        tmp_path / "runs", tmp_path, "run_001", "topic_d", "research-topic", 1,
+        artifact, "brief", valid_result(artifact), valid_review(artifact),
+    )
+
+    events = yaml.safe_load((tmp_path / "runs/run_001/events.yaml").read_text())["events"]
+    blocked_event = next(event for event in events if event.get("type") == "topic_blocked")
+    stage_commit = next(
+        event for event in events
+        if event.get("phase") == "commit" and event.get("idempotency_key", [None, None])[1] == "topic_d"
+    )
+    assert blocked_event["type"] == "topic_blocked"
+    assert _valid_commit_event(blocked_event) is False
+    assert _valid_commit_event(stage_commit, tmp_path)
+    assert manifest["queue"][0]["status"] == "blocked"
+    assert manifest["queue"][1]["topic_id"] == "topic_d"
+    assert manifest["queue"][1]["current_stage"] == "brief_review_gauntlet"
+    assert manifest["metrics"]["cycles_per_stage"]["research-topic"] == 1
+
+
 def test_persist_stage_writes_all_run_artifacts_in_order_and_is_idempotent(tmp_path):
     write_fixture(tmp_path)
     topics = load_and_select_topics(
@@ -576,7 +631,7 @@ def test_persist_stage_writes_all_run_artifacts_in_order_and_is_idempotent(tmp_p
     assert (tmp_path / "content/drafts/topic_c.md").read_text() == "draft"
     assert (tmp_path / "runs/run_001/topics/topic_c/state.yaml").exists()
     assert (tmp_path / "runs/run_001/events.yaml").exists()
-    assert (tmp_path / "runs/run_001/topics/topic_c/reviews/cycle-01.yaml").exists()
+    assert (tmp_path / "runs/run_001/topics/topic_c/reviews/research-topic-cycle-01.yaml").exists()
     events = yaml.safe_load((tmp_path / "runs/run_001/events.yaml").read_text())
     assert len(events["events"]) == 2
     assert events["events"][-1]["phase"] == "commit"
@@ -587,6 +642,39 @@ def test_persist_stage_writes_all_run_artifacts_in_order_and_is_idempotent(tmp_p
     assert state["checkpoint"]["input_fingerprint"] == "sha256:" + hashlib.sha256(b"draft").hexdigest()
     assert checkpoint_valid(state, tmp_path) is True
     assert not list((tmp_path / "runs/run_001").glob("*.tmp"))
+
+
+def test_persist_stage_uses_unique_review_path_per_stage_at_same_cycle(tmp_path):
+    write_fixture(tmp_path)
+    topics = load_and_select_topics(
+        tmp_path / "content" / "backlog.md", tmp_path / "research" / "topics", "1"
+    )
+    freeze_manifest(tmp_path / "runs", "run_001", "1", topics)
+
+    first_artifact = "artifacts/research-brief.md"
+    first = persist_stage(
+        tmp_path / "runs", tmp_path, "run_001", "topic_c", "research-topic", 1,
+        first_artifact, "brief artifact", {"artifact": first_artifact}, valid_review(first_artifact),
+    )
+    second_artifact = "artifacts/brief-review.md"
+    second = persist_stage(
+        tmp_path / "runs", tmp_path, "run_001", "topic_c", "brief_review_gauntlet", 1,
+        second_artifact, "reviewed brief artifact", {"artifact": second_artifact},
+        valid_review(second_artifact),
+    )
+
+    assert second.get("status") != "blocked", second
+    events = yaml.safe_load((tmp_path / "runs/run_001/events.yaml").read_text())["events"]
+    commits = [event for event in events if event.get("phase") == "commit"]
+    review_paths = [event["review_path"] for event in commits]
+
+    assert second["queue"][0]["current_stage"] == "write-post"
+    assert len(commits) == 2
+    assert len(set(review_paths)) == 2
+    assert review_paths == [
+        "runs/run_001/topics/topic_c/reviews/research-topic-cycle-01.yaml",
+        "runs/run_001/topics/topic_c/reviews/brief_review_gauntlet-cycle-01.yaml",
+    ]
 
 
 def test_persist_stage_rejects_invalid_manifest_contract_and_absolute_artifact(tmp_path):
@@ -1290,7 +1378,7 @@ def test_orphan_cycle_file_returns_blocked_without_creating_missing_payload(tmp_
         path = tmp_path / "runs/run_001/topics/topic_c/results/research-topic-cycle-01.yaml"
         value = result
     else:
-        path = tmp_path / "runs/run_001/topics/topic_c/reviews/cycle-01.yaml"
+        path = tmp_path / "runs/run_001/topics/topic_c/reviews/research-topic-cycle-01.yaml"
         value = review
     path.parent.mkdir(parents=True)
     path.write_text(yaml.safe_dump(value))
@@ -1314,7 +1402,7 @@ def test_complete_intent_recovers_without_rewriting_valid_payload_files(tmp_path
     result = valid_result(artifact_path)
     review = valid_review(artifact_path)
     result_path = tmp_path / "runs/run_001/topics/topic_c/results/research-topic-cycle-01.yaml"
-    review_file = tmp_path / "runs/run_001/topics/topic_c/reviews/cycle-01.yaml"
+    review_file = tmp_path / "runs/run_001/topics/topic_c/reviews/research-topic-cycle-01.yaml"
     artifact = tmp_path / artifact_path
     artifact.parent.mkdir(parents=True, exist_ok=True)
     result_path.parent.mkdir(parents=True)
@@ -1329,7 +1417,7 @@ def test_complete_intent_recovers_without_rewriting_valid_payload_files(tmp_path
         "stage": "research-topic", "cycle": 1,
         "artifact_path": artifact_path,
         "result_path": "runs/run_001/topics/topic_c/results/research-topic-cycle-01.yaml",
-        "review_path": "runs/run_001/topics/topic_c/reviews/cycle-01.yaml",
+        "review_path": "runs/run_001/topics/topic_c/reviews/research-topic-cycle-01.yaml",
         "result": result, "review": review,
         "artifact_fingerprint": "sha256:" + hashlib.sha256(b"draft").hexdigest(),
     }]}))
@@ -1365,8 +1453,8 @@ def test_commit_without_intent_blocks_without_overwriting_committed_payload(tmp_
         tmp_path / artifact_path: (tmp_path / artifact_path).read_bytes(),
         tmp_path / "runs/run_001/topics/topic_c/results/research-topic-cycle-01.yaml":
             (tmp_path / "runs/run_001/topics/topic_c/results/research-topic-cycle-01.yaml").read_bytes(),
-        tmp_path / "runs/run_001/topics/topic_c/reviews/cycle-01.yaml":
-            (tmp_path / "runs/run_001/topics/topic_c/reviews/cycle-01.yaml").read_bytes(),
+        tmp_path / "runs/run_001/topics/topic_c/reviews/research-topic-cycle-01.yaml":
+            (tmp_path / "runs/run_001/topics/topic_c/reviews/research-topic-cycle-01.yaml").read_bytes(),
     }
 
     blocked = persist_stage(
