@@ -38,7 +38,7 @@ def test_research_and_write_contracts_require_quality_gates():
     # O write-post delega as regras editoriais à fonte única; o gate 9/10 vive no guia.
     assert "docs/guia-escrita.md" in write
     assert "9/10" in guide
-    assert "escrita-humana" in write
+    assert "li-human-pt" in write
 
 
 def test_post_uses_exact_normative_criteria_in_order():

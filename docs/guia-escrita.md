@@ -153,7 +153,8 @@ Exemplo (topic de última milha, hashtags trazidas pelas fontes):
 
 ## 12. Revisão e QA
 
-- Todo post passa pela skill `escrita-humana` antes da aprovação.
+- Todo post passa pela skill oficial `li-human-pt` antes da aprovação.
+- No lote editorial, `li-human-pt` é aplicada nos dois passes humanize existentes, com persistência e revisão formal pelo contrato Gauntlet. As notas e o veredicto produzidos pela skill são estimativas diagnósticas, não gates de aprovação.
 - Contrato de revisão: `docs/schemas/gauntlet-review.json`.
 - Aprovação de artefato exige `coverage >= 0.99`, todos os critérios `>=9/10`, `hard_failures` vazio e `evidence` com contexto do leitor, cadeia causal, decisão, consequência, limites e anchors literais.
 - `approved` é marco editorial humano, carimbado no `qa-draft`; o arquivo permanece em `content/drafts/` até o Bloco 3.

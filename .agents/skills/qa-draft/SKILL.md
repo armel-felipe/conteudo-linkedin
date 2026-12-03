@@ -53,14 +53,14 @@ Aprovar e agendar são etapas distintas: somente um draft com estado reconhecido
 
 ### Pedir modificação
 
-- Registrar a instrução do autor (ex.: "passar escrita-humana no parágrafo 3", "ajustar limite de caracteres", "deixar mais direto na abertura").
-- O agente ajusta o draft conforme a instrução; se o autor pedir, rodar `escrita-humana` e revalidar contexto, coesão, narrativa, teto de 3.000 caracteres de texto, bloco interno de fontes e as 3–5 hashtags. Se o draft tinha marco `approved`, removê-lo e retornar o topic a `drafted` antes de reapresentar.
+- Registrar a instrução do autor (ex.: "passar li-human-pt no parágrafo 3", "ajustar limite de caracteres", "deixar mais direto na abertura").
+- O agente ajusta o draft conforme a instrução; se o autor pedir, rodar `li-human-pt` e revalidar contexto, coesão, narrativa, teto de 3.000 caracteres de texto, bloco interno de fontes e as 3–5 hashtags. Se o draft tinha marco `approved`, removê-lo e retornar o topic a `drafted` antes de reapresentar.
 - O draft permanece `drafted`; re-apresentar ao autor para nova decisão.
-- Preservar títulos, ordem e tese por padrão, conforme `docs/guia-escrita.md`. Após qualquer alteração factual, revalidar afirmações e fontes; repetir as etapas de revisão e escrita humana aplicáveis ao draft. Não marcar `approved` durante a correção.
+- Preservar títulos, ordem e tese por padrão, conforme `docs/guia-escrita.md`. Após qualquer alteração factual, revalidar afirmações e fontes; repetir as etapas de revisão e `li-human-pt` aplicáveis ao draft. Não marcar `approved` durante a correção.
 
 ### Editar direto (autor)
 
-- O autor edita o arquivo em `content/drafts/` e informa ações ao agente (ex.: "rodar escrita-humana", "ajustar limite de caracteres", "conferir fontes").
+- O autor edita o arquivo em `content/drafts/` e informa ações ao agente (ex.: "rodar li-human-pt", "ajustar limite de caracteres", "conferir fontes").
 - O agente executa as ações pedidas e revalida o draft.
 - O draft permanece `drafted` até o autor aprovar.
 

@@ -47,7 +47,7 @@ O revisor retorna o contrato JSON de `docs/schemas/gauntlet-review.json`, manten
 
 Usar os critérios, gates e evidências definidos em `docs/guia-escrita.md` e `docs/schemas/gauntlet-review.json`. Os 14 critérios são sempre entregues; somente os critérios factuais relevantes são gates no escopo factual, e itens editoriais required_fix são gates no escopo editorial.
 
-Depois da correção no Gauntlet, executar obrigatoriamente duas passagens separadas de `escrita-humana`: `humanize_pass_1` → `humanize_review_1` → `humanize_pass_2` → `humanize_review_2`. Cada passagem usa revisor próprio, `review_scope: editorial` e o contrato JSON, com `artifact` relativo ao draft. Deriva factual, alteração de tese/headings ou violação de instrução explícita são `hard_failures` e bloqueiam a aprovação; os 14 critérios são diagnósticos e sugestões opcionais não disparam outra edição.
+Depois da correção no Gauntlet, executar obrigatoriamente duas passagens separadas com a skill oficial `li-human-pt`: `humanize_pass_1` → `humanize_review_1` → `humanize_pass_2` → `humanize_review_2`. Cada passagem usa revisor próprio, `review_scope: editorial` e o contrato JSON, com `artifact` relativo ao draft. Deriva factual, alteração de tese/headings ou violação de instrução explícita são `hard_failures` e bloqueiam a aprovação; os 14 critérios são diagnósticos e sugestões opcionais não disparam outra edição. As cinco notas e o veredicto da skill são estimativas e não substituem esse gate formal.
 
 ## O que evitar
 
@@ -64,5 +64,5 @@ Depois da correção no Gauntlet, executar obrigatoriamente duas passagens separ
 5. Desenvolver o argumento e contexto completos antes de condensar; verificar apenas a versão pronta para publicação contra o teto absoluto de 3.000 caracteres de texto, sem o bloco interno de fontes. A faixa preferencial de 1.800–2.500 caracteres / 300–420 palavras não é gate.
 6. Registrar as fontes usadas (título, URL, data) em bloco interno delimitado por `<!-- fontes: registro interno, nao publicar -->` e `<!-- fim do bloco de fontes -->`, extraídas das evidências do brief. Esse bloco não faz parte do texto publicado.
 7. Adicionar **3 a 5 hashtags** ao final do texto publicado, antes do bloco interno de fontes, derivadas dos sinais indicadores do topic (pilares, fenômeno, mecanismo, novidade) — ver `docs/guia-escrita.md` seção 10b. Cada hashtag precisa ser rastreável a um sinal real do tema.
-8. Submeter o draft ao Gauntlet com os 14 critérios e só então executar as duas passagens obrigatórias de `escrita-humana`, com review após cada passagem.
+8. Submeter o draft ao Gauntlet com os 14 critérios e só então executar as duas passagens obrigatórias de `li-human-pt`, com review após cada passagem.
 9. Salvar em `content/drafts/<topic_id>.md` e atualizar o status do topic para `drafted` no arquivo `research/topics/topics_*.yaml` correspondente apenas após os gates passarem. O draft **permanece `drafted`** — o writer não marca `approved` nem move o arquivo; isso cabe ao humano no QA (`qa-draft`).

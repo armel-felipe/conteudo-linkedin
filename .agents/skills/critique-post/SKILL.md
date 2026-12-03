@@ -48,7 +48,7 @@ Lista de críticas por critério, com:
 4. Verificar que todo fato tem origem no brief (risco de alucinação).
 4b. Verificar clareza dos termos operacionais e denominador explícito dos percentuais conforme `docs/guia-escrita.md` §9b.
 5. Verificar tamanho, esqueleto e fontes conforme `docs/guia-escrita.md`.
-6. Entregar a lista de críticas. O executor corrige o draft; depois o post passa por `escrita-humana` e pela aprovação do autor.
+6. Entregar a lista de críticas. O executor corrige o draft; depois o post passa por `li-human-pt` e pela aprovação do autor.
 
 ## Regras
 

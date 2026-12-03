@@ -32,7 +32,7 @@ O orquestrador coordena os blocos processuais do pipeline editorial local. A cad
 | B6 | Ideação | ideacao-executor | ideacao-revisor | APPROVAL_IDEACAO |
 | B7 | Escolha | humano (sempre) | — | sempre human |
 | B8 | Escrita | escrita-executor | escrita-revisor | APPROVAL_ESCRITA |
-| B10 | Escrita-humana | escrita-humana-executor | escrita-humana-revisor | APPROVAL_REFINAMENTO |
+| B10 | Humanização | li-human-pt-executor | li-human-pt-revisor | APPROVAL_REFINAMENTO |
 | B9 | Valida | humano | — | APPROVAL_VALIDACAO |
 | B11 | Publica | publicar-linkedin-executor | publicar-linkedin-revisor | APPROVAL_PUBLICACAO |
 

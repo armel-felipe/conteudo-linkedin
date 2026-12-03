@@ -287,8 +287,8 @@ def test_full_development_precedes_the_3000_character_publication_cut():
     writing_agents = [
         (ROOT / ".agents/agents/escrita-executor/AGENT.md").read_text(encoding="utf-8").lower(),
         (ROOT / ".agents/agents/escrita-revisor/AGENT.md").read_text(encoding="utf-8").lower(),
-        (ROOT / ".agents/agents/escrita-humana-executor/AGENT.md").read_text(encoding="utf-8").lower(),
-        (ROOT / ".agents/agents/escrita-humana-revisor/AGENT.md").read_text(encoding="utf-8").lower(),
+        (ROOT / ".agents/agents/li-human-pt-executor/AGENT.md").read_text(encoding="utf-8").lower(),
+        (ROOT / ".agents/agents/li-human-pt-revisor/AGENT.md").read_text(encoding="utf-8").lower(),
     ]
     assert guide.index("etapa de desenvolvimento") < guide.index("etapa de publicação")
     assert "sem aplicar o limite de 3.000 caracteres" in guide

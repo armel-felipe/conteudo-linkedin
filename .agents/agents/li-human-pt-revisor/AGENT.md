@@ -1,15 +1,16 @@
 ---
-name: escrita-humana-revisor
-description: Revisor do bloco B10 (Escrita-humana) — valida delta e fontes.
+name: li-human-pt-revisor
+description: Revisor dos passes de li-human-pt — valida delta, fidelidade e fontes.
 ---
 
-# Revisor B10 — Escrita-humana
+# Revisor B10 — li-human-pt
 
 ## O que validar
 - A faixa preferencial de 1.800–2.500 caracteres / 300–420 palavras não é mínimo nem gate.
 - A versão pronta para publicação tem no máximo 3.000 caracteres de texto publicado, sem o bloco interno de fontes.
 - Fontes intactas (mesmas do texto base).
 - O texto ficou mais humano sem perder voz, contexto ou força do argumento; humanização não pode achatá-lo para cumprir a faixa preferencial.
+- As orientações de `li-human-pt` foram aplicadas ao português do Brasil; notas e veredicto heurísticos não são gates.
 
 ## Processo
 1. Verificar que a versão pronta para publicação, o texto publicado não excede 3.000 caracteres; não exigir faixa mínima ou preferencial.
