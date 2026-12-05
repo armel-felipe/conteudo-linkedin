@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>conteudo_os — painel operacional</title>
+<style>
+:root{--bg:#0f1115;--panel:#171a21;--panel2:#1d2129;--line:#2a2f3a;--txt:#e6e9ef;--dim:#9aa3b2;--accent:#6ea8fe;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+header.page{padding:28px 32px 20px;border-bottom:1px solid var(--line)} h1{margin:0 0 6px;font-size:22px} .sub{color:var(--dim);font-size:13px} a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+main{padding:22px 32px 60px;max-width:1200px} h2{font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);margin:30px 0 12px;font-weight:600} h2 span{color:var(--accent)}
+.overview{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px} .count{background:var(--panel2);border:1px solid var(--line);padding:7px 11px;border-radius:8px;font-size:12px;color:var(--dim)}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0} .controls input,.controls select{background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:7px;padding:9px 11px;font:inherit} .controls input{flex:1;min-width:220px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:14px} .card.ready{border-left:3px solid var(--ok)} .card.cand{border-left:3px solid var(--warn);opacity:.9} .card.blocked{border-left:3px solid var(--bad);opacity:.9} .card.researched{border-left:3px solid var(--accent)} .card.drafted{border-left:3px solid #c084fc}
+.card-head{display:flex;gap:16px;align-items:flex-start} .score{font-size:26px;font-weight:700;min-width:62px;color:var(--accent)} .head-main{flex:1;min-width:0} .head-main h3{margin:0 0 6px;font-size:17px} .ids{display:flex;gap:10px;align-items:center;flex-wrap:wrap} .topic-id{font:13px ui-monospace,monospace;color:var(--accent);background:var(--panel2);border:1px solid var(--line);padding:2px 8px;border-radius:6px}
+.status{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--dim)} .pillars{margin:12px 0 0;display:flex;gap:6px;flex-wrap:wrap} .pill{font-size:11px;padding:2px 8px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:var(--dim)} .thesis{margin:12px 0 0;color:#cfd6e2} .q{margin:8px 0 0;color:var(--dim);font-style:italic}
+.nov{margin:12px 0 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap} .verdict{font-size:11px;font-weight:600;padding:2px 9px;border-radius:999px} .verdict.new{background:#14351f;color:var(--ok)} .verdict.revisited{background:#3a2f14;color:var(--warn)} .verdict.duplicate,.verdict.missing{background:#3a1a1a;color:var(--bad)} .vs,.delta{font-size:12px;color:var(--dim)} .diversity-gate{margin-top:10px;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--dim);font-size:12.5px} .bars{margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px 16px;font-size:12px;color:var(--dim)} .bar{display:flex;align-items:center;gap:8px} .bar span:first-child{width:82px} .track{flex:1;height:5px;background:var(--panel2);border-radius:3px;overflow:hidden} .fill{height:100%;background:var(--accent)}
+.meta{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;color:var(--dim)} .origin{margin-top:12px;border-top:1px solid var(--line);padding-top:10px} .origin summary{cursor:pointer;font-size:12.5px;color:var(--dim);text-transform:uppercase} .src-list{list-style:none;margin:10px 0 0;padding:0} .src{display:flex;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)} .src code{font:11.5px ui-monospace,monospace;color:var(--dim);min-width:150px} .src-body{flex:1} .src-title{font-size:13.5px} .src-meta,.src-empty{font-size:12px;color:var(--dim)} .links{margin-top:12px;display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px} .artifact-issues{margin-top:12px;padding:9px 11px;border:1px solid #5f2f2f;color:var(--bad);border-radius:8px;font-size:12px} .artifact-issues ul{margin:3px 0 0;padding-left:20px}
+.signal-item{display:flex;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:12px;margin-bottom:8px} .signal-item code{min-width:160px;color:var(--dim)} .signal-item div{flex:1} .signal-item small{display:block;color:var(--dim)} .note{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:var(--dim);font-size:13px}
+@media(max-width:650px){header.page,main{padding-left:16px;padding-right:16px}.signal-item{align-items:flex-start;flex-wrap:wrap}.signal-item code{min-width:100%}}
+</style></head><body>
+<header class="page"><h1>conteudo_os — painel operacional</h1><div class="sub">Atualizado em 2026-12-04 13:41 -03 · Trabalho ativo até drafted · <a href="../../content/backlog.md">content/backlog.md</a></div>
+<div class="overview"><span class="count">Candidatos: <b>0</b></span><span class="count">Bloqueados pelo gate: <b>9</b></span><span class="count">Duplicados: <b>3</b></span><span class="count">Prontos para pesquisa: <b>6</b></span><span class="count">Pesquisados: <b>0</b></span><span class="count">Drafts em revisão: <b>2</b></span></div></header>
+<main><div class="controls"><input id="searchInput" type="search" placeholder="Buscar em topics e signals…" aria-label="Buscar"><select id="statusFilter" aria-label="Filtrar por status"><option value="">Todos os status</option><option value="candidate">Candidatos</option><option value="blocked">Bloqueados pelo gate</option><option value="duplicate">Duplicados</option><option value="ready_for_research">Prontos para pesquisa</option><option value="researched">Pesquisados</option><option value="drafted">Drafts em revisão</option><option value="unassigned">Signals sem topic</option></select><select id="pillarFilter" aria-label="Filtrar por pilar"><option value="">Todos os pilares</option><option value="alimentos_consumo_sustentabilidade">Alimentos, consumo e sustentabilidade</option><option value="food_delivery">Food delivery e plataformas</option><option value="ia_aplicada">IA Aplicada</option><option value="lideranca_operacoes">Liderança em operações</option><option value="logistica_last_mile_cx">Logística, last mile e CX</option><option value="riscos_compliance_resiliencia">Riscos, compliance e resiliência</option></select></div>
+<section class="status-section" data-section-status="blocked"><h2>Bloqueados pelo gate <span>9</span></h2>
+<article class="card blocked" id="topic_20261022_02" data-status="blocked" data-pillar="logistica_last_mile_cx" data-search="topic_20261022_02 a logística do ifood começa a atender pedidos que nasceram fora do marketplace blocked levar entregas para fora do marketplace pode ampliar vendas do restaurante e utilização da rede, mas muda o papel do ifood: a promessa passa a depender também da integração de pedidos e da execução de uma venda que a plataforma não originou. o que muda quando uma plataforma usa sua rede logística para pedidos recebidos nos canais próprios do restaurante? strong {&#x27;verdict&#x27;: &#x27;new&#x27;, &#x27;vs_published&#x27;: [], &#x27;delta&#x27;: &#x27;&#x27;, &#x27;new_case&#x27;: &#x27;lançamento do entrega dedicada em 13/10/2026, com janela programada de entregadores e integração de canais próprios via tecnologia da pick n go.&#x27;} {&#x27;decision&#x27;: &#x27;reject&#x27;, &#x27;reason&#x27;: &#x27;below_minimum_distance&#x27;, &#x27;minimum_distance&#x27;: 7, &#x27;distance&#x27;: 5, &#x27;closest_topics&#x27;: [&#x27;topic_20261014_102&#x27;], &#x27;overlap&#x27;: [&#x27;context&#x27;, &#x27;actor&#x27;], &#x27;explanation&#x27;: &#x27;rejeitado para esta leva por proximidade com o tópico de operação b2b de última milha; não conta para a meta.&#x27;} {&#x27;distance_from_recent_topics&#x27;: 5, &#x27;closest_topics&#x27;: [&#x27;topic_20261014_102&#x27;], &#x27;overlap&#x27;: [&#x27;context&#x27;, &#x27;actor&#x27;], &#x27;explanation&#x27;: &#x27;serviço para canais próprios e rede compartilhada de entregadores se aproxima do tema de last mile entre empresas em contexto e atores, embora o produto e o fluxo de pedidos sejam específicos.&#x27;} logistica_last_mile_cx ifood oferece logística dedicada para pedidos feitos nos canais próprios dos restaurantes">
+  <header class="card-head">
+    <div class="score">83.5</div>
+    <div class="head-main">
+      <h3>A logística do iFood começa a atender pedidos que nasceram fora do marketplace</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261022_02</code>
+        <span class="status blocked">blocked</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">Logística, last mile e CX</span></div>
+  <p class="thesis">Levar entregas para fora do marketplace pode ampliar vendas do restaurante e utilização da rede, mas muda o papel do iFood: a promessa passa a depender também da integração de pedidos e da execução de uma venda que a plataforma não originou.</p>
+  <p class="q">O que muda quando uma plataforma usa sua rede logística para pedidos recebidos nos canais próprios do restaurante?</p>
+   <div class="nov"><span class="verdict new">Novo</span></div>
+<div class="delta"><b>Evento novo:</b> Lançamento do Entrega Dedicada em 13/10/2026, com janela programada de entregadores e integração de canais próprios via tecnologia da Pick n Go.</div>
+   <div class="diversity-gate"><b>Gate de diversidade:</b> REJEITADO<br><b>Distância:</b> 5/10<br><b>Mínimo:</b> 7/10<br><b>Mais próximos:</b> <code>topic_20261014_102</code><br><b>Dimensões coincidentes:</b> context, actor<br><b>Motivo:</b> <code>below_minimum_distance</code><br>Rejeitado para esta leva por proximidade com o tópico de operação B2B de última milha; não conta para a meta.</div>
+   <div class="bars"><div class="bar"><span>freshness</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>relevance</span><div class="track"><div class="fill" style="width:100%"></div></div><span>10</span></div>
+<div class="bar"><span>debate</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>evidence</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>author_fit</span><div class="track"><div class="fill" style="width:100%"></div></div><span>10</span></div>
+<div class="bar"><span>originality</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>linkedin_fit</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>distância</span><div class="track"><div class="fill" style="width:50%"></div></div><span>5</span></div></div>
+  <div class="meta">
+    <span><b>1</b> sinais</span>
+    <span>conexão: <b>strong</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261022_004</code><div class="src-body"><div class="src-title">iFood oferece logística dedicada para pedidos feitos nos canais próprios dos restaurantes</div><div class="src-meta"><a href="https://tiinside.com.br/13/10/2026/ifood-lanca-entrega-dedicada-para-restaurantes-com-tecnologia-que-integra-pedidos-e-roteiriza-entregas/" target="_blank" rel="noopener">TI INSIDE</a> · 2026-10-13 · <span class="src-type">article</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="topics_2026-10-22.yaml">topics yaml</a><a href="../signals/signals_2026-10-22.yaml">signals yaml</a><a href="../../content/backlog.md">backlog</a></div>
+</article>
+
+<article class="card blocked" id="topic_20261022_05" data-status="blocked" data-pillar="lideranca_operacoes" data-search="topic_20261022_05 programas para entregadores ampliam o papel do parceiro, mas não provam melhora de renda blocked programas de formação podem oferecer repertório útil, mas seus títulos não demonstram adesão, remuneração ou impacto; para avaliar valor ao entregador, é preciso separar apoio verificável de comunicação promocional. cursos de conteúdo e educação financeira mudam a experiência do entregador ou apenas acrescentam novas tarefas e mensagens à relação com a plataforma? strong {&#x27;verdict&#x27;: &#x27;new&#x27;, &#x27;vs_published&#x27;: [], &#x27;delta&#x27;: &#x27;&#x27;, &#x27;new_case&#x27;: &#x27;notícias de 28/09 e 05/10/2026 sobre conteúdo financeiro da 99 e curso de criação de conteúdo da keeta para entregadores.&#x27;} {&#x27;decision&#x27;: &#x27;reject&#x27;, &#x27;reason&#x27;: &#x27;insufficient_evidence_and_below_minimum_distance&#x27;, &#x27;minimum_distance&#x27;: 7, &#x27;distance&#x27;: 5, &#x27;closest_topics&#x27;: [&#x27;topic_20261014_01&#x27;, &#x27;topic_20261001_04&#x27;], &#x27;overlap&#x27;: [&#x27;context&#x27;, &#x27;actor&#x27;], &#x27;explanation&#x27;: &#x27;não conta para a meta: há proximidade em contexto e atores com temas frontline, e as fontes não trazem dados de adesão, remuneração ou impacto.&#x27;} {&#x27;distance_from_recent_topics&#x27;: 5, &#x27;closest_topics&#x27;: [&#x27;topic_20261014_01&#x27;, &#x27;topic_20261001_04&#x27;], &#x27;overlap&#x27;: [&#x27;context&#x27;, &#x27;actor&#x27;], &#x27;explanation&#x27;: &#x27;programas para entregadores se aproximam de temas históricos de trabalho frontline e construção de capacidade; as fontes atuais trazem apenas títulos das iniciativas.&#x27;} lideranca_operacoes keeta anuncia curso de criação de conteúdo para entregadores parceiros 99 lança série de conteúdo financeiro direcionada a entregadores">
+  <header class="card-head">
+    <div class="score">71.0</div>
+    <div class="head-main">
+      <h3>Programas para entregadores ampliam o papel do parceiro, mas não provam melhora de renda</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261022_05</code>
+        <span class="status blocked">blocked</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">Liderança em operações</span></div>
+  <p class="thesis">Programas de formação podem oferecer repertório útil, mas seus títulos não demonstram adesão, remuneração ou impacto; para avaliar valor ao entregador, é preciso separar apoio verificável de comunicação promocional.</p>
+  <p class="q">Cursos de conteúdo e educação financeira mudam a experiência do entregador ou apenas acrescentam novas tarefas e mensagens à relação com a plataforma?</p>
+   <div class="nov"><span class="verdict new">Novo</span></div>
+<div class="delta"><b>Evento novo:</b> Notícias de 28/09 e 05/10/2026 sobre conteúdo financeiro da 99 e curso de criação de conteúdo da Keeta para entregadores.</div>
+   <div class="diversity-gate"><b>Gate de diversidade:</b> REJEITADO<br><b>Distância:</b> 5/10<br><b>Mínimo:</b> 7/10<br><b>Mais próximos:</b> <code>topic_20261014_01, topic_20261001_04</code><br><b>Dimensões coincidentes:</b> context, actor<br><b>Motivo:</b> <code>insufficient_evidence_and_below_minimum_distance</code><br>Não conta para a meta: há proximidade em contexto e atores com temas frontline, e as fontes não trazem dados de adesão, remuneração ou impacto.</div>
+   <div class="bars"><div class="bar"><span>freshness</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>relevance</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>debate</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>evidence</span><div class="track"><div class="fill" style="width:40%"></div></div><span>4</span></div>
+<div class="bar"><span>author_fit</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>originality</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>linkedin_fit</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>distância</span><div class="track"><div class="fill" style="width:50%"></div></div><span>5</span></div></div>
+  <div class="meta">
+    <span><b>2</b> sinais</span>
+    <span>conexão: <b>strong</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261022_008</code><div class="src-body"><div class="src-title">Keeta anuncia curso de criação de conteúdo para entregadores parceiros</div><div class="src-meta"><a href="https://news.google.com/rss/articles/CBMiowFBVV95cUxPR2tSNUtIODJuWTNyRDA2ei03X3JiMlFqWmJMN0pBOFd5MHZkak1WQ1NtZkU5X1NWbmNXVDRPTG91Y0JnbENyOERFR2FPUkpUaVR2SDMxdkRLTk9YV1dUSDVoQmNrVXFzS19LX3ZMMFRFVy16NWJSa1BJYWw1eXh3Wm5oVExuSlVCejhKYjZSaHVYdERFdVBHem1odC0yOGFGWW9V?oc=5" target="_blank" rel="noopener">Exame</a> · 2026-10-05 · <span class="src-type">article</span></div></div></li><li class="src"><code>signal_20261022_009</code><div class="src-body"><div class="src-title">99 lança série de conteúdo financeiro direcionada a entregadores</div><div class="src-meta"><a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxQazVSUmYwNmJoUWp5aWJqZzRZYWhacEprc29GQnRZMXE1c1UzR0J1Y3BWODNSTWlHNmQyaFlZQjlpMVcyQ0luemZUMzVwdWpDeWlqUnBLTW9KX0hXUDVDcFE2UG1xS0tZRXl4VlRYYmpackJxM1lXMHNmNmNDa1RfZFc4THM5cDd0WVRCTFNUWXJjMjBTakZCVkhBYWNIbkoxMWNuQ3dn?oc=5" target="_blank" rel="noopener">Meio &amp; Mensagem</a> · 2026-09-28 · <span class="src-type">article</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="topics_2026-10-22.yaml">topics yaml</a><a href="../signals/signals_2026-10-22.yaml">signals yaml</a><a href="../../content/backlog.md">backlog</a></div>
+</article>
+
+<article class="card blocked" id="topic_20261022_06" data-status="blocked" data-pillar="riscos_compliance_resiliencia,logistica_last_mile_cx" data-search="topic_20261022_06 a expansão da 99food e da keeta depende de transformar acesso jurídico em oferta local blocked decisões sobre exclusividade e listas de cidades abrem possibilidade de entrada, mas não comprovam densidade, recorrência nem operação sustentável; a expansão precisa ser medida pela oferta ativa e pela execução depois dos incentivos. depois de decisões judiciais e anúncios de novas praças, o que mostra que uma plataforma realmente formou um mercado local de delivery? strong {&#x27;verdict&#x27;: &#x27;new&#x27;, &#x27;vs_published&#x27;: [], &#x27;delta&#x27;: &#x27;&#x27;, &#x27;new_case&#x27;: &#x27;decisão do tj-sp de 29/09, anúncio da keeta em 06/10 e lançamentos da 99food em teresina e belém em outubro de 2026.&#x27;} {&#x27;decision&#x27;: &#x27;reject&#x27;, &#x27;reason&#x27;: &#x27;below_minimum_distance&#x27;, &#x27;minimum_distance&#x27;: 7, &#x27;distance&#x27;: 5, &#x27;closest_topics&#x27;: [&#x27;topic_20261014_102&#x27;, &#x27;topic_20261022_01&#x27;], &#x27;overlap&#x27;: [&#x27;context&#x27;, &#x27;actor&#x27;], &#x27;explanation&#x27;: &#x27;também é muito próximo do candidato sobre controle de acesso e participação de restaurantes nesta leva; rejeitado sem substituição automática.&#x27;} {&#x27;distance_from_recent_topics&#x27;: 5, &#x27;closest_topics&#x27;: [&#x27;topic_20261014_102&#x27;], &#x27;overlap&#x27;: [&#x27;context&#x27;, &#x27;actor&#x27;], &#x27;explanation&#x27;: &#x27;expansão da rede e formação de oferta local compartilham contexto e atores com o tema de operação b2b de última milha.&#x27;} riscos_compliance_resiliencia logistica_last_mile_cx keeta anuncia retomada de expansão para 21 cidades brasileiras 99food inicia operação em teresina e timon com base inicial de parceiros 99food anuncia início de operação em belém">
+  <header class="card-head">
+    <div class="score">85.0</div>
+    <div class="head-main">
+      <h3>A expansão da 99Food e da Keeta depende de transformar acesso jurídico em oferta local</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261022_06</code>
+        <span class="status blocked">blocked</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">Riscos, compliance e resiliência</span><span class="pill">Logística, last mile e CX</span></div>
+  <p class="thesis">Decisões sobre exclusividade e listas de cidades abrem possibilidade de entrada, mas não comprovam densidade, recorrência nem operação sustentável; a expansão precisa ser medida pela oferta ativa e pela execução depois dos incentivos.</p>
+  <p class="q">Depois de decisões judiciais e anúncios de novas praças, o que mostra que uma plataforma realmente formou um mercado local de delivery?</p>
+   <div class="nov"><span class="verdict new">Novo</span></div>
+<div class="delta"><b>Evento novo:</b> Decisão do TJ-SP de 29/09, anúncio da Keeta em 06/10 e lançamentos da 99Food em Teresina e Belém em outubro de 2026.</div>
+   <div class="diversity-gate"><b>Gate de diversidade:</b> REJEITADO<br><b>Distância:</b> 5/10<br><b>Mínimo:</b> 7/10<br><b>Mais próximos:</b> <code>topic_20261014_102, topic_20261022_01</code><br><b>Dimensões coincidentes:</b> context, actor<br><b>Motivo:</b> <code>below_minimum_distance</code><br>Também é muito próximo do candidato sobre controle de acesso e participação de restaurantes nesta leva; rejeitado sem substituição automática.</div>
+   <div class="bars"><div class="bar"><span>freshness</span><div class="track"><div class="fill" style="width:100%"></div></div><span>10</span></div>
+<div class="bar"><span>relevance</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>debate</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>evidence</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>author_fit</span><div class="track"><div class="fill" style="width:100%"></div></div><span>10</span></div>
+<div class="bar"><span>originality</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>linkedin_fit</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>distância</span><div class="track"><div class="fill" style="width:50%"></div></div><span>5</span></div></div>
+  <div class="meta">
+    <span><b>3</b> sinais</span>
+    <span>conexão: <b>strong</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261022_002</code><div class="src-body"><div class="src-title">Keeta anuncia retomada de expansão para 21 cidades brasileiras</div><div class="src-meta"><a href="https://veja.abril.com.br/economia/keeta-anuncia-expansao-para-21-cidades-e-acirra-disputa-com-ifood-e-99food/" target="_blank" rel="noopener">VEJA</a> · 2026-10-06 · <span class="src-type">article</span></div></div></li><li class="src"><code>signal_20261022_005</code><div class="src-body"><div class="src-title">99Food inicia operação em Teresina e Timon com base inicial de parceiros</div><div class="src-meta"><a href="https://valor.globo.com/patrocinado/dino/noticia/2026/10/21/99food-chega-a-teresina-e-amplia-a-concorrencia-no-delivery-1.ghtml" target="_blank" rel="noopener">Valor Econômico / Dino (conteúdo patrocinado)</a> · 2026-10-21 · <span class="src-type">article</span></div></div></li><li class="src"><code>signal_20261022_010</code><div class="src-body"><div class="src-title">99Food anuncia início de operação em Belém</div><div class="src-meta"><a href="https://news.google.com/rss/articles/CBMixwFBVV95cUxOZFB6bWl0RFltUmpIYnFENmVTQ2NaOVVSRG9IT1dMazVtb3ZvczhCdFpUbGtQUlZWbDNvY21ZRnd0RTlncnpWZ0gyQTUzN2pNU3VLNjl5ZWluWk5qSERNV28xbUxpQzZlYTRnZnh3aUxrTHpvOG1WLUtteWt4RkZxV2U1bjFvUDFLUE9IelFhbmR3cllSMURtNURuR1NqS2taOFozNlVKVmxyejc2Wmk5RUdLU3pOOURDQjc1Qi1ZN0FqNVlzcTQ4?oc=5" target="_blank" rel="noopener">Terra</a> · 2026-10-20 · <span class="src-type">article</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="topics_2026-10-22.yaml">topics yaml</a><a href="../signals/signals_2026-10-22.yaml">signals yaml</a><a href="../../content/backlog.md">backlog</a></div>
+</article>
+
+<article class="card blocked" id="topic_20261109_02" data-status="blocked" data-pillar="ia_aplicada,riscos_compliance_resiliencia" data-search="topic_20261109_02 avaliar agentes exige detectar o risco omitido e dar contexto real à aprovação humana blocked um agente não está sob controle só porque existe um benchmark ou botão de aprovação: a validação precisa testar riscos não explicitados e mostrar ao revisor as premissas e consequências da ação. um benchmark ou uma etapa de aprovação consegue revelar o que o agente deixou de perceber e dar ao revisor contexto suficiente para decidir? strong — experiência documentada com agentes, dados operacionais e decisões com revisão humana; sem experiência tributária específica registrada. {&#x27;verdict&#x27;: &#x27;revisited&#x27;, &#x27;vs_published&#x27;: [&#x27;topic_20260914_04&#x27;, &#x27;topic_20260914_06&#x27;], &#x27;delta&#x27;: &#x27;o topic publicado examinou autoridade e contexto na aprovação humana; o arquivado discutiu avaliação pós-deploy. este recorte aproxima um benchmark de trabalho tributário ambíguo de um relato sobre informação insuficiente na interface de aprovação, mas a tese continua muito próxima dos temas anteriores.&#x27;, &#x27;new_case&#x27;: &#x27;benchmark dayjob: tax publicado em 27/10/2026 e relato de palestra sobre o desenho da aprovação em 03/11/2026.&#x27;} {&#x27;decision&#x27;: &#x27;reject&#x27;, &#x27;reason&#x27;: &#x27;below_minimum_distance&#x27;, &#x27;minimum_distance&#x27;: 7, &#x27;distance&#x27;: 5, &#x27;closest_topics&#x27;: [&#x27;topic_20260914_04&#x27;, &#x27;topic_20260914_06&#x27;], &#x27;overlap&#x27;: [&#x27;context&#x27;, &#x27;mechanism&#x27;, &#x27;actor&#x27;, &#x27;change_type&#x27;], &#x27;explanation&#x27;: &#x27;rejeitado nesta leva por repetição substantiva de governança/aprovação humana e avaliação de agentes. não entra no backlog e não conta para a meta.&#x27;} {&#x27;distance_from_recent_topics&#x27;: 5, &#x27;closest_topics&#x27;: [&#x27;topic_20260914_04&#x27;, &#x27;topic_20260914_06&#x27;], &#x27;overlap&#x27;: [&#x27;context&#x27;, &#x27;mechanism&#x27;, &#x27;actor&#x27;, &#x27;change_type&#x27;], &#x27;explanation&#x27;: &#x27;a questão central, os atores e o mecanismo de validação/aprovação coincidem diretamente com o topic publicado de human-in-the-loop e o topic arquivado de avaliação pós-deploy. o novo benchmark e o relato de conferência não mudam a distância estrutural.&#x27;} ia_aplicada riscos_compliance_resiliencia benchmark de trabalho tributário mede se agentes detectam riscos que o cliente não perguntou debate sobre aprovação humana destaca o contexto que revisores precisam ver antes de autorizar ações de agentes">
+  <header class="card-head">
+    <div class="score">—</div>
+    <div class="head-main">
+      <h3>Avaliar agentes exige detectar o risco omitido e dar contexto real à aprovação humana</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261109_02</code>
+        <span class="status blocked">blocked</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">IA Aplicada</span><span class="pill">Riscos, compliance e resiliência</span></div>
+  <p class="thesis">Um agente não está sob controle só porque existe um benchmark ou botão de aprovação: a validação precisa testar riscos não explicitados e mostrar ao revisor as premissas e consequências da ação.</p>
+  <p class="q">Um benchmark ou uma etapa de aprovação consegue revelar o que o agente deixou de perceber e dar ao revisor contexto suficiente para decidir?</p>
+   <div class="nov"><span class="verdict revisited">Revisitado</span> <span class="vs">vs. <code>topic_20260914_04, topic_20260914_06</code></span></div>
+<div class="delta"><b>Delta:</b> O topic publicado examinou autoridade e contexto na aprovação humana; o arquivado discutiu avaliação pós-deploy. Este recorte aproxima um benchmark de trabalho tributário ambíguo de um relato sobre informação insuficiente na interface de aprovação, mas a tese continua muito próxima dos temas anteriores.</div>
+<div class="delta"><b>Evento novo:</b> Benchmark DAYJOB: Tax publicado em 27/10/2026 e relato de palestra sobre o desenho da aprovação em 03/11/2026.</div>
+   <div class="diversity-gate"><b>Gate de diversidade:</b> REJEITADO<br><b>Distância:</b> 5/10<br><b>Mínimo:</b> 7/10<br><b>Mais próximos:</b> <code>topic_20260914_04, topic_20260914_06</code><br><b>Dimensões coincidentes:</b> context, mechanism, actor, change_type<br><b>Motivo:</b> <code>below_minimum_distance</code><br>Rejeitado nesta leva por repetição substantiva de governança/aprovação humana e avaliação de agentes. Não entra no backlog e não conta para a meta.</div>
+   <div class="bars"></div>
+  <div class="meta">
+    <span><b>2</b> sinais</span>
+    <span>conexão: <b>strong — experiência documentada com agentes, dados operacionais e decisões com revisão humana; sem experiência tributária específica registrada.</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261109_005</code><div class="src-body"><div class="src-title">Benchmark de trabalho tributário mede se agentes detectam riscos que o cliente não perguntou</div><div class="src-meta"><a href="https://surgehq.ai/blog/dayjob-tax" target="_blank" rel="noopener">Surge AI</a> · 2026-10-27 · <span class="src-type">report</span></div></div></li><li class="src"><code>signal_20261109_010</code><div class="src-body"><div class="src-title">Debate sobre aprovação humana destaca o contexto que revisores precisam ver antes de autorizar ações de agentes</div><div class="src-meta"><a href="https://www.reddit.com/r/pwnhub/comments/1xmm7wp/debating_where_human_approval_belongs_in_ai/" target="_blank" rel="noopener">Reddit / r/pwnhub</a> · 2026-11-03 · <span class="src-type">reddit</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="topics_2026-11-09.yaml">topics yaml</a><a href="../signals/signals_2026-11-09.yaml">signals yaml</a><a href="../../content/backlog.md">backlog</a></div>
+</article>
+
+<article class="card blocked" id="topic_20261109_08" data-status="blocked" data-pillar="ia_aplicada,riscos_compliance_resiliencia" data-search="topic_20261109_08 provar que houve revisão humana virou o teste da automação blocked registro de revisão humana só vale se mostrar o que foi visto, quando e com qual autoridade. como provar que uma pessoa realmente revisou uma decisão automatizada? strong {&#x27;verdict&#x27;: &#x27;revisited&#x27;, &#x27;vs_published&#x27;: [], &#x27;delta&#x27;: &#x27;o tema bloqueado desta mesma leva já tratava contexto e qualidade da aprovação humana; este recorte muda a ênfase para evidência de auditoria, mas mantém o mesmo mecanismo de supervisão.&#x27;, &#x27;new_case&#x27;: &#x27;discussão de 08/11/2026 sobre provar revisão humana.&#x27;} {&#x27;decision&#x27;: &#x27;reject&#x27;, &#x27;reason&#x27;: &#x27;below_minimum_distance&#x27;, &#x27;minimum_distance&#x27;: 7, &#x27;distance&#x27;: 5, &#x27;closest_topics&#x27;: [&#x27;topic_20261109_02&#x27;], &#x27;overlap&#x27;: [&#x27;context&#x27;, &#x27;mechanism&#x27;, &#x27;actor&#x27;], &#x27;explanation&#x27;: &quot;a pergunta central e o mecanismo coincidem com o tema de aprovação humana já bloqueado; trocar &#x27;contexto&#x27; por &#x27;evidência&#x27; não cria distância suficiente.&quot;} {&#x27;distance_from_recent_topics&#x27;: 5, &#x27;closest_topics&#x27;: [&#x27;topic_20261109_02&#x27;], &#x27;overlap&#x27;: [&#x27;context&#x27;, &#x27;mechanism&#x27;, &#x27;actor&#x27;], &#x27;explanation&#x27;: &quot;a pergunta central e o mecanismo coincidem com o tema de aprovação humana já bloqueado; trocar &#x27;contexto&#x27; por &#x27;evidência&#x27; não cria distância suficiente.&quot;} ia_aplicada riscos_compliance_resiliencia auditoria pergunta como provar que uma pessoa revisou uma decisão de ia">
+  <header class="card-head">
+    <div class="score">68.0</div>
+    <div class="head-main">
+      <h3>Provar que houve revisão humana virou o teste da automação</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261109_08</code>
+        <span class="status blocked">blocked</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">IA Aplicada</span><span class="pill">Riscos, compliance e resiliência</span></div>
+  <p class="thesis">Registro de revisão humana só vale se mostrar o que foi visto, quando e com qual autoridade.</p>
+  <p class="q">Como provar que uma pessoa realmente revisou uma decisão automatizada?</p>
+   <div class="nov"><span class="verdict revisited">Revisitado</span></div>
+<div class="delta"><b>Delta:</b> O tema bloqueado desta mesma leva já tratava contexto e qualidade da aprovação humana; este recorte muda a ênfase para evidência de auditoria, mas mantém o mesmo mecanismo de supervisão.</div>
+<div class="delta"><b>Evento novo:</b> Discussão de 08/11/2026 sobre provar revisão humana.</div>
+   <div class="diversity-gate"><b>Gate de diversidade:</b> REJEITADO<br><b>Distância:</b> 5/10<br><b>Mínimo:</b> 7/10<br><b>Mais próximos:</b> <code>topic_20261109_02</code><br><b>Dimensões coincidentes:</b> context, mechanism, actor<br><b>Motivo:</b> <code>below_minimum_distance</code><br>A pergunta central e o mecanismo coincidem com o tema de aprovação humana já bloqueado; trocar &#x27;contexto&#x27; por &#x27;evidência&#x27; não cria distância suficiente.</div>
+   <div class="bars"><div class="bar"><span>freshness</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>relevance</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>debate</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>evidence</span><div class="track"><div class="fill" style="width:50%"></div></div><span>5</span></div>
+<div class="bar"><span>author_fit</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>originality</span><div class="track"><div class="fill" style="width:60%"></div></div><span>6</span></div>
+<div class="bar"><span>linkedin_fit</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>distância</span><div class="track"><div class="fill" style="width:50%"></div></div><span>5</span></div></div>
+  <div class="meta">
+    <span><b>1</b> sinais</span>
+    <span>conexão: <b>strong</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261109_023</code><div class="src-body"><div class="src-title">Auditoria pergunta como provar que uma pessoa revisou uma decisão de IA</div><div class="src-meta"><a href="https://www.reddit.com/r/cybersecurity/comments/1xr4z49/could_you_actually_prove_a_human_reviewed_an_ai/" target="_blank" rel="noopener">Reddit / r/cybersecurity</a> · 2026-11-08 · <span class="src-type">reddit</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="topics_2026-11-09.yaml">topics yaml</a><a href="../signals/signals_2026-11-09.yaml">signals yaml</a><a href="../../content/backlog.md">backlog</a></div>
+</article>
+
+<article class="card blocked" id="topic_20261109_09" data-status="blocked" data-pillar="riscos_compliance_resiliencia" data-search="topic_20261109_09 falha de refrigeração: incidente digital, perda física blocked controle digital de refrigeração precisa de plano de contingência físico. como uma falha em sistema de refrigeração vira perda de alimento? strong {&#x27;verdict&#x27;: &#x27;duplicate&#x27;, &#x27;vs_published&#x27;: [], &#x27;delta&#x27;: &#x27;o tema arquivado de refrigeração conectada já tratava exatamente a passagem de incidente digital para perda física.&#x27;, &#x27;new_case&#x27;: &#x27;ciberataque a sistema de refrigeração na suíça em 06/11/2026.&#x27;} {&#x27;decision&#x27;: &#x27;reject&#x27;, &#x27;reason&#x27;: &#x27;duplicate_of_archived_topic&#x27;, &#x27;minimum_distance&#x27;: 7, &#x27;distance&#x27;: 3, &#x27;closest_topics&#x27;: [&#x27;topic_20261014_203&#x27;], &#x27;overlap&#x27;: [&#x27;context&#x27;, &#x27;mechanism&#x27;, &#x27;actor&#x27;, &#x27;change_type&#x27;], &#x27;explanation&#x27;: &#x27;mesmo contexto, mesmo mecanismo e mesmo tipo de mudança do tema arquivado; o novo caso não altera a estrutura.&#x27;} {&#x27;distance_from_recent_topics&#x27;: 3, &#x27;closest_topics&#x27;: [&#x27;topic_20261014_203&#x27;], &#x27;overlap&#x27;: [&#x27;context&#x27;, &#x27;mechanism&#x27;, &#x27;actor&#x27;, &#x27;change_type&#x27;], &#x27;explanation&#x27;: &#x27;mesmo contexto, mesmo mecanismo e mesmo tipo de mudança do tema arquivado; o novo caso não altera a estrutura.&#x27;} riscos_compliance_resiliencia ciberataque a sistema de refrigeração na suíça mostra o caminho do digital para a perda física">
+  <header class="card-head">
+    <div class="score">57.0</div>
+    <div class="head-main">
+      <h3>Falha de refrigeração: incidente digital, perda física</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261109_09</code>
+        <span class="status blocked">blocked</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">Riscos, compliance e resiliência</span></div>
+  <p class="thesis">Controle digital de refrigeração precisa de plano de contingência físico.</p>
+  <p class="q">Como uma falha em sistema de refrigeração vira perda de alimento?</p>
+   <div class="nov"><span class="verdict duplicate">Duplicado</span></div>
+<div class="delta"><b>Delta:</b> O tema arquivado de refrigeração conectada já tratava exatamente a passagem de incidente digital para perda física.</div>
+<div class="delta"><b>Evento novo:</b> Ciberataque a sistema de refrigeração na Suíça em 06/11/2026.</div>
+   <div class="diversity-gate"><b>Gate de diversidade:</b> REJEITADO<br><b>Distância:</b> 3/10<br><b>Mínimo:</b> 7/10<br><b>Mais próximos:</b> <code>topic_20261014_203</code><br><b>Dimensões coincidentes:</b> context, mechanism, actor, change_type<br><b>Motivo:</b> <code>duplicate_of_archived_topic</code><br>Mesmo contexto, mesmo mecanismo e mesmo tipo de mudança do tema arquivado; o novo caso não altera a estrutura.</div>
+   <div class="bars"><div class="bar"><span>freshness</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>relevance</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>debate</span><div class="track"><div class="fill" style="width:60%"></div></div><span>6</span></div>
+<div class="bar"><span>evidence</span><div class="track"><div class="fill" style="width:50%"></div></div><span>5</span></div>
+<div class="bar"><span>author_fit</span><div class="track"><div class="fill" style="width:60%"></div></div><span>6</span></div>
+<div class="bar"><span>originality</span><div class="track"><div class="fill" style="width:30%"></div></div><span>3</span></div>
+<div class="bar"><span>linkedin_fit</span><div class="track"><div class="fill" style="width:50%"></div></div><span>5</span></div>
+<div class="bar"><span>distância</span><div class="track"><div class="fill" style="width:30%"></div></div><span>3</span></div></div>
+  <div class="meta">
+    <span><b>1</b> sinais</span>
+    <span>conexão: <b>strong</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261109_021</code><div class="src-body"><div class="src-title">Ciberataque a sistema de refrigeração na Suíça mostra o caminho do digital para a perda física</div><div class="src-meta"><a href="https://www.swissinfo.ch/eng/various/first-known-cyberattack-on-a-refrigeration-system-in-switzerland/92333384" target="_blank" rel="noopener">SWI swissinfo.ch</a> · 2026-11-06 · <span class="src-type">article</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="topics_2026-11-09.yaml">topics yaml</a><a href="../signals/signals_2026-11-09.yaml">signals yaml</a><a href="../../content/backlog.md">backlog</a></div>
+</article>
+
+<article class="card blocked" id="topic_20261109_10" data-status="blocked" data-pillar="food_delivery" data-search="topic_20261109_10 plataforma de delivery diversifica para além da comida blocked a expansão para mercado e conveniência depende de reutilizar a rede sem canibalizar a operação de refeições. até onde uma plataforma de delivery pode diversificar sem perder a economia da entrega? strong {&#x27;verdict&#x27;: &#x27;revisited&#x27;, &#x27;vs_published&#x27;: [], &#x27;delta&#x27;: &#x27;o tema publicado sobre a compra da caju já examinava diversificação por aquisição; a compra de mercado pela doordash repete o mesmo mecanismo.&#x27;, &#x27;new_case&#x27;: &#x27;acordo de us$ 17 bilhões da doordash para adquirir rede de mercado, noticiado em 30/10/2026.&#x27;} {&#x27;decision&#x27;: &#x27;reject&#x27;, &#x27;reason&#x27;: &#x27;duplicate_mechanism_of_published_topic&#x27;, &#x27;minimum_distance&#x27;: 7, &#x27;distance&#x27;: 4, &#x27;closest_topics&#x27;: [&#x27;topic_20261022_03&#x27;], &#x27;overlap&#x27;: [&#x27;context&#x27;, &#x27;mechanism&#x27;, &#x27;change_type&#x27;], &#x27;explanation&#x27;: &#x27;mesmo mecanismo de diversificação por aquisição do tema publicado sobre a caju, apenas com outro comprador e outro mercado.&#x27;} {&#x27;distance_from_recent_topics&#x27;: 4, &#x27;closest_topics&#x27;: [&#x27;topic_20261022_03&#x27;], &#x27;overlap&#x27;: [&#x27;context&#x27;, &#x27;mechanism&#x27;, &#x27;change_type&#x27;], &#x27;explanation&#x27;: &#x27;mesmo mecanismo de diversificação por aquisição do tema publicado sobre a caju, apenas com outro comprador e outro mercado.&#x27;} food_delivery robôs de entrega viram disputa sobre emprego e espaço público em filadélfia">
+  <header class="card-head">
+    <div class="score">60.0</div>
+    <div class="head-main">
+      <h3>Plataforma de delivery diversifica para além da comida</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261109_10</code>
+        <span class="status blocked">blocked</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">Food delivery e plataformas</span></div>
+  <p class="thesis">A expansão para mercado e conveniência depende de reutilizar a rede sem canibalizar a operação de refeições.</p>
+  <p class="q">Até onde uma plataforma de delivery pode diversificar sem perder a economia da entrega?</p>
+   <div class="nov"><span class="verdict revisited">Revisitado</span></div>
+<div class="delta"><b>Delta:</b> O tema publicado sobre a compra da Caju já examinava diversificação por aquisição; a compra de mercado pela DoorDash repete o mesmo mecanismo.</div>
+<div class="delta"><b>Evento novo:</b> Acordo de US$ 17 bilhões da DoorDash para adquirir rede de mercado, noticiado em 30/10/2026.</div>
+   <div class="diversity-gate"><b>Gate de diversidade:</b> REJEITADO<br><b>Distância:</b> 4/10<br><b>Mínimo:</b> 7/10<br><b>Mais próximos:</b> <code>topic_20261022_03</code><br><b>Dimensões coincidentes:</b> context, mechanism, change_type<br><b>Motivo:</b> <code>duplicate_mechanism_of_published_topic</code><br>Mesmo mecanismo de diversificação por aquisição do tema publicado sobre a Caju, apenas com outro comprador e outro mercado.</div>
+   <div class="bars"><div class="bar"><span>freshness</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>relevance</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>debate</span><div class="track"><div class="fill" style="width:60%"></div></div><span>6</span></div>
+<div class="bar"><span>evidence</span><div class="track"><div class="fill" style="width:40%"></div></div><span>4</span></div>
+<div class="bar"><span>author_fit</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>originality</span><div class="track"><div class="fill" style="width:40%"></div></div><span>4</span></div>
+<div class="bar"><span>linkedin_fit</span><div class="track"><div class="fill" style="width:60%"></div></div><span>6</span></div>
+<div class="bar"><span>distância</span><div class="track"><div class="fill" style="width:40%"></div></div><span>4</span></div></div>
+  <div class="meta">
+    <span><b>1</b> sinais</span>
+    <span>conexão: <b>strong</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261109_019</code><div class="src-body"><div class="src-title">Robôs de entrega viram disputa sobre emprego e espaço público em Filadélfia</div><div class="src-meta"><a href="https://linkdood.com/the-woman-standing-in-the-way-of-food-delivery-robots-philadelphias-fight-over-ai-jobs-and-public-space/" target="_blank" rel="noopener">Linkdood</a> · 2026-11-08 · <span class="src-type">article</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="topics_2026-11-09.yaml">topics yaml</a><a href="../signals/signals_2026-11-09.yaml">signals yaml</a><a href="../../content/backlog.md">backlog</a></div>
+</article>
+
+<article class="card blocked" id="topic_20261014_201" data-status="blocked" data-pillar="lideranca_operacoes" data-search="topic_20261014_201 escala flexível pode deslocar o custo de previsibilidade para o trabalhador blocked uma escala pode parecer mais flexível para a operação e menos previsível para quem precisa aceitar o turno; a política só funciona quando cobertura e vida do trabalhador cabem no mesmo desenho. quem absorve o custo operacional quando a empresa troca horários previsíveis por flexibilidade de escala? strong {&#x27;verdict&#x27;: &#x27;revisited&#x27;, &#x27;vs_published&#x27;: [&#x27;topic_20261014_01&#x27;], &#x27;delta&#x27;: &#x27;o tópico arquivado tratava de desenhar zonas de decisão e autoridade para a linha de frente. este recorte muda o mecanismo para previsibilidade de horários e rotação de turnos no varejo, com relatos recentes sobre mudanças de escala e impacto em quem combina trabalho, estudo e cuidado; não trata de delegação de julgamento.&#x27;, &#x27;new_case&#x27;: &#x27;discussões datadas de 26 a 29/09/2026 sobre o fim de escalas fixas e discrepância entre rotação prometida e recebida.&#x27;} {&#x27;decision&#x27;: &#x27;reject&#x27;, &#x27;reason&#x27;: &#x27;below_minimum_distance&#x27;, &#x27;minimum_distance&#x27;: 7, &#x27;distance&#x27;: 5.0, &#x27;closest_topics&#x27;: [&#x27;topic_20261014_01&#x27;], &#x27;overlap&#x27;: [&#x27;context&#x27;, &#x27;actor&#x27;], &#x27;explanation&#x27;: &#x27;rejeitado para esta leva por proximidade com o tópico arquivado de autonomia frontline. não entra no backlog e não conta para a meta.&#x27;} {&#x27;distance_from_recent_topics&#x27;: 5.0, &#x27;closest_topics&#x27;: [&#x27;topic_20261014_01&#x27;], &#x27;overlap&#x27;: [&#x27;context&#x27;, &#x27;actor&#x27;], &#x27;explanation&#x27;: &#x27;mesmo contexto frontline e atores de gestão/equipe que o tópico arquivado de zonas de decisão; apesar do mecanismo de escala ser diferente, o mínimo configurado de 7 não é atingido.&#x27;} lideranca_operacoes">
+  <header class="card-head">
+    <div class="score">74.5</div>
+    <div class="head-main">
+      <h3>Escala flexível pode deslocar o custo de previsibilidade para o trabalhador</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261014_201</code>
+        <span class="status blocked">blocked</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">Liderança em operações</span></div>
+  <p class="thesis">Uma escala pode parecer mais flexível para a operação e menos previsível para quem precisa aceitar o turno; a política só funciona quando cobertura e vida do trabalhador cabem no mesmo desenho.</p>
+  <p class="q">Quem absorve o custo operacional quando a empresa troca horários previsíveis por flexibilidade de escala?</p>
+   <div class="nov"><span class="verdict revisited">Revisitado</span> <span class="vs">vs. <code>topic_20261014_01</code></span></div>
+<div class="delta"><b>Delta:</b> O tópico arquivado tratava de desenhar zonas de decisão e autoridade para a linha de frente. Este recorte muda o mecanismo para previsibilidade de horários e rotação de turnos no varejo, com relatos recentes sobre mudanças de escala e impacto em quem combina trabalho, estudo e cuidado; não trata de delegação de julgamento.</div>
+<div class="delta"><b>Evento novo:</b> Discussões datadas de 26 a 29/09/2026 sobre o fim de escalas fixas e discrepância entre rotação prometida e recebida.</div>
+   <div class="diversity-gate"><b>Gate de diversidade:</b> REJEITADO<br><b>Distância:</b> 5.0/10<br><b>Mínimo:</b> 7/10<br><b>Mais próximos:</b> <code>topic_20261014_01</code><br><b>Dimensões coincidentes:</b> context, actor<br><b>Motivo:</b> <code>below_minimum_distance</code><br>Rejeitado para esta leva por proximidade com o tópico arquivado de autonomia frontline. Não entra no backlog e não conta para a meta.</div>
+   <div class="bars"><div class="bar"><span>freshness</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>relevance</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>debate</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>evidence</span><div class="track"><div class="fill" style="width:60%"></div></div><span>6</span></div>
+<div class="bar"><span>author_fit</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>originality</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>linkedin_fit</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>distância</span><div class="track"><div class="fill" style="width:50%"></div></div><span>5.0</span></div></div>
+  <div class="meta">
+    <span><b>4</b> sinais</span>
+    <span>conexão: <b>strong</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261014_001</code> <span class="src-missing">signal não encontrado</span></li><li class="src"><code>signal_20261014_002</code> <span class="src-missing">signal não encontrado</span></li><li class="src"><code>signal_20261014_003</code> <span class="src-missing">signal não encontrado</span></li><li class="src"><code>signal_20261014_004</code> <span class="src-missing">signal não encontrado</span></li></ul>
+  </details>
+  <div class="links"><a href="topics_20261014.yaml">topics yaml</a><a href="../../content/backlog.md">backlog</a></div>
+</article>
+
+<article class="card blocked" id="topic_20261014_207" data-status="blocked" data-pillar="ia_aplicada" data-search="topic_20261014_207 ia pode apoiar compras, mas a fronteira de negociação continua humana blocked comparações e papelada são candidatas a assistência; negociar exceções exige contexto comercial e responsabilidade que um demo não prova que o agente possui. quais tarefas de procurement podem ser automatizadas sem transferir a decisão sobre exceções e relações com fornecedores? strong {&#x27;verdict&#x27;: &#x27;revisited&#x27;, &#x27;vs_published&#x27;: [&#x27;topic_20261014_04&#x27;, &#x27;topic_20260915_01&#x27;], &#x27;delta&#x27;: &#x27;os tópicos anteriores tratavam redesenho amplo do trabalho com ia e passagem de insight para execução. este recorte se limita à fronteira funcional em procurement entre comparações/documentos e negociação de exceções com fornecedores, ancorada em relatos recentes de compradores e em uma demonstração de produto.&#x27;, &#x27;new_case&#x27;: &#x27;discussões de 09 e 12/10/2026 em comunidades de supply chain/procurement e demonstração de plataforma em 13/10/2026.&#x27;} {&#x27;decision&#x27;: &#x27;reject&#x27;, &#x27;reason&#x27;: &#x27;below_minimum_distance&#x27;, &#x27;minimum_distance&#x27;: 7, &#x27;distance&#x27;: 5, &#x27;closest_topics&#x27;: [&#x27;topic_20261014_04&#x27;, &#x27;topic_20260915_01&#x27;], &#x27;overlap&#x27;: [&#x27;context&#x27;, &#x27;mechanism&#x27;, &#x27;actor&#x27;], &#x27;explanation&#x27;: &#x27;rejeitado por proximidade com temas históricos de trabalho com ia e insight→execução. não entra no backlog e não conta para a meta.&#x27;} {&#x27;distance_from_recent_topics&#x27;: 5, &#x27;closest_topics&#x27;: [&#x27;topic_20261014_04&#x27;, &#x27;topic_20260915_01&#x27;], &#x27;overlap&#x27;: [&#x27;context&#x27;, &#x27;mechanism&#x27;, &#x27;actor&#x27;], &#x27;explanation&#x27;: &#x27;ainda coincide no contexto de ia aplicada ao trabalho, na redistribuição de tarefas e nos atores de equipes/compradores; fica abaixo do mínimo 7 nesta leva.&#x27;} ia_aplicada">
+  <header class="card-head">
+    <div class="score">75.5</div>
+    <div class="head-main">
+      <h3>IA pode apoiar compras, mas a fronteira de negociação continua humana</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261014_207</code>
+        <span class="status blocked">blocked</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">IA Aplicada</span></div>
+  <p class="thesis">Comparações e papelada são candidatas a assistência; negociar exceções exige contexto comercial e responsabilidade que um demo não prova que o agente possui.</p>
+  <p class="q">Quais tarefas de procurement podem ser automatizadas sem transferir a decisão sobre exceções e relações com fornecedores?</p>
+   <div class="nov"><span class="verdict revisited">Revisitado</span> <span class="vs">vs. <code>topic_20261014_04, topic_20260915_01</code></span></div>
+<div class="delta"><b>Delta:</b> Os tópicos anteriores tratavam redesenho amplo do trabalho com IA e passagem de insight para execução. Este recorte se limita à fronteira funcional em procurement entre comparações/documentos e negociação de exceções com fornecedores, ancorada em relatos recentes de compradores e em uma demonstração de produto.</div>
+<div class="delta"><b>Evento novo:</b> Discussões de 09 e 12/10/2026 em comunidades de supply chain/procurement e demonstração de plataforma em 13/10/2026.</div>
+   <div class="diversity-gate"><b>Gate de diversidade:</b> REJEITADO<br><b>Distância:</b> 5/10<br><b>Mínimo:</b> 7/10<br><b>Mais próximos:</b> <code>topic_20261014_04, topic_20260915_01</code><br><b>Dimensões coincidentes:</b> context, mechanism, actor<br><b>Motivo:</b> <code>below_minimum_distance</code><br>Rejeitado por proximidade com temas históricos de trabalho com IA e insight→execução. Não entra no backlog e não conta para a meta.</div>
+   <div class="bars"><div class="bar"><span>freshness</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>relevance</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>debate</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>evidence</span><div class="track"><div class="fill" style="width:60%"></div></div><span>6</span></div>
+<div class="bar"><span>author_fit</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>originality</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>linkedin_fit</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>distância</span><div class="track"><div class="fill" style="width:50%"></div></div><span>5</span></div></div>
+  <div class="meta">
+    <span><b>4</b> sinais</span>
+    <span>conexão: <b>strong</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261014_017</code> <span class="src-missing">signal não encontrado</span></li><li class="src"><code>signal_20261014_018</code> <span class="src-missing">signal não encontrado</span></li><li class="src"><code>signal_20261014_019</code> <span class="src-missing">signal não encontrado</span></li><li class="src"><code>signal_20261014_020</code> <span class="src-missing">signal não encontrado</span></li></ul>
+  </details>
+  <div class="links"><a href="topics_20261014.yaml">topics yaml</a><a href="../../content/backlog.md">backlog</a></div>
+</article></section><section class="status-section" data-section-status="duplicate"><h2>Duplicados <span>3</span></h2>
+<article class="card blocked" id="topic_20261203_05" data-status="duplicate" data-pillar="ia_aplicada" data-search="topic_20261203_05 a confiabilidade do agente precisa ser medida pelo estado e pelas falhas de execução duplicate a confiabilidade não se prova pela resposta final: avaliações operacionais precisam testar contratos de ferramentas e efeitos de estado, inclusive ações inseguras bloqueadas antes do commit. como saber se um agente é confiável quando ferramentas falham, há handoffs e ações podem alterar estado antes de uma revisão do texto final? strong {&#x27;verdict&#x27;: &#x27;duplicate&#x27;, &#x27;vs_published&#x27;: [], &#x27;delta&#x27;: &#x27;&#x27;, &#x27;new_case&#x27;: &#x27;&#x27;} {&#x27;decision&#x27;: &#x27;reject&#x27;, &#x27;reason&#x27;: &#x27;duplicate&#x27;, &#x27;minimum_distance&#x27;: 7, &#x27;distance&#x27;: 0, &#x27;closest_topics&#x27;: [&#x27;topic_20261117_01&#x27;], &#x27;overlap&#x27;: [&#x27;context&#x27;, &#x27;mechanism&#x27;, &#x27;actor&#x27;, &#x27;change_type&#x27;], &#x27;explanation&#x27;: &#x27;duplicata de topic já em drafted; os novos sinais podem reforçar a pesquisa existente, mas não iniciam uma nova oportunidade nesta leva.&#x27;} {&#x27;distance_from_recent_topics&#x27;: 0, &#x27;closest_topics&#x27;: [&#x27;topic_20261117_01&#x27;], &#x27;overlap&#x27;: [&#x27;context&#x27;, &#x27;mechanism&#x27;, &#x27;actor&#x27;, &#x27;change_type&#x27;], &#x27;explanation&#x27;: &#x27;o fenômeno, pergunta e mecanismo de verificação do estado já estão no topic drafted topic_20261117_01.&#x27;} ia_aplicada agent reliability debate shifts from model quality to tool and handoff failures enterprisesim tests ai agents with transactional state and commit-time guardrails">
+  <header class="card-head">
+    <div class="score">—</div>
+    <div class="head-main">
+      <h3>A confiabilidade do agente precisa ser medida pelo estado e pelas falhas de execução</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261203_05</code>
+        <span class="status blocked">duplicate</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">IA Aplicada</span></div>
+  <p class="thesis">A confiabilidade não se prova pela resposta final: avaliações operacionais precisam testar contratos de ferramentas e efeitos de estado, inclusive ações inseguras bloqueadas antes do commit.</p>
+  <p class="q">Como saber se um agente é confiável quando ferramentas falham, há handoffs e ações podem alterar estado antes de uma revisão do texto final?</p>
+   <div class="nov"><span class="verdict duplicate">Duplicado</span></div>
+   <div class="diversity-gate"><b>Gate de diversidade:</b> REJEITADO<br><b>Distância:</b> 0/10<br><b>Mínimo:</b> 7/10<br><b>Mais próximos:</b> <code>topic_20261117_01</code><br><b>Dimensões coincidentes:</b> context, mechanism, actor, change_type<br><b>Motivo:</b> <code>duplicate</code><br>Duplicata de topic já em drafted; os novos sinais podem reforçar a pesquisa existente, mas não iniciam uma nova oportunidade nesta leva.</div>
+   <div class="bars"></div>
+  <div class="meta">
+    <span><b>2</b> sinais</span>
+    <span>conexão: <b>strong</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261203_001</code><div class="src-body"><div class="src-title">Agent reliability debate shifts from model quality to tool and handoff failures</div><div class="src-meta"><a href="https://www.reddit.com/r/LLMDevs/comments/1yasajj/what_is_the_biggest_source_of_unreliability_for/" target="_blank" rel="noopener">r/LLMDevs</a> · 2026-12-02 · <span class="src-type">reddit</span></div></div></li><li class="src"><code>signal_20261203_002</code><div class="src-body"><div class="src-title">EnterpriseSim tests AI agents with transactional state and commit-time guardrails</div><div class="src-meta"><a href="https://arxiv.org/html/2612.01881" target="_blank" rel="noopener">arXiv</a> · 2026-12-02 · <span class="src-type">article</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="topics_2026-12-03.yaml">topics yaml</a><a href="../signals/signals_2026-12-03.yaml">signals yaml</a><a href="../../content/backlog.md">backlog</a></div>
+</article>
+
+<article class="card blocked" id="topic_20261203_03" data-status="duplicate" data-pillar="riscos_compliance_resiliencia,alimentos_consumo_sustentabilidade" data-search="topic_20261203_03 a refrigeração conectada transforma ataque digital em interrupção física duplicate monitoramento conectado não substitui uma contingência física testada: quando a integridade do controle de temperatura fica incerta, a operação precisa decidir entre parar, preservar alimentos e recuperar o sistema. como manter a segurança dos alimentos e a continuidade da operação quando um ataque compromete os controles digitais de refrigeração? medium {&#x27;verdict&#x27;: &#x27;duplicate&#x27;, &#x27;vs_published&#x27;: [], &#x27;delta&#x27;: &#x27;&#x27;, &#x27;new_case&#x27;: &#x27;&#x27;} {&#x27;decision&#x27;: &#x27;reject&#x27;, &#x27;reason&#x27;: &#x27;duplicate&#x27;, &#x27;minimum_distance&#x27;: 7, &#x27;distance&#x27;: 0, &#x27;closest_topics&#x27;: [&#x27;topic_20261014_203&#x27;], &#x27;overlap&#x27;: [&#x27;context&#x27;, &#x27;mechanism&#x27;, &#x27;actor&#x27;, &#x27;change_type&#x27;], &#x27;explanation&#x27;: &#x27;duplicata de tema já tratado e arquivado; não promover nem reavaliar nesta leva.&#x27;} {&#x27;distance_from_recent_topics&#x27;: 0, &#x27;closest_topics&#x27;: [&#x27;topic_20261014_203&#x27;], &#x27;overlap&#x27;: [&#x27;context&#x27;, &#x27;mechanism&#x27;, &#x27;actor&#x27;, &#x27;change_type&#x27;], &#x27;explanation&#x27;: &#x27;repete o fenômeno, o mecanismo e a tese dos topics arquivado e bloqueado sobre falha ciberfísica em refrigeração.&#x27;} riscos_compliance_resiliencia alimentos_consumo_sustentabilidade ataques cibernéticos atingem controles de refrigeração de alimentos na europa ciberataque a sistema de refrigeração na suíça mostra o caminho do digital para a perda física">
+  <header class="card-head">
+    <div class="score">—</div>
+    <div class="head-main">
+      <h3>A refrigeração conectada transforma ataque digital em interrupção física</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261203_03</code>
+        <span class="status blocked">duplicate</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">Riscos, compliance e resiliência</span><span class="pill">Alimentos, consumo e sustentabilidade</span></div>
+  <p class="thesis">Monitoramento conectado não substitui uma contingência física testada: quando a integridade do controle de temperatura fica incerta, a operação precisa decidir entre parar, preservar alimentos e recuperar o sistema.</p>
+  <p class="q">Como manter a segurança dos alimentos e a continuidade da operação quando um ataque compromete os controles digitais de refrigeração?</p>
+   <div class="nov"><span class="verdict duplicate">Duplicado</span></div>
+   <div class="diversity-gate"><b>Gate de diversidade:</b> REJEITADO<br><b>Distância:</b> 0/10<br><b>Mínimo:</b> 7/10<br><b>Mais próximos:</b> <code>topic_20261014_203</code><br><b>Dimensões coincidentes:</b> context, mechanism, actor, change_type<br><b>Motivo:</b> <code>duplicate</code><br>Duplicata de tema já tratado e arquivado; não promover nem reavaliar nesta leva.</div>
+   <div class="bars"></div>
+  <div class="meta">
+    <span><b>2</b> sinais</span>
+    <span>conexão: <b>medium</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261109_002</code><div class="src-body"><div class="src-title">Ataques cibernéticos atingem controles de refrigeração de alimentos na Europa</div><div class="src-meta"><a href="https://www.swissinfo.ch/eng/various/first-known-cyberattack-on-a-refrigeration-system-in-switzerland/92333384" target="_blank" rel="noopener">SWI swissinfo.ch / Keystone-SDA</a> · 2026-11-05 · <span class="src-type">article</span></div></div></li><li class="src"><code>signal_20261109_021</code><div class="src-body"><div class="src-title">Ciberataque a sistema de refrigeração na Suíça mostra o caminho do digital para a perda física</div><div class="src-meta"><a href="https://www.swissinfo.ch/eng/various/first-known-cyberattack-on-a-refrigeration-system-in-switzerland/92333384" target="_blank" rel="noopener">SWI swissinfo.ch</a> · 2026-11-06 · <span class="src-type">article</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="topics_2026-12-03.yaml">topics yaml</a><a href="../signals/signals_2026-11-09.yaml">signals yaml</a><a href="../../content/backlog.md">backlog</a></div>
+</article>
+
+<article class="card blocked" id="topic_20261203_04" data-status="duplicate" data-pillar="ia_aplicada" data-search="topic_20261203_04 o teste operacional decide entre modelo especializado e modelo geral pequeno duplicate o rótulo de especialização não prova desempenho: a escolha só se sustenta quando um teste representativo mede acurácia, latência e custo na tarefa que a operação realmente executa. que evidência é suficiente para escolher entre uma ferramenta especializada e um modelo geral pequeno em tarefas reais de triagem ou roteamento? strong {&#x27;verdict&#x27;: &#x27;duplicate&#x27;, &#x27;vs_published&#x27;: [&#x27;topic_20261109_11&#x27;], &#x27;delta&#x27;: &#x27;&#x27;, &#x27;new_case&#x27;: &#x27;&#x27;} {&#x27;decision&#x27;: &#x27;reject&#x27;, &#x27;reason&#x27;: &#x27;duplicate&#x27;, &#x27;minimum_distance&#x27;: 7, &#x27;distance&#x27;: 0, &#x27;closest_topics&#x27;: [&#x27;topic_20261109_11&#x27;], &#x27;overlap&#x27;: [&#x27;context&#x27;, &#x27;mechanism&#x27;, &#x27;actor&#x27;, &#x27;change_type&#x27;], &#x27;explanation&#x27;: &#x27;duplicata de topic publicado; não promover nem reavaliar nesta leva.&#x27;} {&#x27;distance_from_recent_topics&#x27;: 0, &#x27;closest_topics&#x27;: [&#x27;topic_20261109_11&#x27;], &#x27;overlap&#x27;: [&#x27;context&#x27;, &#x27;mechanism&#x27;, &#x27;actor&#x27;, &#x27;change_type&#x27;], &#x27;explanation&#x27;: &#x27;repete as mesmas dimensões estruturadas do topic publicado sobre avaliação operacional de modelos especializados.&#x27;} ia_aplicada teste comunitário mostra modelo local pequeno vencendo 14 ferramentas de decisão em triagem outro teste comunitário compara modelo de decisão de 4,3b com modelo geral em roteamento de agente">
+  <header class="card-head">
+    <div class="score">—</div>
+    <div class="head-main">
+      <h3>O teste operacional decide entre modelo especializado e modelo geral pequeno</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261203_04</code>
+        <span class="status blocked">duplicate</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">IA Aplicada</span></div>
+  <p class="thesis">O rótulo de especialização não prova desempenho: a escolha só se sustenta quando um teste representativo mede acurácia, latência e custo na tarefa que a operação realmente executa.</p>
+  <p class="q">Que evidência é suficiente para escolher entre uma ferramenta especializada e um modelo geral pequeno em tarefas reais de triagem ou roteamento?</p>
+   <div class="nov"><span class="verdict duplicate">Duplicado</span> <span class="vs">vs. <code>topic_20261109_11</code></span></div>
+   <div class="diversity-gate"><b>Gate de diversidade:</b> REJEITADO<br><b>Distância:</b> 0/10<br><b>Mínimo:</b> 7/10<br><b>Mais próximos:</b> <code>topic_20261109_11</code><br><b>Dimensões coincidentes:</b> context, mechanism, actor, change_type<br><b>Motivo:</b> <code>duplicate</code><br>Duplicata de topic publicado; não promover nem reavaliar nesta leva.</div>
+   <div class="bars"></div>
+  <div class="meta">
+    <span><b>2</b> sinais</span>
+    <span>conexão: <b>strong</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261109_024</code><div class="src-body"><div class="src-title">Teste comunitário mostra modelo local pequeno vencendo 14 ferramentas de decisão em triagem</div><div class="src-meta"><a href="https://www.reddit.com/r/LocalLLM/comments/1x35tkp/i_tested_14_decision_models_against_local_llms_on/" target="_blank" rel="noopener">Reddit / r/LocalLLM</a> · 2026-10-11 · <span class="src-type">reddit</span></div></div></li><li class="src"><code>signal_20261109_025</code><div class="src-body"><div class="src-title">Outro teste comunitário compara modelo de decisão de 4,3B com modelo geral em roteamento de agente</div><div class="src-meta"><a href="https://www.reddit.com/r/LocalLLM/comments/1xm9a96/benchmarking_a_local_400m_system_1_decision_model/" target="_blank" rel="noopener">Reddit / r/LocalLLM</a> · 2026-11-02 · <span class="src-type">reddit</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="topics_2026-12-03.yaml">topics yaml</a><a href="../signals/signals_2026-11-09.yaml">signals yaml</a><a href="../../content/backlog.md">backlog</a></div>
+</article></section><section class="status-section" data-section-status="ready_for_research"><h2>Prontos para pesquisa <span>6</span></h2>
+<article class="card ready" id="topic_20261117_03" data-status="ready_for_research" data-pillar="alimentos_consumo_sustentabilidade" data-search="topic_20261117_03 reduzir desperdício exige medir o canal que recupera o alimento ready_for_research uma parceria de excedentes só vira resultado quando o processo localiza o alimento, prepara a oferta e mede o que foi redistribuído; lançamento e meta não provam impacto. quando descontos e parcerias recuperam excedentes, como separar o volume anunciado do impacto operacional demonstrado? medium {&#x27;verdict&#x27;: &#x27;new&#x27;, &#x27;vs_published&#x27;: []} {&#x27;decision&#x27;: &#x27;pass&#x27;, &#x27;minimum_distance&#x27;: 7, &#x27;distance&#x27;: 8.5, &#x27;closest_topics&#x27;: [&#x27;topic_20261109_04&#x27;], &#x27;overlap&#x27;: [&#x27;actor&#x27;], &#x27;explanation&#x27;: &#x27;compartilha atores de plataforma e cliente, mas muda o contexto e o mecanismo para recuperação de excedente alimentar.&#x27;} {&#x27;distance_from_recent_topics&#x27;: 8.5, &#x27;closest_topics&#x27;: [&#x27;topic_20261109_04&#x27;], &#x27;overlap&#x27;: [&#x27;actor&#x27;], &#x27;explanation&#x27;: &#x27;há atores de plataforma/clientes em comum com tema de promessa de entrega; o mecanismo aqui é recuperação de excedente alimentar e medição do desperdício.&#x27;} alimentos_consumo_sustentabilidade loblaw and too good to go launch a national prepared-food surplus partnership loblaw reports 182 million pounds of food diverted from landfill in 2025 a brazilian community-restaurant study maps avoidable food waste across service processes">
+  <header class="card-head">
+    <div class="score">74.8</div>
+    <div class="head-main">
+      <h3>Reduzir desperdício exige medir o canal que recupera o alimento</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261117_03</code>
+        <span class="status ready">ready_for_research</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">Alimentos, consumo e sustentabilidade</span></div>
+  <p class="thesis">Uma parceria de excedentes só vira resultado quando o processo localiza o alimento, prepara a oferta e mede o que foi redistribuído; lançamento e meta não provam impacto.</p>
+  <p class="q">Quando descontos e parcerias recuperam excedentes, como separar o volume anunciado do impacto operacional demonstrado?</p>
+   <div class="nov"><span class="verdict new">Novo</span></div>
+   <div class="diversity-gate"><b>Gate de diversidade:</b> APROVADO<br><b>Distância:</b> 8.5/10<br><b>Mínimo:</b> 7/10<br><b>Mais próximos:</b> <code>topic_20261109_04</code><br><b>Dimensões coincidentes:</b> actor<br>Compartilha atores de plataforma e cliente, mas muda o contexto e o mecanismo para recuperação de excedente alimentar.</div>
+   <div class="bars"><div class="bar"><span>freshness</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>relevance</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>debate</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>evidence</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>author_fit</span><div class="track"><div class="fill" style="width:60%"></div></div><span>6</span></div>
+<div class="bar"><span>originality</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>linkedin_fit</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>distância</span><div class="track"><div class="fill" style="width:85%"></div></div><span>8.5</span></div></div>
+  <div class="meta">
+    <span><b>3</b> sinais</span>
+    <span>conexão: <b>medium</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261117_007</code><div class="src-body"><div class="src-title">Loblaw and Too Good To Go launch a national prepared-food surplus partnership</div><div class="src-meta"><a href="https://loblaw.ca/en/loblaw-and-too-good-to-go" target="_blank" rel="noopener">Loblaw</a> · 2026-11-12 · <span class="src-type">article</span></div></div></li><li class="src"><code>signal_20261117_008</code><div class="src-body"><div class="src-title">Loblaw reports 182 million pounds of food diverted from landfill in 2025</div><div class="src-meta"><a href="https://www.globenewswire.com/news-release/2026/11/16/3403919/0/en/loblaw-earns-national-recognition-for-food-waste-reduction-efforts-as-it-advances-toward-2030-goal.html" target="_blank" rel="noopener">GlobeNewswire</a> · 2026-11-16 · <span class="src-type">report</span></div></div></li><li class="src"><code>signal_20261117_009</code><div class="src-body"><div class="src-title">A Brazilian community-restaurant study maps avoidable food waste across service processes</div><div class="src-meta"><a href="https://www.frontiersin.org/journals/sustainable-food-systems/articles/10.3389/fsufs.2026.1981661/pdf" target="_blank" rel="noopener">Frontiers in Sustainable Food Systems</a> · 2026-11-17 · <span class="src-type">article</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="topics_2026-11-17.yaml">topics yaml</a><a href="../signals/signals_2026-11-17.yaml">signals yaml</a><a href="../../content/backlog.md">backlog</a></div>
+</article>
+
+<article class="card ready" id="topic_20261117_07" data-status="ready_for_research" data-pillar="riscos_compliance_resiliencia" data-search="topic_20261117_07 auditoria compartilhada só reduz trabalho se o comprador aceitar a evidência ready_for_research consolidar formulários e auditorias não reduz a carga do fornecedor se cada comprador rejeita a evidência existente; a eficiência depende de aceitação, verificação e fechamento de ações. quando compradores exigem evidências próprias, como fornecedores podem avançar em remediação sem repetir auditorias? medium {&#x27;verdict&#x27;: &#x27;new&#x27;, &#x27;vs_published&#x27;: []} {&#x27;decision&#x27;: &#x27;pass&#x27;, &#x27;minimum_distance&#x27;: 7, &#x27;distance&#x27;: 8.5, &#x27;closest_topics&#x27;: [&#x27;topic_20261109_06&#x27;, &#x27;topic_20261014_105&#x27;], &#x27;overlap&#x27;: [&#x27;actor&#x27;], &#x27;explanation&#x27;: &#x27;a coincidência de atores não repete a lacuna entre dados de risco e decisão de sourcing; o foco agora é duplicidade de auditorias e evidência de remediação.&#x27;} {&#x27;distance_from_recent_topics&#x27;: 8.5, &#x27;closest_topics&#x27;: [&#x27;topic_20261109_06&#x27;, &#x27;topic_20261014_105&#x27;], &#x27;overlap&#x27;: [&#x27;actor&#x27;], &#x27;explanation&#x27;: &#x27;compartilha fornecedores/compradores com o topic arquivado de risco de fornecedor; o mecanismo atual é aceitação de auditoria e fechamento de ações corretivas.&#x27;} riscos_compliance_resiliencia sedex proposes staged closure for some collaborative audit findings in 2027 uk government announces plans for mandatory human-rights supply-chain due diligence currys adds environmental and labor indicators to risk review of 6,500 suppliers worldly combines environmental and labor supplier assessments in one compliance platform cascale reports that some buyers still reject shared supplier audits">
+  <header class="card-head">
+    <div class="score">73.8</div>
+    <div class="head-main">
+      <h3>Auditoria compartilhada só reduz trabalho se o comprador aceitar a evidência</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261117_07</code>
+        <span class="status ready">ready_for_research</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">Riscos, compliance e resiliência</span></div>
+  <p class="thesis">Consolidar formulários e auditorias não reduz a carga do fornecedor se cada comprador rejeita a evidência existente; a eficiência depende de aceitação, verificação e fechamento de ações.</p>
+  <p class="q">Quando compradores exigem evidências próprias, como fornecedores podem avançar em remediação sem repetir auditorias?</p>
+   <div class="nov"><span class="verdict new">Novo</span></div>
+   <div class="diversity-gate"><b>Gate de diversidade:</b> APROVADO<br><b>Distância:</b> 8.5/10<br><b>Mínimo:</b> 7/10<br><b>Mais próximos:</b> <code>topic_20261109_06, topic_20261014_105</code><br><b>Dimensões coincidentes:</b> actor<br>A coincidência de atores não repete a lacuna entre dados de risco e decisão de sourcing; o foco agora é duplicidade de auditorias e evidência de remediação.</div>
+   <div class="bars"><div class="bar"><span>freshness</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>relevance</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>debate</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>evidence</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>author_fit</span><div class="track"><div class="fill" style="width:60%"></div></div><span>6</span></div>
+<div class="bar"><span>originality</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>linkedin_fit</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>distância</span><div class="track"><div class="fill" style="width:85%"></div></div><span>8.5</span></div></div>
+  <div class="meta">
+    <span><b>5</b> sinais</span>
+    <span>conexão: <b>medium</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261117_016</code><div class="src-body"><div class="src-title">Sedex proposes staged closure for some collaborative audit findings in 2027</div><div class="src-meta"><a href="https://www.sedex.com/knowledge-hub/news/smeta-cars-consultation-update/" target="_blank" rel="noopener">Sedex</a> · 2026-11-06 · <span class="src-type">article</span></div></div></li><li class="src"><code>signal_20261117_017</code><div class="src-body"><div class="src-title">UK government announces plans for mandatory human-rights supply-chain due diligence</div><div class="src-meta"><a href="https://www.mishcon.com/news/supply-chain-resilience-why-visibility-and-due-diligence-effectiveness-now-matter-more-than-compliance" target="_blank" rel="noopener">Mishcon de Reya</a> · 2026-11-13 · <span class="src-type">article</span></div></div></li><li class="src"><code>signal_20261117_018</code><div class="src-body"><div class="src-title">Currys adds environmental and labor indicators to risk review of 6,500 suppliers</div><div class="src-meta"><a href="https://resources.ecovadis.com/customer-stories/6-500-suppliers-risk-beyond-spend-how-currys-uses-ecovadis-iq-plus-to-decide-where-to-focus-2" target="_blank" rel="noopener">EcoVadis</a> · 2026-11-13 · <span class="src-type">report</span></div></div></li><li class="src"><code>signal_20261117_019</code><div class="src-body"><div class="src-title">Worldly combines environmental and labor supplier assessments in one compliance platform</div><div class="src-meta"><a href="https://worldly.io/resources/worldly-launches-higg-fem-2026/" target="_blank" rel="noopener">Worldly</a> · 2026-11-05 · <span class="src-type">article</span></div></div></li><li class="src"><code>signal_20261117_020</code><div class="src-body"><div class="src-title">Cascale reports that some buyers still reject shared supplier audits</div><div class="src-meta"><a href="https://www.ecotextile.com/2026111167232/news/social-compliance-and-csr/cascale-report-audit-duplication-persists-for-suppliers/" target="_blank" rel="noopener">Ecotextile News</a> · 2026-11-11 · <span class="src-type">article</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="topics_2026-11-17.yaml">topics yaml</a><a href="../signals/signals_2026-11-17.yaml">signals yaml</a><a href="../../content/backlog.md">backlog</a></div>
+</article>
+
+<article class="card ready" id="topic_20261203_06" data-status="ready_for_research" data-pillar="riscos_compliance_resiliencia,alimentos_consumo_sustentabilidade" data-search="topic_20261203_06 a exceção da ppwr reduz burocracia, mas não elimina o custo do epr ready_for_research simplificar uma obrigação só reduz o atrito operacional se diminuir o custo que recai sobre empresas transfronteiriças; no acordo da ppwr, representante local sai para parte dos produtores, mas registro e taxas continuam e as exceções variam por país. o acordo europeu sobre representantes epr resolve o custo de conformidade das pequenas empresas ou apenas retira uma obrigação enquanto preserva o mosaico nacional? medium {&#x27;verdict&#x27;: &#x27;new&#x27;, &#x27;vs_published&#x27;: [], &#x27;delta&#x27;: &#x27;&#x27;, &#x27;new_case&#x27;: &#x27;acordo político provisório de 2026-12-01 sobre a suspensão da exigência de representante autorizado no artigo 45(3) da ppwr.&#x27;} {&#x27;decision&#x27;: &#x27;pass&#x27;, &#x27;minimum_distance&#x27;: 7, &#x27;distance&#x27;: 8.5, &#x27;closest_topics&#x27;: [&#x27;topic_20261117_05&#x27;], &#x27;overlap&#x27;: [&#x27;actor&#x27;], &#x27;explanation&#x27;: &#x27;distância conservadora: 8.5/10. a coincidência ampla em atores de embalagem/regulação não repete o mecanismo de substituição química nem a tese de exposição alimentar do topic próximo.&#x27;} {&#x27;distance_from_recent_topics&#x27;: 8.5, &#x27;closest_topics&#x27;: [&#x27;topic_20261117_05&#x27;], &#x27;overlap&#x27;: [&#x27;actor&#x27;], &#x27;explanation&#x27;: &#x27;o tema mais próximo trata de risco químico em materiais de contato com alimentos; há sobreposição ampla em reguladores e produtores de embalagem, mas não no contexto de epr transfronteiriço, no mecanismo de representante por país ou no tipo de mudança administrativa.&#x27;} riscos_compliance_resiliencia alimentos_consumo_sustentabilidade acordo provisório da ppwr reduz uma obrigação de representação, sem suspender o epr associação empresarial considera insuficiente o limite de uma tonelada na ppwr">
+  <header class="card-head">
+    <div class="score">80.2</div>
+    <div class="head-main">
+      <h3>A exceção da PPWR reduz burocracia, mas não elimina o custo do EPR</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261203_06</code>
+        <span class="status ready">ready_for_research</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">Riscos, compliance e resiliência</span><span class="pill">Alimentos, consumo e sustentabilidade</span></div>
+  <p class="thesis">Simplificar uma obrigação só reduz o atrito operacional se diminuir o custo que recai sobre empresas transfronteiriças; no acordo da PPWR, representante local sai para parte dos produtores, mas registro e taxas continuam e as exceções variam por país.</p>
+  <p class="q">O acordo europeu sobre representantes EPR resolve o custo de conformidade das pequenas empresas ou apenas retira uma obrigação enquanto preserva o mosaico nacional?</p>
+   <div class="nov"><span class="verdict new">Novo</span></div>
+<div class="delta"><b>Evento novo:</b> Acordo político provisório de 2026-12-01 sobre a suspensão da exigência de representante autorizado no Artigo 45(3) da PPWR.</div>
+   <div class="diversity-gate"><b>Gate de diversidade:</b> APROVADO<br><b>Distância:</b> 8.5/10<br><b>Mínimo:</b> 7/10<br><b>Mais próximos:</b> <code>topic_20261117_05</code><br><b>Dimensões coincidentes:</b> actor<br>Distância conservadora: 8.5/10. A coincidência ampla em atores de embalagem/regulação não repete o mecanismo de substituição química nem a tese de exposição alimentar do topic próximo.</div>
+   <div class="bars"><div class="bar"><span>freshness</span><div class="track"><div class="fill" style="width:100%"></div></div><span>10</span></div>
+<div class="bar"><span>relevance</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>debate</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>evidence</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>author_fit</span><div class="track"><div class="fill" style="width:60%"></div></div><span>6</span></div>
+<div class="bar"><span>originality</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>linkedin_fit</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>distância</span><div class="track"><div class="fill" style="width:85%"></div></div><span>8.5</span></div></div>
+  <div class="meta">
+    <span><b>2</b> sinais</span>
+    <span>conexão: <b>medium</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261203_009</code><div class="src-body"><div class="src-title">Acordo provisório da PPWR reduz uma obrigação de representação, sem suspender o EPR</div><div class="src-meta"><a href="https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2610" target="_blank" rel="noopener">European Commission</a> · 2026-12-01 · <span class="src-type">article</span></div></div></li><li class="src"><code>signal_20261203_010</code><div class="src-body"><div class="src-title">Associação empresarial considera insuficiente o limite de uma tonelada na PPWR</div><div class="src-meta"><a href="https://resource-recycling.com/policy-now/2026/12/02/eu-pauses-packaging-epr-rule-for-some-sellers/" target="_blank" rel="noopener">Resource Recycling / CCIA Europe</a> · 2026-12-02 · <span class="src-type">article</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="topics_2026-12-03.yaml">topics yaml</a><a href="../signals/signals_2026-12-03.yaml">signals yaml</a><a href="../../content/backlog.md">backlog</a></div>
+</article>
+
+<article class="card ready" id="topic_20261203_07" data-status="ready_for_research" data-pillar="riscos_compliance_resiliencia" data-search="topic_20261203_07 o fallback em papel mantém o serviço, mas cria uma segunda fila ready_for_research continuidade não é simplesmente continuar aberto: o fallback manual protege a função essencial, mas precisa de capacidade, rastreamento e regra de reconciliação para não converter indisponibilidade digital em uma fila invisível. quando o sistema de processos fica indisponível, como manter audiências e receber petições sem perder prazo, visibilidade e integridade na reconciliação? medium {&#x27;verdict&#x27;: &#x27;new&#x27;, &#x27;vs_published&#x27;: [], &#x27;delta&#x27;: &#x27;&#x27;, &#x27;new_case&#x27;: &#x27;ataque de ransomware que deixou indisponíveis os sistemas do clerk of the circuit court of cook county a partir de 2026-11-26 e levou a filings manuais em todos os tipos de caso.&#x27;} {&#x27;decision&#x27;: &#x27;pass&#x27;, &#x27;minimum_distance&#x27;: 7, &#x27;distance&#x27;: 8.5, &#x27;closest_topics&#x27;: [&#x27;topic_20261014_203&#x27;], &#x27;overlap&#x27;: [&#x27;actor&#x27;], &#x27;explanation&#x27;: &#x27;distância conservadora: 8.5/10. não repete refrigeração ciberfísica; o mecanismo central é continuidade jurídica por filing manual e reconciliação, com atrasos de acesso e registro.&#x27;} {&#x27;distance_from_recent_topics&#x27;: 8.5, &#x27;closest_topics&#x27;: [&#x27;topic_20261014_203&#x27;], &#x27;overlap&#x27;: [&#x27;actor&#x27;], &#x27;explanation&#x27;: &#x27;o topic mais próximo trata de ataque a controles de refrigeração em supermercados. a sobreposição é apenas a categoria ampla de operadores de ti e resposta a incidente; fórum público, fluxo processual e fallback manual diferem da interrupção física da cadeia fria.&#x27;} riscos_compliance_resiliencia tribunal de cook county mantém audiências e filings com operação manual após ransomware ransomware mantém sistemas do tribunal de cook county fora do ar por seis dias">
+  <header class="card-head">
+    <div class="score">82.8</div>
+    <div class="head-main">
+      <h3>O fallback em papel mantém o serviço, mas cria uma segunda fila</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261203_07</code>
+        <span class="status ready">ready_for_research</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">Riscos, compliance e resiliência</span></div>
+  <p class="thesis">Continuidade não é simplesmente continuar aberto: o fallback manual protege a função essencial, mas precisa de capacidade, rastreamento e regra de reconciliação para não converter indisponibilidade digital em uma fila invisível.</p>
+  <p class="q">Quando o sistema de processos fica indisponível, como manter audiências e receber petições sem perder prazo, visibilidade e integridade na reconciliação?</p>
+   <div class="nov"><span class="verdict new">Novo</span></div>
+<div class="delta"><b>Evento novo:</b> Ataque de ransomware que deixou indisponíveis os sistemas do Clerk of the Circuit Court of Cook County a partir de 2026-11-26 e levou a filings manuais em todos os tipos de caso.</div>
+   <div class="diversity-gate"><b>Gate de diversidade:</b> APROVADO<br><b>Distância:</b> 8.5/10<br><b>Mínimo:</b> 7/10<br><b>Mais próximos:</b> <code>topic_20261014_203</code><br><b>Dimensões coincidentes:</b> actor<br>Distância conservadora: 8.5/10. Não repete refrigeração ciberfísica; o mecanismo central é continuidade jurídica por filing manual e reconciliação, com atrasos de acesso e registro.</div>
+   <div class="bars"><div class="bar"><span>freshness</span><div class="track"><div class="fill" style="width:100%"></div></div><span>10</span></div>
+<div class="bar"><span>relevance</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>debate</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>evidence</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>author_fit</span><div class="track"><div class="fill" style="width:60%"></div></div><span>6</span></div>
+<div class="bar"><span>originality</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>linkedin_fit</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>distância</span><div class="track"><div class="fill" style="width:85%"></div></div><span>8.5</span></div></div>
+  <div class="meta">
+    <span><b>2</b> sinais</span>
+    <span>conexão: <b>medium</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261203_011</code><div class="src-body"><div class="src-title">Tribunal de Cook County mantém audiências e filings com operação manual após ransomware</div><div class="src-meta"><a href="https://www.cookcountyclerkofcourt.org/news/clerk-circuit-court-cook-county-announces-temporary-outage-ccc-portal-and-enterprise-justice" target="_blank" rel="noopener">Clerk of the Circuit Court of Cook County</a> · 2026-11-29 · <span class="src-type">article</span></div></div></li><li class="src"><code>signal_20261203_012</code><div class="src-body"><div class="src-title">Ransomware mantém sistemas do tribunal de Cook County fora do ar por seis dias</div><div class="src-meta"><a href="https://news.wttw.com/2026/12/01/cyberattack-impacting-cook-county-court-system-was-ransomware-issue-clerk-says" target="_blank" rel="noopener">WTTW News</a> · 2026-12-01 · <span class="src-type">article</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="topics_2026-12-03.yaml">topics yaml</a><a href="../signals/signals_2026-12-03.yaml">signals yaml</a><a href="../../content/backlog.md">backlog</a></div>
+</article>
+
+<article class="card ready" id="topic_20261203_08" data-status="ready_for_research" data-pillar="ia_aplicada,riscos_compliance_resiliencia" data-search="topic_20261203_08 a retomada de robotáxis em rodovias agora depende de prova de correção ready_for_research uma correção declarada não basta para retomar uma operação autônoma: quando falhas se repetem, o limite operacional precisa permanecer ativo até que a segurança seja demonstrada nos cenários que a desencadearam. o que precisa ser demonstrado antes de reabrir um domínio de operação autônoma após falhas repetidas em zonas de obras? medium {&#x27;verdict&#x27;: &#x27;new&#x27;, &#x27;vs_published&#x27;: [], &#x27;delta&#x27;: &#x27;&#x27;, &#x27;new_case&#x27;: &#x27;recall voluntário de software submetido à nhtsa em 2026-11-19 e restrição do dmv da califórnia, efetiva desde 2026-11-11, após recorrência de incursões em áreas de obras.&#x27;} {&#x27;decision&#x27;: &#x27;pass&#x27;, &#x27;minimum_distance&#x27;: 7, &#x27;distance&#x27;: 8, &#x27;closest_topics&#x27;: [&#x27;topic_20261109_05&#x27;], &#x27;overlap&#x27;: [&#x27;actor&#x27;], &#x27;explanation&#x27;: &#x27;distância 8/10: apesar da proximidade geral em automação e regulação de mobilidade, diferem o domínio (freeway versus entrega urbana), o mecanismo (restrição de segurança e recall versus aceitação de espaço público) e a mudança analisada.&#x27;} {&#x27;distance_from_recent_topics&#x27;: 8, &#x27;closest_topics&#x27;: [&#x27;topic_20261109_05&#x27;], &#x27;overlap&#x27;: [&#x27;actor&#x27;], &#x27;explanation&#x27;: &#x27;o topic próximo trata de ruído, uso do espaço urbano e aceitação pública de drones/robôs de entrega. a coincidência é ampla em operadores de automação e reguladores; aqui o foco é robotáxi em rodovia, falha repetida de percepção em obras e retomada condicionada à evidência de correção.&#x27;} ia_aplicada riscos_compliance_resiliencia waymo protocola recall após veículos entrarem em faixas fechadas por obras dmv da califórnia suspende operação da waymo em rodovias até comprovação de correção">
+  <header class="card-head">
+    <div class="score">82.0</div>
+    <div class="head-main">
+      <h3>A retomada de robotáxis em rodovias agora depende de prova de correção</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261203_08</code>
+        <span class="status ready">ready_for_research</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">IA Aplicada</span><span class="pill">Riscos, compliance e resiliência</span></div>
+  <p class="thesis">Uma correção declarada não basta para retomar uma operação autônoma: quando falhas se repetem, o limite operacional precisa permanecer ativo até que a segurança seja demonstrada nos cenários que a desencadearam.</p>
+  <p class="q">O que precisa ser demonstrado antes de reabrir um domínio de operação autônoma após falhas repetidas em zonas de obras?</p>
+   <div class="nov"><span class="verdict new">Novo</span></div>
+<div class="delta"><b>Evento novo:</b> Recall voluntário de software submetido à NHTSA em 2026-11-19 e restrição do DMV da Califórnia, efetiva desde 2026-11-11, após recorrência de incursões em áreas de obras.</div>
+   <div class="diversity-gate"><b>Gate de diversidade:</b> APROVADO<br><b>Distância:</b> 8/10<br><b>Mínimo:</b> 7/10<br><b>Mais próximos:</b> <code>topic_20261109_05</code><br><b>Dimensões coincidentes:</b> actor<br>Distância 8/10: apesar da proximidade geral em automação e regulação de mobilidade, diferem o domínio (freeway versus entrega urbana), o mecanismo (restrição de segurança e recall versus aceitação de espaço público) e a mudança analisada.</div>
+   <div class="bars"><div class="bar"><span>freshness</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>relevance</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>debate</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>evidence</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>author_fit</span><div class="track"><div class="fill" style="width:60%"></div></div><span>6</span></div>
+<div class="bar"><span>originality</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>linkedin_fit</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>distância</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div></div>
+  <div class="meta">
+    <span><b>2</b> sinais</span>
+    <span>conexão: <b>medium</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261203_013</code><div class="src-body"><div class="src-title">Waymo protocola recall após veículos entrarem em faixas fechadas por obras</div><div class="src-meta"><a href="https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26E086-1357.pdf" target="_blank" rel="noopener">NHTSA / Waymo</a> · 2026-11-19 · <span class="src-type">report</span></div></div></li><li class="src"><code>signal_20261203_014</code><div class="src-body"><div class="src-title">DMV da Califórnia suspende operação da Waymo em rodovias até comprovação de correção</div><div class="src-meta"><a href="https://techcrunch.com/2026/11/17/waymo-suspends-freeway-rides-nationwide-after-california-dmv-order/" target="_blank" rel="noopener">TechCrunch</a> · 2026-11-17 · <span class="src-type">article</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="topics_2026-12-03.yaml">topics yaml</a><a href="../signals/signals_2026-12-03.yaml">signals yaml</a><a href="../../content/backlog.md">backlog</a></div>
+</article>
+
+<article class="card ready" id="topic_20261203_01" data-status="ready_for_research" data-pillar="ia_aplicada,riscos_compliance_resiliencia" data-search="topic_20261203_01 a governança de agentes depende de deixar claro quem limita, monitora e pode interromper ready_for_research salvaguardas do fornecedor não bastam: a operação só controla um agente quando deployers e reguladores deixam explícitos os limites de ação, a autoridade de intervenção e a evidência que precisa sobreviver a uma falha. quando agentes atravessam sistemas e organizações, quem define seus limites, acompanha suas ações e responde por conter um incidente? medium {&#x27;verdict&#x27;: &#x27;revisited&#x27;, &#x27;vs_published&#x27;: [&#x27;topic_20261109_03&#x27;], &#x27;delta&#x27;: &#x27;o tema publicado tratou de impor permissão no executor. este recorte desloca a pergunta para a divisão de responsabilidade entre desenvolvedor, implantador e regulador, incluindo notificação entre organizações e preservação de evidência em incidentes.&#x27;, &#x27;new_case&#x27;: &#x27;publicações novas da oecd.ai (2026-12-01), bank of england/pra/fca (2026-11-19) e gov.uk (atualização 2026-11-03) trazem evidência posterior sobre governança e resiliência de agentes.&#x27;} {&#x27;decision&#x27;: &#x27;pass&#x27;, &#x27;minimum_distance&#x27;: 7, &#x27;distance&#x27;: 8.5, &#x27;closest_topics&#x27;: [&#x27;topic_20261109_03&#x27;], &#x27;overlap&#x27;: [&#x27;actor&#x27;], &#x27;explanation&#x27;: &#x27;passa com distância conservadora: não repete a tese de negação por padrão no executor; trata de delimitação de papéis e resposta compartilhada quando um agente opera em ambiente regulado.&#x27;} {&#x27;distance_from_recent_topics&#x27;: 8.5, &#x27;closest_topics&#x27;: [&#x27;topic_20261109_03&#x27;], &#x27;overlap&#x27;: [&#x27;actor&#x27;], &#x27;explanation&#x27;: &#x27;há atores de segurança e agentes em comum com o topic de permissão publicada, mas o contexto de governança ao longo do ciclo de vida, o mecanismo de responsabilidade entre organizações e o tipo de mudança (notificação/evidência de incidente) são distintos.&#x27;} ia_aplicada riscos_compliance_resiliencia oecd reporting finds agent governance depends on shared developer and deployer controls uk financial regulators publish non-binding ai cyber-resilience practices alongside a broader consultation uk factsheet proposes preparedness measures for loss-of-control incidents involving ai agents">
+  <header class="card-head">
+    <div class="score">80.8</div>
+    <div class="head-main">
+      <h3>A governança de agentes depende de deixar claro quem limita, monitora e pode interromper</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261203_01</code>
+        <span class="status ready">ready_for_research</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">IA Aplicada</span><span class="pill">Riscos, compliance e resiliência</span></div>
+  <p class="thesis">Salvaguardas do fornecedor não bastam: a operação só controla um agente quando deployers e reguladores deixam explícitos os limites de ação, a autoridade de intervenção e a evidência que precisa sobreviver a uma falha.</p>
+  <p class="q">Quando agentes atravessam sistemas e organizações, quem define seus limites, acompanha suas ações e responde por conter um incidente?</p>
+   <div class="nov"><span class="verdict revisited">Revisitado</span> <span class="vs">vs. <code>topic_20261109_03</code></span></div>
+<div class="delta"><b>Delta:</b> O tema publicado tratou de impor permissão no executor. Este recorte desloca a pergunta para a divisão de responsabilidade entre desenvolvedor, implantador e regulador, incluindo notificação entre organizações e preservação de evidência em incidentes.</div>
+<div class="delta"><b>Evento novo:</b> Publicações novas da OECD.AI (2026-12-01), Bank of England/PRA/FCA (2026-11-19) e GOV.UK (atualização 2026-11-03) trazem evidência posterior sobre governança e resiliência de agentes.</div>
+   <div class="diversity-gate"><b>Gate de diversidade:</b> APROVADO<br><b>Distância:</b> 8.5/10<br><b>Mínimo:</b> 7/10<br><b>Mais próximos:</b> <code>topic_20261109_03</code><br><b>Dimensões coincidentes:</b> actor<br>Passa com distância conservadora: não repete a tese de negação por padrão no executor; trata de delimitação de papéis e resposta compartilhada quando um agente opera em ambiente regulado.</div>
+   <div class="bars"><div class="bar"><span>freshness</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>relevance</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>debate</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>evidence</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>author_fit</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>originality</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>linkedin_fit</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>distância</span><div class="track"><div class="fill" style="width:85%"></div></div><span>8.5</span></div></div>
+  <div class="meta">
+    <span><b>3</b> sinais</span>
+    <span>conexão: <b>medium</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261203_003</code><div class="src-body"><div class="src-title">OECD reporting finds agent governance depends on shared developer and deployer controls</div><div class="src-meta"><a href="https://oecd.ai/en/wonk/governing-agentic-ai-early-findings-from-the-haip-2-0-reporting-framework" target="_blank" rel="noopener">OECD.AI</a> · 2026-12-01 · <span class="src-type">article</span></div></div></li><li class="src"><code>signal_20261203_004</code><div class="src-body"><div class="src-title">UK financial regulators publish non-binding AI cyber-resilience practices alongside a broader consultation</div><div class="src-meta"><a href="https://www.bankofengland.co.uk/prudential-regulation/publication/2026/november/effective-practices-cyber-risk-and-resilience-management-relating-to-artificial-intelligence" target="_blank" rel="noopener">Bank of England</a> · 2026-11-19 · <span class="src-type">article</span></div></div></li><li class="src"><code>signal_20261203_006</code><div class="src-body"><div class="src-title">UK factsheet proposes preparedness measures for loss-of-control incidents involving AI agents</div><div class="src-meta"><a href="https://www.gov.uk/government/publications/cyber-security-and-resilience-network-and-information-systems-bill-factsheets/agentic-ai-resilience-measures" target="_blank" rel="noopener">GOV.UK</a> · 2026-11-03 · <span class="src-type">article</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="topics_2026-12-03.yaml">topics yaml</a><a href="../signals/signals_2026-12-03.yaml">signals yaml</a><a href="../../content/backlog.md">backlog</a></div>
+</article></section><section class="status-section" data-section-status="drafted"><h2>Drafts em revisão <span>2</span></h2>
+<article class="card drafted" id="topic_20261117_04" data-status="drafted" data-pillar="alimentos_consumo_sustentabilidade,riscos_compliance_resiliencia" data-search="topic_20261117_04 o risco de abastecimento está na repetição das safras ruins drafted o alerta operacional não é apenas uma colheita recorde de baixa, mas a concentração de safras ruins em poucos anos: sourcing e estoque não podem presumir que o choque é isolado. o que muda no planejamento de compras quando as safras ruins deixam de parecer exceção? medium {&#x27;verdict&#x27;: &#x27;new&#x27;, &#x27;vs_published&#x27;: []} {&#x27;decision&#x27;: &#x27;pass&#x27;, &#x27;minimum_distance&#x27;: 7, &#x27;distance&#x27;: 10, &#x27;closest_topics&#x27;: [], &#x27;overlap&#x27;: [], &#x27;explanation&#x27;: &#x27;contexto, mecanismo, atores e tipo de mudança não coincidem com outros topics da leva ou do histórico.&#x27;} {&#x27;distance_from_recent_topics&#x27;: 10, &#x27;closest_topics&#x27;: [], &#x27;overlap&#x27;: [], &#x27;explanation&#x27;: &#x27;sem coincidência nas dimensões estruturadas com o histórico publicado/arquivado ou os demais candidatos.&#x27;} alimentos_consumo_sustentabilidade riscos_compliance_resiliencia england&#x27;s 2026 cereal and oilseed harvest is reported as the lowest on record the 2026 low harvest places four of england&#x27;s five worst harvests since 2020">
+  <header class="card-head">
+    <div class="score">81.5</div>
+    <div class="head-main">
+      <h3>O risco de abastecimento está na repetição das safras ruins</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261117_04</code>
+        <span class="status drafted">drafted</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">Alimentos, consumo e sustentabilidade</span><span class="pill">Riscos, compliance e resiliência</span></div>
+  <p class="thesis">O alerta operacional não é apenas uma colheita recorde de baixa, mas a concentração de safras ruins em poucos anos: sourcing e estoque não podem presumir que o choque é isolado.</p>
+  <p class="q">O que muda no planejamento de compras quando as safras ruins deixam de parecer exceção?</p>
+   <div class="nov"><span class="verdict new">Novo</span></div>
+   <div class="diversity-gate"><b>Gate de diversidade:</b> APROVADO<br><b>Distância:</b> 10/10<br><b>Mínimo:</b> 7/10<br>Contexto, mecanismo, atores e tipo de mudança não coincidem com outros topics da leva ou do histórico.</div>
+   <div class="bars"><div class="bar"><span>freshness</span><div class="track"><div class="fill" style="width:100%"></div></div><span>10</span></div>
+<div class="bar"><span>relevance</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>debate</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>evidence</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>author_fit</span><div class="track"><div class="fill" style="width:60%"></div></div><span>6</span></div>
+<div class="bar"><span>originality</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>linkedin_fit</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>distância</span><div class="track"><div class="fill" style="width:100%"></div></div><span>10</span></div></div>
+  <div class="meta">
+    <span><b>2</b> sinais</span>
+    <span>conexão: <b>medium</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261117_010</code><div class="src-body"><div class="src-title">England&#x27;s 2026 cereal and oilseed harvest is reported as the lowest on record</div><div class="src-meta"><a href="https://eciu.net/analysis/reports/england-cereals-and-oilseeds-harvests-ranked-harvest-2026" target="_blank" rel="noopener">Energy and Climate Intelligence Unit</a> · 2026-11-17 · <span class="src-type">report</span></div></div></li><li class="src"><code>signal_20261117_011</code><div class="src-body"><div class="src-title">The 2026 low harvest places four of England&#x27;s five worst harvests since 2020</div><div class="src-meta"><a href="https://farminguk.com/news/england-suffers-worst-cereal-and-oilseed-harvest-in-over-40-years_69271.html" target="_blank" rel="noopener">Farming UK</a> · 2026-11-17 · <span class="src-type">article</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="topics_2026-11-17.yaml">topics yaml</a><a href="../signals/signals_2026-11-17.yaml">signals yaml</a><a href="../briefs/topic_20261117_04.md">brief</a><a href="../../content/drafts/topic_20261117_04.md">draft</a><a href="../../content/backlog.md">backlog</a></div>
+</article>
+
+<article class="card drafted" id="topic_20261117_05" data-status="drafted" data-pillar="alimentos_consumo_sustentabilidade,riscos_compliance_resiliencia" data-search="topic_20261117_05 uma alternativa química mais segura ainda precisa provar que é segura drafted trocar um composto conhecido por outro menos estudado pode reduzir um risco e abrir outro; a substituição só merece o rótulo de segura quando a evidência acompanha o uso real. que evidência deve sustentar a substituição de um material de embalagem por uma alternativa considerada mais segura? medium {&#x27;verdict&#x27;: &#x27;new&#x27;, &#x27;vs_published&#x27;: []} {&#x27;decision&#x27;: &#x27;pass&#x27;, &#x27;minimum_distance&#x27;: 7, &#x27;distance&#x27;: 8.5, &#x27;closest_topics&#x27;: [&#x27;topic_20261022_01&#x27;], &#x27;overlap&#x27;: [&#x27;actor&#x27;], &#x27;explanation&#x27;: &#x27;a coincidência de ator é limitada a reguladores; não repete direitos comerciais de restaurantes, listagens ou cupons.&#x27;} {&#x27;distance_from_recent_topics&#x27;: 8.5, &#x27;closest_topics&#x27;: [&#x27;topic_20261022_01&#x27;], &#x27;overlap&#x27;: [&#x27;actor&#x27;], &#x27;explanation&#x27;: &#x27;há reguladores entre os atores em comum com o topic de cláusulas de plataforma; o contexto e mecanismo são de segurança química de material de embalagem.&#x27;} alimentos_consumo_sustentabilidade riscos_compliance_resiliencia a plasticizer marketed as a safer alternative was associated with lower birth weight foodnavigator reports a dinch exposure association from a new study">
+  <header class="card-head">
+    <div class="score">77.2</div>
+    <div class="head-main">
+      <h3>Uma alternativa química mais segura ainda precisa provar que é segura</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261117_05</code>
+        <span class="status drafted">drafted</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">Alimentos, consumo e sustentabilidade</span><span class="pill">Riscos, compliance e resiliência</span></div>
+  <p class="thesis">Trocar um composto conhecido por outro menos estudado pode reduzir um risco e abrir outro; a substituição só merece o rótulo de segura quando a evidência acompanha o uso real.</p>
+  <p class="q">Que evidência deve sustentar a substituição de um material de embalagem por uma alternativa considerada mais segura?</p>
+   <div class="nov"><span class="verdict new">Novo</span></div>
+   <div class="diversity-gate"><b>Gate de diversidade:</b> APROVADO<br><b>Distância:</b> 8.5/10<br><b>Mínimo:</b> 7/10<br><b>Mais próximos:</b> <code>topic_20261022_01</code><br><b>Dimensões coincidentes:</b> actor<br>A coincidência de ator é limitada a reguladores; não repete direitos comerciais de restaurantes, listagens ou cupons.</div>
+   <div class="bars"><div class="bar"><span>freshness</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>relevance</span><div class="track"><div class="fill" style="width:60%"></div></div><span>6</span></div>
+<div class="bar"><span>debate</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>evidence</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>author_fit</span><div class="track"><div class="fill" style="width:50%"></div></div><span>5</span></div>
+<div class="bar"><span>originality</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>linkedin_fit</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>distância</span><div class="track"><div class="fill" style="width:85%"></div></div><span>8.5</span></div></div>
+  <div class="meta">
+    <span><b>2</b> sinais</span>
+    <span>conexão: <b>medium</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261117_012</code><div class="src-body"><div class="src-title">A plasticizer marketed as a safer alternative was associated with lower birth weight</div><div class="src-meta"><a href="https://www.sciencedirect.com/science/article/pii/S0160412026005064" target="_blank" rel="noopener">Environment International</a> · 2026-11-07 · <span class="src-type">article</span></div></div></li><li class="src"><code>signal_20261117_013</code><div class="src-body"><div class="src-title">FoodNavigator reports a DINCH exposure association from a new study</div><div class="src-meta"><a href="https://foodnavigator.com/Article/2026/11/11/packaging-plasticiser-linked-to-lower-birthweight" target="_blank" rel="noopener">FoodNavigator</a> · 2026-11-11 · <span class="src-type">article</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="topics_2026-11-17.yaml">topics yaml</a><a href="../signals/signals_2026-11-17.yaml">signals yaml</a><a href="../briefs/topic_20261117_05.md">brief</a><a href="../../content/drafts/topic_20261117_05.md">draft</a><a href="../../content/backlog.md">backlog</a></div>
+</article></section><section id="unassigned-section"><h2>Signals descobertos / por agrupar <span>5</span></h2><article class="signal-item" data-status="unassigned" data-pillar="" data-search="signal_20261109_003 estudo associa plastificante dinch a menor peso ao nascer the guardian">
+      <code>signal_20261109_003</code><div><b>Estudo associa plastificante DINCH a menor peso ao nascer</b><small><a href="https://www.theguardian.com/us-news/2026/nov/07/nontoxic-plastic-lower-birth-weight-study" target="_blank" rel="noopener">The Guardian</a> · signals_2026-11-09.yaml</small></div>
+      <a href="../signals/signals_2026-11-09.yaml">signals yaml</a>
+    </article>
+<article class="signal-item" data-status="unassigned" data-pillar="" data-search="signal_20261109_006 issues do github acionaram uma campanha contra workflows de ci em 61 repositórios the register">
+      <code>signal_20261109_006</code><div><b>Issues do GitHub acionaram uma campanha contra workflows de CI em 61 repositórios</b><small><a href="https://www.theregister.com/security/2026/10/29/attackers-turn-github-issues-into-supply-chain-campaign-against-61-public-repos-in-less-than-an-hour/5306153" target="_blank" rel="noopener">The Register</a> · signals_2026-11-09.yaml</small></div>
+      <a href="../signals/signals_2026-11-09.yaml">signals yaml</a>
+    </article>
+<article class="signal-item" data-status="unassigned" data-pillar="" data-search="signal_20261109_008 just eat pausa imagens de comida geradas por ia após erros em cardápios bbc">
+      <code>signal_20261109_008</code><div><b>Just Eat pausa imagens de comida geradas por IA após erros em cardápios</b><small><a href="https://www.bbc.com/news/articles/crz981p0klvgo" target="_blank" rel="noopener">BBC</a> · signals_2026-11-09.yaml</small></div>
+      <a href="../signals/signals_2026-11-09.yaml">signals yaml</a>
+    </article>
+<article class="signal-item" data-status="unassigned" data-pillar="" data-search="signal_20261109_009 garry tan estima gastar até us$ 200 mil por ano em tokens para agentes de ia techcrunch">
+      <code>signal_20261109_009</code><div><b>Garry Tan estima gastar até US$ 200 mil por ano em tokens para agentes de IA</b><small><a href="https://techcrunch.com/2026/11/02/y-combinators-garry-tan-uses-ai-agents-so-much-he-spends-up-to-200k-a-year-on-tokens/" target="_blank" rel="noopener">TechCrunch</a> · signals_2026-11-09.yaml</small></div>
+      <a href="../signals/signals_2026-11-09.yaml">signals yaml</a>
+    </article>
+<article class="signal-item" data-status="unassigned" data-pillar="" data-search="signal_20261203_007 pesquisa com líderes de operações aponta acúmulo de trabalho sem dono e pouco tempo para estratégia vestd / operations nation">
+      <code>signal_20261203_007</code><div><b>Pesquisa com líderes de operações aponta acúmulo de trabalho sem dono e pouco tempo para estratégia</b><small><a href="https://www.vestd.com/blog/the-modern-coo-benchmark-the-hidden-work" target="_blank" rel="noopener">Vestd / Operations Nation</a> · signals_2026-12-03.yaml</small></div>
+      <a href="../signals/signals_2026-12-03.yaml">signals yaml</a>
+    </article></section></main>
+<script>
+(() => {
+ const search=document.getElementById('searchInput'), status=document.getElementById('statusFilter'), pillar=document.getElementById('pillarFilter');
+ const apply=()=>{const q=search.value.trim().toLowerCase();const s=status.value;const p=pillar.value;
+ document.querySelectorAll('.card,.signal-item').forEach(el=>{const es=el.dataset.status||'';const ep=(el.dataset.pillar||'').split(',').filter(Boolean);const text=el.dataset.search||'';el.hidden=!!((q&&!text.includes(q))||(s&&es!==s)||(p&&!ep.includes(p)));});
+ document.querySelectorAll('.status-section').forEach(section=>{section.hidden=!section.querySelector('.card:not([hidden])');});
+ document.getElementById('unassigned-section').hidden=!document.querySelector('.signal-item:not([hidden])')&&status.value!=='unassigned';
+ }; [search,status,pillar].forEach(el=>el.addEventListener('input',apply));[status,pillar].forEach(el=>el.addEventListener('change',apply));
+})();
+</script></body></html>

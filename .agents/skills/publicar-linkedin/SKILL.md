@@ -296,3 +296,7 @@ Para reagendamento, a sequência é `existing_post_menu → alter_schedule → d
 
 - Anexo automático de imagem → docs/roadmap.md.
 - Múltiplas contas/redes, métricas → depreciado.
+
+## Atualização do painel operacional
+
+Somente depois da confirmação do agendamento/publicação, registro no post, atualização do topic e movimentação do arquivo para `content/published/`, executar `python scripts/generate_conteudo_os.py`. Não regenerar após tentativa sem confirmação ou resultado ambíguo.

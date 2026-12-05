@@ -98,3 +98,7 @@ Com consentimento, envie somente o JSON aprovado por stdin para `python scripts/
 - Draft autoral salvo a pedido pode ser revisado, mas ausência de topic/estado reconhecido impede carimbar `approved` e impede a entrada no Bloco 3; não criar topic ou status de topic durante o QA.
 - Não publicar nem agendar dentro do QA; após a aprovação, o Bloco 3 é invocado explicitamente.
 - Revalidar conforme `docs/guia-escrita.md` (tamanho, esqueleto, completude narrativa, bloco interno de fontes e hashtags) após qualquer ajuste.
+
+## Atualização do painel operacional
+
+Depois de persistir uma edição do draft ou uma transição de topic para `approved`/`archived`, executar `python scripts/generate_conteudo_os.py` para atualizar a visão e remover estados fora do escopo. No descarte, primeiro conclua a movimentação, atualização de status e sincronização obrigatória do backlog. Não gerar após consulta sem alteração persistida.

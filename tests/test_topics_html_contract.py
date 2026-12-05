@@ -1,9 +1,4 @@
-"""Contrato do HTML de temas do Bloco 1.
-
-O `score-opportunities` deve gerar `research/topics/topics_YYYY-MM-DD.html` como
-visualização navegável dos temas, versionada junto com os topics. Sem o HTML,
-o Bloco 1 não está concluído. Estes testes impedem que o contrato regrida.
-"""
+"""Contrato do painel operacional único e compatibilidade histórica."""
 
 from pathlib import Path
 import subprocess
@@ -22,20 +17,19 @@ CONTRACT_DOCS = [
 
 
 @pytest.mark.parametrize("path", CONTRACT_DOCS)
-def test_contract_docs_require_topics_html(path):
+def test_contract_docs_require_singleton_dashboard(path):
     text = path.read_text(encoding="utf-8")
-    assert "topics_" in text and ".html" in text, path
+    assert "research/topics/conteudo_os.html" in text, path
     assert "obrigat" in text.lower(), path
 
 
-def test_score_opportunities_skill_defines_html_output_and_flow():
+def test_score_opportunities_skill_defines_dashboard_output_and_flow():
     text = (ROOT / ".agents" / "skills" / "score-opportunities" / "SKILL.md").read_text(
         encoding="utf-8"
     )
-    # O HTML aparece como saída obrigatória e como passo do fluxo.
-    assert "topics_YYYY-MM-DD.html" in text
+    assert "research/topics/conteudo_os.html" in text
     assert "obrigat" in text.lower()
-    # O conteúdo mínimo do HTML está especificado.
+    assert "generate_conteudo_os.py" in text
     for fragment in ("score", "tese", "pergunta central", "sinais", "links", "origem"):
         assert fragment in text.lower(), fragment
 
@@ -43,15 +37,21 @@ def test_score_opportunities_skill_defines_html_output_and_flow():
 def test_agents_md_places_html_in_block_1_outputs():
     text = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
     block_1 = text.split("### Bloco 1")[1].split("### Bloco 2")[0]
-    assert "topics_*.html" in block_1
+    assert "research/topics/conteudo_os.html" in block_1
     assert "obrigat" in block_1.lower()
 
 
-def test_topics_html_is_versioned_not_ignored():
-    """O HTML de temas deve ser versionado, não ignorado pelo git."""
+def test_topics_yaml_is_versioned_not_ignored():
+    """YAMLs por leva seguem versionados, sem exigir HTML histórico novo."""
     gitignore = (ROOT / ".gitignore").read_text(encoding="utf-8")
     assert "topics_" not in gitignore
     assert "research/topics" not in gitignore
+
+
+def test_historical_generator_remains_available():
+    text = (ROOT / "scripts" / "generate_topics_html.py").read_text(encoding="utf-8")
+    assert "def build_html" in text
+    assert "topics_path.with_suffix(\".html\")" in text
 
 
 def test_html_includes_diversity_summary(tmp_path):

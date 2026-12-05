@@ -165,11 +165,25 @@ def _signals_block(topic: dict, signals: dict[str, dict]) -> str:
     return f'<ul class="src-list">{"".join(rows)}</ul>'
 
 
-def _card(topic: dict, signals: dict[str, dict], topics_file: str, signals_files: list[str]) -> str:
+def _card(
+    topic: dict,
+    signals: dict[str, dict],
+    topics_file: str,
+    signals_files: list[str],
+    *,
+    artifact_links: list[tuple[str, str]] | None = None,
+    searchable_text: str | None = None,
+) -> str:
     scores = topic.get("scores") or {}
     total = scores.get("total")
     status = topic.get("status", "")
-    css = "ready" if status == "ready_for_research" else "blocked" if status in {"blocked", "duplicate"} else "cand"
+    css = {
+        "ready_for_research": "ready",
+        "blocked": "blocked",
+        "duplicate": "blocked",
+        "researched": "researched",
+        "drafted": "drafted",
+    }.get(status, "cand")
     pillars = "".join(
         f'<span class="pill">{_esc(PILLAR_LABELS.get(p, p))}</span>'
         for p in topic.get("pillars", [])
@@ -178,10 +192,21 @@ def _card(topic: dict, signals: dict[str, dict], topics_file: str, signals_files
     links = [f'<a href="{_esc(topics_file)}">topics yaml</a>']
     for sf in signals_files:
         links.append(f'<a href="{_esc(sf)}">signals yaml</a>')
-    links.append('<a href="content/backlog.md">backlog</a>')
+    if artifact_links is None:
+        links.append('<a href="content/backlog.md">backlog</a>')
+    else:
+        links.extend(f'<a href="{_esc(href)}">{_esc(label)}</a>' for label, href in artifact_links)
+
+    data_attrs = ""
+    if searchable_text is not None:
+        pillars_text = ",".join(str(p) for p in topic.get("pillars", []))
+        data_attrs = (
+            f' data-status="{_esc(status)}" data-pillar="{_esc(pillars_text)}"'
+            f' data-search="{_esc(searchable_text)}"'
+        )
 
     return f"""
-<article class="card {css}" id="{_esc(topic.get('id',''))}">
+<article class="card {css}" id="{_esc(topic.get('id',''))}"{data_attrs}>
   <header class="card-head">
     <div class="score">{_esc(f"{float(total):.1f}" if total is not None else "—")}</div>
     <div class="head-main">

@@ -163,6 +163,10 @@ O revisor deve retornar o contrato JSON de `docs/schemas/gauntlet-review.json`, 
 - O brief precisa da aprovação do Gauntlet antes de ser considerado `researched`; falha ou artefato incompleto mantém o topic bloqueado.
 - O brief é a ÚNICA fonte de referência do write-post.
 
+## Atualização do painel operacional
+
+Depois que o brief aprovado e o status `researched` forem persistidos, executar `python scripts/generate_conteudo_os.py`. Não gerar o painel quando a pesquisa falhar sem persistir uma alteração exibida.
+
 ## Registro factual de caso (obrigatório)
 
 O brief deve oferecer uma timeline/registro factual neutro para cada caso relevante, para que write-post possa contextualizá-lo sem pressupor que o leitor conhece as fontes. Registrar apenas o que estiver verificável nas fontes:
