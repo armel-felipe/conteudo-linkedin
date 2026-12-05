@@ -168,3 +168,7 @@ Cobertura de fontes: `research_coverage.runs[]` é salvo junto dos signals em `r
 - Inventar evidências sem fonte.
 - Escrever opinião final do autor no signal.
 - Ignorar as research_questions da frente ia_aplicada.
+
+## Atualização do painel operacional
+
+Depois de salvar ou alterar os signals em `research/signals/signals_*.yaml`, executar `python scripts/generate_conteudo_os.py`. Rodar somente após a persistência; uma pesquisa sem alteração persistida não regenera o painel.

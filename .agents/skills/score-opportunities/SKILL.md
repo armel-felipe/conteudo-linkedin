@@ -34,17 +34,17 @@ Cada critério é avaliado de 0 a 10; a soma ponderada (máximo 10) é multiplic
 Duas saídas obrigatórias:
 
 1. `content/backlog.md` (formato da spec §15)
-2. `research/topics/topics_YYYY-MM-DD.html` — **visualização navegável dos temas (obrigatória)**
+2. `research/topics/conteudo_os.html` — **painel operacional único e atualizado (obrigatório)**
 
-### HTML de temas (obrigatório)
+### Painel operacional (obrigatório)
 
-Ao fim da pontuação, gerar `research/topics/topics_YYYY-MM-DD.html` com o gerador:
+Depois de persistir topics e backlog, regenerar o painel consolidado:
 
 ```bash
-python scripts/generate_topics_html.py research/topics/topics_YYYY-MM-DD.yaml
+python scripts/generate_conteudo_os.py
 ```
 
-O gerador lê o YAML de topics e os signals correspondentes e produz um card por topic com: score em destaque, `topic_id` copiável, status, pilar(es), tese, pergunta central, veredito de novidade (com delta e evento novo), barras dos 7 critérios, nº de sinais, conexão com o autor, a **origem** — os sinais que compõem o tema, com título, fonte e URL — e os links para os artefatos. Separa visualmente os temas `ready_for_research` dos `candidate`. O arquivo é versionado junto com os topics. Sem ele, a etapa não está concluída.
+O painel agrega as levas ativas até `drafted`, com score, tese, pergunta central, sinais de origem, gates e links locais para os artefatos existentes. YAMLs por leva permanecem como fonte de verdade e os HTMLs datados existentes são preservados. `scripts/generate_topics_html.py` segue disponível somente para reproduzir páginas históricas; não é uma saída operacional obrigatória.
 
 ### Backlog
 
@@ -77,7 +77,7 @@ Status: ready_for_research
 5. Ordenar por score decrescente e eliminar sobreposição entre candidatos aprovados: temas que não possam ambos passar o limite quando comparados entre si não contam como dois slots.
 6. Meta do Bloco 1: obter cinco topics distintos aprovados pelos dois gates. Se houver menos, voltar a `discover-signals`, buscar sinais novos, clusterizar novos candidatos e repetir os gates sem alterar o limiar. Um topic reprovado não é revertido nem substituído por outro reprovado. Se novas buscas não renderem cinco aprovados, registrar o shortfall e sua causa.
 7. Manter no backlog somente oportunidades elegíveis, ranqueadas (5–10 quando houver esse volume); marcar `ready_for_research` apenas topics que passaram pelos dois gates.
-8. Gerar `research/topics/topics_YYYY-MM-DD.html` com score, os dois resultados de gate, explicações de similaridade, motivos de rejeição, candidatos aprovados, progresso da meta (ex.: 3/5) e links de artefatos.
+8. Após persistir os topics e o backlog, rodar `python scripts/generate_conteudo_os.py` para atualizar `research/topics/conteudo_os.html`.
 9. Rodar `python scripts/sync_backlog.py --check` para confirmar que o backlog está alinhado ao status real dos topics (fail-closed).
 
 ## Regras
@@ -85,7 +85,11 @@ Status: ready_for_research
 - Pontuar com base nas evidências reais do topic (não no potencial imaginado).
 - author_fit alto exige conexão real com memory/professional_experience.md.
 - Não inflar notas para "empurrar" um tema favorito.
-- O HTML de temas é obrigatório e versionado: sem ele, a etapa não está concluída.
+- O painel operacional único é obrigatório e derivado dos artefatos; regenerá-lo após persistir dados.
 - Topic sem `novelty` válido não entra no backlog, mesmo com score alto. O gate é fail-closed.
 - Topic abaixo do limite de diversidade não entra no backlog nem na fila do Bloco 2, mesmo com score total alto; não relaxar o limite para fechar cinco.
 - A meta de cinco é completada com novos sinais e novos candidatos, não com temas penalizados, duplicados ou repetidos dentro da própria leva.
+
+## Atualização do painel operacional
+
+Após persistir status/score dos topics e gravar o backlog, executar `python scripts/generate_conteudo_os.py`. Essa chamada encerra a atualização visual desta etapa e não inicia pesquisa ou redação.

@@ -84,3 +84,7 @@ Ao selecionar vários candidatos para a mesma leva, comparar cada um também com
 - Um sinal/tema rejeitado por similaridade não volta à fila desta leva; a reposição exige novos sinais e um novo candidato, sujeito aos mesmos gates.
 - Não afrouxar o limite de diversidade para atingir a meta de cinco.
 - Não pontuar aqui — scoring é do score-opportunities.
+
+## Atualização do painel operacional
+
+Depois de persistir os status atualizados dos signals e o YAML de topics, executar `python scripts/generate_conteudo_os.py`. A regeneração só atualiza a visualização e não inicia scoring ou outro bloco.

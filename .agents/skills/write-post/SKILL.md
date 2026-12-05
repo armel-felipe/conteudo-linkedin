@@ -66,3 +66,7 @@ Depois da correção no Gauntlet, executar obrigatoriamente duas passagens separ
 7. Adicionar **3 a 5 hashtags** ao final do texto publicado, antes do bloco interno de fontes, derivadas dos sinais indicadores do topic (pilares, fenômeno, mecanismo, novidade) — ver `docs/guia-escrita.md` seção 10b. Cada hashtag precisa ser rastreável a um sinal real do tema.
 8. Submeter o draft ao Gauntlet com os 14 critérios e só então executar as duas passagens obrigatórias de `li-human-pt`, com review após cada passagem.
 9. Salvar em `content/drafts/<topic_id>.md` e atualizar o status do topic para `drafted` no arquivo `research/topics/topics_*.yaml` correspondente apenas após os gates passarem. O draft **permanece `drafted`** — o writer não marca `approved` nem move o arquivo; isso cabe ao humano no QA (`qa-draft`).
+
+## Atualização do painel operacional
+
+Quando chamado diretamente, após persistir o draft e o status `drafted`, executar `python scripts/generate_conteudo_os.py`. Quando chamado como etapa interna de `run-editorial-batch`, não gerar aqui: o lote atualiza uma vez ao terminar ou ser interrompido, refletindo todos os checkpoints persistidos.

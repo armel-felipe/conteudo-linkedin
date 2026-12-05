@@ -204,6 +204,10 @@ Fonte única: `docs/guia-escrita.md`. Resumo operacional:
 | Falha | `blocked` persistido; continuar para o próximo topic |
 | Fim | draft em revisão (`drafted`) registrado; nenhuma publicação automática |
 
+## Atualização final do painel operacional
+
+Após a fila terminar ou ser interrompida, inclusive se um topic tiver sido marcado `blocked`, executar uma vez `python scripts/generate_conteudo_os.py` para refletir todos os checkpoints e artefatos efetivamente persistidos. Essa é a atualização final do lote; `write-post` não a repete durante chamadas internas. Não chamar o QA nem o Bloco 3.
+
 ## Erros Comuns
 
 - Processar topics em paralelo ou alterar a fila depois do congelamento.

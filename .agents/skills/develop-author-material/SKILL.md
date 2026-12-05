@@ -38,6 +38,8 @@ Só converta quando o autor declarar que o material deve virar um post. Não rod
 4. Se `novelty` ou `diversity` falhar, o topic fica `blocked`, não entra no backlog, no QA nem no agendamento; apresente o motivo e não afrouxe os gates. Se passar, o topic fica `drafted` e o draft segue para `qa-draft`.
 5. A aprovação continua sendo uma decisão humana em `qa-draft`; só depois de o topic e o arquivo estarem marcados `approved` o Bloco 3 pode agendar. Nunca use `run-editorial-batch` para reescrever o draft já concluído pelo Modo A.
 
+Após a conversão explícita e salvamento do topic autoral, brief e draft, executar `python scripts/generate_conteudo_os.py`. Não executar para material apenas conversacional, consulta parcial, nem revisão sem salvamento.
+
 ### Artefatos temporários para revisão
 
 Quando for necessário materializar um arquivo para o Gauntlet sem pedido de salvamento, use somente diretório temporário aprovado pelo host e chame `run_gauntlet(..., persistence_dir=None)`. Remova os artefatos temporários ao final. Se `last30days` salvar dados brutos, passe `--save-dir` apontando para esse diretório temporário e remova-os após a revisão. Não use `content/drafts/`, `runs/` ou a biblioteca pessoal como cache implícito. Se não houver diretório temporário aprovado, faça a revisão em conversa, sem criar persistência permanente.

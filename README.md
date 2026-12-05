@@ -42,9 +42,9 @@ discover-signals → (analyze-discussions, opcional) → cluster-signals → sco
 | Descobrir sinais | `Rode discover-signals para as seis frentes` | Coleta 20–50 sinais por frente e salva em `research/signals/signals_YYYY-MM-DD.yaml`. Usa a skill `last30days` como principal fonte. |
 | Aprofundar um debate *(opcional)* | `Analise o debate do signal X` | Adiciona um bloco de discussão a um signal promissor. |
 | Agrupar em temas | `Rode cluster-signals` | Agrupa sinais do mesmo fenômeno em temas e salva em `research/topics/topics_YYYY-MM-DD.yaml`. |
-| Pontuar o backlog | `Rode score-opportunities` | Dá nota 0–100 a cada tema, ordena o backlog em `content/backlog.md` e gera o HTML navegável dos temas em `research/topics/topics_YYYY-MM-DD.html`. |
+| Pontuar o backlog | `Rode score-opportunities` | Dá nota 0–100 a cada tema, ordena o backlog em `content/backlog.md` e atualiza o painel operacional `research/topics/conteudo_os.html`. |
 
-**Saída do bloco:** backlog com temas `status: ready_for_research` **e** o HTML de temas (`research/topics/topics_YYYY-MM-DD.html`, obrigatório e versionado). **Este bloco não escreve posts.**
+**Saída do bloco:** backlog com temas `status: ready_for_research` e painel operacional atualizado em `research/topics/conteudo_os.html`. YAMLs por leva continuam versionados; HTMLs datados existentes são preservados e podem ser reproduzidos pelo gerador histórico. **Este bloco não escreve posts.**
 
 ## Bloco 2 — Gerar o post (de tema a texto aprovado)
 
