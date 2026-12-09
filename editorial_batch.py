@@ -20,15 +20,14 @@ CANONICAL_STAGES = [
     "write-post",
     "critique-post",
     "correction_gauntlet",
-    "humanize_pass_1",
-    "humanize_review_1",
-    "humanize_pass_2",
-    "humanize_review_2",
+    "humanize_gauntlet",
 ]
-# O lote termina em humanize_review_2: gera o draft em revisão (drafted).
+# O lote termina em humanize_gauntlet: gera o draft em revisão (drafted).
 # A aprovação (approved) é decisão humana no QA (qa-draft) e acontece junto
 # com o agendamento; não é um stage do lote.
-TERMINAL_STAGE = "humanize_review_2"
+TERMINAL_STAGE = "humanize_gauntlet"
+MAX_CYCLES_BY_STAGE = {"humanize_gauntlet": 3}
+DEFAULT_STAGE_MAX_CYCLES = 5
 PERSISTENCE_ORDER = ["artifact", "result", "state.yaml", "event", "manifest"]
 DEFAULT_METRICS = {
     "queue_size": 0,
@@ -40,6 +39,12 @@ DEFAULT_METRICS = {
     "time_to_approval": None,
 }
 VALID_STATE_STATUSES = {"running", "blocked", "completed"}
+
+
+def max_cycles_for_stage(stage):
+    if stage not in CANONICAL_STAGES:
+        raise ValueError(f"unknown editorial stage: {stage}")
+    return MAX_CYCLES_BY_STAGE.get(stage, DEFAULT_STAGE_MAX_CYCLES)
 
 
 class TerminalIntegrityError(ValueError):
@@ -614,7 +619,7 @@ def _update_metrics(manifest, events, root):
     metrics["reviewer_coverage"] = sum(coverages) / len(coverages) if coverages else 0.0
     human = [
         event["review"]["coverage"] for event in valid_events
-        if str(event.get("stage", "")).startswith("humanize_review_")
+        if event.get("stage") == "humanize_gauntlet"
         and isinstance(event["review"].get("coverage"), (int, float))
     ]
     metrics["human_writing_conformity"] = sum(human) / len(human) if human else 0.0

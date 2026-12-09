@@ -25,7 +25,7 @@ from editorial_batch import (
     _completed_integrity_reasons, _legacy_review_path, _load_events, _load_manifest,
     _load_yaml, _valid_commit_event, _valid_id, _valid_relative_file, batch_terminal_result,
     checkpoint_valid, _prior_stage_proves_artifact_evolution, _transition_backup, continue_after_failure,
-    event_path, freeze_manifest,
+    event_path, freeze_manifest, max_cycles_for_stage,
     load_and_select_topics, persist_stage, resume_stage, state_path,
     _queue_fingerprint, _atomic_write,
 )
@@ -59,7 +59,7 @@ StageCallback = Callable[[str, str, dict[str, Any]], StageArtifact]
 
 _TOPIC_TRANSITIONS = {
     "brief_review_gauntlet": ("ready_for_research", "researched"),
-    "humanize_review_2": ("researched", "drafted"),
+    "humanize_gauntlet": ("researched", "drafted"),
 }
 
 
@@ -339,7 +339,7 @@ def _validate_event_envelope(event, run_id, topic_ids):
                 or event.get("stage") not in CANONICAL_STAGES):
             raise ValueError("blocked event envelope is invalid")
     else:
-        if (key[2] not in CANONICAL_STAGES or not 1 <= key[3] <= 5
+        if (key[2] not in CANONICAL_STAGES or not 1 <= key[3] <= max_cycles_for_stage(key[2])
                 or event.get("stage") != key[2] or isinstance(event.get("cycle"), bool)
                 or not isinstance(event.get("cycle"), int) or event["cycle"] != key[3]
                 or any(not isinstance(event.get(field), str) for field in ("result_path", "review_path"))):
@@ -370,12 +370,13 @@ def next_action(workspace_root, runs_dir, run_id, *, topics_dir=None):
         else:
             directory = _gauntlet_directory(runs, run_id, item["topic_id"], stage)
             if directory.exists():
-                reviews, _ = _gauntlet_snapshot(directory, run_id)
+                reviews, _ = _gauntlet_snapshot(directory, run_id, stage)
                 terminal = gauntlet_loop._load_json(directory / "state.yaml", None)
-                action.update(cycle=terminal["cycles"] if terminal else min(len(reviews) + 1, 5),
+                max_cycles = max_cycles_for_stage(stage)
+                action.update(cycle=terminal["cycles"] if terminal else min(len(reviews) + 1, max_cycles),
                               gauntlet_status=terminal["status"] if terminal else "running")
                 if reviews:
-                    if terminal is None and (len(reviews) == 5 or reviews[-1]["hard_failures"]
+                    if terminal is None and (len(reviews) == max_cycles or reviews[-1]["hard_failures"]
                                              or validate_review(reviews[-1])["gate_passed"]):
                         action.update(cycle=len(reviews), gauntlet_status="pending_terminal")
                     action.update(last_review=deepcopy(reviews[-1]), feedback=deepcopy(reviews[-1]["feedback"]))
@@ -386,10 +387,12 @@ def next_action(workspace_root, runs_dir, run_id, *, topics_dir=None):
             "blocked": [deepcopy(s) for s in states.values() if s and s["status"] == "blocked"]}
 
 
-def _validate_output(output):
+def _validate_output(output, stage=None):
     if not isinstance(output, StageArtifact):
         raise ValueError("output must be StageArtifact")
     output.__post_init__()  # Also validate dictionaries changed since construction.
+    if stage == "humanize_gauntlet" and output.review.get("review_scope") != "humanization":
+        raise ValueError("humanize_gauntlet requires review_scope humanization")
     validation = validate_review(output.review)
     if not validation["gate_passed"] or output.review.get("artifact") != output.artifact_path:
         raise ValueError("review gate or artifact is invalid")
@@ -426,7 +429,7 @@ def _pending_output(root, runs, action):
         raise ValueError("pending intent evidence is incomplete or divergent")
     output = StageArtifact(intent["artifact_path"], content.decode("utf-8"),
                            deepcopy(intent["result"]), deepcopy(intent["review"]))
-    _validate_output(output)
+    _validate_output(output, action["stage"])
     return output
 
 
@@ -438,9 +441,12 @@ def _check_stage_files(root, paths):
 
 
 def commit_stage(workspace_root, runs_dir, run_id, topic_id, stage, cycle, output, *, topics_dir=None):
-    _validate_output(output)
-    if isinstance(cycle, bool) or not isinstance(cycle, int) or not 1 <= cycle <= 5:
-        raise ValueError("cycle must be an integer between 1 and 5")
+    if stage not in CANONICAL_STAGES:
+        raise ValueError("stage is not canonical")
+    _validate_output(output, stage)
+    max_cycles = max_cycles_for_stage(stage)
+    if isinstance(cycle, bool) or not isinstance(cycle, int) or not 1 <= cycle <= max_cycles:
+        raise ValueError(f"cycle must be an integer between 1 and {max_cycles}")
     root, runs, manifest, states, events = _snapshot(workspace_root, runs_dir, run_id)
     topics = root / (topics_dir or "research/topics")
     status_plan = _topic_status_plan(topics, manifest, states, events)
@@ -470,7 +476,8 @@ def commit_stage(workspace_root, runs_dir, run_id, topic_id, stage, cycle, outpu
         if "gauntlet_status" in action:
             if action["gauntlet_status"] != "approved" or action["cycle"] != cycle:
                 raise ValueError("Gauntlet terminal approval is required before commit")
-            reviews, candidate = _gauntlet_snapshot(_gauntlet_directory(runs, run_id, topic_id, stage), run_id)
+            reviews, candidate = _gauntlet_snapshot(
+                _gauntlet_directory(runs, run_id, topic_id, stage), run_id, stage)
             if len(reviews) > 1:
                 candidate = replace(candidate, result={**candidate.result, "gauntlet_reviews": reviews})
             if candidate != output:
@@ -515,7 +522,7 @@ def _gauntlet_directory(runs, run_id, topic_id, stage):
     return directory
 
 
-def _gauntlet_snapshot(directory, run_id):
+def _gauntlet_snapshot(directory, run_id, stage):
     """Read Gauntlet's existing journal before it can write recovery events.
 
     An executor interrupted without a durable review is ambiguous: never replay
@@ -525,13 +532,15 @@ def _gauntlet_snapshot(directory, run_id):
         return [], None
     if not directory.is_dir() or any(p.is_symlink() for p in directory.iterdir()):
         raise ValueError("Gauntlet directory is invalid")
+    max_cycles = max_cycles_for_stage(stage)
     events = gauntlet_loop._load_events(directory / "events.yaml")
     starts = set()
     phases = ("cycle-start", "deterministic-checks", "review")
     for index, event in enumerate(events):
         key = event.get("idempotency_key")
         if (not isinstance(key, list) or len(key) != 4 or key[:2] != [run_id, "candidate.json"]
-                or isinstance(key[2], bool) or not isinstance(key[2], int) or not 1 <= key[2] <= 5
+                or isinstance(key[2], bool) or not isinstance(key[2], int)
+                or not 1 <= key[2] <= max_cycles
                 or key[2:] != [index // 3 + 1, phases[index % 3]] or event.get("type") != key[3]):
             raise ValueError("Gauntlet event is divergent")
         field = {"cycle-start": "cycle", "deterministic-checks": "checks", "review": "review"}[key[3]]
@@ -544,12 +553,15 @@ def _gauntlet_snapshot(directory, run_id):
     reviews = []
     output = None
     paths = sorted(directory.glob("cycle-*.yaml"))
-    if len(paths) > 5 or [p.name for p in paths] != [f"cycle-{n:02d}.yaml" for n in range(1, len(paths) + 1)]:
+    if len(paths) > max_cycles or [p.name for p in paths] != [
+            f"cycle-{n:02d}.yaml" for n in range(1, len(paths) + 1)]:
         raise ValueError("Gauntlet reviews are not a canonical prefix")
     for cycle in range(1, len(paths) + 1):
         review, errors = gauntlet_loop._partial_review(directory, run_id, "candidate.json", cycle)
         if errors or cycle not in starts:
             raise ValueError("Gauntlet cycle evidence is divergent")
+        if stage == "humanize_gauntlet" and review.get("review_scope") != "humanization":
+            raise ValueError("humanization Gauntlet review scope is divergent")
         for event in events:
             if event["type"] == "review" and event["idempotency_key"][2] == cycle and event.get("review") != review:
                 raise ValueError("Gauntlet review event is divergent")
@@ -583,11 +595,12 @@ def _gauntlet_snapshot(directory, run_id):
             raise ValueError("Gauntlet candidate and review are divergent")
         for index, review in enumerate(reviews, 1):
             classified = gauntlet_loop.evaluate_cycle(review, cycle=index, artifact_path="candidate.json",
-                                                       workspace_root=directory)
+                                                       workspace_root=directory, max_cycles=max_cycles)
             if index < len(reviews) and classified["status"] != "retry":
                 raise ValueError("Gauntlet history continues after a terminal review")
             if (state is None and index == len(reviews) and classified["status"] != "retry"
-                    and not (index == 5 or review["hard_failures"] or validate_review(review)["gate_passed"])):
+                    and not (index == max_cycles or review["hard_failures"]
+                             or validate_review(review)["gate_passed"])):
                 raise ValueError("Gauntlet terminal review requires inspection")
         reviews = [{**review, "artifact": output.artifact_path} for review in reviews]
     return reviews, output
@@ -601,7 +614,7 @@ def _stage_gauntlet(callback, topic_id, stage, context, directory):
     before the callback's canonical artifact path is known. Only the review's
     artifact reference is mapped to/from that transport; its schema is unchanged.
     """
-    reviews, output = _gauntlet_snapshot(directory, context["run_id"])
+    reviews, output = _gauntlet_snapshot(directory, context["run_id"], stage)
     persistence_errors = []
 
     def executor(feedback):
@@ -617,6 +630,8 @@ def _stage_gauntlet(callback, topic_id, stage, context, directory):
             candidate.__post_init__()
             if not candidate.artifact_content:
                 raise ValueError("artifact empty")
+            if stage == "humanize_gauntlet" and candidate.review.get("review_scope") != "humanization":
+                raise ValueError("humanize_gauntlet requires review_scope humanization")
             if output is not None and candidate.artifact_path != output.artifact_path:
                 raise ValueError("artifact differs from expected path")
         except Exception as exc:
@@ -638,7 +653,7 @@ def _stage_gauntlet(callback, topic_id, stage, context, directory):
             raise ValueError("review artifact differs from stage artifact")
         return {**review, "artifact": "candidate.json"}
 
-    terminal = run_gauntlet(executor, reviewer, max_cycles=5,
+    terminal = run_gauntlet(executor, reviewer, max_cycles=max_cycles_for_stage(stage),
                             artifact_path="candidate.json", persistence_dir=directory,
                             workspace_root=directory, run_id=context["run_id"])
     if persistence_errors:
@@ -660,7 +675,8 @@ def attempt_stage(workspace_root, runs_dir, run_id, topic_id, stage, cycle, outp
         raise ValueError("output must be StageArtifact")
     output.__post_init__()
     validation = validate_review(output.review)
-    if not validation["valid"] or output.review.get("artifact") != output.artifact_path:
+    if (stage == "humanize_gauntlet" and output.review.get("review_scope") != "humanization"
+            or not validation["valid"] or output.review.get("artifact") != output.artifact_path):
         raise ValueError("invalid review or artifact")
     if not output.artifact_content.strip():
         raise ValueError("artifact empty")
@@ -679,13 +695,16 @@ def attempt_stage(workspace_root, runs_dir, run_id, topic_id, stage, cycle, outp
     if not artifact.is_relative_to(root) or output.artifact_path.split("/")[0] == "runs":
         raise ValueError("artifact path must stay inside workspace and outside run metadata")
     directory = _gauntlet_directory(runs, run_id, topic_id, stage)
-    reviews, previous = _gauntlet_snapshot(directory, run_id)
+    reviews, previous = _gauntlet_snapshot(directory, run_id, stage)
+    max_cycles = max_cycles_for_stage(stage)
+    if isinstance(cycle, bool) or not isinstance(cycle, int) or not 1 <= cycle <= max_cycles:
+        raise ValueError("cycle exceeds stage maximum")
     if len(reviews) != cycle - 1 or previous is not None and previous.artifact_path != output.artifact_path:
         raise ValueError("Gauntlet attempt history is divergent")
     for index, prior in enumerate(reviews, 1):
         prior_transport = {**prior, "artifact": "candidate.json"}
         if gauntlet_loop.evaluate_cycle(prior_transport, cycle=index, artifact_path="candidate.json",
-                                        workspace_root=directory)["status"] != "retry":
+                                        workspace_root=directory, max_cycles=max_cycles)["status"] != "retry":
             raise ValueError("Gauntlet attempt history contains a terminal review")
     canonical_paths = [root / _canonical_result_path(run_id, topic_id, stage, cycle),
                        root / _canonical_review_path(run_id, topic_id, stage, cycle)]
@@ -695,7 +714,8 @@ def attempt_stage(workspace_root, runs_dir, run_id, topic_id, stage, cycle, outp
     gauntlet_loop._atomic_json(directory / "candidate.json", asdict(output))
     journal_review = {**deepcopy(output.review), "artifact": "candidate.json"}
     outcome = gauntlet_loop.record_cycle(journal_review, cycle=cycle, artifact_path="candidate.json",
-                                         persistence_dir=directory, workspace_root=directory, run_id=run_id)
+                                         persistence_dir=directory, workspace_root=directory, run_id=run_id,
+                                         max_cycles=max_cycles)
     reviews.append(deepcopy(output.review))
     if outcome["status"] == "retry":
         return {"status": "retry", "run_id": run_id, "topic_id": topic_id, "stage": stage,

@@ -267,7 +267,7 @@ def fixture_one_ready_topic(root):
     assert [topic["topic_id"] for topic in selected] == ["topic_a"]
 
 
-def approved_review(artifact_path):
+def approved_review(artifact_path, review_scope=None):
     review = {
         "decision": "approved",
         "coverage": 1.0,
@@ -276,6 +276,8 @@ def approved_review(artifact_path):
         "feedback": [],
         "artifact": artifact_path,
     }
+    if review_scope is not None:
+        review["review_scope"] = review_scope
     assert validate_review(review)["gate_passed"] is True
     return review
 
@@ -290,7 +292,10 @@ def approved_stage_artifact(root, topic_id, stage):
         artifact_path=artifact_path,
         artifact_content=f"Fixture for {topic_id}: {stage}\n",
         result={"artifact": artifact_path},
-        review=approved_review(artifact_path),
+        review=approved_review(
+            artifact_path,
+            "humanization" if stage == "humanize_gauntlet" else None,
+        ),
     )
 
 
@@ -585,12 +590,13 @@ def test_same_path_next_stage_replaces_only_artifact_proven_by_prior_checkpoint(
 
     output = approved_stage_artifact(tmp_path, "topic_a", stages[-1])
     output = replace(output, artifact_path=artifact_path, artifact_content="humanized content\n",
-                     result={"artifact": artifact_path}, review=approved_review(artifact_path))
+                     result={"artifact": artifact_path},
+                     review=approved_review(artifact_path, "humanization"))
     commit_stage(tmp_path, tmp_path / "runs", "run_001", "topic_a", stages[-1], 1, output)
 
     assert (tmp_path / artifact_path).read_bytes() == b"humanized content\n"
     state = yaml.safe_load((tmp_path / "runs/run_001/topics/topic_a/state.yaml").read_text())
-    assert state["checkpoint"]["stage"] == "humanize_pass_1"
+    assert state["checkpoint"]["stage"] == "humanize_gauntlet"
     assert state["checkpoint"]["last_artifact"] == artifact_path
     assert state["checkpoint"]["input_fingerprint"] == "sha256:" + hashlib.sha256(
         b"humanized content\n").hexdigest()
@@ -617,16 +623,17 @@ def test_tampered_prior_artifact_fails_closed_without_changing_any_bytes(tmp_pat
     from dataclasses import replace
     from editorial_batch_runner import commit_stage
 
-    artifact_path = _commit_shared_draft_prefix(tmp_path, "humanize_pass_1")
+    artifact_path = _commit_shared_draft_prefix(tmp_path, "humanize_gauntlet")
     artifact = tmp_path / artifact_path
     artifact.write_text("tampered prior artifact\n")
-    output = approved_stage_artifact(tmp_path, "topic_a", "humanize_pass_1")
+    output = approved_stage_artifact(tmp_path, "topic_a", "humanize_gauntlet")
     output = replace(output, artifact_path=artifact_path, artifact_content="new content\n",
-                     result={"artifact": artifact_path}, review=approved_review(artifact_path))
+                     result={"artifact": artifact_path},
+                     review=approved_review(artifact_path, "humanization"))
     before = {path: path.read_bytes() for path in tmp_path.rglob("*") if path.is_file()}
 
     with pytest.raises(ValueError):
-        commit_stage(tmp_path, tmp_path / "runs", "run_001", "topic_a", "humanize_pass_1", 1, output)
+        commit_stage(tmp_path, tmp_path / "runs", "run_001", "topic_a", "humanize_gauntlet", 1, output)
 
     assert {path: path.read_bytes() for path in tmp_path.rglob("*") if path.is_file()} == before
 
@@ -635,12 +642,12 @@ def test_terminal_approved_candidate_recovers_commit_without_reexecution(tmp_pat
     from dataclasses import replace
     import editorial_batch_runner as runner
 
-    artifact_path = _commit_shared_draft_prefix(tmp_path, "humanize_pass_1")
+    artifact_path = _commit_shared_draft_prefix(tmp_path, "humanize_gauntlet")
     calls = []
     original_commit = runner.commit_stage
 
     def interrupt_candidate_commit(*args, **kwargs):
-        if args[4] == "humanize_pass_1":
+        if args[4] == "humanize_gauntlet":
             raise OSError("canonical commit interrupted")
         return original_commit(*args, **kwargs)
 
@@ -648,24 +655,25 @@ def test_terminal_approved_candidate_recovers_commit_without_reexecution(tmp_pat
         calls.append(stage)
         output = approved_stage_artifact(tmp_path, topic, stage)
         return replace(output, artifact_path=artifact_path, artifact_content="durable humanized draft\n",
-                       result={"artifact": artifact_path}, review=approved_review(artifact_path))
+                       result={"artifact": artifact_path},
+                       review=approved_review(artifact_path, "humanization"))
 
     with monkeypatch.context() as patch:
         patch.setattr(runner, "commit_stage", interrupt_candidate_commit)
         with pytest.raises(OSError, match="canonical commit interrupted"):
             run_fixture(tmp_path, first_callback)
 
-    assert calls == ["humanize_pass_1"]
-    assert (tmp_path / "runs/run_001/topics/topic_a/gauntlet/humanize_pass_1/candidate.json").is_file()
+    assert calls == ["humanize_gauntlet"]
+    assert (tmp_path / "runs/run_001/topics/topic_a/gauntlet/humanize_gauntlet/candidate.json").is_file()
 
     resumed = []
     def should_not_reexecute(topic, stage, context):
-        assert stage != "humanize_pass_1", "durable approved candidate reran executor/reviewer"
+        assert stage != "humanize_gauntlet", "durable approved candidate reran executor/reviewer"
         resumed.append(stage)
         return approved_stage_artifact(tmp_path, topic, stage)
 
     assert run_fixture(tmp_path, should_not_reexecute)["status"] == "completed"
-    assert resumed == CANONICAL_STAGES[CANONICAL_STAGES.index("humanize_pass_1") + 1:]
+    assert resumed == CANONICAL_STAGES[CANONICAL_STAGES.index("humanize_gauntlet") + 1:]
     assert (tmp_path / artifact_path).read_text() == "durable humanized draft\n"
 
 
@@ -673,26 +681,27 @@ def test_same_path_replacement_crash_recovers_from_intent_bound_previous_artifac
     import editorial_batch
     from dataclasses import replace
 
-    artifact_path = _commit_shared_draft_prefix(tmp_path, "humanize_pass_1")
+    artifact_path = _commit_shared_draft_prefix(tmp_path, "humanize_gauntlet")
     previous = (tmp_path / artifact_path).read_bytes()
     original_write = editorial_batch._atomic_write
     def interrupt_after_replace(path, value):
-        if Path(path).parent.name == "results" and Path(path).name.startswith("humanize_pass_1-"):
+        if Path(path).parent.name == "results" and Path(path).name.startswith("humanize_gauntlet-"):
             raise OSError("after artifact replacement")
         return original_write(path, value)
-    output = approved_stage_artifact(tmp_path, "topic_a", "humanize_pass_1")
+    output = approved_stage_artifact(tmp_path, "topic_a", "humanize_gauntlet")
     output = replace(output, artifact_path=artifact_path,
                      artifact_content="durable humanized draft\n",
-                     result={"artifact": artifact_path}, review=approved_review(artifact_path))
+                     result={"artifact": artifact_path},
+                     review=approved_review(artifact_path, "humanization"))
     with monkeypatch.context() as patch:
         patch.setattr(editorial_batch, "_atomic_write", interrupt_after_replace)
         from editorial_batch_runner import commit_stage
         with pytest.raises(OSError, match="after artifact replacement"):
             commit_stage(tmp_path, tmp_path / "runs", "run_001", "topic_a",
-                         "humanize_pass_1", 1, output)
+                         "humanize_gauntlet", 1, output)
 
     assert (tmp_path / artifact_path).read_bytes() == b"durable humanized draft\n"
-    backup = tmp_path / "runs/run_001/topics/topic_a/backups/humanize_pass_1-cycle-01.bin"
+    backup = tmp_path / "runs/run_001/topics/topic_a/backups/humanize_gauntlet-cycle-01.bin"
     assert backup.read_bytes() == previous
     calls = []
     import editorial_batch_runner as runner
@@ -707,10 +716,10 @@ def test_same_path_replacement_crash_recovers_from_intent_bound_previous_artifac
                            tmp_path / "research/topics", "1", "run_001",
                            lambda topic, stage, context: (
                                pytest.fail("recovery reran executor/reviewer")
-                               if stage == "humanize_pass_1"
+                        if stage == "humanize_gauntlet"
                                else approved_stage_artifact(tmp_path, topic, stage)))
     assert result["status"] == "completed"
-    assert calls == CANONICAL_STAGES[CANONICAL_STAGES.index("humanize_pass_1"):]
+    assert calls == CANONICAL_STAGES[CANONICAL_STAGES.index("humanize_gauntlet"):]
     assert (tmp_path / artifact_path).read_bytes() == b"durable humanized draft\n"
     assert not backup.exists()
 
@@ -720,22 +729,23 @@ def test_interrupted_same_path_transition_corruption_fails_closed_unchanged(tmp_
     import editorial_batch
     from dataclasses import replace
 
-    artifact_path = _commit_shared_draft_prefix(tmp_path, "humanize_pass_1")
+    artifact_path = _commit_shared_draft_prefix(tmp_path, "humanize_gauntlet")
     original_write = editorial_batch._atomic_write
     def interrupt_after_replace(path, value):
-        if Path(path).parent.name == "results" and Path(path).name.startswith("humanize_pass_1-"):
+        if Path(path).parent.name == "results" and Path(path).name.startswith("humanize_gauntlet-"):
             raise OSError("after artifact replacement")
         return original_write(path, value)
-    output = approved_stage_artifact(tmp_path, "topic_a", "humanize_pass_1")
+    output = approved_stage_artifact(tmp_path, "topic_a", "humanize_gauntlet")
     output = replace(output, artifact_path=artifact_path, artifact_content="new bytes\n",
-                     result={"artifact": artifact_path}, review=approved_review(artifact_path))
+                     result={"artifact": artifact_path},
+                     review=approved_review(artifact_path, "humanization"))
     from editorial_batch_runner import commit_stage, next_action
     with monkeypatch.context() as patch:
         patch.setattr(editorial_batch, "_atomic_write", interrupt_after_replace)
         with pytest.raises(OSError):
             commit_stage(tmp_path, tmp_path / "runs", "run_001", "topic_a",
-                         "humanize_pass_1", 1, output)
-    backup = tmp_path / "runs/run_001/topics/topic_a/backups/humanize_pass_1-cycle-01.bin"
+                         "humanize_gauntlet", 1, output)
+    backup = tmp_path / "runs/run_001/topics/topic_a/backups/humanize_gauntlet-cycle-01.bin"
     if damage == "missing_backup":
         backup.unlink()
     elif damage == "divergent_backup":
@@ -744,7 +754,7 @@ def test_interrupted_same_path_transition_corruption_fails_closed_unchanged(tmp_
         events_path = tmp_path / "runs/run_001/events.yaml"
         events = yaml.safe_load(events_path.read_text())
         pending = next(event for event in events["events"] if event["phase"] == "intent"
-                       and event["stage"] == "humanize_pass_1")
+                        and event["stage"] == "humanize_gauntlet")
         pending["artifact_fingerprint"] = "sha256:" + "0" * 64
         events_path.write_text(yaml.safe_dump(events))
     before = {p: p.read_bytes() for p in tmp_path.rglob("*") if p.is_file()}
@@ -1320,6 +1330,69 @@ def test_gauntlet_retry_passes_full_feedback_and_commits_only_terminal_approval(
     events = yaml.safe_load((tmp_path / "runs/run_001/events.yaml").read_text())["events"]
     assert [(e["stage"], e["cycle"]) for e in events if e["phase"] == "commit"] == [
         (CANONICAL_STAGES[0], 2)] + [(s, 1) for s in CANONICAL_STAGES[1:]]
+
+
+def test_humanization_gauntlet_has_three_total_reviews_and_stays_blocked(tmp_path):
+    from dataclasses import replace
+    fixture_one_ready_topic(tmp_path)
+    prepare(tmp_path)
+    humanize_index = CANONICAL_STAGES.index("humanize_gauntlet")
+    commit_prefix(tmp_path, humanize_index)
+    calls = []
+
+    def callback(topic, stage, context):
+        if stage != "humanize_gauntlet":
+            return approved_stage_artifact(tmp_path, topic, stage)
+        calls.append((stage, context["cycle"]))
+        if context["cycle"] == 1:
+            assert "last_review" not in context
+        else:
+            assert context["last_review"]["review_scope"] == "humanization"
+            assert context["feedback"] == context["last_review"]["feedback"]
+        output = approved_stage_artifact(tmp_path, topic, stage)
+        review = {
+            **output.review,
+            "decision": "feedback",
+            "review_scope": "humanization",
+            "criteria": {**output.review["criteria"], "tom humano": 9},
+            "feedback": [{
+                "criterion": "tom humano",
+                "message": "Remova apenas a fórmula genérica; preserve o contexto e a voz.",
+                "kind": "required_fix",
+            }],
+        }
+        return replace(output, review=review)
+
+    result = run_fixture(tmp_path, callback)
+
+    assert result["status"] == "blocked"
+    assert calls == [("humanize_gauntlet", 1), ("humanize_gauntlet", 2),
+                     ("humanize_gauntlet", 3)]
+    state = yaml.safe_load(
+        (tmp_path / "runs/run_001/topics/topic_a/state.yaml").read_text()
+    )
+    assert state["cycle_count"] == 3
+    assert state["completed_stages"] == CANONICAL_STAGES[:humanize_index]
+    assert topic_status(tmp_path) == "researched"
+
+
+def test_humanization_stage_rejects_a_review_from_another_scope(tmp_path):
+    from dataclasses import replace
+    fixture_one_ready_topic(tmp_path)
+
+    def callback(topic, stage, context):
+        output = approved_stage_artifact(tmp_path, topic, stage)
+        if stage == "humanize_gauntlet":
+            return replace(output, review=approved_review(output.artifact_path, "editorial"))
+        return output
+
+    assert run_fixture(tmp_path, callback)["status"] == "blocked"
+    state = yaml.safe_load(
+        (tmp_path / "runs/run_001/topics/topic_a/state.yaml").read_text()
+    )
+    assert state["status"] == "blocked"
+    assert state["completed_stages"] == CANONICAL_STAGES[:-1]
+    assert topic_status(tmp_path) == "researched"
 
 
 @pytest.mark.parametrize("failure", ["hard_failure", "schema", "json", "object",

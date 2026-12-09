@@ -8,6 +8,7 @@ from editorial_batch import (
     CANONICAL_STAGES,
     DEFAULT_METRICS,
     PERSISTENCE_ORDER,
+    TERMINAL_STAGE,
     checkpoint_valid,
     continue_after_failure,
     event_path,
@@ -23,6 +24,7 @@ from editorial_batch import (
     batch_terminal_result,
     TerminalIntegrityError,
     _review_passes,
+    max_cycles_for_stage,
 )
 from gauntlet_loop import NORMATIVE_CRITERIA
 
@@ -527,11 +529,11 @@ def test_idempotency_and_persistence_contract_are_explicit():
         "write-post",
         "critique-post",
         "correction_gauntlet",
-        "humanize_pass_1",
-        "humanize_review_1",
-        "humanize_pass_2",
-        "humanize_review_2",
+        "humanize_gauntlet",
     ]
+    assert TERMINAL_STAGE == "humanize_gauntlet"
+    assert max_cycles_for_stage("humanize_gauntlet") == 3
+    assert max_cycles_for_stage("brief_review_gauntlet") == 5
     assert "approval_humana" not in CANONICAL_STAGES
     assert "publicar-linkedin" not in CANONICAL_STAGES
     assert event_path("runs", "run_001") == Path("runs/run_001/events.yaml")
@@ -811,7 +813,7 @@ def test_approval_stage_sets_terminal_current_stage(tmp_path):
     freeze_manifest(tmp_path / "runs", "run_001", "1", topics)
     for index, stage in enumerate(CANONICAL_STAGES, start=1):
         artifact_path = f"content/{stage}.md"
-        coverage = {"research-topic": 0.99, "humanize_review_1": 1.0}.get(stage, 1.0)
+        coverage = {"research-topic": 0.99, "humanize_gauntlet": 1.0}.get(stage, 1.0)
         review = valid_review(artifact_path)
         review["coverage"] = coverage
         persist_stage(
@@ -824,7 +826,7 @@ def test_approval_stage_sets_terminal_current_stage(tmp_path):
     assert state["status"] == "completed"
     assert manifest["queue"][0]["current_stage"] is None
     assert manifest["queue"][0]["status"] == "completed"
-    assert manifest["metrics"]["reviewer_coverage"] == pytest.approx(0.9988888889)
+    assert manifest["metrics"]["reviewer_coverage"] == pytest.approx(0.9983333333)
     assert manifest["metrics"]["human_writing_conformity"] == 1.0
     assert manifest["metrics"]["cycles_per_stage"]["research-topic"] == 1
     assert manifest["metrics"]["time_to_approval"].startswith("PT")
@@ -1224,7 +1226,7 @@ def test_commit_event_requires_canonical_id_timestamp_paths_and_passing_review(t
 
 def test_human_metrics_ignore_incomplete_commit_events(tmp_path):
     manifest = {"queue": [], "metrics": {**DEFAULT_METRICS}}
-    events = [{"phase": "commit", "stage": "humanize_review_1", "cycle": 1,
+    events = [{"phase": "commit", "stage": "humanize_gauntlet", "cycle": 1,
                "review": {"coverage": 0.0}}]
     _update_metrics(manifest, events, None)
     assert manifest["metrics"]["human_writing_conformity"] == 0.0
