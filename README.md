@@ -65,8 +65,8 @@ Rode run-editorial-batch --topics id1,id2      # temas específicos, nessa ordem
 
 ```
 research-topic → brief_review_gauntlet → write-post → critique-post
-→ correction_gauntlet → humanize_pass_1 → humanize_review_1
-→ humanize_pass_2 → humanize_review_2
+→ correction_gauntlet → li-human-pt (uma aplicação)
+→ humanize_gauntlet (até três reviews críticos; gate 10/10)
 ```
 
 - **research-topic** — pesquisa a fundo e gera o `research/briefs/topic_*.md` (fatos, números, argumentos dos dois lados, incertezas, fontes com URL e data).
@@ -74,7 +74,7 @@ research-topic → brief_review_gauntlet → write-post → critique-post
 - **write-post** — escreve o rascunho em `content/drafts/topic_*.md` seguindo o `docs/guia-escrita.md` (fonte única de regras editoriais: formato, esqueleto, leitor, completude narrativa, voz, termos operacionais e bloco interno de fontes). **Não pesquisa** — só usa o brief.
 - **critique-post** — crítica o rascunho (clareza, originalidade, tom humano, risco de alucinação, clichês de IA…).
 - **correction_gauntlet** — corrige o rascunho conforme a crítica.
-- **humanize_pass_1 / review_1** e **humanize_pass_2 / review_2** — duas passadas obrigatórias da skill oficial `li-human-pt`.
+- **li-human-pt + humanize_gauntlet** — uma única aplicação da skill oficial; até três reviews totais, contando o primeiro depois da aplicação e no máximo duas correções orientadas por feedback.
 
 **Regras de escrita e conteúdo:** o `docs/guia-escrita.md` é a fonte única para formato, esqueleto, leitor, completude narrativa, voz, clareza de termos operacionais e preenchimento do bloco interno de fontes. As skills de bloco 2 referenciam esse guia; mudanças editoriais entram lá primeiro.
 
@@ -82,7 +82,7 @@ research-topic → brief_review_gauntlet → write-post → critique-post
 
 **Regras que valem para você ao operar o bloco 2:**
 
-- Cada gate usa até **5 ciclos**. Reviews sem scope mantêm o gate legado `strict` (coverage ≥0.99, todos os 14 critérios ≥9/10, hard failures e feedback vazios). Briefs usam `factual`: coverage, hard failures e os quatro critérios factuais (credibilidade, uso de evidências, risco de alucinação, rastreabilidade das fontes) bloqueiam; scores de estilo são diagnósticos. Crítica e revisão de `li-human-pt` usam `editorial`: required fixes, coverage e hard failures bloqueiam; sugestões opcionais e notas estilísticas não repetem ciclos. As cinco notas e o veredicto estimados por `li-human-pt` são diagnósticos, sem substituir o Gauntlet. O QA humano permanece obrigatório. Falha → o tema vira `blocked` e **o lote segue para o próximo** (não para tudo).
+- Os gates gerais usam até **5 ciclos**; o `humanize_gauntlet` usa no máximo **3 reviews totais**. Reviews sem scope mantêm o gate legado `strict` (coverage ≥0.99, todos os 14 critérios ≥9/10, hard failures e feedback vazios). Briefs usam `factual`: coverage, hard failures e os quatro critérios factuais (credibilidade, uso de evidências, risco de alucinação, rastreabilidade das fontes) bloqueiam. Crítica usa `editorial`: required fixes, coverage e hard failures bloqueiam; sugestões opcionais não repetem ciclos. Humanização usa `humanization`: os 14 critérios precisam ser exatamente 10/10, coverage ≥0.99, sem hard failures ou required fixes pendentes. Uma escolha de estilo sem padrão de LLM demonstrável não é correção obrigatória. O revisor protege contexto, evidência, narrativa, criatividade e voz; a humanização não encurta nem generaliza para remover contexto necessário. As cinco notas e o veredicto de `li-human-pt` são diagnósticos. O QA humano permanece obrigatório. Falha → o tema vira `blocked` e **o lote segue para o próximo** (não para tudo).
 - Há **checkpoints persistentes** em `runs/<run_id>/` a cada etapa — dá para retomar de onde parou.
 - O lote **nunca publica nem agenda**. Ele termina em `drafted`.
 - Só entram temas com `status: ready_for_research`.
@@ -181,7 +181,7 @@ Cada skill é invocada por frase no OpenWork. O agente lê a skill e executa só
 | `write-post` | 2 | Escreve o draft do post a partir do brief | dentro do lote |
 | `critique-post` | 2 | Critica o draft antes dos ajustes | dentro do lote |
 | `gauntlet-loop` | 2 | Validar tarefas com gates determinísticos e bloqueio fail-closed | revisão transversal |
-| `li-human-pt` | 2 | Humaniza textos em português do Brasil, preservando sentido e voz | dentro do lote (2 passadas com revisão Gauntlet) |
+| `li-human-pt` | 2 | Remove padrões identificáveis de escrita de LLM sem perder contexto, criatividade ou voz | uma aplicação, seguida do `humanize_gauntlet` (até 3 reviews, 10/10) |
 | `publicar-linkedin` | 3 | Publica/agenda post aprovado no LinkedIn via browser logado | sempre após aprovação |
 | `visao-nativa-primeiro` | — | Política visual (visão nativa antes de image-analyzer) | tarefas visuais |
 | `orquestrador-runtime` | — | **LEGADO** — não usar no fluxo novo | nunca |

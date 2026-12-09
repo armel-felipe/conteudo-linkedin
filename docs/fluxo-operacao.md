@@ -27,7 +27,7 @@ flowchart TD
         BG[brief_review_gauntlet]
         W[write-post]
         CG[critique + correction_gauntlet]
-        H[humanize passes + reviews]
+        H[li-human-pt uma vez<br/>humanize_gauntlet]
         Q2[(Draft<br/>content/drafts/)]
         BATCH --> R --> BG --> W --> CG --> H --> Q2
     end
@@ -123,7 +123,11 @@ e o sistema só avança depois dos gates definidos para aquela fronteira.
 
 ## Escopos de revisão Gauntlet
 
-Reviews antigas sem `review_scope` usam `strict`: coverage >=0.99, os 14 critérios >=9/10, hard failures e feedback vazios. `brief_review_gauntlet` usa `factual`: coverage, hard failures e credibilidade, uso de evidências, risco de alucinação e rastreabilidade são gates; estilo é diagnóstico. Crítica e humanização usam `editorial`: `required_fix`, coverage e hard failures bloqueiam; `optional_suggestion` e notas estilísticas não provocam ciclos. Os 14 scores permanecem obrigatórios por compatibilidade. `correction_gauntlet` recebe apenas required fixes/hard failures e usa escopo factual se claims ou fontes mudaram; caso contrário, editorial. O QA humano continua obrigatório.
+Reviews antigas sem `review_scope` usam `strict`: coverage >=0.99, os 14 critérios >=9/10, hard failures e feedback vazios. `brief_review_gauntlet` usa `factual`: coverage, hard failures e credibilidade, uso de evidências, risco de alucinação e rastreabilidade são gates; estilo é diagnóstico. Crítica usa `editorial`: `required_fix`, coverage e hard failures bloqueiam; `optional_suggestion` não provoca retry. O `humanize_gauntlet` usa `humanization`: uma única aplicação prévia de `li-human-pt`, até três reviews totais e os 14 scores exatamente em 10/10; exige coverage >=0.99, ausência de hard failures e nenhum required fix pendente. O revisor só marca um required fix diante de padrão de LLM identificável, nunca por mera preferência estilística. Deve preservar contexto da fonte, identidade/tarefa dos agentes, clareza local dos parágrafos, evidência, narrativa, criatividade e voz. O QA humano continua obrigatório.
+
+## Contexto necessário na criação do texto
+
+O redator não presume que o leitor conhece a fonte ou o caso. Quando disponíveis, nomeia a pesquisa, quando foi feita e o que pretendia avaliar; identifica que tipo de agente/ator está envolvido e qual tarefa executa. Cada parágrafo precisa ser compreensível em seu contexto local. Detalhes não localizados são declarados como lacunas, não inventados. A humanização não corta nem generaliza esse contexto para deixar o texto mais curto.
 
 ## Tamanho e duas entradas do Bloco 2
 

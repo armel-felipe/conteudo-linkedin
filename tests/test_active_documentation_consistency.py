@@ -18,6 +18,67 @@ ACTIVE_DOCS = [
     ROOT / ".agents" / "skills" / "orquestrador-runtime" / "SKILL.md",
 ]
 
+CURRENT_HUMANIZATION_DOCS = [
+    ROOT / "AGENTS.md",
+    ROOT / "README.md",
+    ROOT / "mapa.md",
+    ROOT / "docs" / "fluxo-operacao.md",
+    ROOT / "docs" / "guia-escrita.md",
+    ROOT / "docs" / "schemas" / "editorial-run.yaml",
+    ROOT / ".agents" / "skills" / "run-editorial-batch" / "SKILL.md",
+    ROOT / ".agents" / "skills" / "write-post" / "SKILL.md",
+    ROOT / ".agents" / "skills" / "develop-author-material" / "SKILL.md",
+    ROOT / ".agents" / "skills" / "li-human-pt" / "SKILL.md",
+    ROOT / ".agents" / "agents" / "li-human-pt-executor" / "AGENT.md",
+    ROOT / ".agents" / "agents" / "li-human-pt-revisor" / "AGENT.md",
+]
+
+HUMANIZATION_INSTRUCTION_DOCS = [
+    ROOT / "AGENTS.md",
+    ROOT / "README.md",
+    ROOT / "mapa.md",
+    ROOT / "docs" / "fluxo-operacao.md",
+    ROOT / "docs" / "guia-escrita.md",
+    ROOT / ".agents" / "skills" / "run-editorial-batch" / "SKILL.md",
+    ROOT / ".agents" / "skills" / "write-post" / "SKILL.md",
+    ROOT / ".agents" / "skills" / "develop-author-material" / "SKILL.md",
+    ROOT / ".agents" / "skills" / "li-human-pt" / "SKILL.md",
+    ROOT / ".agents" / "agents" / "li-human-pt-revisor" / "AGENT.md",
+]
+
+
+@pytest.mark.parametrize("path", CURRENT_HUMANIZATION_DOCS)
+def test_active_humanization_docs_use_single_current_gate(path):
+    text = path.read_text(encoding="utf-8").lower()
+
+    assert "escrita-humana" not in text, path
+    assert "humanize_pass_2" not in text, path
+    assert "humanize_review_2" not in text, path
+
+
+@pytest.mark.parametrize(
+    "path",
+    HUMANIZATION_INSTRUCTION_DOCS,
+)
+def test_active_humanization_contract_documents_three_cycle_ten_gate(path):
+    text = path.read_text(encoding="utf-8").lower()
+
+    assert "li-human-pt" in text, path
+    assert "humanize_gauntlet" in text, path
+    assert "10/10" in text or "10 em 10" in text, path
+    assert "três" in text or "3 " in text or "3-" in text, path
+
+
+@pytest.mark.parametrize(
+    "path",
+    [ROOT / "AGENTS.md", ROOT / "README.md", ROOT / ".agents" / "skills" / "run-editorial-batch" / "SKILL.md"],
+)
+def test_humanization_docs_preserve_human_qa_boundary(path):
+    text = path.read_text(encoding="utf-8").lower()
+
+    assert "drafted" in text, path
+    assert "qa" in text and ("humano" in text or "humana" in text), path
+
 
 @pytest.mark.parametrize("path", ACTIVE_DOCS)
 def test_active_docs_do_not_route_publication_through_approved_folder(path):

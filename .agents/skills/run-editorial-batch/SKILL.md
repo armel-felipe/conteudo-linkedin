@@ -134,11 +134,12 @@ review_path: runs/run_20260901_001/topics/topic_c/reviews/brief_review_gauntlet-
 
 O manifesto agrega `reviewer_coverage`, `human_writing_conformity`,
 `cycles_per_stage` e `time_to_approval`. `reviewer_coverage` é a média das
-reviews de stages com commit canônico; `human_writing_conformity` é a média das
-reviews de humanização já com commit (até duas); `cycles_per_stage` registra o maior ciclo com
-commit; e `time_to_approval` mede o tempo entre a criação do manifesto e o
-commit do gate editorial final do Bloco 2 (`humanize_review_2`), não a aprovação
-do QA humano. Antes desse stage, o valor é `null`. Essas métricas não alteram os gates.
+reviews de stages com commit canônico; `human_writing_conformity` é a média da
+coverage de todos os reviews de humanização com commit; `cycles_per_stage`
+registra o maior ciclo com commit; e `time_to_approval` mede o tempo entre a
+criação do manifesto e a aprovação de `humanize_gauntlet`, não a aprovação do QA
+humano. Antes desse stage, o valor é `null`. Essas métricas são diagnósticas e
+não alteram os gates.
 
 ## Execução sequencial
 
@@ -146,18 +147,17 @@ Processe um topic por vez. Para cada item, chame os stages normativos nesta orde
 
 ```text
 research-topic → brief_review_gauntlet → write-post → critique-post
-→ correction_gauntlet → humanize_pass_1 → humanize_review_1
-→ humanize_pass_2 → humanize_review_2
+→ correction_gauntlet → humanize_gauntlet
 ```
 
-Cada stage usa executor e revisor separados. Cada Gauntlet executa no máximo 5 ciclos. Reviews legadas sem `review_scope` permanecem `strict`: coverage >=0.99, todos os 14 critérios >=9, hard failures e feedback vazios para passar. `brief_review_gauntlet` usa `factual`: coverage >=0.99, hard failures vazios e notas >=9 nos critérios factuais (credibilidade, uso de evidências, risco de alucinação e rastreabilidade das fontes); os demais são diagnósticos, e feedback nos critérios evidenciais precisa ser `required_fix`. `critique-post` e `humanize_review_1/2` usam `editorial`: toda nota abaixo de 9 exige feedback visível para o critério. `optional_suggestion` satisfaz essa exigência sem bloquear ou provocar retry; ela acompanha o feedback completo como sugestão, e somente `required_fix` exige correção/retry. Coverage <0.99 em review scoped exige `coverage_gaps` e `required_fix` relacionado a um gap; feedback apenas opcional ou fix não relacionado bloqueia sem nova chamada ao executor. Coverage e hard failures continuam bloqueando. Reviews scoped classificam todo feedback com `kind`; `correction_gauntlet` recebe required fixes e hard failures, usando factual se claims/fontes mudaram e editorial caso contrário. As duas passagens de humanização aplicam a skill oficial `li-human-pt`; a revisão formal bloqueia deriva factual, de tese/headings ou de instrução explícita. As cinco notas e o veredicto de `li-human-pt` são estimativas diagnósticas e não substituem os 14 critérios nem os gates do Gauntlet. Resposta inválida, artefato ausente ou falha estrutural bloqueia o topic.
+Cada stage usa executor e revisor separados. Os Gauntlets gerais executam no máximo 5 ciclos; `humanize_gauntlet` permite até três reviews totais, contando o primeiro após a aplicação inicial de `li-human-pt` e no máximo duas correções orientadas pelos `required_fix`. Reviews legadas sem `review_scope` permanecem `strict`: coverage >=0.99, todos os 14 critérios >=9, hard failures e feedback vazios para passar. `brief_review_gauntlet` usa `factual`: coverage >=0.99, hard failures vazios e notas >=9 nos critérios factuais (credibilidade, uso de evidências, risco de alucinação e rastreabilidade das fontes); os demais são diagnósticos, e feedback nos critérios evidenciais precisa ser `required_fix`. `critique-post` usa `editorial`: required fixes, coverage e hard failures bloqueiam, enquanto `optional_suggestion` não gera retry. Humanização usa `review_scope: humanization`: os 14 critérios precisam ser exatamente 10/10, coverage >=0.99, `hard_failures` vazio e nenhum `required_fix` pendente. Não transforme preferência de estilo em required fix: a revisão precisa apontar um padrão de LLM identificável no texto. Preserve contexto da fonte, identidade/tarefa dos atores, compreensão local dos parágrafos, evidência, narrativa, criatividade e voz; não corte nem generalize esses elementos para encurtar. Coverage <0.99 em review scoped exige `coverage_gaps` e `required_fix` relacionado a um gap; feedback apenas opcional ou fix não relacionado bloqueia sem nova chamada ao executor. Reviews scoped classificam todo feedback com `kind`; `correction_gauntlet` recebe required fixes e hard failures, usando factual se claims/fontes mudaram e editorial caso contrário. As cinco notas e o veredicto de `li-human-pt` são estimativas diagnósticas e não substituem os 14 critérios nem os gates do Gauntlet. Resposta inválida, artefato ausente ou falha estrutural bloqueia o topic.
 
 ### Recuperação e fronteiras
 
 O runner valida fila, checkpoints e journal antes de qualquer avanço. Um intent
 pendente só pode ser recuperado com o payload idêntico e evidências completas;
 qualquer divergência é fail-closed e preserva os arquivos. Não há nova tentativa
-após cinco ciclos. Falha editorial bloqueia apenas o topic, e `next` prossegue
+após o limite do stage (três reviews na humanização, cinco nos demais). Falha editorial bloqueia apenas o topic, e `next` prossegue
 com a fila. O lote termina em `drafted`; aprovação humana e publicação são
 etapas distintas, nunca executadas automaticamente aqui.
 
@@ -173,15 +173,12 @@ stages:
   - write-post
   - critique-post
   - correction_gauntlet
-  - humanize_pass_1
-  - humanize_review_1
-  - humanize_pass_2
-  - humanize_review_2
+  - humanize_gauntlet
 ```
 
 `publicar-linkedin` não faz parte da sequência e nunca é chamada por esta skill.
 
-Scheduling remains outside this batch and belongs to the separate LinkedIn publishing plan. The batch finishes with `humanize_review_2` (draft em revisão); publication or scheduling requires an explicit later call to `publicar-linkedin`, preceded by human approval in the QA (`qa-draft`).
+O primeiro ciclo de `humanize_gauntlet` aplica `li-human-pt` uma única vez; retries fazem somente correções pontuais para feedback obrigatório, sem reaplicar a skill. O batch termina com o topic `drafted` após a aprovação do Gauntlet (gate 10/10); o QA humano continua obrigatório. Scheduling remains outside this batch and belongs to the separate LinkedIn publishing plan. Publication or scheduling requires an explicit later call to `publicar-linkedin`, preceded by human approval in the QA (`qa-draft`).
 
 ## Requisitos editoriais da rodada
 

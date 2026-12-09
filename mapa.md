@@ -34,11 +34,11 @@ Referenciado pelo `AGENTS.md`.
 | `last30days` | Pesquisar o que se discute nos últimos 30 dias (Reddit, HN, YouTube, etc.) | Ferramenta primária de pesquisa do `discover-signals` | "pesquisa last30days sobre X" |
 | `publicar-linkedin` | Publicar/agendar conteúdo aprovado no LinkedIn via browser logado; topics autorais resolvem o arquivo por `draft_file`, não pelo stem. Cadeia de browser `browser_native → agent_desktop → playwright_mcp → stop`, com modo de visão ortogonal (`native`, `image-analyzer` ou `accessibility_tree`); registrar motivo, resultado e evidência, com fail-closed | Etapa final operacional, separada da aprovação editorial e do lote (`run-editorial-batch` não publica nem agenda) | "publica content/drafts/X.md amanhã às 10h" |
 | `visao-nativa-primeiro` | Política visual: visão nativa antes do fallback ao image-analyzer | Transversal (tarefas visuais) | Seguir sempre em tarefas visuais |
-| `li-human-pt` | Revisar textos em português do Brasil, limpar marcas típicas de IA e preservar o sentido e a voz | Skill oficial de humanização; aplicada nos dois passes do Bloco 2 antes do QA | "revisa com li-human-pt" |
+| `li-human-pt` | Limpar padrões identificáveis de escrita de LLM e preservar contexto, criatividade, voz e narrativa | Skill oficial; uma aplicação seguida por `humanize_gauntlet` (até três reviews, gate 10/10), antes do QA | "revisa com li-human-pt" |
 | `orquestrador-runtime` | Orquestrador do pipeline editorial antigo | LEGADO — fora do fluxo novo | Não invocar |
 
 ## Notas
 
 - `li-human-pt` é a skill oficial do projeto e tem cópia local em `.agents/skills/li-human-pt/`; a versão global fica em `~/.agents/skills/li-human-pt/`.
-- No lote editorial, a skill é aplicada aos artefatos persistidos pelos dois passes existentes; os revisores JSON e os gates do Gauntlet continuam obrigatórios. As cinco notas e o veredicto são estimativas diagnósticas.
+- No lote editorial, a skill é aplicada uma vez no primeiro ciclo de `humanize_gauntlet`; os retries corrigem somente `required_fix` acionáveis. Os 14 critérios precisam ser exatamente 10/10, coverage >=0.99 e sem hard failures. As cinco notas e o veredicto são estimativas diagnósticas.
 - `orquestrador-runtime` foi mantida na pasta, mas o fluxo novo é manual (sem orquestrador).

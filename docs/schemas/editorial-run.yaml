@@ -20,14 +20,15 @@ metrics:
   human_writing_conformity: 0.0
   time_to_approval: null
 # reviewer_coverage: mean coverage of all persisted review events
-# human_writing_conformity: mean coverage of humanize_review_1 and humanize_review_2
+# human_writing_conformity: mean coverage of all committed humanize_gauntlet reviews
 # cycles_per_stage: highest committed cycle number per stage
-# time_to_approval: ISO-8601 duration from created_at to approval_humana commit, or null
+# time_to_approval: ISO-8601 duration from created_at to terminal humanize_gauntlet commit, or null
 # Checkpoints require known status, result.artifact, result_path in results/<stage>-cycle-<NN>.yaml,
 # review_path in reviews/cycle-<NN>.yaml, and paths in artifact/result/review order,
-# relative paths inside the workspace, and a passing review gate (coverage >= 0.99,
-# 14 criteria >= 9, no hard failures, and no unresolved feedback).
-# After approval_humana, state.yaml and the manifest queue entry are both completed
+# relative paths inside the workspace, and a passing scope-specific review gate.
+# Humanization requires coverage >= 0.99, all 14 criteria exactly 10/10,
+# no hard failures, and no unresolved required fixes.
+# After humanize_gauntlet approval, state.yaml and the manifest queue entry are both completed
 # with current_stage null. Any missing or divergent terminal evidence raises a
 # structured completed_state_integrity error; state, manifest, events and metrics
 # remain unchanged and the topic is never reclassified as blocked.
