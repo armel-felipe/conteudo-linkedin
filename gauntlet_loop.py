@@ -29,7 +29,7 @@ NORMATIVE_CRITERIA = (
     "rastreabilidade das fontes",
 )
 NORMATIVE_CRITERIA_SET = set(NORMATIVE_CRITERIA)
-REVIEW_SCOPES = {"strict", "factual", "editorial"}
+REVIEW_SCOPES = {"strict", "factual", "editorial", "humanization"}
 FACTUAL_CRITERIA = {
     "credibilidade", "uso de evidências", "risco de alucinação", "rastreabilidade das fontes",
 }
@@ -49,7 +49,7 @@ def validate_review(review):
 
     review_scope = review.get("review_scope", "strict")
     if not isinstance(review_scope, str) or review_scope not in REVIEW_SCOPES:
-        errors.append("review_scope must be strict, factual, or editorial")
+        errors.append("review_scope must be strict, factual, editorial, or humanization")
 
     unknown_fields = set(review) - REQUIRED_FIELDS - {"evidence", "review_scope", "coverage_gaps"}
     if unknown_fields or not REQUIRED_FIELDS.issubset(review):
@@ -106,6 +106,8 @@ def validate_review(review):
                 and kind != "required_fix"
             ):
                 errors.append("factual evidence feedback must be required_fix")
+            elif review_scope == "humanization" and kind != "required_fix":
+                errors.append("humanization feedback must be required_fix")
             elif kind == "required_fix":
                 blocking_feedback.append(item["criterion"])
 
@@ -117,7 +119,7 @@ def validate_review(review):
     ):
         errors.append("coverage_gaps must be a unique list of normative criteria")
     if (
-        review_scope in {"factual", "editorial"}
+        review_scope in {"factual", "editorial", "humanization"}
         and _number(coverage)
         and coverage < 0.99
         and not coverage_gaps
@@ -133,6 +135,8 @@ def validate_review(review):
             quality_feedback = [name for name, score in criteria.items() if score < 9]
         elif review_scope == "factual":
             quality_feedback = [name for name in FACTUAL_CRITERIA if criteria[name] < 9]
+        elif review_scope == "humanization":
+            quality_feedback = [name for name, score in criteria.items() if score < 10]
         else:
             quality_feedback = list(dict.fromkeys(blocking_feedback))
         quality_feedback.extend(name for name in blocking_feedback if name not in quality_feedback)
@@ -145,7 +149,15 @@ def validate_review(review):
         if any(score < 9 and name not in feedback_criteria for name, score in criteria.items()):
             errors.append("editorial scores below 9 require feedback for each criterion")
 
-    if review_scope in {"factual", "editorial"} and review.get("decision") == "feedback" and not blocking_feedback:
+    if not errors and review_scope == "humanization" and isinstance(criteria, dict):
+        feedback_criteria = {
+            item["criterion"] for item in feedback
+            if isinstance(item, dict) and isinstance(item.get("criterion"), str)
+        }
+        if any(score < 10 and name not in feedback_criteria for name, score in criteria.items()):
+            errors.append("humanization scores below 10 require feedback for each criterion")
+
+    if review_scope in {"factual", "editorial", "humanization"} and review.get("decision") == "feedback" and not blocking_feedback:
         errors.append(f"{review_scope} feedback decision requires a required_fix")
 
     gate_passed = (

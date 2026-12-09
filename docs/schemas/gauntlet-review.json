@@ -15,7 +15,7 @@
     {
       "if": {
         "properties": {
-          "review_scope": {"enum": ["factual", "editorial"]},
+          "review_scope": {"enum": ["factual", "editorial", "humanization"]},
           "coverage": {"exclusiveMaximum": 0.99}
         },
         "required": ["review_scope", "coverage"]
@@ -33,7 +33,7 @@
     },
     "review_scope": {
       "type": "string",
-      "enum": ["strict", "factual", "editorial"]
+      "enum": ["strict", "factual", "editorial", "humanization"]
     },
     "coverage": {
       "type": "number",

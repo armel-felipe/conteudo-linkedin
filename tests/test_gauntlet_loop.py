@@ -3,6 +3,66 @@ import json
 from gauntlet_loop import NORMATIVE_CRITERIA
 
 
+def _humanization_review(score=10, review_scope="humanization"):
+    return {
+        "decision": "approved",
+        "coverage": 1.0,
+        "criteria": {criterion: score for criterion in NORMATIVE_CRITERIA},
+        "hard_failures": [],
+        "feedback": [],
+        "review_scope": review_scope,
+        "artifact": "artifact.md",
+    }
+
+
+def test_humanization_scope_requires_all_criteria_to_be_exactly_ten():
+    from gauntlet_loop import validate_review
+
+    review = _humanization_review()
+    review["criteria"]["tom humano"] = 9
+    review["decision"] = "feedback"
+    review["feedback"] = [{
+        "criterion": "tom humano",
+        "message": "Há uma fórmula genérica identificável; remova apenas essa fórmula sem alterar contexto ou voz.",
+        "kind": "required_fix",
+    }]
+
+    result = validate_review(review)
+
+    assert result["valid"] is True
+    assert result["quality_feedback"] == ["tom humano"]
+    assert result["gate_passed"] is False
+
+
+def test_humanization_optional_suggestion_does_not_satisfy_score_ten_gate():
+    from gauntlet_loop import validate_review
+
+    review = _humanization_review()
+    review["criteria"]["originalidade"] = 9
+    review["decision"] = "feedback"
+    review["feedback"] = [{
+        "criterion": "originalidade",
+        "message": "Prefiro outra metáfora.",
+        "kind": "optional_suggestion",
+    }]
+
+    result = validate_review(review)
+
+    assert result["valid"] is False
+
+
+def test_editorial_scope_keeps_existing_nine_point_threshold():
+    from gauntlet_loop import validate_review
+
+    review = _humanization_review(review_scope="editorial")
+    review["criteria"]["tom humano"] = 9
+
+    result = validate_review(review)
+
+    assert result["valid"] is True
+    assert result["quality_feedback"] == []
+
+
 def test_one_cycle_persists_retry_without_terminal_state(tmp_path):
     from gauntlet_loop import record_cycle
 

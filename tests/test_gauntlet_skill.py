@@ -233,7 +233,9 @@ def test_schema_is_strict_and_feedback_is_criterion_associated():
     assert schema["properties"]["criteria"]["minProperties"] == 14
     assert schema["properties"]["criteria"]["additionalProperties"]["type"] == "number"
     assert schema["properties"]["feedback"]["items"]["required"] == ["criterion", "message"]
-    assert schema["properties"]["review_scope"]["enum"] == ["strict", "factual", "editorial"]
+    assert schema["properties"]["review_scope"]["enum"] == [
+        "strict", "factual", "editorial", "humanization",
+    ]
     assert schema["properties"]["feedback"]["items"]["properties"]["kind"]["enum"] == [
         "required_fix", "optional_suggestion"
     ]

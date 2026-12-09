@@ -385,6 +385,7 @@ def test_editorial_review_contract_is_structured_and_shared():
     assert schema["properties"]["coverage"]["type"] == "number"
     assert schema["properties"]["coverage"]["minimum"] == 0
     assert schema["properties"]["coverage"]["maximum"] == 1
+    assert "humanization" in schema["properties"]["review_scope"]["enum"]
     assert schema["properties"]["hard_failures"]["type"] == "array"
     assert schema["properties"]["feedback"]["type"] == "array"
     for path in (
