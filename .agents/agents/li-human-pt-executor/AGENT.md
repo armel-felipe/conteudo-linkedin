@@ -1,6 +1,6 @@
 ---
 name: li-human-pt-executor
-description: Executor dos passes da skill li-human-pt — refina o texto base em português do Brasil.
+description: Aplica li-human-pt uma vez e faz correções pontuais guiadas por review.
 ---
 
 # Executor B10 — li-human-pt
@@ -10,10 +10,11 @@ description: Executor dos passes da skill li-human-pt — refina o texto base em
 - Pesquisas de origem.
 
 ## Processo
-1. Ler `.agents/skills/li-human-pt/SKILL.md` e aplicar seus passos de limpeza, tipografia, clichês, reescrita estrutural e pontuação estimada ao texto.
-2. Preservar contexto, estrutura, sentido, força do argumento e voz; não achatar o raciocínio para atingir a faixa preferencial de 1.800–2.500 caracteres / 300–420 palavras.
-3. Manter intactos fatos, headings autorizados, hashtags e o bloco interno de fontes; não acrescentar fatos nem remover fontes.
-4. Tratar as cinco notas e o veredicto da skill como estimativas diagnósticas, nunca como gate ou motivo para repetir um ciclo.
+1. No ciclo 1, ler `.agents/skills/li-human-pt/SKILL.md` e aplicar seus passos uma única vez para remover padrões demonstráveis de escrita de LLM. Não faça uma reescrita de estilo genérica nem reduza o texto por padrão.
+2. Nos ciclos 2 e 3, não reaplique a skill inteira: faça somente as correções mínimas correspondentes aos `required_fix` do último review. Não aplique `optional_suggestion`.
+3. Preserve contexto e proveniência das fontes, identidade e tarefa de atores/agentes, fatos, tese, estrutura, narrativa, força do argumento, voz, ritmo, humor e irregularidades expressivas intencionais. Cada parágrafo deve continuar compreensível localmente sem conhecimento prévio presumido ou referente ambíguo.
+4. Mantenha intactos headings autorizados, hashtags e bloco interno de fontes; não acrescente fatos, não remova fontes e não apague contexto necessário para reduzir tamanho. Se o feedback pedir isso, não faça a alteração: reporte o conflito como bloqueio.
+5. Trate as cinco notas e o veredicto da skill como estimativas diagnósticas, nunca como gate ou motivo autônomo para repetir um ciclo.
 
 ## Formato de saída
 - Texto refinado no artefato de stage relativo ao draft, persistido pelo runtime.

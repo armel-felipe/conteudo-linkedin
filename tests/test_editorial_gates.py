@@ -410,11 +410,12 @@ def test_brief_contract_requires_all_research_gates():
     assert all(item in research for item in required)
 
 
-def test_human_writing_requires_two_reviewed_passes_and_hard_failure_gate():
+def test_humanization_uses_one_application_and_three_cycle_critical_gate():
     write = read_contract(".agents/skills/write-post/SKILL.md")
-    sequence = "humanize_pass_1 → humanize_review_1 → humanize_pass_2 → humanize_review_2"
-    assert sequence in write.replace("`", "")
-    assert write.index("humanize_review_1") < write.index("humanize_pass_2")
+    assert "uma única aplicação" in write
+    assert "humanize_gauntlet" in write
+    assert "três ciclos totais" in write
+    assert "review_scope: humanization" in write
+    assert "10/10" in write
     assert "hard_failures" in write
-    assert "review_scope: editorial" in write
     assert "hard_failures" in write and "bloqueiam" in write

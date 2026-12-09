@@ -31,6 +31,8 @@ No lote de topics, `write-post` faz internamente a versão contextual antes da c
 - O leitor NÃO conhece os casos das fontes. Ele não viu o thread do Reddit, não leu o artigo, não acompanhou o anúncio. Todo caso citado precisa se sustentar sozinho dentro do post.
 - Premissas do leitor: opera ou lidera operações (logística, delivery, fulfillment, CX), entende prazo/custo/SLA sem explicação, NÃO acompanha o noticiário de IA em tempo real e desconfia de hype.
 - Escrever para esse leitor significa: nenhum caso, número ou termo de mercado entra sem contexto mínimo para ser entendido de primeira.
+- Identifique concretamente a origem e o escopo da informação. Em vez de “uma pesquisa da Gartner”, diga qual pesquisa, quando foi feita e o que pretendia avaliar quando esses dados estiverem disponíveis; se não estiverem, declare a lacuna e não invente título, data ou método. Em vez de “um agente”, diga que tipo de agente é e qual tarefa executa (por exemplo, agente de IA que responde tickets ou revisa código).
+- Cada parágrafo deve ser compreensível em seu contexto local, sem conhecimento prévio presumido ou referente ambíguo. O leitor deve conseguir identificar o sujeito, a situação, a decisão ou ação, o critério e o efeito relevantes. Não repita mecanicamente dados já claros, mas não remova o contexto necessário para entender e avaliar uma afirmação.
 - Contexto sem metadiscurso: explique o caso diretamente na narrativa. Não escreva “para quem não viu a fonte”, “para quem não acompanhou” ou equivalentes; essas frases denunciam o andaime do processo.
 
 ## 4. Completude narrativa e evidências
@@ -86,7 +88,7 @@ Como diagnóstico editorial, verificar se:
 - Transições que anunciam ou resumem sem avançar contexto, evidência ou raciocínio podem ser cortadas.
 - Vocabulário, cadência, opiniões e estrutura deliberados do autor foram preservados. Em rascunhos de material autoral, manter tese e ordem por padrão.
 
-Edits de estilo não devem alterar fatos, tese, estrutura central, contexto ou evidências apenas para obter concisão estética.
+Edits de estilo não devem alterar fatos, tese, estrutura central, contexto ou evidências apenas para obter concisão estética. Humanização não pode abreviar ou generalizar fonte, agente, tarefa ou explicação até que o leitor perca contexto: não cortar contexto necessário para o leitor. Se o tamanho parecer excessivo por causa de informação necessária, devolver a decisão à etapa editorial para reorganizar ou condensar sem perda, não apagar contexto no passe de `li-human-pt`.
 
 Este diagnóstico é apenas consultivo: não cria gate, nota mínima, retry ou bloqueio, e não exige edição em todo draft. O feedback deve citar o trecho específico e oferecer uma sugestão proporcional.
 
@@ -154,7 +156,8 @@ Exemplo (topic de última milha, hashtags trazidas pelas fontes):
 ## 12. Revisão e QA
 
 - Todo post passa pela skill oficial `li-human-pt` antes da aprovação.
-- No lote editorial, `li-human-pt` é aplicada nos dois passes humanize existentes, com persistência e revisão formal pelo contrato Gauntlet. As notas e o veredicto produzidos pela skill são estimativas diagnósticas, não gates de aprovação.
+- No fluxo atual, `li-human-pt` é aplicada uma única vez e seguida por `humanize_gauntlet`: até três reviews totais, com todos os 14 critérios em 10/10, `coverage >= 0.99`, nenhum `hard_failure` e nenhum `required_fix` pendente. O gate não autoriza uniformizar prosa nem cortar contexto; padrões de LLM exigem evidência textual concreta.
+- As cinco notas e o veredicto produzidos pela skill são estimativas diagnósticas, não gates de aprovação.
 - Contrato de revisão: `docs/schemas/gauntlet-review.json`.
 - Aprovação de artefato exige `coverage >= 0.99`, todos os critérios `>=9/10`, `hard_failures` vazio e `evidence` com contexto do leitor, cadeia causal, decisão, consequência, limites e anchors literais.
 - `approved` é marco editorial humano, carimbado no `qa-draft`; o arquivo permanece em `content/drafts/` até o Bloco 3.

@@ -41,6 +41,46 @@ def test_question_is_one_valid_ending_not_a_required_format():
     assert "conclusão" in guide and "implicação" in guide
 
 
+def test_humanization_preserves_reader_context_and_creativity():
+    paths = (
+        ROOT / "docs/guia-escrita.md",
+        ROOT / ".agents/skills/li-human-pt/SKILL.md",
+        ROOT / ".agents/agents/li-human-pt-executor/AGENT.md",
+        ROOT / ".agents/agents/li-human-pt-revisor/AGENT.md",
+    )
+    text = "\n".join(path.read_text(encoding="utf-8").lower() for path in paths)
+    required = (
+        "qual pesquisa",
+        "quando foi feita",
+        "o que pretendia avaliar",
+        "qual tarefa",
+        "contexto",
+        "parágrafo",
+        "não cortar",
+        "criatividade",
+        "voz",
+        "10/10",
+    )
+    assert all(phrase in text for phrase in required)
+
+
+def test_humanization_contract_has_one_application_and_three_review_cycles():
+    paths = (
+        ROOT / ".agents/skills/li-human-pt/SKILL.md",
+        ROOT / ".agents/agents/li-human-pt-executor/AGENT.md",
+        ROOT / ".agents/agents/li-human-pt-revisor/AGENT.md",
+        ROOT / ".agents/skills/write-post/SKILL.md",
+        ROOT / ".agents/skills/develop-author-material/SKILL.md",
+    )
+    text = "\n".join(path.read_text(encoding="utf-8").lower() for path in paths)
+
+    assert "humanize_gauntlet" in text
+    assert "uma única aplicação" in text
+    assert "três ciclos" in text
+    assert "review_scope: humanization" in text
+    assert "required_fix" in text
+
+
 def test_discovery_and_research_read_source_policy_and_report_gaps():
     sources = (ROOT / "config/sources.yaml").read_text(encoding="utf-8").lower()
     discover = (ROOT / ".agents/skills/discover-signals/SKILL.md").read_text(encoding="utf-8").lower()
