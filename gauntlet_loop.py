@@ -468,7 +468,7 @@ def _classify_cycle(result, validation, cycle, max_cycles, artifact_path, direct
         failed_criteria.update(item["criterion"] for item in result["feedback"])
     quality_failed = bool(failed_criteria) or result["coverage"] < 0.99
     if quality_failed:
-        scoped_review = result.get("review_scope", "strict") in {"factual", "editorial"}
+        scoped_review = result.get("review_scope", "strict") in {"factual", "editorial", "humanization"}
         coverage_gaps = set(result.get("coverage_gaps", []))
         coverage_fixes = [
             item for item in result["feedback"]

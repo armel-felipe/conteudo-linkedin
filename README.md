@@ -14,9 +14,9 @@ O pipeline é dividido em **3 blocos lógicos**. Cada bloco é uma fase com fron
 │  Pesquisar e escolher  │   Gerar o post           │   Publicar             │
 │                        │                          │                        │
 │  sinais → temas        │  tema → brief → draft    │  aprovado → LinkedIn   │
-│  → oportunidades       │  → post aprovado         │  (publica ou agenda)   │
+│  → oportunidades       │  → draft em revisão      │  (publica ou agenda)   │
 └────────────────────────┴──────────────────────────┴────────────────────────┘
-   gera o backlog            gera texto aprovado          publica no LinkedIn
+   gera o backlog            gera draft em revisão        publica no LinkedIn
 ```
 
 ### Fluxo de ponta a ponta
@@ -46,7 +46,7 @@ discover-signals → (analyze-discussions, opcional) → cluster-signals → sco
 
 **Saída do bloco:** backlog com temas `status: ready_for_research` e painel operacional atualizado em `research/topics/conteudo_os.html`. YAMLs por leva continuam versionados; HTMLs datados existentes são preservados e podem ser reproduzidos pelo gerador histórico. **Este bloco não escreve posts.**
 
-## Bloco 2 — Gerar o post (de tema a texto aprovado)
+## Bloco 2 — Gerar o post (de tema a draft em revisão)
 
 **O que faz:** pega temas `ready_for_research` do backlog, pesquisa a fundo cada um, escreve o post, revisa e humaniza até virar um **draft em revisão** — em lote, com checkpoints e falha isolada (se um tema falha, os outros seguem).
 
@@ -222,7 +222,7 @@ O `.env` é local e nunca deve ser commitado. O `.env.example` traz o comando po
 
 ```text
 Bloco 1: discover-signals → (analyze) → cluster-signals → score-opportunities  → backlog
-Bloco 2: run-editorial-batch --topics N                                           → approved
+Bloco 2: run-editorial-batch --topics N                                           → drafted
 Bloco 3: publicar-linkedin                                                         → LinkedIn
 ```
 

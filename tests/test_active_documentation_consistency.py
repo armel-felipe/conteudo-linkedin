@@ -53,7 +53,9 @@ def test_active_humanization_docs_use_single_current_gate(path):
 
     assert "escrita-humana" not in text, path
     assert "humanize_pass_2" not in text, path
+    assert "humanize_review_" not in text, path
     assert "humanize_review_2" not in text, path
+    assert "duas passagens" not in text, path
 
 
 @pytest.mark.parametrize(

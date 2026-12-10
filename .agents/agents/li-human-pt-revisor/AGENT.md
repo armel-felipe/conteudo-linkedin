@@ -13,7 +13,7 @@ description: Revisa criticamente a humanização, preservando contexto, criativi
 - Cada parágrafo permanece compreensível localmente, com sujeito e referentes concretos, evidência e função narrativa suficientes.
 - O texto ficou menos marcado por fórmulas identificáveis de LLM sem perder voz, contexto, narrativa, tensão, criatividade ou força do argumento; não o achate nem encurte para cumprir a faixa preferencial.
 - As orientações de `li-human-pt` foram aplicadas ao português do Brasil; notas e veredicto heurísticos não são gates.
-- Qualquer `required_fix` aponta trecho e padrão de LLM concretos; preferência por outra frase, ritmo ou metáfora é `optional_suggestion`.
+- Qualquer `required_fix` aponta trecho e padrão de LLM concretos; preferência por outra frase, ritmo ou metáfora não gera feedback no escopo `humanization` e permanece opcional.
 - Se não houver problema demonstrável, aprove sem pedir reescrita cosmética.
 
 ## Gate do `humanize_gauntlet`

@@ -63,6 +63,31 @@ def test_editorial_scope_keeps_existing_nine_point_threshold():
     assert result["quality_feedback"] == []
 
 
+def test_humanization_low_coverage_requires_a_declared_coverage_fix(tmp_path):
+    from gauntlet_loop import evaluate_cycle
+
+    review = _humanization_review()
+    review["coverage"] = 0.98
+    review["coverage_gaps"] = ["densidade"]
+    review["decision"] = "feedback"
+    review["feedback"] = [{
+        "criterion": "clareza",
+        "message": "Ajuste uma frase genérica.",
+        "kind": "required_fix",
+    }]
+
+    result = evaluate_cycle(
+        review,
+        cycle=1,
+        max_cycles=3,
+        artifact_path="artifact.md",
+        workspace_root=tmp_path,
+    )
+
+    assert result["status"] == "blocked"
+    assert "coverage below 0.99" in result["failure_reasons"][0]
+
+
 def test_one_cycle_persists_retry_without_terminal_state(tmp_path):
     from gauntlet_loop import record_cycle
 

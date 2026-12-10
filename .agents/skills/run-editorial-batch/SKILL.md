@@ -209,7 +209,7 @@ Após a fila terminar ou ser interrompida, inclusive se um topic tiver sido marc
 
 - Processar topics em paralelo ou alterar a fila depois do congelamento.
 - Pesquisar um topic que não está `ready_for_research`.
-- Pular qualquer review ou uma das duas passagens obrigatórias de `li-human-pt`.
+- Pular qualquer review ou deixar de aplicar a única passagem de `li-human-pt` antes do `humanize_gauntlet`.
 - Marcar `approved` dentro do lote — aprovação é decisão humana no QA (`qa-draft`).
 - Recomeçar do início em vez de retomar do checkpoint válido.
 - Chamar `publicar-linkedin` dentro da rodada.
