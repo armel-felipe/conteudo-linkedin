@@ -160,7 +160,7 @@ def test_prepare_run_persists_all_gates_as_not_run(tmp_path):
     receipt = yaml.safe_load(receipt_path.read_text())
     assert receipt["topic_id"] == "topic_20260915_01"
     assert receipt["requested_timestamp"] == "2026-09-20T10:00 America/Sao_Paulo"
-    assert receipt["route"] == "browser_native"
+    assert receipt["route"] == "orca_browser"
     assert receipt["browser_attempted"] is False
     for field in ("date_selected", "time_selected", "summary", "preview"):
         assert receipt[field] == "not_run"
@@ -208,6 +208,7 @@ def test_complete_receipt_accepts_agent_desktop_with_accessibility_evidence(tmp_
             "browser_attempt",
             "accessibility_evidence",
             "visual_route",
+            "orca_browser_attempt",
             "agent_desktop_attempt",
             "date_selected",
             "time_selected",
@@ -224,6 +225,7 @@ def test_complete_receipt_accepts_agent_desktop_with_accessibility_evidence(tmp_
         vision="accessibility_tree",
         vision_fallback_reason="screen_recording_denied",
         route_reasons={
+            "orca_browser": "unavailable outside Orca session",
             "browser_native": "unavailable",
             "agent_desktop": "account confirmed and page inspected",
         },
@@ -233,6 +235,92 @@ def test_complete_receipt_accepts_agent_desktop_with_accessibility_evidence(tmp_
     assert audit["fallback"] == "agent_desktop"
     assert audit["vision"] == "accessibility_tree"
     assert audit["agent_desktop_attempted"] is True
+
+
+def test_complete_receipt_persists_orca_first_route_history(tmp_path):
+    post = make_post(tmp_path)
+    request = validate_scheduling_request(
+        post,
+        "2026-09-20T10:00 America/Sao_Paulo",
+        approved=True,
+        now="2026-09-15T18:00:00-03:00",
+    )
+    receipt_path = prepare_run(request, run_id="orca-run", runs_dir=tmp_path / "runs")
+    complete_receipt(
+        receipt_path,
+        displayed_timestamp="2026-09-20T10:00 America/Sao_Paulo",
+        browser_state={
+            "scheduled_list": "confirmed",
+            "screenshot_evidence": "Orca browser screenshot",
+            "post_identity_evidence": "content and timestamp match",
+            "scheduled_list_evidence": "scheduled post confirmed",
+        },
+        events=[
+            "approved_file",
+            "markdown_converted",
+            "browser_attempt",
+            "screenshot",
+            "visual_route",
+            "orca_browser_attempt",
+            "date_selected",
+            "time_selected",
+            "summary_confirmed",
+            "advance",
+            "final_preview_confirmed",
+            "schedule",
+            "confirmation",
+            "scheduled_list_confirmed",
+            "timestamp_registered",
+        ],
+        route="orca_browser",
+        route_reasons={"orca_browser": "Orca embedded tab used"},
+    )
+    audit = yaml.safe_load(receipt_path.with_name("audit-receipt.yaml").read_text())
+    assert audit["route"] == "orca_browser"
+    assert audit["route_attempted"] == ["orca_browser"]
+    assert audit["orca_browser_attempted"] is True
+
+
+def test_complete_receipt_requires_reason_for_each_fallback_route(tmp_path):
+    post = make_post(tmp_path)
+    request = validate_scheduling_request(
+        post,
+        "2026-09-20T10:00 America/Sao_Paulo",
+        approved=True,
+        now="2026-09-15T18:00:00-03:00",
+    )
+    receipt_path = prepare_run(request, run_id="fallback-no-reasons", runs_dir=tmp_path / "runs")
+    with pytest.raises(ValueError, match="route reasons"):
+        complete_receipt(
+            receipt_path,
+            displayed_timestamp="2026-09-20T10:00 America/Sao_Paulo",
+            browser_state={
+                "scheduled_list": "confirmed",
+                "screenshot_evidence": "visual evidence",
+                "post_identity_evidence": "content and timestamp match",
+                "scheduled_list_evidence": "scheduled post confirmed",
+            },
+            events=[
+                "approved_file",
+                "markdown_converted",
+                "browser_attempt",
+                "screenshot",
+                "visual_route",
+                "orca_browser_attempt",
+                "agent_desktop_attempt",
+                "date_selected",
+                "time_selected",
+                "summary_confirmed",
+                "advance",
+                "final_preview_confirmed",
+                "schedule",
+                "confirmation",
+                "scheduled_list_confirmed",
+                "timestamp_registered",
+            ],
+            route="agent_desktop",
+            fallback="agent_desktop",
+        )
 
 
 def test_move_after_confirmation_moves_to_published(tmp_path):
@@ -335,6 +423,7 @@ def schedule_events():
         "browser_attempt",
         "screenshot",
         "visual_route",
+        "orca_browser_attempt",
         "date_selected",
         "time_selected",
         "summary_confirmed",

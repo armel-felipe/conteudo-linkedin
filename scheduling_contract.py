@@ -32,6 +32,7 @@ _SUCCESS = (
 # Browser routes are the only routes in the chain. Vision is orthogonal and is
 # validated through the receipt `vision` field, never as a browser route.
 _BROWSER_BRANCHES = {
+    "orca_browser": ("orca_browser_attempt",),
     "browser_native": (),
     "agent_desktop": ("agent_desktop_attempt",),
     "playwright_mcp": ("playwright_mcp_attempt",),
@@ -63,6 +64,7 @@ _RECEIPT_FIELDS = (
 )
 _RECEIPT_FALLBACK_FIELDS = {
     "image_analyzer_failure",
+    "orca_browser_attempted",
     "agent_desktop_attempted",
     "playwright_attempted",
     "playwright_mcp_attempted",
@@ -70,8 +72,8 @@ _RECEIPT_FALLBACK_FIELDS = {
     "fallback_reason",
 }
 
-_RECEIPT_ROUTES = {"browser_native", "agent_desktop", "playwright_mcp", "playwright", "stop"}
-_RECEIPT_FALLBACKS = {"none", "browser_native", "agent_desktop", "playwright_mcp", "playwright"}
+_RECEIPT_ROUTES = {"orca_browser", "browser_native", "agent_desktop", "playwright_mcp", "playwright", "stop"}
+_RECEIPT_FALLBACKS = {"none", "orca_browser", "browser_native", "agent_desktop", "playwright_mcp", "playwright"}
 _VISION_MODES = {"native", "image-analyzer", "accessibility_tree"}
 _VISION_FALLBACK_REASONS = {
     "no_native_vision",
@@ -112,8 +114,10 @@ def _validate_exact(events, expected):
     return True
 
 
-def validate_schedule_events(events, route):
+def validate_schedule_events(events, route, *, route_attempted=None):
     observed = tuple(events)
+    if route == "playwright":
+        raise ValueError("Playwright is read-only and cannot schedule")
     if route == "unreadable_image":
         expected = _COMMON + (
             "image-analyzer:reason=unreadable_image",
@@ -124,13 +128,36 @@ def validate_schedule_events(events, route):
             branch = _BROWSER_BRANCHES[route]
         except KeyError as error:
             raise ValueError(f"unknown route: {route}") from error
+        if route_attempted is not None:
+            valid_histories = {
+                "orca_browser": [["orca_browser"]],
+                "browser_native": [["orca_browser", "browser_native"]],
+                "agent_desktop": [["orca_browser", "browser_native", "agent_desktop"]],
+                "playwright_mcp": [
+                    ["orca_browser", "browser_native", "agent_desktop", "playwright_mcp"],
+                    ["orca_browser", "browser_native", "playwright_mcp"],
+                ],
+                "playwright": [
+                    ["orca_browser", "browser_native", "agent_desktop", "playwright_mcp", "playwright"],
+                    ["orca_browser", "browser_native", "agent_desktop", "playwright"],
+                    ["orca_browser", "browser_native", "playwright_mcp", "playwright"],
+                    ["orca_browser", "browser_native", "playwright"],
+                ],
+            }
+            if route_attempted not in valid_histories.get(route, []):
+                raise ValueError("invalid route order")
         common = _ACCESSIBILITY_COMMON if "accessibility_evidence" in observed else _COMMON
-        expected = common + ("visual_route",) + branch + _SUCCESS[1:]
+        orca_fallback_event = (
+            ("orca_browser_attempt",)
+            if route_attempted and "orca_browser" in route_attempted and route != "orca_browser"
+            else ()
+        )
+        expected = common + ("visual_route",) + orca_fallback_event + branch + _SUCCESS[1:]
     return _validate_exact(events, expected)
 
 
 def validate_reschedule_events(
-    events, route, *, effective_route=None, fallback=None, vision=None
+    events, route, *, effective_route=None, fallback=None, vision=None, route_attempted=None
 ):
     if route != "existing_post":
         raise ValueError(f"unknown reschedule route: {route}")
@@ -139,9 +166,42 @@ def validate_reschedule_events(
         raise ValueError("reschedule requires a browser attempt")
     if effective_route not in _RECEIPT_ROUTES - {"stop"}:
         raise ValueError("reschedule requires an effective browser route")
+    if effective_route == "playwright":
+        raise ValueError("Playwright is read-only and cannot reschedule")
+    if route_attempted is None and (
+        effective_route not in {"orca_browser", "browser_native"}
+        or (effective_route == "browser_native" and fallback != "none")
+    ):
+        raise ValueError("reschedule fallback requires route history")
+    if route_attempted is not None:
+        valid_histories = {
+            "orca_browser": [["orca_browser"]],
+            "browser_native": [["orca_browser", "browser_native"]],
+            "agent_desktop": [["orca_browser", "browser_native", "agent_desktop"]],
+            "playwright_mcp": [
+                ["orca_browser", "browser_native", "agent_desktop", "playwright_mcp"],
+                ["orca_browser", "browser_native", "playwright_mcp"],
+            ],
+            "playwright": [
+                ["orca_browser", "browser_native", "agent_desktop", "playwright_mcp", "playwright"],
+                ["orca_browser", "browser_native", "agent_desktop", "playwright"],
+                ["orca_browser", "browser_native", "playwright_mcp", "playwright"],
+                ["orca_browser", "browser_native", "playwright"],
+            ],
+        }
+        if (
+            not isinstance(route_attempted, list)
+            or route_attempted not in valid_histories.get(effective_route, [])
+        ):
+            raise ValueError("invalid reschedule route order")
+        if "orca_browser" in route_attempted and "orca_browser_attempt" not in observed:
+            raise ValueError("Orca reschedule route requires attempt evidence")
     if effective_route == "browser_native":
-        if fallback != "none":
+        if fallback not in {"none", "browser_native"}:
             raise ValueError("visual reschedule requires no fallback")
+    elif effective_route == "orca_browser":
+        if fallback != "none":
+            raise ValueError("orca_browser reschedule requires no fallback")
     elif effective_route == "agent_desktop":
         if fallback != "agent_desktop":
             raise ValueError("agent_desktop reschedule requires fallback evidence")
@@ -163,6 +223,8 @@ def validate_reschedule_events(
         observed,
         (
             "browser_attempt",
+            *(("orca_browser_attempt",) if route_attempted and "orca_browser" in route_attempted else ()),
+            *(("orca_browser_attempt",) if effective_route == "orca_browser" and route_attempted is None else ()),
             *(("agent_desktop_attempt",) if effective_route == "agent_desktop" else ()),
             *(("playwright_mcp_attempt",) if effective_route == "playwright_mcp" else ()),
             *(("playwright_attempt",) if effective_route == "playwright" else ()),
@@ -288,19 +350,53 @@ def validate_receipt(receipt):
         raise ValueError("receipt requires browser attempt evidence")
     attempted = receipt["route_attempted"]
     expected_orders = {
-        "browser_native": [["browser_native"]],
-        "agent_desktop": [["browser_native", "agent_desktop"]],
+        "orca_browser": [["orca_browser"]],
+        "browser_native": [
+            ["orca_browser", "browser_native"],
+            ["browser_native"],
+        ],
+        "agent_desktop": [
+            ["orca_browser", "browser_native", "agent_desktop"],
+            ["browser_native", "agent_desktop"],
+        ],
         "playwright_mcp": [
+            ["orca_browser", "browser_native", "agent_desktop", "playwright_mcp"],
+            ["orca_browser", "browser_native", "playwright_mcp"],
+            ["orca_browser", "agent_desktop", "playwright_mcp"],
+            ["orca_browser", "playwright_mcp"],
+            ["browser_native", "agent_desktop", "playwright_mcp"],
             ["browser_native", "agent_desktop", "playwright_mcp"],
             ["browser_native", "playwright_mcp"],
         ],
         "playwright": [
+            ["orca_browser", "browser_native", "agent_desktop", "playwright_mcp", "playwright"],
+            ["orca_browser", "browser_native", "agent_desktop", "playwright"],
+            ["orca_browser", "browser_native", "playwright_mcp", "playwright"],
+            ["orca_browser", "browser_native", "playwright"],
+            ["orca_browser", "agent_desktop", "playwright_mcp", "playwright"],
+            ["orca_browser", "agent_desktop", "playwright"],
+            ["orca_browser", "playwright_mcp", "playwright"],
+            ["orca_browser", "playwright"],
+            ["browser_native", "agent_desktop", "playwright_mcp", "playwright"],
             ["browser_native", "agent_desktop", "playwright_mcp", "playwright"],
             ["browser_native", "agent_desktop", "playwright"],
             ["browser_native", "playwright_mcp", "playwright"],
             ["browser_native", "playwright"],
         ],
         "stop": [
+            ["orca_browser"],
+            ["orca_browser", "browser_native"],
+            ["orca_browser", "browser_native", "agent_desktop"],
+            ["orca_browser", "browser_native", "agent_desktop", "playwright_mcp"],
+            ["orca_browser", "browser_native", "playwright_mcp"],
+            ["orca_browser", "agent_desktop", "playwright_mcp"],
+            ["orca_browser", "playwright_mcp"],
+            ["orca_browser", "browser_native", "agent_desktop", "playwright"],
+            ["orca_browser", "browser_native", "playwright"],
+            ["orca_browser", "agent_desktop", "playwright"],
+            ["orca_browser", "playwright"],
+            ["orca_browser", "browser_native", "agent_desktop", "playwright_mcp", "playwright"],
+            ["orca_browser", "browser_native", "playwright_mcp", "playwright"],
             ["browser_native"],
             ["browser_native", "agent_desktop"],
             ["browser_native", "agent_desktop", "playwright_mcp"],
@@ -320,8 +416,20 @@ def validate_receipt(receipt):
     ):
         raise ValueError("invalid attempted route order")
     if receipt["route"] == "browser_native":
-        if receipt["fallback"] != "none":
+        expected_fallback = (
+            "browser_native"
+            if attempted[0] == "orca_browser"
+            else "none"
+        )
+        if receipt["fallback"] != expected_fallback:
             raise ValueError("browser_native route requires no fallback")
+    if receipt["route"] == "orca_browser":
+        if receipt.get("orca_browser_attempted") is not True:
+            raise ValueError("orca_browser route requires attempt evidence")
+        if receipt["fallback"] != "none":
+            raise ValueError("orca_browser route requires no fallback")
+    if "orca_browser" in attempted and receipt.get("orca_browser_attempted") is not True:
+        raise ValueError("orca_browser attempt requires attempt evidence")
     if receipt["route"] == "agent_desktop":
         if receipt.get("agent_desktop_attempted") is not True:
             raise ValueError("agent_desktop route requires attempt evidence")

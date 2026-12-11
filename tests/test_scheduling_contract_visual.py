@@ -19,6 +19,7 @@ BASE_EVENTS = [
 
 def schedule_events(route="browser_native"):
     branches = {
+        "orca_browser": ["orca_browser_attempt"],
         "browser_native": [],
         "agent_desktop": ["agent_desktop_attempt"],
         "playwright_mcp": ["playwright_mcp_attempt"],
@@ -66,7 +67,7 @@ def valid_receipt(**overrides):
 
 
 @pytest.mark.parametrize(
-    "route", ["browser_native", "agent_desktop", "playwright_mcp", "playwright"]
+    "route", ["orca_browser", "browser_native", "agent_desktop", "playwright_mcp"]
 )
 def test_visual_first_schedule_is_valid(route):
     assert validate_schedule_events(schedule_events(route), route) is True
@@ -75,6 +76,11 @@ def test_visual_first_schedule_is_valid(route):
 def test_visual_first_schedule_does_not_require_playwright():
     assert "playwright_attempt" not in schedule_events("browser_native")
     assert validate_schedule_events(schedule_events("browser_native"), "browser_native") is True
+
+
+def test_read_only_playwright_route_cannot_schedule():
+    with pytest.raises(ValueError, match="read-only"):
+        validate_schedule_events(schedule_events("playwright"), "playwright")
 
 
 def test_receipt_accepts_browser_first_route_without_playwright():
@@ -90,6 +96,106 @@ def test_receipt_accepts_browser_first_route_without_playwright():
         timestamp_registered=True,
         failure_state=None,
     ) is True
+
+
+def test_orca_browser_receipt_is_primary_route():
+    receipt = valid_receipt(
+        route="orca_browser",
+        fallback="none",
+        route_attempted=["orca_browser"],
+        route_reasons={"orca_browser": "Orca tab confirmed"},
+        orca_browser_attempted=True,
+    )
+    assert validate_receipt(receipt) is True
+
+
+def test_agent_desktop_receipt_accepts_ordered_orca_and_native_fallbacks():
+    receipt = valid_receipt(
+        route="agent_desktop",
+        fallback="agent_desktop",
+        route_attempted=["orca_browser", "browser_native", "agent_desktop"],
+        route_reasons={
+            "orca_browser": "unavailable outside Orca session",
+            "browser_native": "unavailable in this harness",
+            "agent_desktop": "account confirmed and page inspected",
+        },
+        orca_browser_attempted=True,
+        agent_desktop_attempted=True,
+    )
+    assert validate_receipt(receipt) is True
+
+
+@pytest.mark.parametrize(
+    "attempted",
+    [
+        ["orca_browser", "agent_desktop"],
+        ["browser_native", "orca_browser", "agent_desktop"],
+    ],
+)
+def test_receipt_rejects_skipped_or_reordered_orca_fallback(attempted):
+    receipt = valid_receipt(
+        route="agent_desktop",
+        fallback="agent_desktop",
+        route_attempted=attempted,
+        route_reasons={
+            "orca_browser": "unavailable",
+            "browser_native": "unavailable",
+            "agent_desktop": "account confirmed and page inspected",
+        },
+        orca_browser_attempted=True,
+        agent_desktop_attempted=True,
+    )
+    with pytest.raises(ValueError, match="route order"):
+        validate_receipt(receipt)
+
+
+def test_orca_schedule_requires_orca_attempt_event():
+    events = schedule_events("orca_browser")
+    events.remove("orca_browser_attempt")
+    with pytest.raises(ValueError, match="event sequence"):
+        validate_schedule_events(events, "orca_browser")
+
+
+def test_fallback_schedule_records_orca_attempt_before_effective_route():
+    events = schedule_events("agent_desktop")
+    events.insert(5, "orca_browser_attempt")
+    assert validate_schedule_events(
+        events,
+        "agent_desktop",
+        route_attempted=["orca_browser", "browser_native", "agent_desktop"],
+    ) is True
+
+
+def test_fallback_schedule_rejects_missing_orca_attempt_event():
+    with pytest.raises(ValueError, match="event sequence"):
+        validate_schedule_events(
+            schedule_events("agent_desktop"),
+            "agent_desktop",
+            route_attempted=["orca_browser", "browser_native", "agent_desktop"],
+        )
+
+
+def test_orca_receipt_requires_attempt_evidence():
+    receipt = valid_receipt(
+        route="orca_browser",
+        fallback="none",
+        route_attempted=["orca_browser"],
+        route_reasons={"orca_browser": "Orca tab confirmed"},
+    )
+    with pytest.raises(ValueError, match="attempt evidence"):
+        validate_receipt(receipt)
+
+
+def test_orca_receipt_rejects_non_primary_fallback_value():
+    receipt = valid_receipt(
+        route="orca_browser",
+        fallback="browser_native",
+        route_attempted=["orca_browser"],
+        route_reasons={"orca_browser": "Orca tab confirmed"},
+        orca_browser_attempted=True,
+    )
+    with pytest.raises(ValueError, match="no fallback"):
+        validate_receipt(receipt)
 
 
 def test_playwright_receipt_must_declare_visual_failure():

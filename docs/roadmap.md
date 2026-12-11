@@ -1,6 +1,6 @@
 # Roadmap ativo do pipeline editorial
 
-Última atualização: 2026-09-22.
+Última atualização: 2026-12-11.
 
 Este arquivo lista somente trabalho **não concluído e atualmente ativo**.
 Itens concluídos, adiados, bloqueados ou excluídos ficam fora do roadmap ativo.
@@ -44,6 +44,9 @@ Itens concluídos, adiados, bloqueados ou excluídos ficam fora do roadmap ativo
   `image-analyzer` ou `accessibility_tree`) ortogonal à cadeia de browser.
   `agent_desktop` opera o Chrome aberto; `playwright_mcp` usa perfil próprio e
   reporta `auth_required` quando falta login.
+- Prioridade de rota ampliada em 11/12/2026: **`orca_browser` → `browser_native`
+  → `agent_desktop` → `playwright_mcp` → stop**. O Orca usa sua aba embutida,
+  isolada por worktree; as rotas anteriores permanecem como fallbacks ordenados.
 - CLI e receipts verificados para `validate`, `prepare`, `receipt` e `reconcile`;
   a reconciliação atual terminou sem problemas.
 - Documentos históricos com rota antiga foram identificados como não normativos;
@@ -58,10 +61,11 @@ Itens concluídos, adiados, bloqueados ou excluídos ficam fora do roadmap ativo
 
 - O pipeline editorial está operacional do discovery ao agendamento/publicação.
 - A rota de navegador vigente é:
-  **`browser_native` → `agent_desktop` → `playwright_mcp` → stop**, com o modo de
+  **`orca_browser` → `browser_native` → `agent_desktop` → `playwright_mcp` → stop**, com o modo de
   visão (`native`, `image-analyzer` ou `accessibility_tree`) ortogonal à cadeia
-  de browser. Ferramenta ausente do navegador embutido é `unavailable`, não falha
-  de mutação.
+  de browser. Registrar o motivo de cada fallback; ferramenta ou sessão Orca
+  indisponível, e ferramenta ausente do navegador embutido, são `unavailable`,
+  não falha de mutação.
 - Execuções confirmadas: reagendamento de `topic_20260907_01` para `11/09/2026
   às 10:00` e agendamento de `topic_20260914_04` para `16/09/2026 às 10:00`.
 - Verificação mais recente: **301 testes Python** e **26 testes Node** passaram;

@@ -8,6 +8,8 @@ Este diagrama representa o estado atual do projeto. A distinção principal é:
 - **Gate humano:** o sistema para e depende de decisão explícita da pessoa.
 - **Não ativo:** automação recorrente ainda não está habilitada.
 
+Rotas de browser do Bloco 3, em ordem: `orca_browser → browser_native → agent_desktop → playwright_mcp → stop`. Registrar o motivo de cada fallback e a evidência da rota efetiva; mutação ambígua exige fail-closed.
+
 ```mermaid
 flowchart TD
     START([Invocação humana explícita])
@@ -55,7 +57,8 @@ flowchart TD
     end
 
     subgraph B3[Bloco 3 — Publicar/agendar]
-        OPEN[navegador embutido<br/>detectar capacidade]
+        ORCA[orca_browser<br/>aba Orca do worktree]
+        OPEN[browser_native<br/>navegador embutido do agente]
         AGENT[agent_desktop<br/>Chrome aberto + conta confirmada]
         SHOT[Screenshot quando disponível]
         NATIVE[Visão nativa ou árvore de acessibilidade]
@@ -66,11 +69,13 @@ flowchart TD
         MUT[Mutação autorizada<br/>publicar/agendar/reagendar]
         VERIFY[Confirmar toast + lista de<br/>Publicações agendadas]
         MOVE[(Mover arquivo para<br/>content/published/)]
-        OPEN --> SHOT --> NATIVE --> IA
+        ORCA --> SHOT --> NATIVE --> IA
+        OPEN --> SHOT
         IA -->|sim| MUT
         IA -->|não ou falhou| ANALYZER
         ANALYZER -->|concluiu| MUT
-        OPEN -->|indisponível| AGENT
+        ORCA -->|indisponível antes do envio| OPEN
+        OPEN -->|indisponível antes do envio| AGENT
         ANALYZER -->|não concluiu| AGENT
         AGENT -->|não concluiu| MCP
         MCP -->|não concluiu| PW

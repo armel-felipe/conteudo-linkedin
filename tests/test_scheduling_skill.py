@@ -21,6 +21,7 @@ BASE_EVENTS = [
 
 def schedule_events(route="browser_native"):
     branches = {
+        "orca_browser": ["orca_browser_attempt"],
         "browser_native": [],
         "agent_desktop": ["agent_desktop_attempt"],
         "playwright_mcp": ["playwright_mcp_attempt"],
@@ -134,7 +135,7 @@ def real_receipt(**overrides):
 
 
 @pytest.mark.parametrize(
-    "route", ["browser_native", "agent_desktop", "playwright_mcp", "playwright"]
+    "route", ["orca_browser", "browser_native", "agent_desktop", "playwright_mcp"]
 )
 def test_validate_schedule_events_accepts_valid_routes(route):
     assert validate_schedule_events(schedule_events(route), route) is True
@@ -234,6 +235,94 @@ def test_reschedule_requires_existing_post_and_visual_attempt():
 
     with pytest.raises(ValueError):
         validate_reschedule_events(events[1:], "existing_post", effective_route="browser_native", fallback="none")
+
+
+def test_read_only_playwright_route_cannot_reschedule():
+    with pytest.raises(ValueError, match="read-only"):
+        validate_reschedule_events(
+            ["browser_attempt"],
+            "existing_post",
+            effective_route="playwright",
+            fallback="playwright",
+        )
+
+
+def test_reschedule_agent_desktop_fallback_records_orca_first_route_history():
+    events = [
+        "browser_attempt",
+        "orca_browser_attempt",
+        "agent_desktop_attempt",
+        "existing_post_menu",
+        "alter_schedule",
+        "date_selected",
+        "time_selected",
+        "summary_confirmed",
+        "advance",
+        "final_preview_confirmed",
+        "schedule",
+        "confirmation",
+        "scheduled_list_confirmed",
+        "timestamp_registered",
+    ]
+    assert validate_reschedule_events(
+        events,
+        "existing_post",
+        effective_route="agent_desktop",
+        fallback="agent_desktop",
+        route_attempted=["orca_browser", "browser_native", "agent_desktop"],
+    ) is True
+
+
+def test_reschedule_browser_native_fallback_requires_route_history():
+    events = [
+        "browser_attempt",
+        "orca_browser_attempt",
+        "existing_post_menu",
+        "alter_schedule",
+        "date_selected",
+        "time_selected",
+        "summary_confirmed",
+        "advance",
+        "final_preview_confirmed",
+        "schedule",
+        "confirmation",
+        "scheduled_list_confirmed",
+        "timestamp_registered",
+    ]
+    with pytest.raises(ValueError, match="route history"):
+        validate_reschedule_events(
+            events,
+            "existing_post",
+            effective_route="browser_native",
+            fallback="browser_native",
+        )
+
+
+def test_reschedule_rejects_route_history_that_skips_browser_native():
+    events = [
+        "browser_attempt",
+        "orca_browser_attempt",
+        "agent_desktop_attempt",
+        "existing_post_menu",
+        "alter_schedule",
+        "date_selected",
+        "time_selected",
+        "summary_confirmed",
+        "advance",
+        "final_preview_confirmed",
+        "schedule",
+        "confirmation",
+        "scheduled_list_confirmed",
+        "timestamp_registered",
+    ]
+    with pytest.raises(ValueError, match="route order"):
+        validate_reschedule_events(
+            events,
+            "existing_post",
+            effective_route="agent_desktop",
+            fallback="agent_desktop",
+            route_attempted=["orca_browser", "agent_desktop"],
+        )
 
 
 def test_can_register_timestamp_requires_complete_explicit_gate():

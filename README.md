@@ -135,9 +135,9 @@ Agende content/drafts/topic_X.md para 2026-09-10 às 09:00 (horário de São Pau
 
 **Regras:**
 
-- Cadeia de browser, em ordem obrigatória: **browser_native → agent_desktop → playwright_mcp → stop**. O `browser_native` (navegador embutido + screenshot) é a primeira tentativa; o `agent_desktop` entra quando esse navegador não está disponível, operando o Chrome aberto por acessibilidade; o `playwright_mcp` é o último recurso de mutação, com perfil Chrome próprio; o `playwright` (script CDP read-only) é só diagnóstico.
+- Cadeia de browser, em ordem obrigatória: **orca_browser → browser_native → agent_desktop → playwright_mcp → stop**. `orca_browser` usa primeiro o navegador embutido do Orca via CLI, isolado por worktree; `browser_native` é o navegador embutido exposto pelo harness do agente; `agent_desktop` opera o Chrome aberto por acessibilidade; `playwright_mcp` é o último recurso de mutação, com perfil Chrome próprio. O `playwright` (script CDP read-only) é só diagnóstico.
 - O **modo de visão** é ortogonal à cadeia: `native` (o modelo lê o screenshot), `image-analyzer` (leitura delegada quando não há visão nativa ou ela falha) ou `accessibility_tree` (árvore de acessibilidade quando não há screenshot). O `image-analyzer` lê o screenshot de qualquer rota que tenha funcionado — não é um passo da cadeia.
-- Se o Playwright abrir o LinkedIn em login, a execução para com **`auth_required`** e pede login manual uma vez na janela do Playwright; o perfil próprio persiste. Não é falha genérica e nunca se tentam credenciais.
+- Se uma rota abrir o LinkedIn em login, a execução para com **`auth_required`** e pede login manual na mesma sessão/perfil; não usar outro perfil para contornar o login nem tentar credenciais.
 - **Registrar** em cada execução a rota escolhida e o **motivo**: registro de rota, razão, resultado e evidência.
 - A evidência visual ocorre na primeira rota e não é opcional; em mutação ambígua, pare em **fail-closed**, não repita.
 - Agendar exige confirmar data e hora, refazer o horário após trocar a data, conferir prévia e confirmar em "Publicações agendadas".

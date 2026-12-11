@@ -151,6 +151,7 @@ AUDIT_RECEIPT_FIELDS = (
     "verification_evidence",
     "post_action_confirmation",
     "agent_desktop_attempted",
+    "orca_browser_attempted",
     "playwright_mcp_attempted",
 )
 
@@ -161,7 +162,7 @@ def _initial_receipt(request: dict[str, Any], run_id: str) -> dict[str, Any]:
         "topic_id": request["topic_id"],
         "requested_timestamp": request["requested_timestamp"],
         "displayed_timestamp": "",
-        "route": "browser_native",
+        "route": "orca_browser",
         "fallback": "none",
         "vision": "native",
         "vision_fallback_reason": None,
@@ -203,10 +204,11 @@ def load_receipt(path: str | Path) -> dict[str, Any]:
 
 def _route_attempted(route: str) -> list[str]:
     orders = {
-        "browser_native": ["browser_native"],
-        "agent_desktop": ["browser_native", "agent_desktop"],
-        "playwright_mcp": ["browser_native", "agent_desktop", "playwright_mcp"],
-        "playwright": ["browser_native", "agent_desktop", "playwright_mcp", "playwright"],
+        "orca_browser": ["orca_browser"],
+        "browser_native": ["orca_browser", "browser_native"],
+        "agent_desktop": ["orca_browser", "browser_native", "agent_desktop"],
+        "playwright_mcp": ["orca_browser", "browser_native", "agent_desktop", "playwright_mcp"],
+        "playwright": ["orca_browser", "browser_native", "agent_desktop", "playwright_mcp", "playwright"],
     }
     try:
         return orders[route]
@@ -220,7 +222,7 @@ def complete_receipt(
     displayed_timestamp: str,
     browser_state: dict[str, Any],
     events: list[str],
-    route: str = "browser_native",
+    route: str = "orca_browser",
     fallback: str = "none",
     vision: str = "native",
     vision_fallback_reason: str | None = None,
@@ -233,7 +235,8 @@ def complete_receipt(
         raise ValueError("displayed_timestamp diverges")
     if browser_state.get("scheduled_list") != "confirmed":
         raise ValueError("scheduled_list was not confirmed")
-    validate_schedule_events(events, route)
+    attempted = _route_attempted(route)
+    validate_schedule_events(events, route, route_attempted=attempted)
     if vision == "accessibility_tree":
         if not browser_state.get("accessibility_evidence"):
             raise ValueError("accessibility_evidence is required")
@@ -241,7 +244,10 @@ def complete_receipt(
         raise ValueError("screenshot_evidence is required")
     if not browser_state.get("post_identity_evidence"):
         raise ValueError("post_identity_evidence is required")
-    attempted = _route_attempted(route)
+    if route_reasons is None:
+        if len(attempted) > 1:
+            raise ValueError("route reasons are required for every fallback route")
+        route_reasons = {route: f"{route} route confirmed"}
     receipt.update(
         {
             "displayed_timestamp": displayed_timestamp,
@@ -251,8 +257,9 @@ def complete_receipt(
             "vision_fallback_reason": vision_fallback_reason,
             "route_attempted": attempted,
             "browser_attempted": True,
-            "route_reasons": route_reasons or {route: f"{route} route confirmed"},
+            "route_reasons": route_reasons,
             "agent_desktop_attempted": "agent_desktop" in attempted,
+            "orca_browser_attempted": "orca_browser" in attempted,
             "playwright_mcp_attempted": "playwright_mcp" in attempted,
             "evidence_status": "real_existing_post",
             "date_selected": "pass",
