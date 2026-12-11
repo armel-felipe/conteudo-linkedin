@@ -4,7 +4,7 @@ Este documento define a rota normativa para qualquer skill ou script que opere
 um navegador no pipeline editorial. A cadeia de browser é sempre:
 
 ```text
-browser_native → agent_desktop → playwright_mcp → stop
+orca_browser → browser_native → agent_desktop → playwright_mcp → stop
 ```
 
 O **modo de visão** é uma dimensão ortogonal à cadeia de browser: `native` (o
@@ -16,16 +16,19 @@ passo da cadeia.
 
 Os nomes normativos das rotas de browser são:
 
-- `browser_native`: primeira tentativa em host com browser embutido
-  (Desktop). Deve abrir ou selecionar a aba pelo CUA embedded browser, capturar
+- `orca_browser`: primeira tentativa, usando `ORCA tab`/`ORCA goto`/`ORCA
+  snapshot`/`ORCA click` do Orca CLI, na aba do worktree ativo. Verifica o estado
+  da sessão; antes da primeira mutação, confirmar com o autor o nome da conta
+  LinkedIn visível. Se a conta estiver errada ou não puder ser confirmada, parar.
+  Login ausente exige parar para login manual nessa mesma sessão.
+- `browser_native`: segunda tentativa, navegador embutido exposto pelo harness do agente, distinto
+  da aba do Orca (CUA embedded browser). Quando disponível, deve abrir ou selecionar a aba, capturar
   screenshot e usar visão nativa para localizar, ler e confirmar elementos antes
-  de qualquer mutação; ela também resume conteúdo, data, hora, botões, menus e
-  prévia.
+  de qualquer mutação; também resume conteúdo, data, hora, botões, menus e prévia.
 - `agent_desktop`: rota de mutação no desktop, executada pela CLI
   `agent-desktop` sobre o Chrome já aberto e autenticado. Lê a árvore de
   acessibilidade, confirma o nome da conta LinkedIn visível com o autor antes da
-  primeira mutação e nunca lê senha, cookie ou token. É a rota preferida quando o
-  navegador embutido não expõe ferramentas utilizáveis.
+  primeira mutação e nunca lê senha, cookie ou token.
 - `playwright_mcp`: último recurso de mutação. Usa o Playwright MCP com perfil
   Chrome próprio e persistente, distinto do CDP do OpenWork, que não suporta
   criação de aba. Na primeira execução, se o perfil não estiver autenticado, a
@@ -58,16 +61,19 @@ Termos de resultado:
 
 ## Ordem e limite do fallback
 
-1. Registrar a intenção, verificar se as ferramentas do navegador embutido
-   existem e, quando existirem, abrir/selecionar a aba e capturar
-   `screenshot+nativa`. Ferramenta ausente é `unavailable`, não falha de mutação.
-2. Se o navegador embutido não estiver disponível ou falhar **antes do envio**
-   (`dispatched: false` e `mayHaveChangedState: false`), usar `agent_desktop`
-   sobre o Chrome aberto. Antes de mutar, confirmar com o
+1. Registrar a intenção e verificar primeiro se o Orca CLI, a sessão e a aba do
+   worktree estão disponíveis. Se estiverem, abrir/selecionar a aba e capturar
+   screenshot. Indisponibilidade é `unavailable`, não falha de mutação.
+2. Se Orca estiver indisponível ou falhar **antes do envio**
+   (`dispatched: false` e `mayHaveChangedState: false`), tentar `browser_native`;
+   se essa rota também estiver indisponível ou falhar antes do envio, usar
+   `agent_desktop` sobre o Chrome aberto. Antes de mutar, confirmar com o
    autor o nome da conta LinkedIn visível; se não for a conta esperada, parar.
    Ler a tela pela árvore de acessibilidade quando não houver screenshot.
-3. Se o Chrome externo não estiver disponível ou a conta não puder ser
-   confirmada, tentar `playwright_mcp` com o perfil próprio. Se a página abrir em
+3. Se `agent_desktop` estiver indisponível ou falhar antes do envio, tentar
+   `playwright_mcp` com o perfil próprio. Se a identidade da conta estiver errada
+   ou não puder ser confirmada, parar; não tentar outra conta ou perfil. Se a
+   página abrir em
    login/`authwall`, parar com `auth_required` e pedir login manual na janela do
    Playwright; nunca tentar credenciais.
 4. Se uma ação puder ter sido enviada ou o resultado continuar incerto, não
@@ -75,7 +81,9 @@ Termos de resultado:
    `fail_closed`.
 5. O script `playwright` via CDP permanece read-only e serve apenas a diagnóstico;
    não o confundir com Playwright MCP nem usá-lo para mutação.
-6. Se nenhuma rota de mutação segura estiver disponível, registrar a rota efetiva
+6. Um `auth_required` no Orca pede login manual na própria sessão Orca; não
+   trocar de perfil como fallback para contornar a autenticação.
+7. Se nenhuma rota de mutação segura estiver disponível, registrar a rota efetiva
    e parar. Não abrir outro composer nem inferir sucesso.
 
 Fallback mutável exige evidência de que a tentativa anterior não foi enviada e
@@ -83,7 +91,7 @@ não alterou estado. Em especial, timeout, desconexão ou erro após o envio de 
 ação deve ser tratado como `ambiguous_mutation`, não como autorização para repetir.
 
 Toda operação deve registrar, no artefato ou log persistente, pelo menos a rota
-efetiva (`browser_native`, `agent_desktop`, `playwright_mcp`, `playwright` ou
+efetiva (`orca_browser`, `browser_native`, `agent_desktop`, `playwright_mcp`, `playwright` ou
 `stop`), o modo de visão (`native`, `image-analyzer` ou `accessibility_tree`), o
 tipo de operação, o motivo, o resultado e, quando houver, a verificação do estado
 após a mutação. A ausência de registro torna a
@@ -93,10 +101,10 @@ operação não auditável e impede sua aprovação.
 
 Para abrir, ler, localizar elementos, capturar estado ou inspecionar uma tela:
 
-- usar `browser_native` primeiro, tratando ferramenta ausente como
+- usar `orca_browser` primeiro, tratando CLI/sessão/aba ausente como
   `unavailable` e seguindo para a próxima rota;
-- usar `agent_desktop` quando o navegador embutido não estiver disponível ou
-  falhar antes do envio;
+- usar `browser_native` em seguida; depois `agent_desktop` quando as rotas
+  embutidas não estiverem disponíveis ou falharem antes do envio;
 - usar `playwright_mcp` com perfil próprio quando o Chrome externo não puder ser
   usado, parando em `auth_required` se o perfil não estiver autenticado;
 - permitir `playwright` somente como diagnóstico read-only, depois da tentativa visual;
@@ -114,10 +122,12 @@ Publicar, agendar, reagendar e excluir são mutações de alto risco. Para cada
 uma delas:
 
 - confirmar o alvo, o conteúdo e a intenção antes do envio;
-- usar `browser_native` como primeira tentativa e `agent_desktop` quando ela não
-  estiver disponível ou falhar antes do envio;
+- usar `orca_browser` como primeira tentativa, depois `browser_native` e
+  `agent_desktop` quando cada rota anterior estiver indisponível ou falhar antes
+  do envio;
 - confirmar o nome da conta LinkedIn visível antes da primeira mutação por
-  `agent_desktop`;
+  `orca_browser` ou `agent_desktop`; se estiver errada ou não puder ser
+  confirmada, parar sem trocar de conta/perfil;
 - usar `playwright_mcp` com perfil próprio como último recurso, parando em
   `auth_required` quando o login manual for necessário;
 - usar `image-analyzer` quando não houver visão nativa ou ela falhar; usar

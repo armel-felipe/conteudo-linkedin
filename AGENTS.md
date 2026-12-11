@@ -112,12 +112,13 @@ O histórico dos markers (`<!-- agendado: ... -->`) acompanha o arquivo. Em qual
 
 - `.env` nunca vai para o git; credenciais nunca em chat, arquivos ou commits.
 - Publicação usa apenas sessões já autenticadas (navegador do OpenWork, Chrome aberto via `agent-desktop` ou perfil próprio do Playwright). Nunca pedir, ler ou digitar credenciais.
-- **Rota obrigatória de publicação:** `browser_native → agent_desktop → playwright_mcp → stop`.
-  - `browser_native`: detectar capacidade antes de usar. Ferramenta ausente ou renomeada na migração do OpenCode v2 é `unavailable`, não falha de mutação.
-  - `agent_desktop`: usar a CLI `agent-desktop` no Chrome já aberto quando o navegador embutido não estiver disponível ou falhar antes do envio. Antes da primeira mutação, confirmar com o autor o nome da conta LinkedIn visível; se não for a conta esperada, parar. Ler a tela pela árvore de acessibilidade quando não houver screenshot.
+- **Rota obrigatória de publicação:** `orca_browser → browser_native → agent_desktop → playwright_mcp → stop`.
+  - `orca_browser`: primeiro, usar o navegador embutido do Orca via CLI, na aba/worktree do projeto. Detectar CLI, sessão e aba antes de agir; antes da primeira mutação, confirmar com o autor o nome da conta LinkedIn visível. Se a conta não for a esperada ou não puder ser confirmada, parar. Login ausente exige parar e pedir login manual na própria sessão Orca.
+  - `browser_native`: navegador embutido exposto pelo harness do agente, distinto do Orca. Tentar quando Orca estiver indisponível ou falhar comprovadamente antes do envio. Ferramenta ausente ou renomeada na migração do OpenCode v2 é `unavailable`, não falha de mutação.
+  - `agent_desktop`: usar a CLI `agent-desktop` no Chrome já aberto quando as rotas embutidas anteriores não estiverem disponíveis ou falharem antes do envio. Antes da primeira mutação, confirmar com o autor o nome da conta LinkedIn visível; se não for a conta esperada ou não puder ser confirmada, parar. Ler a tela pela árvore de acessibilidade quando não houver screenshot.
   - `playwright_mcp`: último recurso de mutação, com perfil Chrome próprio e persistente, sem usar o CDP do OpenWork. Se a página abrir em login/`authwall`, parar com `auth_required` e pedir login manual na janela do Playwright; nunca tentar credenciais.
   - `playwright`: script CDP read-only, somente diagnóstico.
-  - Resultado ambíguo após envio exige inspeção de estado e `fail_closed`, nunca repetição. O modo de visão (`native`, `image-analyzer` ou `accessibility_tree`) é ortogonal à cadeia.
+  - Só avançar na ordem após indisponibilidade ou falha comprovada antes do envio. Login necessário na rota Orca pede intervenção manual ali; resultado ambíguo após envio exige inspeção de estado e `fail_closed`, nunca fallback/repetição. O modo de visão (`native`, `image-analyzer` ou `accessibility_tree`) é ortogonal à cadeia.
 - **Encerramento do navegador (obrigatório):** ao término de qualquer execução que tenha aberto o browser (Bloco 3 / `publicar-linkedin` ou tarefas de browser em geral), encerrar a sessão do browser: fechar as abas abertas pela tarefa; quando só restar a última aba (que a ferramenta não permite fechar), navegá-la para `about:blank`. Nunca deixar a página de trabalho (ex.: LinkedIn) aberta ao concluir.
 
 ## Estados de conteúdo
