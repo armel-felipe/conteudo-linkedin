@@ -1,0 +1,53 @@
+topics:
+- id: topic_author_20261213_a_ia_no_meu_ano_ferramentas_modelos_e_organizacao_do_trabalho
+  origin: author_material
+  title: 'A IA no meu ano: ferramentas, modelos e organização do trabalho'
+  pillars:
+  - ia_aplicada
+  signals: []
+  central_question: Como a experimentação com modelos, agentes e ambientes de trabalho
+    alterou a forma como o autor desenvolve e coordena projetos em 2026?
+  possible_thesis: Na experiência do autor em 2026, a escolha dos modelos importa,
+    mas também importa o ambiente que organiza projetos e ajuda a manter o contexto
+    de cada frente de trabalho.
+  author_connection: Relato em primeira pessoa sobre uso e experimentação com ferramentas
+    de IA ao longo de 2026, com projetos concretos e comparação explicitamente limitada
+    à experiência pessoal. O texto não atribui ao autor experiência que não tenha
+    relatado nem atribui a construção do Dash.r ao OpenCode.
+  novelty:
+    verdict: new
+    new_case: Relato inédito da evolução pessoal do autor em 2026, de VS Code e CLI
+      a OpenWork, Telegram e Orca, com experimentação de modelos locais e comerciais,
+      experiência com Hermes e projetos concretos; difere do post sobre o pipeline
+      no OpenWork e do topic sobre memória persistente e isolamento de contexto entre
+      projetos.
+  diversity:
+    context:
+    - personal_software_development_and_multi_project_work
+    mechanism:
+    - model_experimentation_agent_runtime_and_integrated_project_workspace
+    actor:
+    - ai_agents
+    - individual_software_developer
+    change_type:
+    - personal_ai_toolchain_evolution_and_project_focus_management
+  draft_file: content/published/contribuicao-ia-no-seu-ano-2026.md
+  evidence_brief: research/briefs/contribuicao_ia_no_seu_ano_2026.md
+  diversity_score:
+    distance_from_recent_topics: 8.5
+    closest_topics: &id001
+    - topic_20261109_01
+    - topic_20261109_03
+    - topic_author_20261115_a_ia_muda_a_estrutura_das_organizacoes_nao_so_as_tarefas
+    overlap: &id002
+    - actor
+    explanation: 'Sobreposição recente em: actor.'
+  diversity_gate:
+    decision: pass
+    minimum_distance: 7.0
+    distance: 8.5
+    distance_from_recent_topics: 8.5
+    closest_topics: *id001
+    overlap: *id002
+    explanation: 'Sobreposição recente em: actor.'
+  status: published

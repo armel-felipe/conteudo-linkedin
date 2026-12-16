@@ -329,3 +329,38 @@ def test_author_topic_ignores_blocked_topics_in_diversity_comparison(tmp_path):
     assert result["result"] == "created"
     assert topic["status"] == "drafted"
     assert "topic_old_blocked" not in topic["diversity_gate"]["closest_topics"]
+
+
+def test_author_topic_history_accepts_archived_draft_file(tmp_path):
+    draft, _, topics_file, _ = make_inputs(tmp_path)
+    archived = tmp_path / "content" / "arquived" / "old-post.md"
+    archived.parent.mkdir(parents=True)
+    archived.write_text("Old archived post.\n", encoding="utf-8")
+    history = {
+        "topics": [
+            {
+                "id": "topic_archived_01",
+                "origin": "author_material",
+                "status": "archived",
+                "draft_file": "content/arquived/old-post.md",
+                "diversity": {
+                    "context": ["old_context"],
+                    "mechanism": ["old_mechanism"],
+                    "actor": ["old_actor"],
+                    "change_type": ["old_change"],
+                },
+            }
+        ]
+    }
+    topics_file.write_text(yaml.safe_dump(history, allow_unicode=True), encoding="utf-8")
+
+    result = create_author_topic(
+        request_for("content/drafts/author-source.md", "research/briefs/evidence.md"),
+        root=tmp_path,
+        topics_file=topics_file,
+        recent_topics=[recent_topic()],
+        conversion_date=date(2026, 10, 30),
+    )
+
+    assert result["result"] == "created"
+    assert draft.is_file()

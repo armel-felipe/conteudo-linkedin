@@ -1,0 +1,506 @@
+research_coverage:
+  runs:
+    - run_id: run_20261215_001
+      as_of: 2026-12-15
+      window_start: 2026-11-15
+      window_end: 2026-12-15
+      locale:
+        primary_language: en
+        target_region: global
+        additional_languages: [pt-BR]
+      planned_queries:
+        - {query: "AI agents production deployment evaluation cost enterprise", tool: last30days, providers: [grounding, reddit, hackernews, linkedin, arxiv], language: en, region: global, purpose: supporting}
+        - {query: "last mile delivery reliability cost customer promise", tool: last30days, providers: [grounding, reddit, hackernews, linkedin, arxiv], language: en, region: global, purpose: supporting}
+        - {query: "frontline operations leadership autonomy accountability", tool: last30days, providers: [grounding, reddit, hackernews, linkedin, arxiv], language: en, region: global, purpose: supporting}
+        - {query: "future of work jobs skills reskilling Brazil", tool: last30days, providers: [grounding, reddit, hackernews, linkedin, arxiv], language: en, region: BR, purpose: supporting}
+        - {query: "operational resilience AI governance compliance incident", tool: last30days, providers: [grounding, reddit, hackernews, linkedin, arxiv], language: en, region: global, purpose: supporting}
+        - {query: "food supply chain waste sustainability margins", tool: last30days, providers: [grounding, reddit, hackernews, linkedin, arxiv], language: en, region: global, purpose: supporting}
+        - {query: "food delivery platforms Brazil competition restaurants couriers", tool: last30days, providers: [grounding, reddit, hackernews, linkedin, arxiv], language: pt-BR, region: BR, purpose: supporting}
+        - {query: "AI agents enterprise production deployments failures evaluation cost", tool: host_search, providers: [], language: en, region: global, purpose: supporting, category: news}
+        - {query: "last mile delivery logistics reliability customer cost recent changes", tool: host_search, providers: [], language: en, region: global, purpose: disconfirming, category: news}
+        - {query: "operations leadership frontline accountability autonomy productivity", tool: host_search, providers: [], language: en, region: global, purpose: disconfirming, category: news}
+        - {query: "future of work employment observed data projections reskilling Brazil", tool: host_search, providers: [], language: pt-BR, region: BR, purpose: disconfirming, category: news}
+        - {query: "operational resilience AI governance compliance incident enforcement", tool: host_search, providers: [], language: en, region: global, purpose: disconfirming, category: news}
+        - {query: "food industry sustainability margin waste supply chain climate", tool: host_search, providers: [], language: en, region: global, purpose: disconfirming, category: news}
+        - {query: "Brazil iFood 99Food Keeta delivery competition restaurant couriers", tool: host_search, providers: [], language: pt-BR, region: BR, purpose: disconfirming, category: news}
+        - {query: "AI small language model benchmark cost per task operational routing classification", tool: host_search, providers: [], language: en, region: global, purpose: disconfirming, category: news}
+      executed_queries:
+        - {query: "AI agents production deployment enterprise workflow", tool: last30days, providers: [grounding, reddit, hackernews, linkedin, arxiv], language: en, region: global, purpose: supporting}
+        - {query: "AI agent evaluation benchmark reliability production", tool: last30days, providers: [grounding, reddit, hackernews, linkedin, arxiv], language: en, region: global, purpose: supporting}
+        - {query: "AI agent cost per task model routing operational costs", tool: last30days, providers: [grounding, reddit, hackernews, linkedin, arxiv], language: en, region: global, purpose: supporting}
+        - {query: "AI agent pilot abandoned failure human oversight production", tool: last30days, providers: [grounding, reddit, hackernews, linkedin, arxiv], language: en, region: global, purpose: disconfirming}
+        - {query: "last mile delivery reliability on time promise", tool: last30days, providers: [grounding, reddit, hackernews, linkedin, arxiv], language: en, region: global, purpose: supporting}
+        - {query: "last mile delivery cost per stop routing density", tool: last30days, providers: [grounding, reddit, hackernews, linkedin, arxiv], language: en, region: global, purpose: supporting}
+        - {query: "delivery failure customer recovery reattempt WISMO", tool: last30days, providers: [grounding, reddit, hackernews, linkedin, arxiv], language: en, region: global, purpose: disconfirming}
+        - {query: "frontline decision rights autonomy operations", tool: last30days, providers: [grounding, reddit, hackernews, linkedin, arxiv], language: en, region: global, purpose: supporting}
+        - {query: "delegation accountability supervisor escalation operations", tool: last30days, providers: [grounding, reddit, hackernews, linkedin, arxiv], language: en, region: global, purpose: supporting}
+        - {query: "employee empowerment operational controls quality failures", tool: last30days, providers: [grounding, reddit, hackernews, linkedin, arxiv], language: en, region: global, purpose: disconfirming}
+        - {query: "AI task change job redesign workforce skills", tool: last30days, providers: [grounding, reddit, hackernews, linkedin, arxiv], language: en, region: BR, purpose: supporting}
+        - {query: "Brazil workforce AI employment reskilling training", tool: last30days, providers: [grounding, reddit, hackernews, linkedin, arxiv], language: pt-BR, region: BR, purpose: supporting}
+        - {query: "AI jobs displacement evidence limitations projections", tool: last30days, providers: [grounding, reddit, hackernews, linkedin, arxiv], language: en, region: global, purpose: disconfirming}
+        - {query: "AI governance regulation enforcement operational resilience", tool: last30days, providers: [grounding, reddit, hackernews, linkedin, arxiv], language: en, region: global, purpose: supporting}
+        - {query: "AI agent security incident response resilience", tool: last30days, providers: [grounding, reddit, hackernews, linkedin, arxiv], language: en, region: global, purpose: supporting}
+        - {query: "AI compliance guidance nonbinding implementation burden", tool: last30days, providers: [grounding, reddit, hackernews, linkedin, arxiv], language: en, region: global, purpose: disconfirming}
+        - {query: "food waste reduction retail supply chain margin", tool: last30days, providers: [grounding, reddit, hackernews, linkedin, arxiv], language: en, region: global, purpose: supporting}
+        - {query: "food supply chain climate risk cost resilience", tool: last30days, providers: [grounding, reddit, hackernews, linkedin, arxiv], language: en, region: global, purpose: supporting}
+        - {query: "food sustainability scope 3 growth tradeoff evidence", tool: last30days, providers: [grounding, reddit, hackernews, linkedin, arxiv], language: en, region: global, purpose: disconfirming}
+        - {query: "iFood 99Food Keeta Brasil expansão cidades concorrência", tool: last30days, providers: [grounding, reddit, hackernews, linkedin, arxiv], language: pt-BR, region: BR, purpose: supporting}
+        - {query: "Brasil delivery restaurantes comissões exclusividade promoções", tool: last30days, providers: [grounding, reddit, hackernews, linkedin, arxiv], language: pt-BR, region: BR, purpose: supporting}
+        - {query: "food delivery Brasil subsídios margens entregadores concorrência", tool: last30days, providers: [grounding, reddit, hackernews, linkedin, arxiv], language: pt-BR, region: BR, purpose: disconfirming}
+        - {query: "AI agents enterprise production deployments failures evaluation cost December 2026 November 2026", tool: host_search, providers: [], language: en, region: global, purpose: supporting, category: news}
+        - {query: "last mile delivery logistics reliability customer cost operational changes December 2026 November 2026", tool: host_search, providers: [], language: en, region: global, purpose: disconfirming, category: news}
+        - {query: "operations leadership frontline accountability autonomy productivity debate December 2026", tool: host_search, providers: [], language: en, region: global, purpose: disconfirming, category: news}
+        - {query: "future of work employment observed data projections reskilling Brazil December 2026 November 2026", tool: host_search, providers: [], language: pt-BR, region: BR, purpose: disconfirming, category: news}
+        - {query: "operational resilience AI governance compliance incident December 2026 November 2026", tool: host_search, providers: [], language: en, region: global, purpose: disconfirming, category: news}
+        - {query: "food industry sustainability margin waste supply chain climate change December 2026", tool: host_search, providers: [], language: en, region: global, purpose: disconfirming, category: news}
+        - {query: "Brazil iFood 99Food Keeta delivery competition restaurant couriers December 2026 November 2026", tool: host_search, providers: [], language: pt-BR, region: BR, purpose: disconfirming, category: news}
+        - {query: "AI small language model benchmark cost per task operational routing classification December 2026", tool: host_search, providers: [], language: en, region: global, purpose: disconfirming, category: news}
+      route_status:
+        - {tool: last30days, provider: grounding, status: used}
+        - {tool: last30days, provider: reddit, status: used}
+        - {tool: last30days, provider: hackernews, status: used}
+        - {tool: last30days, provider: linkedin, status: used}
+        - {tool: last30days, provider: arxiv, status: no_results}
+        - {tool: last30days, provider: x, status: unavailable}
+        - {tool: host_search, provider: unknown, category: news, status: used}
+      manual_categories_used: [news]
+      unavailable_categories: []
+      coverage_gaps:
+        - "X/Twitter was unavailable because Safari cookie access returned Permission denied; no X results were included."
+        - "arXiv returned zero papers across the last30days runs."
+        - "Last30days retrieved broad, mixed-relevance results in several fronts; only individually source-grounded candidates were retained."
+        - "Global English searches do not establish local evidence for every front; Brazil-specific evidence was separately searched for future-of-work and food-delivery."
+        - "Counterpoint searches were executed in the last30days plans; for several fronts they returned limited directly relevant material, so single-source candidates remain provisional."
+signals:
+  - id: signal_20261215_001
+    title: "Enterprise agent success is being measured beyond answer quality"
+    pillars: [ia_aplicada]
+    source: {type: article, publisher: CIO, url: "https://www.cio.com/article/4254556/7-agentic-ai-pitfalls-hiding-behind-successful-pilots.html", published_at: 2026-12-02}
+    observation: "CIO reports that Samsara counts a support resolution only after the customer confirms the problem was solved, and says trace review helped improve first-attempt plan accuracy to above 90%."
+    analysis_lens:
+      reported_fact: "The article reports the customer-confirmation criterion and the company's stated accuracy improvement."
+      source_interpretation: "The article argues that usage and ticket-closure metrics can overstate whether an agent completed useful work."
+      analysis_hypothesis: "Operational evaluation may need a downstream outcome signal rather than a fluent answer or successful run status."
+    debate: {side_a: "Task completion and customer confirmation are better measures of agent value.", side_b: "Outcome measures can be slower and harder to attribute than run-level metrics."}
+    evidence: ["CIO, 2026-12-02: https://www.cio.com/article/4254556/7-agentic-ai-pitfalls-hiding-behind-successful-pilots.html"]
+    possible_angle: "How to define an agent success metric that cannot be inflated by activity."
+    author_connection: "unknown"
+    scores: {freshness: 8, relevance: 9, debate: 8, evidence: 7, author_fit: 8, originality: 7, linkedin_fit: 8}
+    created_at: 2026-12-15
+    status: discovered
+    diversity: {context: [enterprise_support], mechanism: [outcome_evaluation], actor: [operations_team], change_type: [measurement_change]}
+    source_metadata: {source_class: technology_media, language: en, region: global, sponsored: unknown, independence_group: cio}
+  - id: signal_20261215_002
+    title: "Production agents are being governed like reliability-critical services"
+    pillars: [ia_aplicada, riscos_compliance_resiliencia]
+    source: {type: article, publisher: InfoWorld, url: "https://www.infoworld.com/article/4255819/the-missing-sre-control-plane-how-to-govern-ai-agent-actions-in-production.html", published_at: 2026-12-02}
+    observation: "InfoWorld describes agent controls spanning identity and access, reliability limits, cost caps, and action tracing."
+    analysis_lens:
+      reported_fact: "The article groups controls into four layers and recommends separate enforcement for each."
+      source_interpretation: "It frames production agent oversight as an SRE control-plane problem rather than a prompt-only problem."
+      analysis_hypothesis: "Existing operational reliability practices may be adapted to make agent permissions, budgets, and interventions testable."
+    debate: {side_a: "A shared control plane can make agent operations auditable and bounded.", side_b: "A centralized control plane may add complexity and still miss workflow-specific risks."}
+    evidence: ["InfoWorld, 2026-12-02: https://www.infoworld.com/article/4255819/the-missing-sre-control-plane-how-to-govern-ai-agent-actions-in-production.html"]
+    possible_angle: "The operational controls that matter once an agent can write to production systems."
+    author_connection: "unknown"
+    scores: {freshness: 8, relevance: 9, debate: 7, evidence: 6, author_fit: 8, originality: 7, linkedin_fit: 8}
+    created_at: 2026-12-15
+    status: discovered
+    diversity: {context: [enterprise_technology], mechanism: [least_privilege_and_observability], actor: [sre_and_security], change_type: [control_plane_adoption]}
+    source_metadata: {source_class: technology_media, language: en, region: global, sponsored: unknown, independence_group: infoworld}
+  - id: signal_20261215_003
+    title: "Organizations report emergency controls for deployed AI agents"
+    pillars: [ia_aplicada, riscos_compliance_resiliencia]
+    source: {type: article, publisher: OECD.AI, url: "https://oecd.ai/en/wonk/governing-agentic-ai-early-findings-from-the-haip-2.0-reporting-framework", published_at: 2026-12-01}
+    observation: "Early findings from the HAIP 2.0 reporting framework say 18 of 26 participating organizations developing or deploying agents reported agent-specific post-deployment emergency controls."
+    analysis_lens:
+      reported_fact: "The reported share is 18 of 26 organizations (69%), according to the framework's early findings."
+      source_interpretation: "The report describes prevention, detection, and response as complementary control layers."
+      analysis_hypothesis: "The ability to interrupt or revoke an agent may be becoming a baseline operational requirement, though the sample is small."
+    debate: {side_a: "Emergency interruption and permission revocation should be standard controls.", side_b: "A small, self-reported sample does not establish prevalence or effectiveness."}
+    evidence: ["OECD.AI, 2026-12-01: https://oecd.ai/en/wonk/governing-agentic-ai-early-findings-from-the-haip-2.0-reporting-framework"]
+    possible_angle: "What a kill switch proves - and what it still does not prove - about agent governance."
+    author_connection: "unknown"
+    scores: {freshness: 8, relevance: 9, debate: 8, evidence: 8, author_fit: 8, originality: 7, linkedin_fit: 8}
+    created_at: 2026-12-15
+    status: discovered
+    diversity: {context: [organizational_governance], mechanism: [emergency_interruption], actor: [risk_and_ai_teams], change_type: [control_adoption]}
+    source_metadata: {source_class: intergovernmental_report, language: en, region: global, sponsored: false, independence_group: oecd}
+  - id: signal_20261215_004
+    title: "AI-related cyber incidents expose a reporting and coordination gap"
+    pillars: [riscos_compliance_resiliencia, ia_aplicada]
+    source: {type: report, publisher: Australian Department of the Prime Minister and Cabinet, url: "https://www.pmc.gov.au/resources/rapid-review-australian-government-arrangements-ai-driven-cyber-incident/executive-summary", published_at: 2026-11-20}
+    observation: "An Australian government review of an AI-driven cyber incident affecting Services Australia found the initial disclosure was delayed and inadequate, and recommended considering time-bound incident reporting."
+    analysis_lens:
+      reported_fact: "The review says the incident occurred in June, was detected in August, and disclosed in September."
+      source_interpretation: "It argues existing government incident processes were not designed for novel AI-related incidents."
+      analysis_hypothesis: "Incident response may need explicit escalation and notification pathways for AI-enabled events."
+    debate: {side_a: "AI developers should face clearer and faster incident reporting expectations.", side_b: "Reporting duties need definitions that distinguish model issues from ordinary cyber incidents."}
+    evidence: ["Australian PM&C review, 2026-11-20: https://www.pmc.gov.au/resources/rapid-review-australian-government-arrangements-ai-driven-cyber-incident/executive-summary"]
+    possible_angle: "When an AI incident is also a coordination failure between institutions."
+    author_connection: "unknown"
+    scores: {freshness: 8, relevance: 8, debate: 8, evidence: 9, author_fit: 7, originality: 8, linkedin_fit: 8}
+    created_at: 2026-12-15
+    status: discovered
+    diversity: {context: [public_sector_cybersecurity], mechanism: [incident_disclosure], actor: [government_and_ai_developers], change_type: [reporting_expectation]}
+    source_metadata: {source_class: government_report, language: en, region: AU, sponsored: false, independence_group: australian_government}
+  - id: signal_20261215_005
+    title: "A 15-day agent run turns long-horizon autonomy into a visible engineering test"
+    pillars: [ia_aplicada]
+    source: {type: hacker_news, publisher: Hacker News / Show HN, url: "https://cribbinsb.github.io/nanocodec/", published_at: 2026-12-12}
+    observation: "A Show HN project describes leaving AI agents running for 15 days to build a video codec."
+    analysis_lens:
+      reported_fact: "The project author presents a long-running agent experiment and its resulting codec project."
+      source_interpretation: "The submission positions sustained autonomous execution as a practical demonstration."
+      analysis_hypothesis: "Long run duration alone may obscure the human supervision, retries, and quality checks needed to reach a usable result."
+    debate: {side_a: "Long-running agent projects demonstrate expanding capability.", side_b: "Duration and a demo do not establish reliability, reproducibility, or low supervision cost."}
+    evidence: ["Show HN, 2026-12-12: https://cribbinsb.github.io/nanocodec/"]
+    possible_angle: "The difference between an agent running for days and an operation that can be trusted for days."
+    author_connection: "unknown"
+    scores: {freshness: 9, relevance: 7, debate: 8, evidence: 5, author_fit: 7, originality: 8, linkedin_fit: 7}
+    created_at: 2026-12-15
+    status: discovered
+    diversity: {context: [software_development], mechanism: [long_horizon_execution], actor: [independent_builder], change_type: [capability_demonstration]}
+    source_metadata: {source_class: community_project, language: en, region: global, sponsored: unknown, independence_group: hacker_news}
+  - id: signal_20261215_006
+    title: "A Brazilian bank is opening an MCP interface for AI agents"
+    pillars: [ia_aplicada]
+    source: {type: hacker_news, publisher: Hacker News / Nubank, url: "https://nu-mcp.nubank.com.br/?lang=en", published_at: 2026-12-15}
+    observation: "Nubank's MCP site was submitted to Hacker News as an interface for AI agents."
+    analysis_lens:
+      reported_fact: "The linked first-party page presents a Nubank MCP endpoint."
+      source_interpretation: "The launch signals an attempt to expose financial services through an agent-compatible protocol."
+      analysis_hypothesis: "Financial institutions may shift from building only consumer-facing apps toward defining permissioned agent access."
+    debate: {side_a: "Agent-compatible interfaces can make financial workflows more accessible.", side_b: "Delegated access raises questions about identity, consent, fraud, and accountability."}
+    evidence: ["Nubank MCP: https://nu-mcp.nubank.com.br/?lang=en", "Hacker News discussion, 2026-12-15 (122 points, 59 comments): https://nu-mcp.nubank.com.br/?lang=en"]
+    possible_angle: "What must be designed before an AI agent can act through a banking interface."
+    author_connection: "unknown"
+    scores: {freshness: 10, relevance: 8, debate: 8, evidence: 6, author_fit: 8, originality: 8, linkedin_fit: 8}
+    created_at: 2026-12-15
+    status: discovered
+    diversity: {context: [financial_services], mechanism: [agent_protocol_access], actor: [bank_and_customers], change_type: [interface_launch]}
+    source_metadata: {source_class: company_product, language: en, region: BR, sponsored: unknown, independence_group: nubank}
+  - id: signal_20261215_007
+    title: "Retailers are diversifying last-mile carriers for local flexibility"
+    pillars: [logistica_last_mile_cx]
+    source: {type: article, publisher: CNBC, url: "https://www.cnbc.com/2026/12/11/why-retailers-are-turning-to-more-last-mile-delivery-companies.html", published_at: 2026-12-11}
+    observation: "CNBC reports retailers are adding delivery partners and using more granular, ZIP-code-level decisions as e-commerce demand grows."
+    analysis_lens:
+      reported_fact: "OneRail's CEO told CNBC that parcel delivery on its platform increased more than 4,000% this year."
+      source_interpretation: "The article frames carrier flexibility and local decision-making as increasingly important."
+      analysis_hypothesis: "A broader carrier mix may improve resilience but increase the coordination burden across partners."
+    debate: {side_a: "More carrier options improve local fit and contingency capacity.", side_b: "More partners can add integration, service consistency, and accountability costs."}
+    evidence: ["CNBC, 2026-12-11: https://www.cnbc.com/2026/12/11/why-retailers-are-turning-to-more-last-mile-delivery-companies.html"]
+    possible_angle: "Carrier diversification as an operational tradeoff, not simply a procurement choice."
+    author_connection: "unknown"
+    scores: {freshness: 9, relevance: 9, debate: 7, evidence: 6, author_fit: 9, originality: 7, linkedin_fit: 8}
+    created_at: 2026-12-15
+    status: discovered
+    diversity: {context: [ecommerce_retail], mechanism: [carrier_diversification], actor: [retailers_and_carriers], change_type: [network_redesign]}
+    source_metadata: {source_class: business_media, language: en, region: US, sponsored: false, independence_group: cnbc}
+  - id: signal_20261215_008
+    title: "Delivery operators report prioritizing predictability over maximum speed"
+    pillars: [logistica_last_mile_cx]
+    source: {type: report, publisher: American Journal of Transportation / GEODIS, url: "https://www.ajot.com/news/geodis-us-final-mile-index", published_at: 2026-11-20}
+    observation: "The GEODIS US Final Mile Index says 76% of surveyed operators prioritized predictable delivery, while 6% prioritized the fastest possible delivery."
+    analysis_lens:
+      reported_fact: "The index reports a 10.5% year-over-year increase in its final-mile cost index in Q3 2026 and the stated delivery priorities."
+      source_interpretation: "The report argues shippers increasingly pay for certainty rather than speed."
+      analysis_hypothesis: "Promise reliability may become a more useful operational target than minimizing transit time."
+    debate: {side_a: "Predictability can improve customer trust and lower exception costs.", side_b: "Survey priorities may not reflect actual customer choices or performance under varied markets."}
+    evidence: ["GEODIS US Final Mile Index, 2026-11-20: https://www.ajot.com/news/geodis-us-final-mile-index"]
+    possible_angle: "Why the promise customers can plan around may matter more than the fastest possible delivery."
+    author_connection: "unknown"
+    scores: {freshness: 8, relevance: 9, debate: 7, evidence: 7, author_fit: 8, originality: 7, linkedin_fit: 8}
+    created_at: 2026-12-15
+    status: discovered
+    diversity: {context: [us_final_mile], mechanism: [promise_reliability], actor: [delivery_operators], change_type: [priority_shift]}
+    source_metadata: {source_class: industry_report, language: en, region: US, sponsored: true, independence_group: geodis_fareye}
+  - id: signal_20261215_009
+    title: "Retailers are revisiting carrier mix as peak surcharges raise delivery costs"
+    pillars: [logistica_last_mile_cx]
+    source: {type: article, publisher: Total Retail, url: "https://www.mytotalretail.com/article/peak-surcharges-are-here-and-retailers-carrier-strategies-need-to-catch-up/", published_at: 2026-12-08}
+    observation: "A Total Retail article says peak and fuel surcharges are raising parcel costs and recommends choosing carriers by package-level cost, on-time performance, and damage rates."
+    analysis_lens:
+      reported_fact: "The article says package prices were projected to rise in Q4 and describes carrier-specific fuel surcharges."
+      source_interpretation: "It argues retailers should adjust carrier choices by package and delivery zone rather than rely on a fixed annual mix."
+      analysis_hypothesis: "Flexible carrier allocation may protect margin, but only if service quality and total surcharges are compared on the same basis."
+    debate: {side_a: "Package-level carrier choice can reduce exposure to cost spikes and capacity shortages.", side_b: "Frequent rerouting may add operational complexity and regional carriers may carry similar surcharges."}
+    evidence: ["Total Retail, 2026-12-08: https://www.mytotalretail.com/article/peak-surcharges-are-here-and-retailers-carrier-strategies-need-to-catch-up/"]
+    possible_angle: "Why the carrier contract rate is not the same as the delivered cost of a package."
+    author_connection: "unknown"
+    scores: {freshness: 9, relevance: 9, debate: 8, evidence: 6, author_fit: 9, originality: 8, linkedin_fit: 8}
+    created_at: 2026-12-15
+    status: discovered
+    diversity: {context: [us_peak_parcel], mechanism: [carrier_surcharge_and_routing], actor: [retailers_and_carriers], change_type: [procurement_adjustment]}
+    source_metadata: {source_class: trade_media, language: en, region: US, sponsored: unknown, independence_group: total_retail}
+  - id: signal_20261215_010
+    title: "Inventory location and delivery density correlate with regional delay gaps"
+    pillars: [logistica_last_mile_cx]
+    source: {type: article, publisher: Supply Chain Insights, url: "https://supplychain-insights.media/insights/perth-delivery-delays-highlight-challenges-of-east-coast-inventory-concentration", published_at: 2026-12-10}
+    observation: "Shippit's analysis of 2026 deliveries found Perth had the highest delay share among five Australian metro areas, while Melbourne had the strongest on-time performance."
+    analysis_lens:
+      reported_fact: "The article reports 9.15% of Perth deliveries were delayed and 94.88% of Melbourne deliveries arrived on time."
+      source_interpretation: "The source points to east-coast inventory concentration and long freight corridors as contributors to Perth delays."
+      analysis_hypothesis: "Inventory placement may matter as much as last-mile routing when regions have unequal access to stock."
+    debate: {side_a: "Regional inventory can improve delivery reliability and reduce long handoffs.", side_b: "Local stock adds carrying cost and may not be justified by demand density."}
+    evidence: ["Supply Chain Insights, 2026-12-10: https://supplychain-insights.media/insights/perth-delivery-delays-highlight-challenges-of-east-coast-inventory-concentration"]
+    possible_angle: "Why a last-mile reliability problem may begin far upstream at inventory placement."
+    author_connection: "unknown"
+    scores: {freshness: 9, relevance: 8, debate: 7, evidence: 6, author_fit: 8, originality: 8, linkedin_fit: 8}
+    created_at: 2026-12-15
+    status: discovered
+    diversity: {context: [australian_regional_delivery], mechanism: [inventory_concentration], actor: [retailers_and_carriers], change_type: [network_reconfiguration]}
+    source_metadata: {source_class: trade_media, language: en, region: AU, sponsored: unknown, independence_group: shippit}
+  - id: signal_20261215_011
+    title: "Delegation without decision boundaries can increase escalation rather than autonomy"
+    pillars: [lideranca_operacoes]
+    source: {type: article, publisher: Wordelman Performance Works, url: "https://wordelmanperformanceworks.com/articles/delegated-decisions-clear-boundaries", published_at: 2026-12-04}
+    observation: "A leadership article describes teams being asked to take ownership while still lacking clarity on the decisions they may make."
+    analysis_lens:
+      reported_fact: "The article gives a dispatch-choice example in which a team lead repeatedly escalates decisions because local authority boundaries are unclear."
+      source_interpretation: "It argues responsibility is often delegated more clearly than authority."
+      analysis_hypothesis: "Clarifying scope, evidence, and exception paths may reduce unnecessary escalation without weakening controls."
+    debate: {side_a: "Explicit decision rights enable faster local action.", side_b: "Overly narrow rules can suppress judgment and shift risk to poorly defined exceptions."}
+    evidence: ["Wordelman Performance Works, 2026-12-04: https://wordelmanperformanceworks.com/articles/delegated-decisions-clear-boundaries"]
+    possible_angle: "Why telling people to take ownership is not the same as giving them authority."
+    author_connection: "unknown"
+    scores: {freshness: 8, relevance: 9, debate: 8, evidence: 5, author_fit: 9, originality: 8, linkedin_fit: 9}
+    created_at: 2026-12-15
+    status: discovered
+    diversity: {context: [frontline_operations], mechanism: [decision_rights], actor: [team_lead_and_supervisor], change_type: [delegation_redesign]}
+    source_metadata: {source_class: practitioner_blog, language: en, region: global, sponsored: unknown, independence_group: wordelman}
+  - id: signal_20261215_012
+    title: "Human involvement inside an AI workflow may outperform review only at the end"
+    pillars: [lideranca_operacoes, ia_aplicada]
+    source: {type: article, publisher: UNSW BusinessThink, url: "https://www.businessthink.unsw.edu.au/articles/ai-agents-human-accountability-workplace-workflows", published_at: 2026-12-01}
+    observation: "UNSW BusinessThink reports a study in an IT support company where human input inside the AI workflow was associated with faster ticket resolution and higher success than placing the human only at the end."
+    analysis_lens:
+      reported_fact: "The article attributes the comparison and employee-satisfaction finding to a study discussed by Yenni Tim."
+      source_interpretation: "It argues that workflow placement of human judgment affects both outcomes and employee experience."
+      analysis_hypothesis: "Human review may create more value when it shapes decisions before execution than when it merely checks completed output."
+    debate: {side_a: "In-workflow human judgment can improve resolution and preserve expertise.", side_b: "A single company study may not generalize, and earlier involvement can add cycle time."}
+    evidence: ["UNSW BusinessThink, 2026-12-01: https://www.businessthink.unsw.edu.au/articles/ai-agents-human-accountability-workplace-workflows"]
+    possible_angle: "The meaningful distinction between human-in-the-loop and human-at-the-end."
+    author_connection: "unknown"
+    scores: {freshness: 8, relevance: 9, debate: 8, evidence: 7, author_fit: 9, originality: 8, linkedin_fit: 9}
+    created_at: 2026-12-15
+    status: discovered
+    diversity: {context: [it_support], mechanism: [workflow_human_involvement], actor: [employees_and_ai_teams], change_type: [work_design]}
+    source_metadata: {source_class: university_business_media, language: en, region: AU, sponsored: unknown, independence_group: unsw}
+  - id: signal_20261215_013
+    title: "Frontline feedback is being framed as a decision-system input, not an automatic fix"
+    pillars: [lideranca_operacoes]
+    source: {type: article, publisher: OutcomesLab, url: "https://www.outcomeslab.com/insights/frontline-operations-thought-leadership-practical-choices-for-leaders", published_at: 2026-12-11}
+    observation: "An operations article argues frontline observations can identify work-system problems but do not, by themselves, prove which remedy should be adopted."
+    analysis_lens:
+      reported_fact: "The article distinguishes noticing a recurring obstacle from establishing that a proposed fix improves performance."
+      source_interpretation: "It recommends comparing proposed changes against existing controls and downstream outcomes."
+      analysis_hypothesis: "A structured test can preserve employee voice while avoiding the false choice between ignoring feedback and adopting every suggestion."
+    debate: {side_a: "Frontline proximity reveals problems hidden by aggregate reporting.", side_b: "People close to a failure may not see wider constraints or unintended effects."}
+    evidence: ["OutcomesLab, 2026-12-11: https://www.outcomeslab.com/insights/frontline-operations-thought-leadership-practical-choices-for-leaders"]
+    possible_angle: "Listening to the frontline without confusing an observation with a validated solution."
+    author_connection: "unknown"
+    scores: {freshness: 9, relevance: 8, debate: 8, evidence: 5, author_fit: 9, originality: 7, linkedin_fit: 8}
+    created_at: 2026-12-15
+    status: discovered
+    diversity: {context: [service_operations], mechanism: [frontline_feedback_testing], actor: [frontline_workers_and_leaders], change_type: [decision_process]}
+    source_metadata: {source_class: practitioner_blog, language: en, region: global, sponsored: unknown, independence_group: outcomeslab}
+  - id: signal_20261215_014
+    title: "Brazilian workforce analysis separates task exposure from job replacement"
+    pillars: [futuro_do_trabalho]
+    source: {type: report, publisher: Firjan, url: "https://www.firjan.com.br/noticias/firjan-apenas-37-dos-trabalhadores-brasileiros-estao-em-profissoes-ameacadas-pelas-novas", published_at: 2026-12-14}
+    observation: "Firjan's analysis of 826 occupations estimates 3.7% of Brazilian workers are in occupations whose activities could largely transfer to technology within five years, while 29.9% are in occupations expected to be augmented."
+    analysis_lens:
+      reported_fact: "The report classifies occupations as augmented, redesigned, preserved, or substituted and covers 102.1 million workers."
+      source_interpretation: "Firjan emphasizes transformation within occupations rather than wholesale disappearance of most jobs."
+      analysis_hypothesis: "Task-level exposure may be more useful for workforce planning than a binary replaced/not-replaced label."
+    debate: {side_a: "Most workers may see tasks reshaped or augmented rather than entire occupations eliminated.", side_b: "Exposure classifications are not observed job outcomes and may understate transitions or distributional harm."}
+    evidence: ["Firjan, 2026-12-14: https://www.firjan.com.br/noticias/firjan-apenas-37-dos-trabalhadores-brasileiros-estao-em-profissoes-ameacadas-pelas-novas", "Valor Econômico coverage: https://valor.globo.com/brasil/noticia/2026/12/14/ia-pode-assumir-funcoes-de-37-dos-ocupados-diz-firjan.ghtml"]
+    possible_angle: "Why exposure to automation is not the same thing as an observed job loss."
+    author_connection: "unknown"
+    scores: {freshness: 10, relevance: 10, debate: 8, evidence: 9, author_fit: 9, originality: 8, linkedin_fit: 9}
+    created_at: 2026-12-15
+    status: discovered
+    diversity: {context: [brazilian_labor_market], mechanism: [task_exposure_classification], actor: [workers_and_employers], change_type: [occupation_redesign]}
+    source_metadata: {source_class: industry_observatory_report, language: pt-BR, region: BR, sponsored: false, independence_group: firjan}
+  - id: signal_20261215_015
+    title: "Employer forecasts show a net-positive jobs outlook alongside large skill-transition needs"
+    pillars: [futuro_do_trabalho]
+    source: {type: report, publisher: World Economic Forum, url: "https://itig-iraq.iq/wp-content/uploads/2026/12/WEF_Future_of_Jobs_Report_2027.pdf", published_at: 2026-12-01}
+    observation: "The WEF Future of Jobs 2027 report projects 217 million jobs created and 128 million displaced globally by 2032, while estimating 64 in 100 workers will need training."
+    analysis_lens:
+      reported_fact: "The projections reflect a survey of more than 1,500 employers and are expectations, not observed employment outcomes."
+      source_interpretation: "The report presents job creation and displacement as simultaneous effects of technology and other structural forces."
+      analysis_hypothesis: "The operational challenge may be the distribution and timing of reskilling rather than the headline net job balance."
+    debate: {side_a: "A net-positive forecast suggests adaptation can create roles as well as remove tasks.", side_b: "Aggregate forecasts can hide workers, regions, and occupations that lose out or lack training access."}
+    evidence: ["WEF Future of Jobs Report 2027, published 2026-12-01: https://itig-iraq.iq/wp-content/uploads/2026/12/WEF_Future_of_Jobs_Report_2027.pdf"]
+    possible_angle: "How a positive net forecast can coexist with a difficult transition for individual workers."
+    author_connection: "unknown"
+    scores: {freshness: 9, relevance: 9, debate: 8, evidence: 9, author_fit: 8, originality: 7, linkedin_fit: 9}
+    created_at: 2026-12-15
+    status: discovered
+    diversity: {context: [global_employment], mechanism: [employer_forecasting_and_reskilling], actor: [employers_and_workers], change_type: [labor_market_transition]}
+    source_metadata: {source_class: intergovernmental_survey_report, language: en, region: global, sponsored: false, independence_group: wef}
+  - id: signal_20261215_016
+    title: "Brazilian employers report higher expected growth and higher human-capital constraints"
+    pillars: [futuro_do_trabalho]
+    source: {type: report, publisher: World Economic Forum, url: "https://itig-iraq.iq/wp-content/uploads/2026/12/WEF_Future_of_Jobs_Report_2027.pdf", published_at: 2026-12-01}
+    observation: "The WEF's Brazil profile says 55% of surveyed employers expect workforce growth by 2032 and 77% rate human-capital constraints as high or very high."
+    analysis_lens:
+      reported_fact: "These are employer expectations in the report's Brazil profile; 70 in 100 workers are projected to need training."
+      source_interpretation: "The country profile points to both expansion plans and a skills-supply bottleneck."
+      analysis_hypothesis: "Internal mobility and training capacity may constrain growth more than demand for new roles."
+    debate: {side_a: "Employers anticipate growth and are investing in reskilling and promotions.", side_b: "Forecast intentions do not guarantee hiring, training access, or realized mobility."}
+    evidence: ["WEF Future of Jobs Report 2027, Brazil profile: https://itig-iraq.iq/wp-content/uploads/2026/12/WEF_Future_of_Jobs_Report_2027.pdf", "Firjan workforce analysis: https://www.firjan.com.br/noticias/firjan-apenas-37-dos-trabalhadores-brasileiros-estao-em-profissoes-ameacadas-pelas-novas"]
+    possible_angle: "The gap between expected workforce growth and the capacity to train people for changed work."
+    author_connection: "unknown"
+    scores: {freshness: 9, relevance: 9, debate: 8, evidence: 8, author_fit: 9, originality: 8, linkedin_fit: 9}
+    created_at: 2026-12-15
+    status: discovered
+    diversity: {context: [brazilian_employers], mechanism: [skills_shortage_and_retraining], actor: [employers_and_workers], change_type: [workforce_planning]}
+    source_metadata: {source_class: intergovernmental_survey_report, language: en, region: BR, sponsored: false, independence_group: wef}
+  - id: signal_20261215_017
+    title: "UK regulators clarify cyber-resilience expectations without proposing new rules"
+    pillars: [riscos_compliance_resiliencia]
+    source: {type: report, publisher: Bank of England, url: "https://www.bankofengland.co.uk/prudential-regulation/publication/2026/november/cyber-risk-and-resilience-management-consultation-paper", published_at: 2026-11-18}
+    observation: "The Bank of England, PRA, and FCA issued a consultation clarifying how existing requirements apply to cyber and operational resilience."
+    analysis_lens:
+      reported_fact: "The regulators state the consultation does not propose new rules and covers governance, identification, protection, detection, and recovery."
+      source_interpretation: "The consultation aims to make existing expectations more specific in the context of interconnected technology and third-party risk."
+      analysis_hypothesis: "A clarification can change compliance practice even when it does not create a new formal rule."
+    debate: {side_a: "More specific guidance can improve preparedness and supervisory consistency.", side_b: "Clarifications can still increase implementation burden and uncertainty before final guidance."}
+    evidence: ["Bank of England consultation, published 2026-11-18: https://www.bankofengland.co.uk/prudential-regulation/publication/2026/november/cyber-risk-and-resilience-management-consultation-paper"]
+    possible_angle: "Why 'no new rules' does not necessarily mean no operational change."
+    author_connection: "unknown"
+    scores: {freshness: 8, relevance: 9, debate: 8, evidence: 9, author_fit: 8, originality: 8, linkedin_fit: 8}
+    created_at: 2026-12-15
+    status: discovered
+    diversity: {context: [uk_financial_services], mechanism: [supervisory_clarification], actor: [regulators_and_firms], change_type: [compliance_expectation]}
+    source_metadata: {source_class: regulator, language: en, region: UK, sponsored: false, independence_group: bank_of_england}
+  - id: signal_20261215_018
+    title: "AI agents are entering cyber incident and resilience planning"
+    pillars: [riscos_compliance_resiliencia, ia_aplicada]
+    source: {type: report, publisher: Bank of England, url: "https://www.bankofengland.co.uk/prudential-regulation/publication/2026/november/effective-practices-cyber-risk-and-resilience-management-relating-to-artificial-intelligence", published_at: 2026-12-01}
+    observation: "The Bank of England's AI-related cyber practices discuss recovery planning for faster, simultaneous impacts and the possibility of agents reaching recovery environments."
+    analysis_lens:
+      reported_fact: "The guidance discusses manual fallbacks, immutable backups, service validation, and tradeoffs between rapid restoration and complete validation."
+      source_interpretation: "The regulator frames AI as changing both attack speed and the complexity of recovery."
+      analysis_hypothesis: "Resilience plans may need to test incorrect but still-running agent behavior, not only outages."
+    debate: {side_a: "AI-specific scenarios belong in existing cyber recovery exercises.", side_b: "Overly broad scenarios may divert resources from established controls and likely threats."}
+    evidence: ["Bank of England effective practices, 2026-12-01: https://www.bankofengland.co.uk/prudential-regulation/publication/2026/november/effective-practices-cyber-risk-and-resilience-management-relating-to-artificial-intelligence"]
+    possible_angle: "The resilience scenario in which the system is online but performing the wrong actions."
+    author_connection: "unknown"
+    scores: {freshness: 8, relevance: 9, debate: 8, evidence: 9, author_fit: 8, originality: 8, linkedin_fit: 8}
+    created_at: 2026-12-15
+    status: discovered
+    diversity: {context: [financial_cyber_resilience], mechanism: [recovery_and_containment], actor: [security_and_operations], change_type: [scenario_expansion]}
+    source_metadata: {source_class: regulator_guidance, language: en, region: UK, sponsored: false, independence_group: bank_of_england}
+  - id: signal_20261215_019
+    title: "Food-waste programs are increasingly evaluated as margin investments"
+    pillars: [alimentos_consumo_sustentabilidade]
+    source: {type: article, publisher: The Packer, url: "https://www.thepacker.com/news/food-waste-4-shifts-turning-surplus-produce-into-retail-margin-and-circular-value", published_at: 2026-12-13}
+    observation: "The Packer reports grocers and supply-chain partners are framing waste reduction around shrink costs, surplus recovery, and department profitability."
+    analysis_lens:
+      reported_fact: "The article describes upstream surplus recovery and store-level shrink management as 2026 operating priorities."
+      source_interpretation: "It argues sustainability initiatives are more likely to receive funding when they also protect margin."
+      analysis_hypothesis: "The business case for waste reduction may depend on where surplus is measured and who bears the recovery cost."
+    debate: {side_a: "Waste reduction can deliver financial and environmental value together.", side_b: "Margin-first programs may prioritize easily monetized waste and leave less visible impacts untouched."}
+    evidence: ["The Packer, 2026-12-13: https://www.thepacker.com/news/food-waste-4-shifts-turning-surplus-produce-into-retail-margin-and-circular-value"]
+    possible_angle: "When sustainability becomes an operations investment rather than a separate CSR budget."
+    author_connection: "unknown"
+    scores: {freshness: 9, relevance: 8, debate: 8, evidence: 6, author_fit: 8, originality: 8, linkedin_fit: 8}
+    created_at: 2026-12-15
+    status: discovered
+    diversity: {context: [produce_retail], mechanism: [surplus_recovery_and_shrink], actor: [retailers_and_growers], change_type: [investment_reframing]}
+    source_metadata: {source_class: trade_media, language: en, region: US, sponsored: unknown, independence_group: the_packer}
+  - id: signal_20261215_020
+    title: "Climate-risk modeling links crop losses to future food-price pressure"
+    pillars: [alimentos_consumo_sustentabilidade, riscos_compliance_resiliencia]
+    source: {type: report, publisher: WWF UK, url: "https://www.wwf.org.uk/sites/default/files/2026-12/WWF-The-Cost-of-Inaction-Report-2026.pdf", published_at: 2026-12-03}
+    observation: "WWF's UK modeling estimates climate- and nature-related crop losses could add £1.77–3.27 billion annually to selected food costs in the 2030s."
+    analysis_lens:
+      reported_fact: "The report models six UK crops and presents future costs as scenario estimates, not observed losses."
+      source_interpretation: "WWF argues that delayed resilience action could increase food-system and household costs."
+      analysis_hypothesis: "Risk planning may be stronger when climate exposure is translated into commodity, margin, and household-cost scenarios."
+    debate: {side_a: "Scenario modeling can make long-term supply risks actionable now.", side_b: "Model assumptions and selected crops limit the precision and transferability of headline cost estimates."}
+    evidence: ["WWF The Cost of Inaction Report 2026: https://www.wwf.org.uk/sites/default/files/2026-12/WWF-The-Cost-of-Inaction-Report-2026.pdf", "WWF summary, 2026-12-10: https://www.wwf.org.uk/press-release/inaction-climate-could-add-billions-food-bills"]
+    possible_angle: "How climate scenarios become a procurement and resilience question before they become a price shock."
+    author_connection: "unknown"
+    scores: {freshness: 9, relevance: 8, debate: 8, evidence: 8, author_fit: 8, originality: 8, linkedin_fit: 8}
+    created_at: 2026-12-15
+    status: discovered
+    diversity: {context: [uk_food_supply], mechanism: [climate_scenario_costing], actor: [farmers_retailers_and_consumers], change_type: [risk_pricing]}
+    source_metadata: {source_class: ngo_report, language: en, region: UK, sponsored: false, independence_group: wwf}
+  - id: signal_20261215_021
+    title: "Brazil's delivery-platform competition is moving into smaller cities"
+    pillars: [food_delivery]
+    source: {type: article, publisher: Valor Econômico, url: "https://valor.globo.com/empresas/noticia/2026/11/18/interior-vira-novo-campo-de-disputa-entre-as-plataformas.ghtml", published_at: 2026-11-18}
+    observation: "Valor reports 99Food entered 35 additional cities and Keeta announced entry into 21 cities, all outside state capitals, while iFood is expanding formats in mid-sized markets."
+    analysis_lens:
+      reported_fact: "The city counts and expansion plans were reported by Valor based on company statements."
+      source_interpretation: "The article describes a shift in platform competition from major capitals toward regional markets."
+      analysis_hypothesis: "Expansion may test whether local supply density can support platform economics outside major metros."
+    debate: {side_a: "Regional expansion can create more choice and widen restaurant reach.", side_b: "Lower density may raise fulfillment costs and prolong subsidy dependence."}
+    evidence: ["Valor Econômico, 2026-11-18: https://valor.globo.com/empresas/noticia/2026/11/18/interior-vira-novo-campo-de-disputa-entre-as-plataformas.ghtml", "Valor International: https://valorinternational.globo.com/business/news/2026/11/18/food-delivery-platforms-take-battle-beyond-brazils-major-cities.ghtml"]
+    possible_angle: "The economics of taking a delivery marketplace beyond the capital cities."
+    author_connection: "unknown"
+    scores: {freshness: 8, relevance: 10, debate: 8, evidence: 8, author_fit: 10, originality: 8, linkedin_fit: 9}
+    created_at: 2026-12-15
+    status: discovered
+    diversity: {context: [brazilian_regional_cities], mechanism: [market_entry_and_density], actor: [delivery_platforms_and_restaurants], change_type: [geographic_expansion]}
+    source_metadata: {source_class: business_media, language: pt-BR, region: BR, sponsored: false, independence_group: valor}
+  - id: signal_20261215_022
+    title: "New platform entry is associated with lower restaurant commissions and courier competition"
+    pillars: [food_delivery]
+    source: {type: article, publisher: Valor Econômico, url: "https://valor.globo.com/empresas/noticia/2026/11/18/interior-vira-novo-campo-de-disputa-entre-as-plataformas.ghtml", published_at: 2026-11-18}
+    observation: "Valor reports Abrasel's estimate that app commissions fell 20% to 30% from pre-entry levels and describes platforms competing for restaurants, consumers, and couriers."
+    analysis_lens:
+      reported_fact: "The commission comparison is attributed to Abrasel; delivery-time and courier claims in the article are attributed to company representatives."
+      source_interpretation: "The article treats new entry as changing commercial terms as well as geographic coverage."
+      analysis_hypothesis: "Lower nominal commission may not guarantee better restaurant economics if promotions, logistics fees, or demand quality move in the opposite direction."
+    debate: {side_a: "More platform competition can improve restaurant bargaining power and service options.", side_b: "Subsidies and lower commissions may be temporary and can shift costs to couriers or platforms."}
+    evidence: ["Valor Econômico, 2026-11-18: https://valor.globo.com/empresas/noticia/2026/11/18/interior-vira-novo-campo-de-disputa-entre-as-plataformas.ghtml", "Valor International coverage: https://valorinternational.globo.com/business/news/2026/11/18/food-delivery-platforms-take-battle-beyond-brazils-major-cities.ghtml"]
+    possible_angle: "Why a lower commission is only one part of a restaurant's marketplace economics."
+    author_connection: "unknown"
+    scores: {freshness: 8, relevance: 10, debate: 9, evidence: 7, author_fit: 10, originality: 8, linkedin_fit: 9}
+    created_at: 2026-12-15
+    status: discovered
+    diversity: {context: [brazilian_food_marketplace], mechanism: [commission_competition_and_courier_supply], actor: [platforms_restaurants_and_couriers], change_type: [commercial_terms_shift]}
+    source_metadata: {source_class: business_media, language: pt-BR, region: BR, sponsored: false, independence_group: valor}
+  - id: signal_20261215_023
+    title: "Food-delivery growth is being debated against subsidy and profitability costs"
+    pillars: [food_delivery]
+    source: {type: article, publisher: NeoFeed, url: "https://neofeed.com.br/negocios/na-guerra-do-delivery-a-queima-de-caixa-promete-ser-longa-a-corrida-do-ifood-contra-keeta-e-99food", published_at: 2026-12-01}
+    observation: "NeoFeed reports iFood's operating loss from April to September alongside GMV growth and higher delivery spending amid competition from Keeta and 99Food."
+    analysis_lens:
+      reported_fact: "The article reports a US$10 million operating loss despite 25% GMV growth and attributes the figures to company reporting."
+      source_interpretation: "It frames the market as an expensive competitive race involving discounts, vouchers, and free delivery."
+      analysis_hypothesis: "Marketplace growth may conceal unit-economic deterioration when subsidies are needed to retain repeat demand."
+    debate: {side_a: "Promotional spending can be strategic investment to defend a marketplace.", side_b: "Subsidized volume may not translate into durable retention or profitable density."}
+    evidence: ["NeoFeed, 2026-12-01: https://neofeed.com.br/negocios/na-guerra-do-delivery-a-queima-de-caixa-promete-ser-longa-a-corrida-do-ifood-contra-keeta-e-99food", "Valor reporting on city expansion and commission competition: https://valor.globo.com/empresas/noticia/2026/11/18/interior-vira-novo-campo-de-disputa-entre-as-plataformas.ghtml"]
+    possible_angle: "How to distinguish marketplace investment from buying temporary order volume."
+    author_connection: "unknown"
+    scores: {freshness: 8, relevance: 10, debate: 9, evidence: 7, author_fit: 10, originality: 8, linkedin_fit: 9}
+    created_at: 2026-12-15
+    status: discovered
+    diversity: {context: [brazilian_delivery_market], mechanism: [subsidized_growth_and_unit_economics], actor: [platforms_and_investors], change_type: [profitability_pressure]}
+    source_metadata: {source_class: business_media, language: pt-BR, region: BR, sponsored: false, independence_group: neofeed}
+  - id: signal_20261215_024
+    title: "A benchmark suggests adding a router can cost more than using a lead model directly"
+    pillars: [ia_aplicada]
+    source: {type: article, publisher: i10X News, url: "https://i10x.ai/news/perplexity-collaboration-beats-routing-model-router-cost-per-solved-task", published_at: 2026-12-15}
+    observation: "An i10X summary of Perplexity's December 14 test says a Gemini-led two-model collaboration scored 53.1% at $3.32 per task, while the compared routers scored about 41% at more than $6.90 per task."
+    analysis_lens:
+      reported_fact: "The summary attributes the comparison to a 158-task subset spanning three benchmarks and calculates cost per solved task."
+      source_interpretation: "It argues that a router can underperform a model collaboration when the handoff and inherited context are poorly designed."
+      analysis_hypothesis: "Model routing may only save money when escalation criteria, handoff context, and task-specific quality are measured together."
+    debate: {side_a: "Routing can reduce cost by sending easier work to cheaper models.", side_b: "Routing overhead and context loss can make a fixed lead model or collaboration more efficient."}
+    evidence: ["i10X News, 2026-12-15, summarizing Perplexity's 2026-12-14 benchmark: https://i10x.ai/news/perplexity-collaboration-beats-routing-model-router-cost-per-solved-task"]
+    possible_angle: "Why a model router can look cheaper per token but more expensive per solved task."
+    author_connection: "unknown"
+    scores: {freshness: 10, relevance: 9, debate: 9, evidence: 6, author_fit: 9, originality: 9, linkedin_fit: 9}
+    created_at: 2026-12-15
+    status: discovered
+    diversity: {context: [model_selection], mechanism: [routing_and_handoff], actor: [ai_product_and_operations_teams], change_type: [benchmark_result]}
+    source_metadata: {source_class: technology_media, language: en, region: global, sponsored: unknown, independence_group: i10x}

@@ -205,7 +205,7 @@ topics:
     - change_type
     explanation: Rejeitado nesta leva por repetição substantiva de governança/aprovação
       humana e avaliação de agentes. Não entra no backlog e não conta para a meta.
-  status: blocked
+  status: archived
   block_reason: diversity_below_minimum
 - id: topic_20261109_03
   title: Permissão de agente se prova no executor, não na caixa de aprovação
@@ -333,7 +333,8 @@ topics:
     linkedin_fit: 8
     distance_from_recent_topics: 7
     total: 81
-  status: drafted
+  status: published
+  draft_file: content/published/topic_20261109_04.md
 - id: topic_20261109_05
   title: Entrega autônoma esbarra no ruído e no espaço que a cidade não cedeu
   pillars:
@@ -454,7 +455,8 @@ topics:
     linkedin_fit: 7
     distance_from_recent_topics: 8
     total: 72
-  status: drafted
+  status: archived
+  draft_file: content/arquived/topic_20261109_06.md
 - id: topic_20261109_07
   title: O turno perde o contato, a decisão e o motivo quando nada vira registro
   pillars:
@@ -510,7 +512,8 @@ topics:
     linkedin_fit: 7
     distance_from_recent_topics: 8
     total: 76
-  status: drafted
+  status: archived
+  draft_file: content/arquived/topic_20261109_07.md
 - id: topic_20261109_08
   title: Provar que houve revisão humana virou o teste da automação
   pillars:
@@ -569,7 +572,7 @@ topics:
     linkedin_fit: 7
     distance_from_recent_topics: 5
     total: 68
-  status: blocked
+  status: archived
   block_reason: below_minimum_distance
 - id: topic_20261109_09
   title: 'Falha de refrigeração: incidente digital, perda física'
@@ -628,7 +631,7 @@ topics:
     linkedin_fit: 5
     distance_from_recent_topics: 3
     total: 57
-  status: blocked
+  status: archived
   block_reason: duplicate_of_archived_topic
 - id: topic_20261109_10
   title: Plataforma de delivery diversifica para além da comida
@@ -688,7 +691,7 @@ topics:
     linkedin_fit: 6
     distance_from_recent_topics: 4
     total: 60
-  status: blocked
+  status: archived
   block_reason: duplicate_mechanism_of_published_topic
 - id: topic_20261109_11
   title: Modelo especializado não ganha por ser especializado; o teste é que decide

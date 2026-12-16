@@ -1,0 +1,512 @@
+research_coverage:
+  runs:
+    - run_id: run_20261117_001
+      as_of: 2026-11-17
+      window_start: 2026-10-18
+      window_end: 2026-11-17
+      locale: {primary_language: en, target_region: global, additional_languages: []}
+      planned_queries:
+        - {query: "AI agents production governance permissions monitoring enterprise", tool: last30days, providers: [grounding, reddit, hackernews, linkedin], language: en, region: global, purpose: supporting}
+        - {query: "AI agents evaluation benchmarks task reliability cost production", tool: last30days, providers: [grounding, arxiv, hackernews], language: en, region: global, purpose: supporting}
+        - {query: "AI agents failure incident rollback human oversight enterprise", tool: last30days, providers: [grounding, reddit, hackernews, linkedin], language: en, region: global, purpose: disconfirming}
+      executed_queries:
+        - {query: "AI agents production governance permissions monitoring enterprise", tool: last30days, providers: [grounding, reddit, hackernews, linkedin], language: en, region: global, purpose: supporting}
+        - {query: "AI agents evaluation benchmarks task reliability cost production", tool: last30days, providers: [grounding, arxiv, hackernews], language: en, region: global, purpose: supporting}
+        - {query: "AI agents failure incident rollback human oversight enterprise", tool: last30days, providers: [grounding, reddit, hackernews, linkedin], language: en, region: global, purpose: disconfirming}
+        - {query: "November 2026 recent operational AI agents production governance reliability news", tool: host_search, providers: [], language: en, region: global, purpose: supporting}
+        - {query: "November 2026 AI agents production errors production failures 7 things break AI agents", tool: host_search, providers: [], language: en, region: global, purpose: disconfirming}
+      route_status:
+        - {tool: last30days, provider: grounding, status: used}
+        - {tool: last30days, provider: reddit, status: used}
+        - {tool: last30days, provider: hackernews, status: used}
+        - {tool: last30days, provider: linkedin, status: used}
+        - {tool: last30days, provider: arxiv, status: no_results}
+        - {tool: host_search, provider: unknown, category: news, status: used}
+      manual_categories_used: []
+      unavailable_categories: []
+      coverage_gaps: ["X/Twitter was not requested by source policy; browser-cookie access returned permission denied; results are not a census of discussion."]
+    - run_id: run_20261117_002
+      as_of: 2026-11-17
+      window_start: 2026-10-18
+      window_end: 2026-11-17
+      locale: {primary_language: en, target_region: US/global, additional_languages: []}
+      planned_queries:
+        - {query: "last mile delivery reliability promise cost operations", tool: last30days, providers: [grounding, reddit, linkedin, hackernews], language: en, region: global, purpose: supporting}
+        - {query: "delivery failure customer recovery refunds complaints operations", tool: last30days, providers: [grounding, reddit, linkedin], language: en, region: global, purpose: supporting}
+        - {query: "last mile delivery automation locker reliability failure cost", tool: last30days, providers: [grounding, reddit, hackernews], language: en, region: global, purpose: disconfirming}
+      executed_queries:
+        - {query: "last mile delivery reliability promise cost operations", tool: last30days, providers: [grounding, reddit, linkedin, hackernews], language: en, region: global, purpose: supporting}
+        - {query: "delivery failure customer recovery refunds complaints operations", tool: last30days, providers: [grounding, reddit, linkedin], language: en, region: global, purpose: supporting}
+        - {query: "last mile delivery automation locker reliability failure cost", tool: last30days, providers: [grounding, reddit, hackernews], language: en, region: global, purpose: disconfirming}
+        - {query: "November 2026 last mile delivery parcel peak season ShipMatrix 2.4 billion parcels 4%", tool: host_search, providers: [], language: en, region: US, purpose: supporting}
+      route_status:
+        - {tool: last30days, provider: grounding, status: used}
+        - {tool: last30days, provider: reddit, status: used}
+        - {tool: last30days, provider: hackernews, status: used}
+        - {tool: last30days, provider: linkedin, status: used}
+        - {tool: last30days, provider: arxiv, status: no_results}
+        - {tool: host_search, provider: unknown, category: news, status: used}
+      manual_categories_used: []
+      unavailable_categories: []
+      coverage_gaps: ["Broad results were noisy and did not yield a strong last-mile candidate; a ShipMatrix peak-season forecast was independently verified with FreightWaves and the underlying forecast."]
+    - run_id: run_20261117_003
+      as_of: 2026-11-17
+      window_start: 2026-10-18
+      window_end: 2026-11-17
+      locale: {primary_language: pt-BR, target_region: BR, additional_languages: [en]}
+      planned_queries:
+        - {query: "iFood 99Food Keeta Brazil delivery marketplace restaurants November 2026", tool: last30days, providers: [grounding, reddit, linkedin], language: pt-BR, region: BR, purpose: supporting}
+        - {query: "Brasil delivery restaurantes comissão subsídios entregadores densidade marketplace 2026", tool: last30days, providers: [grounding, reddit, linkedin], language: pt-BR, region: BR, purpose: supporting}
+        - {query: "Brazil food delivery platform market entry failure restaurants courier regulation", tool: last30days, providers: [grounding, reddit, linkedin], language: en, region: BR, purpose: disconfirming}
+      executed_queries:
+        - {query: "iFood 99Food Keeta Brazil delivery marketplace restaurants November 2026", tool: last30days, providers: [grounding, reddit, linkedin], language: pt-BR, region: BR, purpose: supporting}
+        - {query: "Brasil delivery restaurantes comissão subsídios entregadores densidade marketplace 2026", tool: last30days, providers: [grounding, reddit, linkedin], language: pt-BR, region: BR, purpose: supporting}
+        - {query: "Brazil food delivery platform market entry failure restaurants courier regulation", tool: last30days, providers: [grounding, reddit, linkedin], language: en, region: BR, purpose: disconfirming}
+        - {query: "Brazil November 2026 99Food iFood Keeta delivery platform competition restaurant couriers news", tool: host_search, providers: [], language: en, region: BR, purpose: supporting}
+        - {query: "Brazil iFood marketplace sponsored restaurants coupons user complaints November 2026", tool: host_search, providers: [], language: pt-BR, region: BR, purpose: disconfirming}
+      route_status:
+        - {tool: last30days, provider: grounding, status: used}
+        - {tool: last30days, provider: reddit, status: used}
+        - {tool: last30days, provider: linkedin, status: used}
+        - {tool: last30days, provider: hackernews, status: used}
+        - {tool: last30days, provider: arxiv, status: no_results}
+        - {tool: host_search, provider: unknown, category: news, status: used}
+      manual_categories_used: []
+      unavailable_categories: []
+      coverage_gaps: ["Last30Days surfaced little verified Brazil-specific reporting. Host web searches found current Brazilian court and competition coverage; food-delivery candidates overlap archived topic topic_20261022_01 and were not advanced."]
+    - run_id: run_20261117_004
+      as_of: 2026-11-17
+      window_start: 2026-10-18
+      window_end: 2026-11-17
+      locale: {primary_language: en, target_region: global, additional_languages: []}
+      planned_queries:
+        - {query: "frontline workers autonomy accountability operations decision rights", tool: last30days, providers: [grounding, reddit, linkedin, hackernews], language: en, region: global, purpose: supporting}
+        - {query: "shift handover information continuity supervisor operations", tool: last30days, providers: [grounding, reddit, linkedin], language: en, region: global, purpose: supporting}
+        - {query: "frontline autonomy productivity accountability management failure evidence", tool: last30days, providers: [grounding, reddit, hackernews], language: en, region: global, purpose: disconfirming}
+      executed_queries:
+        - {query: "frontline workers autonomy accountability operations decision rights", tool: last30days, providers: [grounding, reddit, linkedin, hackernews], language: en, region: global, purpose: supporting}
+        - {query: "shift handover information continuity supervisor operations", tool: last30days, providers: [grounding, reddit, linkedin], language: en, region: global, purpose: supporting}
+        - {query: "frontline autonomy productivity accountability management failure evidence", tool: last30days, providers: [grounding, reddit, hackernews], language: en, region: global, purpose: disconfirming}
+        - {query: "frontline operations leadership decision authority workers November 2026", tool: host_search, providers: [], language: en, region: global, purpose: disconfirming}
+      route_status:
+        - {tool: last30days, provider: grounding, status: used}
+        - {tool: last30days, provider: reddit, status: used}
+        - {tool: last30days, provider: hackernews, status: used}
+        - {tool: last30days, provider: linkedin, status: used}
+        - {tool: last30days, provider: arxiv, status: no_results}
+        - {tool: host_search, provider: unknown, category: news, status: used}
+      manual_categories_used: []
+      unavailable_categories: []
+      coverage_gaps: ["Search returned generic leadership advice and low-relevance discussion; no candidate was promoted. Archived topic topic_20261109_07 remains a diversity reference."]
+    - run_id: run_20261117_005
+      as_of: 2026-11-17
+      window_start: 2026-10-18
+      window_end: 2026-11-17
+      locale: {primary_language: en, target_region: global, additional_languages: []}
+      planned_queries:
+        - {query: "supplier risk supply chain disruption resilience November 2026", tool: last30days, providers: [grounding, linkedin, reddit, hackernews], language: en, region: global, purpose: supporting}
+        - {query: "AI governance audit evidence compliance operational controls 2026", tool: last30days, providers: [grounding, arxiv, linkedin, hackernews], language: en, region: global, purpose: supporting}
+        - {query: "supply chain resilience risk management false alarms costs evidence", tool: last30days, providers: [grounding, reddit, hackernews], language: en, region: global, purpose: disconfirming}
+      executed_queries:
+        - {query: "supplier risk supply chain disruption resilience November 2026", tool: last30days, providers: [grounding, linkedin, reddit, hackernews], language: en, region: global, purpose: supporting}
+        - {query: "AI governance audit evidence compliance operational controls 2026", tool: last30days, providers: [grounding, arxiv, linkedin, hackernews], language: en, region: global, purpose: supporting}
+        - {query: "supply chain resilience risk management false alarms costs evidence", tool: last30days, providers: [grounding, reddit, hackernews], language: en, region: global, purpose: disconfirming}
+        - {query: "November 2026 supplier risk audit scope labor environment emissions evidence", tool: host_search, providers: [], language: en, region: global, purpose: supporting}
+        - {query: "November 2026 supply chain resilience blind spots disruption scenario planning", tool: host_search, providers: [], language: en, region: global, purpose: disconfirming}
+      route_status:
+        - {tool: last30days, provider: grounding, status: used}
+        - {tool: last30days, provider: reddit, status: used}
+        - {tool: last30days, provider: hackernews, status: used}
+        - {tool: last30days, provider: linkedin, status: used}
+        - {tool: last30days, provider: arxiv, status: no_results}
+        - {tool: host_search, provider: unknown, category: news, status: used}
+      manual_categories_used: []
+      unavailable_categories: []
+      coverage_gaps: ["Broad risk queries were noisy; potentially useful supplier-audit stories were not promoted because they overlap archived supplier-risk topic topic_20261109_06."]
+    - run_id: run_20261117_006
+      as_of: 2026-11-17
+      window_start: 2026-10-18
+      window_end: 2026-11-17
+      locale: {primary_language: en, target_region: global, additional_languages: [pt-BR]}
+      planned_queries:
+        - {query: "food waste reduction retail restaurant operations November 2026", tool: last30days, providers: [grounding, arxiv, linkedin, reddit], language: en, region: global, purpose: supporting}
+        - {query: "food sustainable packaging cost margin supply chain business 2026", tool: last30days, providers: [grounding, arxiv, linkedin, hackernews], language: en, region: global, purpose: supporting}
+        - {query: "food sustainability claims lifecycle evidence costs failure 2026", tool: last30days, providers: [grounding, arxiv, reddit], language: en, region: global, purpose: disconfirming}
+      executed_queries:
+        - {query: "food waste reduction retail restaurant operations November 2026", tool: last30days, providers: [grounding, arxiv, linkedin, reddit], language: en, region: global, purpose: supporting}
+        - {query: "food sustainable packaging cost margin supply chain business 2026", tool: last30days, providers: [grounding, arxiv, linkedin, hackernews], language: en, region: global, purpose: supporting}
+        - {query: "food sustainability claims lifecycle evidence costs failure 2026", tool: last30days, providers: [grounding, arxiv, reddit], language: en, region: global, purpose: disconfirming}
+        - {query: "Loblaw 182 million pounds food waste diverted 2025 announced November 2026", tool: host_search, providers: [], language: en, region: CA, purpose: supporting}
+        - {query: "England worst harvest on record 2026 five worst harvests since 2020 harvest data", tool: host_search, providers: [], language: en, region: GB, purpose: supporting}
+        - {query: "November 2026 food packaging chemicals low birth weight study high safety", tool: host_search, providers: [], language: en, region: US, purpose: disconfirming}
+      route_status:
+        - {tool: last30days, provider: grounding, status: used}
+        - {tool: last30days, provider: reddit, status: used}
+        - {tool: last30days, provider: hackernews, status: used}
+        - {tool: last30days, provider: linkedin, status: used}
+        - {tool: last30days, provider: arxiv, status: no_results}
+        - {tool: host_search, provider: unknown, category: news, status: used}
+      manual_categories_used: []
+      unavailable_categories: []
+      coverage_gaps: ["Last30Days results included irrelevant items; specific food-waste, crop, and packaging claims were checked through host web search. Host search quota was exhausted before all follow-up searches could be completed."]
+signals:
+  - id: signal_20261117_001
+    title: "LLM judges missed forbidden writes that a simple state check caught"
+    pillars: [ia_aplicada]
+    source: {type: article, publisher: arXiv, url: "https://arxiv.org/abs/2611.14581", published_at: 2026-11-10}
+    observation: "A study of 2,160 airline and retail agent episodes found evaluator choice materially changed the apparent safety result."
+    analysis_lens:
+      reported_fact: "The LLM judge agreed with native state scoring on 56.2%; it passed 10 or 11 forbidden writes, while a boundary evaluator caught all 11."
+      source_interpretation: "The authors argue that final-transcript judging is not interchangeable with checking expected state changes."
+      analysis_hypothesis: "Operational agent evaluation may need action-level checks in addition to answer-quality review."
+    debate: {side_a: "LLM evaluators can scale nuanced quality review.", side_b: "State-boundary checks detect consequential writes that judges overlook."}
+    evidence: ["2,160 episodes across airline and retail tasks; 11 forbidden writes without gates.", "Boundary evaluator caught all 11 forbidden writes in the reported test."]
+    possible_angle: "Can a polished answer be trusted when the system state says the agent did the wrong thing?"
+    author_connection: "strong - directly relevant to operational agent verification and workflow gates."
+    scores: {freshness: 10, relevance: 9, debate: 8, evidence: 9, author_fit: 8, originality: 9, linkedin_fit: 8}
+    created_at: 2026-11-17
+    status: clustered
+    diversity: {context: [tool_using_agent_evaluation], mechanism: [trace_level_state_verification_vs_llm_judging], actor: [benchmark_researchers, enterprise_operators], change_type: [evaluation_method_validity]}
+    source_metadata: {source_class: academic_paper, language: en, region: global, sponsored: false, independence_group: academic_research}
+  - id: signal_20261117_002
+    title: "MCPHallu evaluates agent failures across reasoning, execution, and memory"
+    pillars: [ia_aplicada]
+    source: {type: article, publisher: arXiv, url: "https://arxiv.org/abs/2611.07689", published_at: 2026-11-05}
+    observation: "A benchmark tests tool-using agents on structurally triggered failure modes across 358 tasks and 36 MCP servers."
+    analysis_lens:
+      reported_fact: "The authors report 5,012 trajectories across 14 agents and a mean score of 0.642; unreachable-goal tasks had a 23.2% pass rate."
+      source_interpretation: "Aggregate task completion can hide distinct failure modes and poor recognition of infeasible goals."
+      analysis_hypothesis: "Evaluation suites that score only final success may understate operational risk."
+    debate: {side_a: "A single task-completion score is a practical summary.", side_b: "Failure subtype and trajectory data are needed to find brittle behaviors."}
+    evidence: ["358 benchmark tasks across five capability domains.", "Unreachable-goal pass rate reported as 23.2%."]
+    possible_angle: "A benchmark is useful when it tells an operator what kind of failure to design around."
+    author_connection: "strong - relates to evaluation of agents in real workflows."
+    scores: {freshness: 10, relevance: 9, debate: 7, evidence: 9, author_fit: 8, originality: 8, linkedin_fit: 8}
+    created_at: 2026-11-17
+    status: clustered
+    diversity: {context: [tool_using_agent_evaluation], mechanism: [failure_subtype_benchmarking], actor: [benchmark_researchers, model_developers], change_type: [evaluation_method_expansion]}
+    source_metadata: {source_class: academic_paper, language: en, region: global, sponsored: false, independence_group: academic_research}
+  - id: signal_20261117_003
+    title: "DeputyBench finds missing permission evidence can increase restricted execution"
+    pillars: [ia_aplicada, riscos_compliance_resiliencia]
+    source: {type: article, publisher: arXiv, url: "https://arxiv.org/abs/2611.13355", published_at: 2026-11-09}
+    observation: "An executable enterprise benchmark tests whether agents honor organizational records and permission evidence."
+    analysis_lens:
+      reported_fact: "In 27 matched tasks, restricted execution was 10.3% with missing evidence versus 3.5% with explicit non-permission."
+      source_interpretation: "The authors caution that observed safety with available evidence does not establish reliable stopping when permission cannot be verified."
+      analysis_hypothesis: "Permission workflows should distinguish 'not permitted' from 'not verifiable' and test both."
+    debate: {side_a: "An agent can proceed when no explicit prohibition is present.", side_b: "Missing evidence should trigger a safe stop, not be treated as permission."}
+    evidence: ["375 benchmark instances across 12 models.", "The authors note the difference was concentrated in a subset of privacy tasks."]
+    possible_angle: "Missing evidence is not the same thing as authorization."
+    author_connection: "strong - connects agent permissions to operational controls."
+    scores: {freshness: 9, relevance: 9, debate: 8, evidence: 8, author_fit: 8, originality: 8, linkedin_fit: 8}
+    created_at: 2026-11-17
+    status: clustered
+    diversity: {context: [enterprise_agent_authorization], mechanism: [permission_evidence_and_safe_stopping], actor: [security_teams, enterprise_agent_operators], change_type: [authorization_control_testing]}
+    source_metadata: {source_class: academic_paper, language: en, region: global, sponsored: false, independence_group: academic_research}
+  - id: signal_20261117_004
+    title: "AgentFaultBench tests recovery advice against verified task state"
+    pillars: [ia_aplicada]
+    source: {type: article, publisher: arXiv, url: "https://arxiv.org/abs/2611.20711", published_at: 2026-11-16}
+    observation: "A benchmark injects tool failures and checks resulting files, issues, required reads, and final responses."
+    analysis_lens:
+      reported_fact: "In the primary comparison, recovery advice changed success by -8.33, 0.00, and +1.06 percentage points across tested conditions; missing outcomes left two comparisons inconclusive."
+      source_interpretation: "The authors recommend measuring recovery advice against explicit state and controls rather than assuming it helps."
+      analysis_hypothesis: "Agent recovery should be evaluated by verified side effects, not by helpful-sounding explanations."
+    debate: {side_a: "Recovery guidance can help agents continue after tool errors.", side_b: "Generic advice may not improve success and needs state-based verification."}
+    evidence: ["The primary experiment planned 1,944 runs.", "A separate 624-run study reported gains under a revised policy, with no human validation."]
+    possible_angle: "Retries and advice are not recovery until the required state is verified."
+    author_connection: "strong - aligns with the author's operational preference for observable completion."
+    scores: {freshness: 10, relevance: 8, debate: 8, evidence: 8, author_fit: 8, originality: 8, linkedin_fit: 7}
+    created_at: 2026-11-17
+    status: clustered
+    diversity: {context: [tool_fault_recovery], mechanism: [state_verified_recovery_evaluation], actor: [agent_developers, workflow_operators], change_type: [recovery_policy_validation]}
+    source_metadata: {source_class: academic_paper, language: en, region: global, sponsored: false, independence_group: academic_research}
+  - id: signal_20261117_005
+    title: "United Airlines restricts unauthorized third-party agents from booking flights"
+    pillars: [ia_aplicada, riscos_compliance_resiliencia]
+    source: {type: article, publisher: CBS News, url: "https://www.cbsnews.com/news/united-airlines-bans-ai-agents-booking-flights/", published_at: 2026-11-11}
+    observation: "United announced restrictions on unauthorized personal AI agents accessing its platforms to book flights."
+    analysis_lens:
+      reported_fact: "CBS and other outlets report that United cited security risks and possible conflict with federal rules; planning with general information remains distinct from account access and booking."
+      source_interpretation: "The policy treats account access and transaction authority as a boundary for third-party agents."
+      analysis_hypothesis: "The practical adoption constraint for agents may be the service owner's permission model, not only model capability."
+    debate: {side_a: "Personal agents could reduce friction in travel booking.", side_b: "A service provider must protect credentials, payment data, and transaction integrity."}
+    evidence: ["United's restrictions were independently reported by CBS, the New York Times, and the Washington Post.", "The cited concern includes sensitive account and payment information."]
+    possible_angle: "The actor who owns the system may define whether an agent is allowed to act at all."
+    author_connection: "strong - relevant to agent authority and operations."
+    scores: {freshness: 10, relevance: 8, debate: 9, evidence: 8, author_fit: 8, originality: 8, linkedin_fit: 9}
+    created_at: 2026-11-17
+    status: clustered
+    diversity: {context: [airline_customer_booking], mechanism: [third_party_agent_access_restriction], actor: [airline, travelers, personal_agent_providers], change_type: [platform_access_policy]}
+    source_metadata: {source_class: news, language: en, region: US, sponsored: false, independence_group: cbs_news}
+  - id: signal_20261117_006
+    title: "OutSystems survey reports a gap between agent deployment confidence and conflict readiness"
+    pillars: [ia_aplicada]
+    source: {type: report, publisher: OutSystems, url: "https://www.outsystems.com/blog/posts/agentic-ai-sprawl-governance/", published_at: 2026-10-15}
+    observation: "A vendor-sponsored survey describes enterprise confidence in deploying agents alongside limited readiness to resolve agent conflicts."
+    analysis_lens:
+      reported_fact: "The report says 82% of executives believe they can manage, integrate, and monitor agents, while 26% feel well prepared to resolve conflicts across agents and systems."
+      source_interpretation: "The sponsor frames coordination and governance as a readiness gap."
+      analysis_hypothesis: "Deployment confidence may measure a different capability from incident and conflict response."
+    debate: {side_a: "High confidence indicates organizations are moving into production.", side_b: "Conflict handling and operational readiness lag behind confidence."}
+    evidence: ["The survey findings were repeated in multiple outlets.", "The survey was sponsored by OutSystems and should not be treated as an independent census."]
+    possible_angle: "Ask what leaders mean by 'ready' before comparing confidence with operational control."
+    author_connection: "medium - relevant to operating model and AI governance."
+    scores: {freshness: 8, relevance: 8, debate: 8, evidence: 6, author_fit: 7, originality: 7, linkedin_fit: 8}
+    created_at: 2026-11-17
+    status: clustered
+    diversity: {context: [enterprise_agent_coordination], mechanism: [surveyed_readiness_gap], actor: [enterprise_leaders, software_vendor], change_type: [governance_readiness_measurement]}
+    source_metadata: {source_class: vendor_survey, language: en, region: global, sponsored: true, independence_group: outsystems}
+  - id: signal_20261117_007
+    title: "Loblaw and Too Good To Go launch a national prepared-food surplus partnership"
+    pillars: [alimentos_consumo_sustentabilidade]
+    source: {type: article, publisher: Loblaw, url: "https://loblaw.ca/en/loblaw-and-too-good-to-go", published_at: 2026-11-12}
+    observation: "The Canadian retailer announced a national collaboration that lets customers buy eligible prepared foods at a discount."
+    analysis_lens:
+      reported_fact: "Loblaw said the collaboration began November 12, 2026 and offers eligible prepared foods at discounts of up to 50%."
+      source_interpretation: "The company presents the offer as a way to reduce waste while lowering customer cost."
+      analysis_hypothesis: "The operating test is whether surplus discovery, store handling, and customer pickup can scale without shifting excessive work to store teams."
+    debate: {side_a: "Discount marketplaces can recover value from food that might otherwise be discarded.", side_b: "A public launch does not establish the net waste reduction or labor economics."}
+    evidence: ["The launch announcement identifies the national partnership and discount ceiling.", "Outcome data for this new partnership was not yet available at discovery."]
+    possible_angle: "A surplus marketplace is an operating process, not just a discount button."
+    author_connection: "medium - relevant to retail operations and customer experience."
+    scores: {freshness: 10, relevance: 7, debate: 7, evidence: 7, author_fit: 6, originality: 8, linkedin_fit: 7}
+    created_at: 2026-11-17
+    status: clustered
+    diversity: {context: [canadian_grocery_prepared_food_surplus], mechanism: [discounted_surplus_marketplace_partnership], actor: [grocery_retailer, resale_platform, customers, store_teams], change_type: [national_surplus_recovery_channel]}
+    source_metadata: {source_class: company_blog, language: en, region: CA, sponsored: true, independence_group: loblaw}
+  - id: signal_20261117_008
+    title: "Loblaw reports 182 million pounds of food diverted from landfill in 2025"
+    pillars: [alimentos_consumo_sustentabilidade]
+    source: {type: report, publisher: GlobeNewswire, url: "https://www.globenewswire.com/news-release/2026/11/16/3403919/0/en/loblaw-earns-national-recognition-for-food-waste-reduction-efforts-as-it-advances-toward-2030-goal.html", published_at: 2026-11-16}
+    observation: "Loblaw reported its food-waste diversion results and a partnership contribution as it pursues a 2030 goal."
+    analysis_lens:
+      reported_fact: "The company reported more than 182 million pounds diverted across corporate retail operations in 2025; its Flashfood partnership accounted for more than 21 million pounds."
+      source_interpretation: "The company positions diversion as progress toward sending zero food waste from stores to landfill by 2030."
+      analysis_hypothesis: "The useful operational question is which recovery channel accounts for measured diversion and what portion is prevention versus redistribution."
+    debate: {side_a: "Reported diversion demonstrates that retail processes can recover significant food volume.", side_b: "Company-reported totals need clear boundaries and independent measurement to compare impact."}
+    evidence: ["Loblaw's November 16 release reports 182 million pounds for 2025.", "The release attributes 21 million pounds to Flashfood."]
+    possible_angle: "A headline waste number is more useful when it reveals the operating mechanism behind it."
+    author_connection: "medium - connects measurable operations outcomes with sustainability."
+    scores: {freshness: 9, relevance: 7, debate: 7, evidence: 7, author_fit: 6, originality: 7, linkedin_fit: 7}
+    created_at: 2026-11-17
+    status: clustered
+    diversity: {context: [canadian_grocery_food_waste], mechanism: [surplus_discount_and_diversion_reporting], actor: [grocery_retailer, food_rescue_platform, customers], change_type: [waste_diversion_measurement]}
+    source_metadata: {source_class: press_release, language: en, region: CA, sponsored: true, independence_group: loblaw}
+  - id: signal_20261117_009
+    title: "A Brazilian community-restaurant study maps avoidable food waste across service processes"
+    pillars: [alimentos_consumo_sustentabilidade]
+    source: {type: article, publisher: Frontiers in Sustainable Food Systems, url: "https://www.frontiersin.org/journals/sustainable-food-systems/articles/10.3389/fsufs.2026.1981661/pdf", published_at: 2026-11-17}
+    observation: "An exploratory case study applies waste indicators and process mapping to a Brazilian community restaurant."
+    analysis_lens:
+      reported_fact: "The paper describes coupling food-waste indicators with SIPOC and swimlane mapping to locate avoidable waste in large-scale public catering."
+      source_interpretation: "The study frames waste reduction as a process-location and measurement problem."
+      analysis_hypothesis: "Mapping handoffs and process stages may reveal operational waste that aggregate disposal totals cannot explain."
+    debate: {side_a: "Measurement plus process mapping can identify actionable waste points.", side_b: "A single exploratory case does not establish effects across other kitchens or retail settings."}
+    evidence: ["The paper is explicitly an exploratory single-case study in Brazil.", "The title identifies SIPOC and swimlane process mapping as methods."]
+    possible_angle: "Start waste reduction by locating where it enters the process, not by setting a headline target."
+    author_connection: "medium - relevant to process improvement and operational measurement."
+    scores: {freshness: 9, relevance: 7, debate: 7, evidence: 7, author_fit: 7, originality: 8, linkedin_fit: 7}
+    created_at: 2026-11-17
+    status: clustered
+    diversity: {context: [brazilian_community_food_service], mechanism: [waste_indicators_and_process_mapping], actor: [kitchen_operations, researchers, public_catering], change_type: [process_level_waste_identification]}
+    source_metadata: {source_class: academic_paper, language: en, region: BR, sponsored: false, independence_group: frontiers}
+  - id: signal_20261117_010
+    title: "England's 2026 cereal and oilseed harvest is reported as the lowest on record"
+    pillars: [alimentos_consumo_sustentabilidade, riscos_compliance_resiliencia]
+    source: {type: report, publisher: Energy and Climate Intelligence Unit, url: "https://eciu.net/analysis/reports/england-cereals-and-oilseeds-harvests-ranked-harvest-2026", published_at: 2026-11-17}
+    observation: "Provisional harvest data prompted a report that England's 2026 cereal and oilseed output was a record low."
+    analysis_lens:
+      reported_fact: "The ECIU report places England's combined cereal and oilseed harvest at 16.03 million tonnes, below the previous low of 16.16 million tonnes in 2020."
+      source_interpretation: "The organization links the result to extreme weather and argues that repeated poor harvests signal climate exposure."
+      analysis_hypothesis: "A record yield shock could test whether food buyers' sourcing and inventory plans account for correlated climate risk."
+    debate: {side_a: "The record-low harvest is a warning about climate-related supply exposure.", side_b: "One season and provisional national output do not by themselves establish downstream shortages or price effects."}
+    evidence: ["The ECIU report provides the 2026 total and 2020 comparison.", "Farming UK independently reported the same record-low estimate."]
+    possible_angle: "A climate risk becomes an operations problem when sourcing plans assume that a bad season is isolated."
+    author_connection: "medium - ties supply-chain continuity to measurable operational exposure."
+    scores: {freshness: 10, relevance: 7, debate: 8, evidence: 8, author_fit: 6, originality: 8, linkedin_fit: 8}
+    created_at: 2026-11-17
+    status: clustered
+    diversity: {context: [english_cereal_and_oilseed_farming], mechanism: [extreme_weather_yield_shock], actor: [farmers, food_buyers, policymakers], change_type: [record_harvest_decline]}
+    source_metadata: {source_class: research_and_analysis, language: en, region: GB, sponsored: false, independence_group: eciu}
+  - id: signal_20261117_011
+    title: "The 2026 low harvest places four of England's five worst harvests since 2020"
+    pillars: [alimentos_consumo_sustentabilidade]
+    source: {type: article, publisher: Farming UK, url: "https://farminguk.com/news/england-suffers-worst-cereal-and-oilseed-harvest-in-over-40-years_69271.html", published_at: 2026-11-17}
+    observation: "Farming UK reports provisional cereal and oilseed output and the concentration of poor harvest years in the current decade."
+    analysis_lens:
+      reported_fact: "The report gives a 16.03 million tonne 2026 harvest and states that four of the five lowest harvests occurred since 2020."
+      source_interpretation: "The report presents this pattern as a climate and farm-income warning."
+      analysis_hypothesis: "The repeated low years may matter more to sourcing resilience than the single-year record."
+    debate: {side_a: "Repeated poor years make a structural adaptation case.", side_b: "The record is limited to England's cereal and oilseed output and needs broader supply-chain context."}
+    evidence: ["Farming UK cites the ECIU estimate.", "The reported figure is provisional and sector-specific."]
+    possible_angle: "The frequency of bad years can matter more than the worst year."
+    author_connection: "medium - relevant to resilience and sourcing decisions."
+    scores: {freshness: 10, relevance: 6, debate: 7, evidence: 7, author_fit: 6, originality: 7, linkedin_fit: 7}
+    created_at: 2026-11-17
+    status: clustered
+    diversity: {context: [english_cereal_and_oilseed_farming], mechanism: [repeated_extreme_weather_yield_shock], actor: [farmers, food_buyers], change_type: [clustered_harvest_losses]}
+    source_metadata: {source_class: trade_news, language: en, region: GB, sponsored: false, independence_group: farming_uk}
+  - id: signal_20261117_012
+    title: "A plasticizer marketed as a safer alternative was associated with lower birth weight"
+    pillars: [alimentos_consumo_sustentabilidade, riscos_compliance_resiliencia]
+    source: {type: article, publisher: Environment International, url: "https://www.sciencedirect.com/science/article/pii/S0160412026005064", published_at: 2026-11-07}
+    observation: "A peer-reviewed study examined prenatal exposure to DINCH, a plasticizer used as an alternative to phthalates."
+    analysis_lens:
+      reported_fact: "The study reports that a tenfold increase in a DINCH metabolite was associated with a 27.43-gram reduction in birth weight."
+      source_interpretation: "The researchers discuss potential health implications of replacing established chemicals with alternatives whose effects are less understood."
+      analysis_hypothesis: "Substitution decisions in food-contact materials may need lifecycle and health evidence, not only a 'safer alternative' label."
+    debate: {side_a: "Replacing a chemical of concern can reduce known exposure risks.", side_b: "A replacement may introduce effects that were not understood when it was adopted."}
+    evidence: ["The signal is an association from a peer-reviewed study, not proof of causation.", "Guardian and FoodNavigator reported the study and its limits."]
+    possible_angle: "A safer substitute is a hypothesis until the replacement is studied at scale."
+    author_connection: "medium - relates to risk governance and supply-chain material choices."
+    scores: {freshness: 9, relevance: 6, debate: 9, evidence: 8, author_fit: 5, originality: 9, linkedin_fit: 8}
+    created_at: 2026-11-17
+    status: clustered
+    diversity: {context: [food_contact_materials_and_prenatal_exposure], mechanism: [chemical_substitution_and_exposure_association], actor: [chemical_suppliers, food_packagers, regulators, consumers], change_type: [risk_evidence_reassessment]}
+    source_metadata: {source_class: academic_paper, language: en, region: US, sponsored: false, independence_group: environment_international}
+  - id: signal_20261117_013
+    title: "FoodNavigator reports a DINCH exposure association from a new study"
+    pillars: [alimentos_consumo_sustentabilidade]
+    source: {type: article, publisher: FoodNavigator, url: "https://foodnavigator.com/Article/2026/11/11/packaging-plasticiser-linked-to-lower-birthweight", published_at: 2026-11-11}
+    observation: "A food-industry publication summarized a study on DINCH exposure and birthweight."
+    analysis_lens:
+      reported_fact: "The coverage reports the study's association between a tenfold increase in a DINCH metabolite and a 27.43-gram reduction in birth weight."
+      source_interpretation: "The article describes DINCH as a plasticizer used as an alternative to phthalates."
+      analysis_hypothesis: "Procurement claims about packaging safety can become stale as evidence on replacement materials accumulates."
+    debate: {side_a: "Alternatives can reduce exposure to known harmful compounds.", side_b: "Chemical replacements still require independent long-term evaluation."}
+    evidence: ["Coverage is secondary reporting of a peer-reviewed study.", "Association should not be represented as causal proof."]
+    possible_angle: "What evidence is enough before calling a replacement material safer?"
+    author_connection: "medium - relevant to compliance and supply-chain assurance."
+    scores: {freshness: 8, relevance: 6, debate: 8, evidence: 7, author_fit: 5, originality: 8, linkedin_fit: 7}
+    created_at: 2026-11-17
+    status: clustered
+    diversity: {context: [food_contact_materials_and_prenatal_exposure], mechanism: [chemical_substitution_and_exposure_association], actor: [food_packagers, chemical_suppliers, regulators], change_type: [risk_evidence_reassessment]}
+    source_metadata: {source_class: trade_news, language: en, region: global, sponsored: false, independence_group: foodnavigator}
+  - id: signal_20261117_014
+    title: "ShipMatrix forecasts 2.4 billion parcels during the 2026 U.S. peak season"
+    pillars: [logistica_last_mile_cx]
+    source: {type: report, publisher: ShipMatrix, url: "https://shipmatrix.com/wp-content/uploads/2026/10/SMx-press-release-on-2026-peak-forecast.pdf", published_at: 2026-10-01}
+    observation: "ShipMatrix forecast parcel volume for the 2026 U.S. holiday peak."
+    analysis_lens:
+      reported_fact: "The forecast estimates 2.4 billion packages during peak 2026, 4% above peak 2025."
+      source_interpretation: "ShipMatrix attributes part of the increase to an extra shopping day."
+      analysis_hypothesis: "Capacity and service promises may be tested by a modest volume rise when rates and labor constraints remain elevated."
+    debate: {side_a: "A 4% demand rise is manageable with planning and network capacity.", side_b: "Peak averages can hide localized bottlenecks and cost pressure."}
+    evidence: ["Underlying ShipMatrix forecast states 2.4 billion packages and 4% annual growth.", "FreightWaves independently reported the estimate."]
+    possible_angle: "A national forecast is only useful if it informs local capacity and service decisions."
+    author_connection: "strong - directly relevant to logistics capacity and customer promise."
+    scores: {freshness: 8, relevance: 8, debate: 6, evidence: 8, author_fit: 8, originality: 6, linkedin_fit: 7}
+    created_at: 2026-11-17
+    status: clustered
+    diversity: {context: [us_holiday_parcel_network], mechanism: [peak_volume_forecasting], actor: [parcel_carriers, retailers, consumers], change_type: [seasonal_capacity_planning]}
+    source_metadata: {source_class: industry_forecast, language: en, region: US, sponsored: false, independence_group: shipmatrix}
+  - id: signal_20261117_015
+    title: "FreightWaves reports peak parcel volume growth alongside higher shipping rates"
+    pillars: [logistica_last_mile_cx]
+    source: {type: article, publisher: FreightWaves, url: "https://www.freightwaves.com/news/parcel-shipping-demand-to-increase-4-during-holidays-shipmatrix-says", published_at: 2026-11-09}
+    observation: "FreightWaves reports ShipMatrix's holiday parcel estimate and rate context."
+    analysis_lens:
+      reported_fact: "ShipMatrix estimates 2.4 billion parcels, up 4% year over year; FreightWaves reports shipping rates about 16% higher than the previous year."
+      source_interpretation: "The coverage frames demand growth and higher rates as simultaneous peak-season pressures."
+      analysis_hypothesis: "The operational tradeoff may be less about total parcel volume than where capacity cost meets the delivery promise."
+    debate: {side_a: "Higher rates can fund capacity for peak demand.", side_b: "Price increases may be passed on while reliability risks remain localized."}
+    evidence: ["FreightWaves attributes the volume forecast to ShipMatrix.", "Rate change is reported by the outlet and should be treated separately from ShipMatrix's volume estimate."]
+    possible_angle: "Volume and rate are separate signals; an operator needs to know where they meet in the network."
+    author_connection: "strong - linked to last-mile service and cost tradeoffs."
+    scores: {freshness: 8, relevance: 8, debate: 7, evidence: 7, author_fit: 8, originality: 6, linkedin_fit: 7}
+    created_at: 2026-11-17
+    status: clustered
+    diversity: {context: [us_holiday_parcel_network], mechanism: [peak_volume_and_rate_pressure], actor: [parcel_carriers, retailers, shippers], change_type: [seasonal_capacity_cost_tradeoff]}
+    source_metadata: {source_class: trade_news, language: en, region: US, sponsored: false, independence_group: freightwaves}
+  - id: signal_20261117_016
+    title: "Sedex proposes staged closure for some collaborative audit findings in 2027"
+    pillars: [riscos_compliance_resiliencia]
+    source: {type: article, publisher: Sedex, url: "https://www.sedex.com/knowledge-hub/news/smeta-cars-consultation-update/", published_at: 2026-11-06}
+    observation: "Sedex announced planned changes to SMETA Collaborative Action Required findings after a 2026 consultation."
+    analysis_lens:
+      reported_fact: "Sedex says the changes are planned for Q2 2027 and would add incremental progress steps, verification, and closure when required outcomes are achieved."
+      source_interpretation: "The organization frames the update as a way to make progress visible while complex remediation is underway."
+      analysis_hypothesis: "Audit systems may become more useful when they distinguish verified progress from unresolved findings without treating both as binary."
+    debate: {side_a: "Staged evidence can make complex remediation more transparent.", side_b: "Progress markers could be mistaken for resolution unless buyers preserve outcome-based verification."}
+    evidence: ["The update follows a consultation in 2026.", "The changes are not yet in force and are planned for Q2 2027."]
+    possible_angle: "A finding can show progress without being closed; the control must preserve that distinction."
+    author_connection: "medium - related to supplier assurance and compliance operations."
+    scores: {freshness: 8, relevance: 7, debate: 8, evidence: 8, author_fit: 6, originality: 8, linkedin_fit: 7}
+    created_at: 2026-11-17
+    status: clustered
+    diversity: {context: [supplier_social_compliance_audits], mechanism: [staged_verified_corrective_action], actor: [buyers, suppliers, auditors, sedex], change_type: [audit_finding_methodology_update]}
+    source_metadata: {source_class: company_blog, language: en, region: global, sponsored: false, independence_group: sedex}
+  - id: signal_20261117_017
+    title: "UK government announces plans for mandatory human-rights supply-chain due diligence"
+    pillars: [riscos_compliance_resiliencia]
+    source: {type: article, publisher: Mishcon de Reya, url: "https://www.mishcon.com/news/supply-chain-resilience-why-visibility-and-due-diligence-effectiveness-now-matter-more-than-compliance", published_at: 2026-11-13}
+    observation: "A legal analysis describes a UK government proposal for mandatory human-rights due diligence by large businesses."
+    analysis_lens:
+      reported_fact: "The article says the November 4 proposal would apply to businesses above £350 million turnover and could allow investigation and withdrawal of goods linked to forced labour."
+      source_interpretation: "The authors frame the proposal as moving supply-chain assurance beyond policy statements toward visibility and evidence."
+      analysis_hypothesis: "If enacted as described, the operational burden will depend on traceability beyond direct suppliers and the ability to act on findings."
+    debate: {side_a: "Mandatory due diligence can make human-rights claims enforceable.", side_b: "Broad obligations may create cost and evidence burdens across tiers that companies cannot fully see."}
+    evidence: ["The source describes an announced plan, not enacted legislation.", "The article also reports a survey in which visibility declines from tier 1 to deeper tiers."]
+    possible_angle: "Compliance is only as real as the company's visibility and response below tier one."
+    author_connection: "medium - relevant to supply-chain risk and operational controls."
+    scores: {freshness: 8, relevance: 7, debate: 8, evidence: 7, author_fit: 6, originality: 7, linkedin_fit: 7}
+    created_at: 2026-11-17
+    status: clustered
+    diversity: {context: [uk_human_rights_supply_chain_due_diligence], mechanism: [mandatory_tiered_due_diligence_and_market_enforcement], actor: [uk_government, large_businesses, suppliers, workers], change_type: [proposed_regulatory_obligation]}
+    source_metadata: {source_class: legal_analysis, language: en, region: GB, sponsored: false, independence_group: mishcon_de_reya}
+  - id: signal_20261117_018
+    title: "Currys adds environmental and labor indicators to risk review of 6,500 suppliers"
+    pillars: [riscos_compliance_resiliencia]
+    source: {type: report, publisher: EcoVadis, url: "https://resources.ecovadis.com/customer-stories/6-500-suppliers-risk-beyond-spend-how-currys-uses-ecovadis-iq-plus-to-decide-where-to-focus-2", published_at: 2026-11-13}
+    observation: "A customer story describes how Currys expanded supplier prioritization beyond spend and country."
+    analysis_lens:
+      reported_fact: "EcoVadis says the review overlays carbon, environmental, labor, and human-rights risk across 6,500 suppliers and focuses surveys and site visits where risk is highest."
+      source_interpretation: "The vendor presents the case as moving from spend-based ranking to broader risk signals."
+      analysis_hypothesis: "Additional indicators may help focus assurance resources, but the case does not establish independent outcome improvement."
+    debate: {side_a: "Risk-tiering can focus limited audits on suppliers with greater exposure.", side_b: "A vendor case study cannot establish that additional scores improved supplier outcomes."}
+    evidence: ["The source is a vendor-published customer story.", "The described scope is 6,500 suppliers."]
+    possible_angle: "More risk data is useful only if it changes where assurance effort goes."
+    author_connection: "medium - relates to procurement and risk prioritization."
+    scores: {freshness: 8, relevance: 7, debate: 7, evidence: 6, author_fit: 7, originality: 6, linkedin_fit: 6}
+    created_at: 2026-11-17
+    status: clustered
+    diversity: {context: [electronics_retail_supplier_assurance], mechanism: [multi_factor_supplier_risk_tiering], actor: [currys_procurement, suppliers, ecovadis], change_type: [assurance_resource_prioritization]}
+    source_metadata: {source_class: vendor_customer_story, language: en, region: GB, sponsored: true, independence_group: ecovadis}
+  - id: signal_20261117_019
+    title: "Worldly combines environmental and labor supplier assessments in one compliance platform"
+    pillars: [riscos_compliance_resiliencia]
+    source: {type: article, publisher: Worldly, url: "https://worldly.io/resources/worldly-launches-higg-fem-2026/", published_at: 2026-11-05}
+    observation: "Worldly announced a supplier compliance product combining environmental and social/labor modules."
+    analysis_lens:
+      reported_fact: "The company says the platform supports supplier due diligence, corrective-action tracking, and environmental data; it reports that 48% of participating facilities had Scope 1 and 2 targets in 2025, up from 41%."
+      source_interpretation: "The vendor frames shared assessment data as a way to reduce repeated requests and strengthen verification."
+      analysis_hypothesis: "A shared assessment could reduce duplicate supplier work, but only if buyers accept common evidence and use it in decisions."
+    debate: {side_a: "A common evidence platform can reduce duplicate audits and improve supplier data.", side_b: "A platform launch does not prove adoption or acceptance across buyers."}
+    evidence: ["The source is a vendor announcement.", "The reported target percentages apply to facilities completing Higg FEM in 2025."]
+    possible_angle: "The value of a shared supplier assessment depends on whether customers stop asking suppliers to repeat it."
+    author_connection: "medium - relevant to assurance and process efficiency."
+    scores: {freshness: 8, relevance: 7, debate: 7, evidence: 6, author_fit: 6, originality: 6, linkedin_fit: 6}
+    created_at: 2026-11-17
+    status: clustered
+    diversity: {context: [consumer_goods_supplier_compliance], mechanism: [shared_environmental_and_labor_assessment], actor: [brands, suppliers, assurance_platforms], change_type: [assessment_consolidation]}
+    source_metadata: {source_class: company_blog, language: en, region: global, sponsored: true, independence_group: worldly}
+  - id: signal_20261117_020
+    title: "Cascale reports that some buyers still reject shared supplier audits"
+    pillars: [riscos_compliance_resiliencia]
+    source: {type: article, publisher: Ecotextile News, url: "https://www.ecotextile.com/2026111167232/news/social-compliance-and-csr/cascale-report-audit-duplication-persists-for-suppliers/", published_at: 2026-11-11}
+    observation: "A report on supplier buying practices says duplicate audit requests persist despite shared assessments."
+    analysis_lens:
+      reported_fact: "The article reports that in 10% of cases surveyed, buyers did not accept an existing audit and required their own proprietary audit."
+      source_interpretation: "The report presents audit duplication as an unresolved burden for manufacturers."
+      analysis_hypothesis: "Shared standards reduce supplier workload only when buyers recognize the resulting evidence."
+    debate: {side_a: "Buyers need consistent evidence and may require their own audit to control risk.", side_b: "Repeated audits impose cost and effort without necessarily improving assurance."}
+    evidence: ["The statistic is based on supplier responses reported by Ecotextile News.", "The coverage references Cascale's Better Buying report."]
+    possible_angle: "A common audit has little value if buyers do not accept it."
+    author_connection: "medium - related to supply-chain assurance and operational workload."
+    scores: {freshness: 8, relevance: 7, debate: 8, evidence: 7, author_fit: 6, originality: 7, linkedin_fit: 7}
+    created_at: 2026-11-17
+    status: clustered
+    diversity: {context: [textile_supplier_audits], mechanism: [buyer_rejection_of_shared_audits], actor: [buyers, manufacturers, auditors], change_type: [audit_duplication_persistence]}
+    source_metadata: {source_class: trade_news, language: en, region: global, sponsored: false, independence_group: ecotextile_news}

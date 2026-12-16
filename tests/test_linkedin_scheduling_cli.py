@@ -87,6 +87,27 @@ def test_validate_rejects_post_without_sources(tmp_path):
         validate_scheduling_request(post, "2026-09-20T10:00 America/Sao_Paulo", approved=True)
 
 
+def test_validate_accepts_delimited_internal_source_block_without_heading(tmp_path):
+    post = make_post(tmp_path)
+    post.write_text(
+        "<!-- approved -->\n"
+        "Texto autoral.\n\n"
+        "<!-- fontes: registro interno, nao publicar -->\n"
+        "- Fonte: https://example.com\n"
+        "<!-- fim do bloco de fontes -->\n",
+        encoding="utf-8",
+    )
+
+    request = validate_scheduling_request(
+        post,
+        "2026-09-20T10:00 America/Sao_Paulo",
+        approved=True,
+        now="2026-09-15T18:00:00-03:00",
+    )
+
+    assert request["linkedin_text"] == "Texto autoral."
+
+
 def test_validate_rejects_invalid_timestamp(tmp_path):
     post = make_post(tmp_path)
     with pytest.raises(ValueError, match="timestamp"):

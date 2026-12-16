@@ -17,11 +17,9 @@ from scripts.conteudo_os_data import DashboardData, DashboardInputError, Dashboa
 from scripts.generate_topics_html import PILLAR_LABELS, _card, _esc
 
 
-STATUS_ORDER = ["candidate", "blocked", "duplicate", "ready_for_research", "researched", "drafted"]
+STATUS_ORDER = ["candidate", "ready_for_research", "researched", "drafted"]
 STATUS_LABELS = {
     "candidate": "Candidatos",
-    "blocked": "Bloqueados pelo gate",
-    "duplicate": "Duplicados",
     "ready_for_research": "Prontos para pesquisa",
     "researched": "Pesquisados",
     "drafted": "Drafts em revisão",

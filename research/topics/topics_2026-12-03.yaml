@@ -1,0 +1,574 @@
+target_ready_topics: 5
+discovery_shortfall:
+  observed_ready_count: 6
+  reason: 'A descoberta complementar trouxe três grupos novos que passaram pelos gates
+    de novidade e diversidade: simplificação EPR na PPWR, continuidade de tribunal
+    por fallback manual após ransomware e restrição operacional de robotáxis após
+    falhas recorrentes. Somados aos três topics já prontos no backlog, há seis oportunidades
+    elegíveis, acima da meta operacional de cinco. O topic_20261203_02 permanece rejeitado
+    em 5/10; nenhum gate foi afrouxado.'
+  attempted_queries:
+  - Modern COO Benchmark 2026 unowned work firefighting strategic planning
+  - COO role scope firefighting strategy benchmark survey limitations
+  - frontline operations execution gap manager autonomy shift work recent research
+  - frontline operations execution gap staffing training resources research 2026
+  - November 2026 operations leaders firefighting unclear ownership strategic planning
+    COO benchmark counterpoint survey 2026
+  - frontline leadership operations roles accountability unclaimed work operations
+    leader survey 2026
+  coverage_limits:
+  - A pesquisa de operações encontrada foi produzida pela Vestd com Operations Nation,
+    com amostra recrutada por suas redes; as páginas adicionais repetiram o mesmo
+    levantamento, não constituindo confirmação independente.
+  - LinkedIn retornou HTTP 404 na busca sobre o Modern COO Benchmark; X/Twitter esteve
+    ausente e o acesso a cookies do Safari foi negado.
+  - A busca sobre operações de linha de frente produziu resultados genéricos ou fora
+    da janela; não houve evidência para formar um segundo topic novo.
+  followup_attempts:
+  - queries:
+    - EU packaging regulation implementation 2026 operations food supply chain compliance
+    - EU packaging regulation SME cost impact recyclability 2026 concerns
+    - last mile parcel delivery returns locker pickup failed delivery cost 2026 Europe
+      US
+    - parcel lockers accessibility rural delivery reliability criticism 2026
+    - frontline staffing shift scheduling autonomy workforce operations 2026 report
+    - frontline productivity metrics staffing workload unintended consequences 2026
+    - EU PPWR authorised representative exemption 1 tonne EPR small business response
+    - CCIA EXPRA criticism PPWR EPR one tonne exemption December 2026
+    - Cook County court paper-only operations ransomware cyber incident November 2026
+      official
+    - Waymo freeway restrictions California DMV NHTSA recall construction zones November
+      2026
+    tools:
+    - last30days
+    - host_search
+    outcome: 'PPWR: acordo provisório confirmado por Comissão Europeia e Conselho;
+      debate de alcance localizado em CCIA/EXPRA. Cook County: comunicado oficial,
+      ordem administrativa e cobertura WTTW confirmam serviço manual, atraso e investigação
+      de ransomware. Waymo: recall NHTSA e ordem reportada pelo DMV confirmam restrição
+      e controles provisórios; a eficácia da correção final ainda está pendente. Três
+      grupos distintos passaram por novidade e diversidade e foram pontuados.'
+  followup_coverage_limits:
+  - X/Twitter sem autenticação, Safari sem permissão de leitura de cookies e arXiv
+    sem resultados úteis.
+  - A exceção da PPWR é acordo provisório e ainda depende de adoção formal; posição
+    da CCIA é advocacy, não avaliação independente de impacto.
+  - Cook County não confirmou definitivamente ausência de exfiltração; as fontes disponíveis
+    descrevem a situação nos primeiros seis dias.
+  - O recall da Waymo é submissão do próprio fabricante à NHTSA; o remédio final não
+    estava concluído nas fontes consultadas.
+topics:
+- id: topic_20261203_05
+  title: A confiabilidade do agente precisa ser medida pelo estado e pelas falhas
+    de execução
+  pillars:
+  - ia_aplicada
+  signals:
+  - signal_20261203_001
+  - signal_20261203_002
+  central_question: Como saber se um agente é confiável quando ferramentas falham,
+    há handoffs e ações podem alterar estado antes de uma revisão do texto final?
+  possible_thesis: 'A confiabilidade não se prova pela resposta final: avaliações
+    operacionais precisam testar contratos de ferramentas e efeitos de estado, inclusive
+    ações inseguras bloqueadas antes do commit.'
+  author_connection: strong
+  novelty:
+    verdict: duplicate
+    vs_published: []
+    delta: ''
+    new_case: ''
+  duplicate_of:
+  - topic_20261117_01
+  diversity:
+    context:
+    - tool_using_agent_evaluation
+    mechanism:
+    - trace_level_state_verification_and_failure_subtype_benchmarking
+    actor:
+    - benchmark_researchers
+    - enterprise_operators
+    change_type:
+    - evaluation_method_validity
+  diversity_score:
+    distance_from_recent_topics: 0
+    closest_topics:
+    - topic_20261117_01
+    overlap:
+    - context
+    - mechanism
+    - actor
+    - change_type
+    explanation: O fenômeno, pergunta e mecanismo de verificação do estado já estão
+      no topic drafted topic_20261117_01.
+  diversity_gate:
+    decision: reject
+    reason: duplicate
+    minimum_distance: 7
+    distance: 0
+    closest_topics:
+    - topic_20261117_01
+    overlap:
+    - context
+    - mechanism
+    - actor
+    - change_type
+    explanation: Duplicata de topic já em drafted; os novos sinais podem reforçar
+      a pesquisa existente, mas não iniciam uma nova oportunidade nesta leva.
+  status: archived
+- id: topic_20261203_06
+  title: A exceção da PPWR reduz burocracia, mas não elimina o custo do EPR
+  pillars:
+  - riscos_compliance_resiliencia
+  - alimentos_consumo_sustentabilidade
+  signals:
+  - signal_20261203_009
+  - signal_20261203_010
+  central_question: O acordo europeu sobre representantes EPR resolve o custo de conformidade
+    das pequenas empresas ou apenas retira uma obrigação enquanto preserva o mosaico
+    nacional?
+  possible_thesis: Simplificar uma obrigação só reduz o atrito operacional se diminuir
+    o custo que recai sobre empresas transfronteiriças; no acordo da PPWR, representante
+    local sai para parte dos produtores, mas registro e taxas continuam e as exceções
+    variam por país.
+  author_connection: medium
+  novelty:
+    verdict: new
+    vs_published: []
+    delta: ''
+    new_case: Acordo político provisório de 2026-12-01 sobre a suspensão da exigência
+      de representante autorizado no Artigo 45(3) da PPWR.
+  diversity:
+    context:
+    - eu_packaging_epr_cross_border_compliance
+    mechanism:
+    - volume_threshold_for_authorised_representative_suspension
+    actor:
+    - eu_small_producers
+    - member_state_regulators
+    - producer_responsibility_organisations
+    change_type:
+    - provisional_epr_obligation_simplification
+  diversity_score:
+    distance_from_recent_topics: 8.5
+    closest_topics:
+    - topic_20261117_05
+    overlap:
+    - actor
+    explanation: O tema mais próximo trata de risco químico em materiais de contato
+      com alimentos; há sobreposição ampla em reguladores e produtores de embalagem,
+      mas não no contexto de EPR transfronteiriço, no mecanismo de representante por
+      país ou no tipo de mudança administrativa.
+  diversity_gate:
+    decision: pass
+    minimum_distance: 7
+    distance: 8.5
+    closest_topics:
+    - topic_20261117_05
+    overlap:
+    - actor
+    explanation: 'Distância conservadora: 8.5/10. A coincidência ampla em atores de
+      embalagem/regulação não repete o mecanismo de substituição química nem a tese
+      de exposição alimentar do topic próximo.'
+  scores:
+    freshness: 10
+    relevance: 7
+    debate: 8
+    evidence: 9
+    author_fit: 6
+    originality: 8
+    linkedin_fit: 8
+    distance_from_recent_topics: 8.5
+    total: 80.25
+  status: archived
+- id: topic_20261203_07
+  title: O fallback em papel mantém o serviço, mas cria uma segunda fila
+  pillars:
+  - riscos_compliance_resiliencia
+  signals:
+  - signal_20261203_011
+  - signal_20261203_012
+  central_question: Quando o sistema de processos fica indisponível, como manter audiências
+    e receber petições sem perder prazo, visibilidade e integridade na reconciliação?
+  possible_thesis: 'Continuidade não é simplesmente continuar aberto: o fallback manual
+    protege a função essencial, mas precisa de capacidade, rastreamento e regra de
+    reconciliação para não converter indisponibilidade digital em uma fila invisível.'
+  author_connection: medium
+  novelty:
+    verdict: new
+    vs_published: []
+    delta: ''
+    new_case: Ataque de ransomware que deixou indisponíveis os sistemas do Clerk of
+      the Circuit Court of Cook County a partir de 2026-11-26 e levou a filings manuais
+      em todos os tipos de caso.
+  diversity:
+    context:
+    - us_county_court_case_management_outage
+    mechanism:
+    - manual_filing_and_hearing_continuity_during_ransomware
+    actor:
+    - court_clerk
+    - judges
+    - attorneys
+    - litigants
+    - it_incident_responders
+    change_type:
+    - temporary_manual_fallback_and_post_outage_reconciliation
+  diversity_score:
+    distance_from_recent_topics: 8.5
+    closest_topics:
+    - topic_20261014_203
+    overlap:
+    - actor
+    explanation: O topic mais próximo trata de ataque a controles de refrigeração
+      em supermercados. A sobreposição é apenas a categoria ampla de operadores de
+      TI e resposta a incidente; fórum público, fluxo processual e fallback manual
+      diferem da interrupção física da cadeia fria.
+  diversity_gate:
+    decision: pass
+    minimum_distance: 7
+    distance: 8.5
+    closest_topics:
+    - topic_20261014_203
+    overlap:
+    - actor
+    explanation: 'Distância conservadora: 8.5/10. Não repete refrigeração ciberfísica;
+      o mecanismo central é continuidade jurídica por filing manual e reconciliação,
+      com atrasos de acesso e registro.'
+  scores:
+    freshness: 10
+    relevance: 8
+    debate: 8
+    evidence: 9
+    author_fit: 6
+    originality: 9
+    linkedin_fit: 8
+    distance_from_recent_topics: 8.5
+    total: 82.75
+  status: archived
+- id: topic_20261203_08
+  title: A retomada de robotáxis em rodovias agora depende de prova de correção
+  pillars:
+  - ia_aplicada
+  - riscos_compliance_resiliencia
+  signals:
+  - signal_20261203_013
+  - signal_20261203_014
+  central_question: O que precisa ser demonstrado antes de reabrir um domínio de operação
+    autônoma após falhas repetidas em zonas de obras?
+  possible_thesis: 'Uma correção declarada não basta para retomar uma operação autônoma:
+    quando falhas se repetem, o limite operacional precisa permanecer ativo até que
+    a segurança seja demonstrada nos cenários que a desencadearam.'
+  author_connection: medium
+  novelty:
+    verdict: new
+    vs_published: []
+    delta: ''
+    new_case: Recall voluntário de software submetido à NHTSA em 2026-11-19 e restrição
+      do DMV da Califórnia, efetiva desde 2026-11-11, após recorrência de incursões
+      em áreas de obras.
+  diversity:
+    context:
+    - autonomous_robotaxi_freeway_operations
+    mechanism:
+    - operational_design_domain_restriction_pending_recall_remedy
+    actor:
+    - waymo
+    - california_dmv
+    - nhtsa
+    - freeway_construction_workers
+    - riders
+    change_type:
+    - regulatory_operating_restriction_and_interim_scope_control
+  diversity_score:
+    distance_from_recent_topics: 8
+    closest_topics:
+    - topic_20261109_05
+    overlap:
+    - actor
+    explanation: O topic próximo trata de ruído, uso do espaço urbano e aceitação
+      pública de drones/robôs de entrega. A coincidência é ampla em operadores de
+      automação e reguladores; aqui o foco é robotáxi em rodovia, falha repetida de
+      percepção em obras e retomada condicionada à evidência de correção.
+  diversity_gate:
+    decision: pass
+    minimum_distance: 7
+    distance: 8
+    closest_topics:
+    - topic_20261109_05
+    overlap:
+    - actor
+    explanation: 'Distância 8/10: apesar da proximidade geral em automação e regulação
+      de mobilidade, diferem o domínio (freeway versus entrega urbana), o mecanismo
+      (restrição de segurança e recall versus aceitação de espaço público) e a mudança
+      analisada.'
+  scores:
+    freshness: 9
+    relevance: 8
+    debate: 9
+    evidence: 9
+    author_fit: 6
+    originality: 9
+    linkedin_fit: 8
+    distance_from_recent_topics: 8
+    total: 82
+  status: published
+  draft_file: content/published/topic_20261203_08.md
+- id: topic_20261203_01
+  title: A governança de agentes depende de deixar claro quem limita, monitora e pode
+    interromper
+  pillars:
+  - ia_aplicada
+  - riscos_compliance_resiliencia
+  signals:
+  - signal_20261203_003
+  - signal_20261203_004
+  - signal_20261203_006
+  central_question: Quando agentes atravessam sistemas e organizações, quem define
+    seus limites, acompanha suas ações e responde por conter um incidente?
+  possible_thesis: 'Salvaguardas do fornecedor não bastam: a operação só controla
+    um agente quando deployers e reguladores deixam explícitos os limites de ação,
+    a autoridade de intervenção e a evidência que precisa sobreviver a uma falha.'
+  author_connection: medium
+  novelty:
+    verdict: revisited
+    vs_published:
+    - topic_20261109_03
+    delta: O tema publicado tratou de impor permissão no executor. Este recorte desloca
+      a pergunta para a divisão de responsabilidade entre desenvolvedor, implantador
+      e regulador, incluindo notificação entre organizações e preservação de evidência
+      em incidentes.
+    new_case: Publicações novas da OECD.AI (2026-12-01), Bank of England/PRA/FCA (2026-11-19)
+      e GOV.UK (atualização 2026-11-03) trazem evidência posterior sobre governança
+      e resiliência de agentes.
+  diversity:
+    context:
+    - agent_lifecycle_governance_and_cross_organization_incidents
+    mechanism:
+    - developer_deployer_boundary_and_incident_evidence_preservation
+    actor:
+    - model_developers
+    - enterprise_deployers
+    - regulators
+    - affected_organizations
+    change_type:
+    - shared_accountability_and_incident_reporting
+  diversity_score:
+    distance_from_recent_topics: 8.5
+    closest_topics:
+    - topic_20261109_03
+    overlap:
+    - actor
+    explanation: Há atores de segurança e agentes em comum com o topic de permissão
+      publicada, mas o contexto de governança ao longo do ciclo de vida, o mecanismo
+      de responsabilidade entre organizações e o tipo de mudança (notificação/evidência
+      de incidente) são distintos.
+  diversity_gate:
+    decision: pass
+    minimum_distance: 7
+    distance: 8.5
+    closest_topics:
+    - topic_20261109_03
+    overlap:
+    - actor
+    explanation: 'Passa com distância conservadora: não repete a tese de negação por
+      padrão no executor; trata de delimitação de papéis e resposta compartilhada
+      quando um agente opera em ambiente regulado.'
+  scores:
+    freshness: 9
+    relevance: 8
+    debate: 8
+    evidence: 8
+    author_fit: 7
+    originality: 8
+    linkedin_fit: 8
+    distance_from_recent_topics: 8.5
+    total: 80.75
+  status: archived
+- id: topic_20261203_02
+  title: A expansão regional do delivery reabre a disputa por condições comerciais
+  pillars:
+  - food_delivery
+  signals:
+  - signal_20261203_005
+  - signal_20261109_007
+  - signal_20261109_011
+  - signal_20261203_008
+  central_question: A expansão de plataformas para cidades menores e a queda reportada
+    nas comissões mudam de forma duradoura o poder de negociação de restaurantes e
+    a economia da entrega?
+  possible_thesis: 'Ganhar cidades e parceiros não prova que o marketplace ficou mais
+    eficiente: a concorrência pode aliviar comissões, mas densidade de pedidos, disponibilidade
+    de entregadores e dependência de promoções ainda decidem se a expansão se sustenta.'
+  author_connection: strong
+  novelty:
+    verdict: revisited
+    vs_published:
+    - topic_20261022_01
+    delta: O tema arquivado tratava de controle de listagem, exclusividade e custo
+      de cupons. A leva atual acrescenta expansão para municípios menores e uma queda
+      reportada de comissões, deslocando a análise para densidade local e viabilidade
+      econômica regional.
+    new_case: Valor International reportou em 2026-11-18 novas entradas em municípios
+      e redução de comissões; as matérias de 2026-11-05 registraram a ação judicial
+      e as alegações contrapostas de iFood e Keeta.
+  diversity:
+    context:
+    - brazil_regional_food_delivery_market
+    mechanism:
+    - platform_entry_local_density_and_commission_competition
+    actor:
+    - delivery_platforms
+    - restaurants
+    - couriers
+    change_type:
+    - geographic_expansion_and_commission_pressure
+  diversity_score:
+    distance_from_recent_topics: 5
+    closest_topics:
+    - topic_20261022_01
+    overlap:
+    - context
+    - actor
+    explanation: A expansão regional e a densidade local diferem do mecanismo de listagem/exclusividade
+      e cupons, mas permanecem no mesmo contexto de disputa entre plataformas e restaurantes,
+      com atores centrais coincidentes.
+  diversity_gate:
+    decision: reject
+    reason: below_minimum_distance
+    minimum_distance: 7
+    distance: 5
+    closest_topics:
+    - topic_20261022_01
+    overlap:
+    - context
+    - actor
+    explanation: 'Rejeitado na avaliação original: apesar do novo caso e do delta
+      verificável, o contexto comercial e os atores coincidem com o topic arquivado.
+      Na reavaliação explicitamente autorizada em 2026-12-03, novos sinais sobre subsídios,
+      custos de entrega e pressão de margem reforçam a evidência econômica, mas continuam
+      no mesmo contexto brasileiro de competição entre plataformas, restaurantes e
+      entregadores; não removem as coincidências de contexto e ator nem alteram a
+      distância 5/10. Mantido como rejected; não promover nem incluir no backlog.'
+  reassessment:
+    authorized_by_user: true
+    date: 2026-12-03
+    new_signals:
+    - signal_20261203_008
+    outcome: reject
+    distance: 5
+    reason: Os sinais novos fortalecem a evidência sobre a economia da concorrência,
+      mas não criam distância substantiva do tema arquivado sobre condições comerciais
+      e direitos de restaurantes. A mudança para uma tese autônoma sobre queima de
+      caixa e subsídios exigiria um topic novo, não reclassificar este candidato.
+  status: archived
+- id: topic_20261203_03
+  title: A refrigeração conectada transforma ataque digital em interrupção física
+  pillars:
+  - riscos_compliance_resiliencia
+  - alimentos_consumo_sustentabilidade
+  signals:
+  - signal_20261109_002
+  - signal_20261109_021
+  central_question: Como manter a segurança dos alimentos e a continuidade da operação
+    quando um ataque compromete os controles digitais de refrigeração?
+  possible_thesis: 'Monitoramento conectado não substitui uma contingência física
+    testada: quando a integridade do controle de temperatura fica incerta, a operação
+    precisa decidir entre parar, preservar alimentos e recuperar o sistema.'
+  author_connection: medium
+  novelty:
+    verdict: duplicate
+    vs_published: []
+    delta: ''
+    new_case: ''
+  diversity:
+    context:
+    - supermarket_refrigeration_ot
+    mechanism:
+    - cyber_physical_control_and_shutdown
+    actor:
+    - retail_ot_operators
+    - retail_it
+    - attackers
+    change_type:
+    - physical_flow_disruption
+  diversity_score:
+    distance_from_recent_topics: 0
+    closest_topics:
+    - topic_20261014_203
+    overlap:
+    - context
+    - mechanism
+    - actor
+    - change_type
+    explanation: Repete o fenômeno, o mecanismo e a tese dos topics arquivado e bloqueado
+      sobre falha ciberfísica em refrigeração.
+  diversity_gate:
+    decision: reject
+    reason: duplicate
+    minimum_distance: 7
+    distance: 0
+    closest_topics:
+    - topic_20261014_203
+    overlap:
+    - context
+    - mechanism
+    - actor
+    - change_type
+    explanation: Duplicata de tema já tratado e arquivado; não promover nem reavaliar
+      nesta leva.
+  status: archived
+- id: topic_20261203_04
+  title: O teste operacional decide entre modelo especializado e modelo geral pequeno
+  pillars:
+  - ia_aplicada
+  signals:
+  - signal_20261109_024
+  - signal_20261109_025
+  central_question: Que evidência é suficiente para escolher entre uma ferramenta
+    especializada e um modelo geral pequeno em tarefas reais de triagem ou roteamento?
+  possible_thesis: 'O rótulo de especialização não prova desempenho: a escolha só
+    se sustenta quando um teste representativo mede acurácia, latência e custo na
+    tarefa que a operação realmente executa.'
+  author_connection: strong
+  novelty:
+    verdict: duplicate
+    vs_published:
+    - topic_20261109_11
+    delta: ''
+    new_case: ''
+  diversity:
+    context:
+    - model_selection_for_operations
+    mechanism:
+    - specialized_tool_vs_small_general_model_performance
+    actor:
+    - operations_teams
+    - ai_vendors
+    - local_model_users
+    change_type:
+    - benchmark_result_challenging_specialization_claim
+  diversity_score:
+    distance_from_recent_topics: 0
+    closest_topics:
+    - topic_20261109_11
+    overlap:
+    - context
+    - mechanism
+    - actor
+    - change_type
+    explanation: Repete as mesmas dimensões estruturadas do topic publicado sobre
+      avaliação operacional de modelos especializados.
+  diversity_gate:
+    decision: reject
+    reason: duplicate
+    minimum_distance: 7
+    distance: 0
+    closest_topics:
+    - topic_20261109_11
+    overlap:
+    - context
+    - mechanism
+    - actor
+    - change_type
+    explanation: Duplicata de topic publicado; não promover nem reavaliar nesta leva.
+  status: archived

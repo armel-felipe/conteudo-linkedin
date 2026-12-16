@@ -25,6 +25,7 @@ def dashboard_root(tmp_path):
         "- {id: draft_missing_1, title: Draft missing, status: drafted, signals: []}\n"
         "- {id: blocked_1, title: Blocked, status: blocked, signals: []}\n"
         "- {id: duplicate_1, title: Duplicate, status: duplicate, signals: []}\n"
+        "- {id: revisited_1, title: Revisited ready, status: ready_for_research, novelty: {verdict: revisited, vs_published: [topic_old], delta: substantive}, signals: []}\n"
         "- {id: approved_1, title: Approved, status: approved, signals: []}\n"
         "- {id: published_1, title: Published, status: published, signals: []}\n"
         "- {id: archived_1, title: Archived, status: archived, signals: []}\n",
@@ -37,11 +38,13 @@ def dashboard_root(tmp_path):
     _write(
         root / "research/signals/signals_2026-12-01.yaml",
         "signals:\n- {id: s1, title: Attached signal, topic_id: candidate_1}\n"
-        "- {id: s2, title: Researched signal}\n- {id: s3, title: Unattached signal}\n",
+        "- {id: s2, title: Researched signal}\n"
+        "- {id: s3, title: Unattached signal, status: discovered}\n"
+        "- {id: s5, title: Unassigned clustered signal, status: clustered}\n",
     )
     _write(
         root / "research/signals/signals_2026-12-02 with spaces.yaml",
-        "signals:\n- {id: s4, title: Signal from spaced filename}\n",
+        "signals:\n- {id: s4, title: Signal from spaced filename, status: discovered}\n",
     )
     _write(
         root / "research/signals/archive/signals_old.yaml",
@@ -59,9 +62,9 @@ def test_collects_active_topics_signals_and_artifact_associations(dashboard_root
 
     assert {t.raw["id"] for t in data.topics} == {
         "candidate_1", "ready_1", "researched_1", "drafted_1", "draft_missing_1", "blocked_1",
-        "duplicate_1", "approved_1", "published_1", "archived_1", "author_1",
+        "duplicate_1", "revisited_1", "approved_1", "published_1", "archived_1", "author_1",
     }
-    assert set(data.all_signals) == {"s1", "s2", "s3", "s4"}
+    assert set(data.all_signals) == {"s1", "s2", "s3", "s4", "s5"}
     assert {s.raw["id"] for s in data.unassigned_signals} == {"s3", "s4"}
     by_id = {topic.raw["id"]: topic for topic in data.topics}
     assert [signal.raw["id"] for signal in by_id["candidate_1"].signals] == ["s1"]
@@ -106,10 +109,11 @@ def test_invalid_topic_document_shape_is_rejected(tmp_path):
 def test_dashboard_groups_active_topics_and_renders_local_controls(dashboard_root):
     page = build_conteudo_os_html(collect_dashboard_data(dashboard_root), dashboard_root)
 
-    for status in ("candidate", "ready_for_research", "researched", "drafted", "blocked", "duplicate"):
+    for status in ("candidate", "ready_for_research", "researched", "drafted"):
         assert f'data-status="{status}"' in page
-    for excluded in ("Approved", "Published", "Archived"):
+    for excluded in ("Blocked", "Duplicate", "Approved", "Published", "Archived"):
         assert excluded not in page
+    assert 'id="revisited_1"' in page
     assert "Unattached signal" in page
     assert "Signal from spaced filename" in page
     assert "signals_2026-12-02%20with%20spaces.yaml" in page

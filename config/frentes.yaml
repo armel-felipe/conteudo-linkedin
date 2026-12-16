@@ -96,6 +96,31 @@ frentes:
       - "Quem ganhou ou perdeu poder depois de uma mudança no desenho das decisões?"
       - "Que organização resolveu um problema de gestão de maneira contraintuitiva?"
 
+  futuro_do_trabalho:
+    name: Futuro do trabalho
+    priority: 8
+    keywords:
+      - future of work employment outlook
+      - labour market job creation displacement occupations
+      - workforce skills demand reskilling upskilling
+      - hiring talent development workforce planning
+      - work design tasks jobs career mobility
+      - Brazil employment skills workforce trends
+      - generative AI impact on jobs and skills
+    research_questions:
+      - "Quais mudanças no emprego são projetadas e quais já foram observadas?"
+      - "Que ocupações, setores, regiões e grupos de trabalhadores devem ganhar ou perder espaço?"
+      - "Quais competências estão mudando, e que evidência sustenta essa leitura?"
+      - "Como empresas estão adaptando contratação, desenvolvimento de talentos e mobilidade interna?"
+      - "Como tecnologias, demografia, economia e transição energética afetam o desenho do trabalho?"
+      - "Que diferenças existem entre as projeções globais e o contexto brasileiro?"
+    exploratory_questions:
+      - "Que tarefa está mudando sem que o cargo inteiro desapareça?"
+      - "Quem tem acesso a treinamento e mobilidade quando as competências exigidas mudam?"
+      - "Onde uma empresa está redesenhando contratação ou desenvolvimento de talentos?"
+      - "Que ocupação cresce em volume, mesmo sem estar entre as que crescem mais rápido?"
+      - "Que projeção sobre empregos está sendo confundida com resultado já observado?"
+
   riscos_compliance_resiliencia:
     name: Riscos, compliance e resiliência
     priority: 8

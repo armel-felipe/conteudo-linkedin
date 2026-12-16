@@ -222,10 +222,21 @@ def create_author_topic(
     for existing in all_topics:
         existing_draft = existing.get("draft_file")
         if existing_draft:
+            existing_draft_prefix = tuple(Path(str(existing_draft)).parts[:2])
+            allowed_parent = (
+                existing_draft_prefix
+                if existing_draft_prefix
+                in {
+                    ("content", "drafts"),
+                    ("content", "published"),
+                    ("content", "arquived"),
+                }
+                else ("content", "published")
+            )
             existing_relative, _ = _relative_file(
                 existing_draft,
                 root=root_path,
-                allowed_parent=("content", "drafts") if str(existing_draft).startswith("content/drafts/") else ("content", "published"),
+                allowed_parent=allowed_parent,
                 field=f"{existing['id']}.draft_file",
             )
             if existing_relative == normalized["draft_file"]:

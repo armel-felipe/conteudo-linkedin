@@ -1,0 +1,77 @@
+topics:
+- id: topic_author_20261211_como_as_projecoes_de_trabalho_ate_2032_mudam_decisoes_de_talento
+  origin: author_material
+  title: Como as projeções de trabalho até 2032 mudam decisões de talento
+  pillars:
+  - futuro_do_trabalho
+  - ia_aplicada
+  signals: []
+  central_question: Como líderes devem rever contratação e desenvolvimento de talentos
+    diante das mudanças projetadas nas ocupações e competências até 2032?
+  possible_thesis: As projeções de emprego e competências até 2032 tornam insuficiente
+    olhar apenas para o saldo total de postos; líderes precisam conectar mudanças
+    por ocupação às escolhas de contratação e desenvolvimento de talentos.
+  author_connection: 'Forte: relaciona o tema à atuação documentada do autor como
+    Diretor de Operações, com experiência em liderança, logística e CX; o draft não
+    atribui ao autor experiência pessoal em projeções de mercado de trabalho.'
+  novelty:
+    verdict: new
+    new_case: Publicação do Future of Jobs Report 2027 pelo World Economic Forum em
+      2026-12-03, com projeções globais e recorte brasileiro de criação e deslocamento
+      de postos, mudanças por ocupação e atualização de competências até 2032.
+  diversity:
+    context:
+    - global_and_brazilian_labour_market_forecasts_2027_to_2032
+    mechanism:
+    - employer_projected_job_creation_displacement_and_occupation_level_skill_change
+    actor:
+    - business_employers
+    - business_leaders
+    - workers
+    - world_economic_forum
+    change_type:
+    - labour_force_composition_and_talent_development_forecast
+  draft_file: content/published/contribuicao-mercado-trabalho-2027.md
+  evidence_brief: research/briefs/contribuicao_mercado_trabalho_2027.md
+  diversity_score:
+    distance_from_recent_topics: 10
+    closest_topics: &id001
+    - topic_20261014_202
+    - topic_20261014_203
+    - topic_20261014_204
+    - topic_20261014_205
+    - topic_20261014_206
+    - topic_20261022_01
+    - topic_20261022_03
+    - topic_20261022_04
+    - topic_20261109_01
+    - topic_20261109_03
+    - topic_20261109_04
+    - topic_20261109_05
+    - topic_20261109_06
+    - topic_20261109_07
+    - topic_20261109_11
+    - topic_20261117_01
+    - topic_20261117_02
+    - topic_20261117_03
+    - topic_20261117_04
+    - topic_20261117_05
+    - topic_20261117_06
+    - topic_20261117_07
+    - topic_20261203_01
+    - topic_20261203_06
+    - topic_20261203_07
+    - topic_20261203_08
+    - topic_author_20261106_analise_dilema_de_lideranca_e_risco_operacional_na_decisao_eleit
+    - topic_author_20261115_a_ia_muda_a_estrutura_das_organizacoes_nao_so_as_tarefas
+    overlap: &id002 []
+    explanation: Nenhuma dimensão controlada coincide com os topics mais próximos.
+  diversity_gate:
+    decision: pass
+    minimum_distance: 7.0
+    distance: 10
+    distance_from_recent_topics: 10
+    closest_topics: *id001
+    overlap: *id002
+    explanation: Nenhuma dimensão controlada coincide com os topics mais próximos.
+  status: published

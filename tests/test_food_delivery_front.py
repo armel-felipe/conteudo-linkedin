@@ -57,4 +57,4 @@ def test_discovery_and_research_contracts_apply_food_delivery_lens():
     assert "comparar citando contexto, resultados e limitações" in research
     assert "não podem preencher lacunas de evidência do caso brasileiro" in research
     assert "explicitar o que é e não é comparável ao Brasil" in research
-    assert "seis frentes" in readme
+    assert "sete frentes" in readme

@@ -75,7 +75,7 @@ def test_active_roadmap_records_completed_scheduling_plan_without_checklist_nois
 def test_docs_retain_critical_linkedin_safety_rules():
     text = Path(".agents/skills/publicar-linkedin/SKILL.md").read_text()
     assert "Alterar agenda" in text
-    assert "Publicações agendadas" in text
+    assert "Agendamento realizado" in text
     assert "novo composer" in text
 
 

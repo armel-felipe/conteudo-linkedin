@@ -144,7 +144,11 @@ def collect_dashboard_data(root: Path) -> DashboardData:
         if status == "drafted" and topic.draft_file is None:
             topic.artifact_issues.append(f"Draft esperado ausente: content/drafts/{topic_id}.md")
 
-    unassigned = [signal for signal_id, signal in all_signals.items() if signal_id not in referenced_ids]
+    unassigned = [
+        signal
+        for signal_id, signal in all_signals.items()
+        if signal_id not in referenced_ids and signal.raw.get("status") == "discovered"
+    ]
     source_files: dict[str, Path] = {}
     for path in [*topic_paths, *signal_paths]:
         source_files[str(path.relative_to(root))] = path

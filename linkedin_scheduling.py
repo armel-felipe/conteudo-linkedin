@@ -42,6 +42,12 @@ SCHEDULE_EVENTS = (
 
 
 def convert_markdown_to_linkedin(text: str) -> str:
+    text = re.sub(
+        r"<!--\s*fontes:.*?-->(.*?)<!--\s*fim do bloco de fontes\s*-->",
+        "",
+        text,
+        flags=re.DOTALL | re.IGNORECASE,
+    )
     lines = []
     for raw in text.splitlines():
         line = raw
@@ -101,8 +107,13 @@ def validate_scheduling_request(
     if topic.get("status") != "approved":
         raise ValueError("topic is not approved")
     text = path.read_text(encoding="utf-8")
-    if "## Fontes" not in text:
-        raise ValueError("post must end with ## Fontes")
+    has_internal_source_block = re.search(
+        r"<!--\s*fontes:.*?-->(.*?)<!--\s*fim do bloco de fontes\s*-->",
+        text,
+        flags=re.DOTALL | re.IGNORECASE,
+    )
+    if "## Fontes" not in text and not has_internal_source_block:
+        raise ValueError("post must include ## Fontes or a delimited internal source block")
     if not approved or not APPROVED_MARKER_RE.search(text):
         raise ValueError("post is not approved")
     if SCHEDULED_MARKER_RE.search(text):

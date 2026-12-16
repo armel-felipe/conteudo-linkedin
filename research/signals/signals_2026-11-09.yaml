@@ -439,7 +439,7 @@ signals:
     author_connection: "Conexão profissional documentada com operações, risco, logística, qualidade da execução e experiência do cliente; sem experiência específica em cibersegurança de cadeia fria registrada."
     scores: {freshness: 10, relevance: 9, debate: 8, evidence: 8, author_fit: 8, originality: 9, linkedin_fit: 8}
     created_at: 2026-11-09
-    status: discovered
+    status: clustered
     diversity: {context: [food_retail_cold_chain_europe], mechanism: [cyber_compromise_of_temperature_controls], actor: [food_retailers, refrigeration_operators, cybercriminals, food_safety_authorities], change_type: [cyber_incident_causing_physical_operational_disruption]}
     source_metadata: {source_class: news, language: en, region: CH_and_EU, sponsored: false, independence_group: swissinfo_and_future}
 
@@ -573,7 +573,7 @@ signals:
     author_connection: "Forte: experiência documentada em food delivery, operações, escala, custo e leitura da unidade econômica do setor."
     scores: {freshness: 10, relevance: 10, debate: 9, evidence: 9, author_fit: 10, originality: 7, linkedin_fit: 9}
     created_at: 2026-11-09
-    status: discovered
+    status: clustered
     diversity: {context: [brazilian_food_delivery_platform_competition], mechanism: [predatory_pricing_and_exclusivity_allegations], actor: [ifood, keeta, restaurants, Cade, courts], change_type: [new_antitrust_litigation]}
     source_metadata: {source_class: news, language: pt-BR, region: BR, sponsored: false, independence_group: bloomberg_linea}
 
@@ -682,7 +682,7 @@ signals:
     author_connection: "Forte: experiência documentada em food delivery, operações, unidade econômica, fulfillment e consistência da promessa ao cliente."
     scores: {freshness: 10, relevance: 10, debate: 9, evidence: 7, author_fit: 10, originality: 8, linkedin_fit: 9}
     created_at: 2026-11-09
-    status: discovered
+    status: clustered
     diversity: {context: [food_delivery_competition_brazil], mechanism: [discount_subsidies_and_restaurant_exclusivity], actor: [delivery_platforms, restaurants, couriers, competition_authority], change_type: [new_litigation_and_competing_market_narratives]}
     source_metadata: {source_class: news, language: pt-BR, region: BR, sponsored: false, independence_group: "oglobo_valor_globo_group; poder360_agencia_brasil_reprint"}
     discussion:
@@ -1171,7 +1171,7 @@ signals:
       originality: 3
       linkedin_fit: 5
     created_at: '2026-11-09'
-    status: discovered
+    status: clustered
     diversity:
       context:
       - supermarket_refrigeration_ot
@@ -1268,7 +1268,7 @@ signals:
       originality: 8
       linkedin_fit: 8
     created_at: '2026-11-09'
-    status: discovered
+    status: clustered
     diversity:
       context:
       - model_selection_for_operations
@@ -1316,7 +1316,7 @@ signals:
       originality: 7
       linkedin_fit: 7
     created_at: '2026-11-09'
-    status: discovered
+    status: clustered
     diversity:
       context:
       - model_selection_for_operations

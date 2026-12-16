@@ -191,6 +191,38 @@ def test_inventory_does_not_fallback_for_unlinked_draft(tmp_path):
         resolve_topic_id_for_inventory(draft, topics_dir=topics_dir, root=tmp_path)
 
 
+def test_inventory_ignores_archived_topics_when_resolving_published_post(tmp_path):
+    published = tmp_path / "content" / "published" / "active-post.md"
+    published.parent.mkdir(parents=True)
+    published.write_text("Active post.\n", encoding="utf-8")
+    archived = tmp_path / "content" / "arquived" / "old-post.md"
+    archived.parent.mkdir(parents=True)
+    archived.write_text("Archived post.\n", encoding="utf-8")
+    topics_dir = write_topics(
+        tmp_path,
+        [
+            {
+                "id": "topic_active",
+                "status": "published",
+                "draft_file": "content/published/active-post.md",
+            },
+            {
+                "id": "topic_archived",
+                "status": "archived",
+                "draft_file": "content/arquived/old-post.md",
+            },
+        ],
+    )
+
+    topic_id = resolve_topic_id_for_inventory(
+        published,
+        topics_dir=topics_dir,
+        root=tmp_path,
+    )
+
+    assert topic_id == "topic_active"
+
+
 def test_update_topic_lifecycle_changes_author_draft_path_and_status(tmp_path):
     topic_file = tmp_path / "research" / "topics" / "topics_2026-10-30.yaml"
     topic_file.parent.mkdir(parents=True)

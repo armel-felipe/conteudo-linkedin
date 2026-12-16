@@ -1,0 +1,404 @@
+topics:
+- id: topic_20261117_01
+  title: A nota final do agente não prova que a ação terminou corretamente
+  pillars:
+  - ia_aplicada
+  signals:
+  - signal_20261117_001
+  - signal_20261117_002
+  - signal_20261117_003
+  - signal_20261117_004
+  central_question: Como avaliar um agente que escreve respostas convincentes, mas
+    pode executar uma ação proibida ou declarar sucesso sem cumprir o estado esperado?
+  possible_thesis: Avaliar agentes pelo texto final deixa escapar falhas de execução;
+    operações precisam conferir o estado e os limites da ação, não apenas julgar a
+    resposta.
+  author_connection: strong
+  novelty:
+    verdict: new
+    vs_published: []
+  diversity:
+    context:
+    - tool_using_agent_evaluation
+    mechanism:
+    - trace_level_state_verification_and_failure_subtype_benchmarking
+    actor:
+    - benchmark_researchers
+    - enterprise_operators
+    change_type:
+    - evaluation_method_validity
+  scores:
+    freshness: 10
+    relevance: 9
+    debate: 8
+    evidence: 9
+    author_fit: 8
+    originality: 9
+    linkedin_fit: 8
+    distance_from_recent_topics: 10
+    total: 89.5
+  diversity_score:
+    distance_from_recent_topics: 10
+    closest_topics:
+    - topic_20261109_11
+    overlap: []
+    explanation: O tema anterior tratou de comparação entre modelo especializado e
+      modelo geral; aqui o mecanismo é validar ações e falhas por estado e trajetória.
+  diversity_gate:
+    decision: pass
+    minimum_distance: 7
+    distance: 10
+    closest_topics:
+    - topic_20261109_11
+    overlap: []
+    explanation: 'Difere de benchmark de seleção de modelos: avalia efeito de ações,
+      writes proibidos e reconhecimento de falhas.'
+  status: published
+  draft_file: content/published/topic_20261117_01.md
+- id: topic_20261117_02
+  title: A capacidade do agente não substitui a permissão do dono do sistema
+  pillars:
+  - ia_aplicada
+  - riscos_compliance_resiliencia
+  signals:
+  - signal_20261117_005
+  - signal_20261117_006
+  central_question: O que limita a autonomia de um agente quando o serviço que ele
+    tenta operar não autoriza seu acesso?
+  possible_thesis: 'A prontidão para agentes não é só integração e monitoramento:
+    a autonomia termina onde o dono do sistema restringe acesso, credenciais ou transações.'
+  author_connection: strong
+  novelty:
+    verdict: new
+    vs_published: []
+  diversity:
+    context:
+    - third_party_agent_access_to_airline_booking
+    mechanism:
+    - service_owner_access_restriction
+    actor:
+    - airlines
+    - travelers
+    - personal_agent_providers
+    change_type:
+    - platform_access_policy
+  scores:
+    freshness: 10
+    relevance: 8
+    debate: 9
+    evidence: 7
+    author_fit: 8
+    originality: 8
+    linkedin_fit: 9
+    distance_from_recent_topics: 10
+    total: 87
+  diversity_score:
+    distance_from_recent_topics: 10
+    closest_topics:
+    - topic_20261109_03
+    overlap: []
+    explanation: O topic publicado examina controle de permissão na execução; este
+      trata de uma companhia aérea restringindo acesso de agentes terceirizados a
+      reservas.
+  diversity_gate:
+    decision: pass
+    minimum_distance: 7
+    distance: 10
+    closest_topics:
+    - topic_20261109_03
+    overlap: []
+    explanation: Novo caso e contexto de booking de companhia aérea; mecanismo é a
+      restrição do serviço ao agente externo.
+  status: approved
+- id: topic_20261117_03
+  title: Reduzir desperdício exige medir o canal que recupera o alimento
+  pillars:
+  - alimentos_consumo_sustentabilidade
+  signals:
+  - signal_20261117_007
+  - signal_20261117_008
+  - signal_20261117_009
+  central_question: Quando descontos e parcerias recuperam excedentes, como separar
+    o volume anunciado do impacto operacional demonstrado?
+  possible_thesis: Uma parceria de excedentes só vira resultado quando o processo
+    localiza o alimento, prepara a oferta e mede o que foi redistribuído; lançamento
+    e meta não provam impacto.
+  author_connection: medium
+  novelty:
+    verdict: new
+    vs_published: []
+  diversity:
+    context:
+    - food_service_and_grocery_surplus_recovery
+    mechanism:
+    - discounted_recovery_channels_and_process_level_waste_measurement
+    actor:
+    - grocery_retailers
+    - food_rescue_platforms
+    - kitchen_teams
+    - customers
+    change_type:
+    - surplus_recovery_and_measurement
+  scores:
+    freshness: 9
+    relevance: 7
+    debate: 7
+    evidence: 7
+    author_fit: 6
+    originality: 8
+    linkedin_fit: 7
+    distance_from_recent_topics: 8.5
+    total: 74.75
+  diversity_score:
+    distance_from_recent_topics: 8.5
+    closest_topics:
+    - topic_20261109_04
+    overlap:
+    - actor
+    explanation: Há atores de plataforma/clientes em comum com tema de promessa de
+      entrega; o mecanismo aqui é recuperação de excedente alimentar e medição do
+      desperdício.
+  diversity_gate:
+    decision: pass
+    minimum_distance: 7
+    distance: 8.5
+    closest_topics:
+    - topic_20261109_04
+    overlap:
+    - actor
+    explanation: Compartilha atores de plataforma e cliente, mas muda o contexto e
+      o mecanismo para recuperação de excedente alimentar.
+  status: archived
+- id: topic_20261117_04
+  title: O risco de abastecimento está na repetição das safras ruins
+  pillars:
+  - alimentos_consumo_sustentabilidade
+  - riscos_compliance_resiliencia
+  signals:
+  - signal_20261117_010
+  - signal_20261117_011
+  central_question: O que muda no planejamento de compras quando as safras ruins deixam
+    de parecer exceção?
+  possible_thesis: 'O alerta operacional não é apenas uma colheita recorde de baixa,
+    mas a concentração de safras ruins em poucos anos: sourcing e estoque não podem
+    presumir que o choque é isolado.'
+  author_connection: medium
+  novelty:
+    verdict: new
+    vs_published: []
+  diversity:
+    context:
+    - english_cereal_and_oilseed_supply
+    mechanism:
+    - repeated_extreme_weather_yield_shock
+    actor:
+    - farmers
+    - food_buyers
+    - policymakers
+    change_type:
+    - clustered_harvest_losses
+  scores:
+    freshness: 10
+    relevance: 7
+    debate: 8
+    evidence: 8
+    author_fit: 6
+    originality: 8
+    linkedin_fit: 8
+    distance_from_recent_topics: 10
+    total: 81.5
+  diversity_score:
+    distance_from_recent_topics: 10
+    closest_topics: []
+    overlap: []
+    explanation: Sem coincidência nas dimensões estruturadas com o histórico publicado/arquivado
+      ou os demais candidatos.
+  diversity_gate:
+    decision: pass
+    minimum_distance: 7
+    distance: 10
+    closest_topics: []
+    overlap: []
+    explanation: Contexto, mecanismo, atores e tipo de mudança não coincidem com outros
+      topics da leva ou do histórico.
+  status: archived
+  draft_file: content/arquived/topic_20261117_04.md
+- id: topic_20261117_05
+  title: Uma alternativa química mais segura ainda precisa provar que é segura
+  pillars:
+  - alimentos_consumo_sustentabilidade
+  - riscos_compliance_resiliencia
+  signals:
+  - signal_20261117_012
+  - signal_20261117_013
+  central_question: Que evidência deve sustentar a substituição de um material de
+    embalagem por uma alternativa considerada mais segura?
+  possible_thesis: Trocar um composto conhecido por outro menos estudado pode reduzir
+    um risco e abrir outro; a substituição só merece o rótulo de segura quando a evidência
+    acompanha o uso real.
+  author_connection: medium
+  novelty:
+    verdict: new
+    vs_published: []
+  diversity:
+    context:
+    - food_contact_materials_and_prenatal_exposure
+    mechanism:
+    - chemical_substitution_and_exposure_association
+    actor:
+    - chemical_suppliers
+    - food_packagers
+    - regulators
+    - consumers
+    change_type:
+    - risk_evidence_reassessment
+  scores:
+    freshness: 9
+    relevance: 6
+    debate: 9
+    evidence: 8
+    author_fit: 5
+    originality: 9
+    linkedin_fit: 8
+    distance_from_recent_topics: 8.5
+    total: 77.25
+  diversity_score:
+    distance_from_recent_topics: 8.5
+    closest_topics:
+    - topic_20261022_01
+    overlap:
+    - actor
+    explanation: Há reguladores entre os atores em comum com o topic de cláusulas
+      de plataforma; o contexto e mecanismo são de segurança química de material de
+      embalagem.
+  diversity_gate:
+    decision: pass
+    minimum_distance: 7
+    distance: 8.5
+    closest_topics:
+    - topic_20261022_01
+    overlap:
+    - actor
+    explanation: A coincidência de ator é limitada a reguladores; não repete direitos
+      comerciais de restaurantes, listagens ou cupons.
+  status: archived
+  draft_file: content/arquived/topic_20261117_05.md
+- id: topic_20261117_06
+  title: Previsão nacional de pico não mostra onde a promessa de entrega vai falhar
+  draft_file: content/published/topic_20261117_06.md
+  pillars:
+  - logistica_last_mile_cx
+  signals:
+  - signal_20261117_014
+  - signal_20261117_015
+  central_question: Como transformar uma previsão agregada de volume em capacidade
+    e promessa confiáveis por região?
+  possible_thesis: A previsão de volume ajuda a dimensionar o pico, mas não diz onde
+    faltará capacidade nem quem absorverá o custo; o planejamento precisa descer do
+    total nacional para o gargalo local.
+  author_connection: strong
+  novelty:
+    verdict: new
+    vs_published: []
+  diversity:
+    context:
+    - us_holiday_parcel_network
+    mechanism:
+    - peak_volume_forecasting_and_local_capacity_planning
+    actor:
+    - parcel_carriers
+    - retailers
+    - shippers
+    change_type:
+    - seasonal_capacity_cost_tradeoff
+  scores:
+    freshness: 8
+    relevance: 8
+    debate: 7
+    evidence: 8
+    author_fit: 8
+    originality: 6
+    linkedin_fit: 7
+    distance_from_recent_topics: 10
+    total: 79
+  diversity_score:
+    distance_from_recent_topics: 10
+    closest_topics:
+    - topic_20261109_04
+    overlap: []
+    explanation: O topic anterior avalia a promessa de entrega ao cliente; este mede
+      previsão agregada de volume e dimensionamento sazonal de capacidade parcelar.
+  diversity_gate:
+    decision: pass
+    minimum_distance: 7
+    distance: 10
+    closest_topics:
+    - topic_20261109_04
+    overlap: []
+    explanation: Mecanismo, contexto, atores e mudança diferem do tema sobre promessa
+      e penalidade na última milha.
+  status: published
+- id: topic_20261117_07
+  title: Auditoria compartilhada só reduz trabalho se o comprador aceitar a evidência
+  pillars:
+  - riscos_compliance_resiliencia
+  signals:
+  - signal_20261117_016
+  - signal_20261117_017
+  - signal_20261117_018
+  - signal_20261117_019
+  - signal_20261117_020
+  central_question: Quando compradores exigem evidências próprias, como fornecedores
+    podem avançar em remediação sem repetir auditorias?
+  possible_thesis: Consolidar formulários e auditorias não reduz a carga do fornecedor
+    se cada comprador rejeita a evidência existente; a eficiência depende de aceitação,
+    verificação e fechamento de ações.
+  author_connection: medium
+  novelty:
+    verdict: new
+    vs_published: []
+  diversity:
+    context:
+    - supplier_compliance_assessment_and_audit_remediation
+    mechanism:
+    - shared_evidence_acceptance_and_staged_corrective_action
+    actor:
+    - buyers
+    - suppliers
+    - auditors
+    - assurance_platforms
+    change_type:
+    - audit_duplication_and_remediation_design
+  scores:
+    freshness: 8
+    relevance: 7
+    debate: 8
+    evidence: 7
+    author_fit: 6
+    originality: 7
+    linkedin_fit: 7
+    distance_from_recent_topics: 8.5
+    total: 73.75
+  diversity_score:
+    distance_from_recent_topics: 8.5
+    closest_topics:
+    - topic_20261109_06
+    - topic_20261014_105
+    overlap:
+    - actor
+    explanation: Compartilha fornecedores/compradores com o topic arquivado de risco
+      de fornecedor; o mecanismo atual é aceitação de auditoria e fechamento de ações
+      corretivas.
+  diversity_gate:
+    decision: pass
+    minimum_distance: 7
+    distance: 8.5
+    closest_topics:
+    - topic_20261109_06
+    - topic_20261014_105
+    overlap:
+    - actor
+    explanation: A coincidência de atores não repete a lacuna entre dados de risco
+      e decisão de sourcing; o foco agora é duplicidade de auditorias e evidência
+      de remediação.
+  status: archived

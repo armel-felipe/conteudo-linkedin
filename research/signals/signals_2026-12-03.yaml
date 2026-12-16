@@ -1,0 +1,495 @@
+research_coverage:
+  runs:
+    - run_id: run_20261203_001
+      as_of: 2026-12-03
+      window_start: 2026-11-03
+      window_end: 2026-12-03
+      locale: {primary_language: en, target_region: global, additional_languages: []}
+      planned_queries:
+        - {query: "AI agents production deployment evaluation reliability cost enterprise", tool: last30days, providers: [grounding, reddit, hackernews, linkedin, arxiv], language: en, region: global, purpose: supporting}
+        - {query: "AI agent failures tool handoffs unsafe writes production", tool: last30days, providers: [grounding, reddit, hackernews, linkedin], language: en, region: global, purpose: disconfirming}
+        - {query: "AI agents production deployment evaluation evidence limitations December 2026", tool: host_search, providers: [], language: en, region: global, purpose: disconfirming, category: news}
+      executed_queries:
+        - {query: "AI agents production deployment enterprise workflows", tool: last30days, providers: [grounding, reddit, hackernews, linkedin, arxiv], language: en, region: global, purpose: supporting}
+        - {query: "AI agent evaluation benchmark reliability cost production", tool: last30days, providers: [grounding, reddit, hackernews, linkedin, arxiv], language: en, region: global, purpose: supporting}
+        - {query: "AI agent failure incident rollback human oversight", tool: last30days, providers: [grounding, reddit, hackernews, linkedin, arxiv], language: en, region: global, purpose: disconfirming}
+        - {query: "AI agents production deployment evaluation failures monitoring costs enterprise November 2026", tool: host_search, providers: [], language: en, region: global, purpose: supporting, category: news}
+        - {query: "site:reddit.com/r/LLMDevs biggest source of unreliability for AI agents December 2026", tool: host_search, providers: [], language: en, region: global, purpose: disconfirming, category: news}
+        - {query: "site:arxiv.org/html/2612.01881 EnterpriseSim transactional gym benchmark AI agent reliability", tool: host_search, providers: [], language: en, region: global, purpose: supporting, category: news}
+      route_status:
+        - {tool: last30days, provider: grounding, status: used}
+        - {tool: last30days, provider: reddit, status: used}
+        - {tool: last30days, provider: hackernews, status: used}
+        - {tool: last30days, provider: linkedin, status: used}
+        - {tool: last30days, provider: arxiv, status: no_results}
+        - {tool: host_search, provider: unknown, category: news, status: partial}
+      manual_categories_used: [news]
+      unavailable_categories: []
+      coverage_gaps: ["X/Twitter was absent; Safari cookie read returned permission denied. Two general host searches failed, so host-search corroboration was partial. Engine returned a Dec 2 arXiv benchmark result, but the arXiv provider route itself reported zero papers."]
+    - run_id: run_20261203_002
+      as_of: 2026-12-03
+      window_start: 2026-11-03
+      window_end: 2026-12-03
+      locale: {primary_language: en, target_region: global, additional_languages: []}
+      planned_queries:
+        - {query: "last mile delivery reliability missed promises operational cost", tool: last30days, providers: [grounding, reddit, hackernews, linkedin], language: en, region: global, purpose: supporting}
+        - {query: "delivery failure customer recovery who bears hidden cost", tool: last30days, providers: [grounding, reddit, linkedin], language: en, region: global, purpose: disconfirming}
+        - {query: "last mile delivery reliability cost customer complaints November 2026", tool: host_search, providers: [], language: en, region: global, purpose: disconfirming, category: news}
+      executed_queries:
+        - {query: "last mile delivery reliability missed delivery promise", tool: last30days, providers: [grounding, reddit, hackernews, linkedin], language: en, region: global, purpose: supporting}
+        - {query: "last mile delivery cost per stop operations efficiency", tool: last30days, providers: [grounding, reddit, hackernews, linkedin], language: en, region: global, purpose: supporting}
+        - {query: "last mile delivery logistics customer reliability cost changes November 2026", tool: host_search, providers: [], language: en, region: global, purpose: supporting, category: news}
+      route_status:
+        - {tool: last30days, provider: grounding, status: used}
+        - {tool: last30days, provider: reddit, status: used}
+        - {tool: last30days, provider: hackernews, status: used}
+        - {tool: last30days, provider: linkedin, status: used}
+        - {tool: host_search, provider: unknown, category: news, status: failed}
+      manual_categories_used: []
+      unavailable_categories: [news]
+      coverage_gaps: ["Host search failed. Engine results were mostly off-topic or weakly sourced; no signal promoted. X/Twitter was absent and Safari cookie access was denied."]
+    - run_id: run_20261203_003
+      as_of: 2026-12-03
+      window_start: 2026-11-03
+      window_end: 2026-12-03
+      locale: {primary_language: pt-BR, target_region: BR, additional_languages: [en]}
+      planned_queries:
+        - {query: "iFood 99Food Keeta expansão cidades brasileiras restaurantes entregadores", tool: last30days, providers: [grounding, reddit, linkedin], language: pt-BR, region: BR, purpose: supporting}
+        - {query: "Brasil plataformas delivery comissões restaurantes cupons competição", tool: last30days, providers: [grounding, reddit, linkedin], language: pt-BR, region: BR, purpose: supporting}
+        - {query: "Brazil food delivery platform expansion profitability counterevidence", tool: last30days, providers: [grounding, reddit, linkedin], language: en, region: BR, purpose: disconfirming}
+        - {query: "Brazil iFood 99Food Keeta delivery platforms November 2026 competition commissions", tool: host_search, providers: [], language: en, region: BR, purpose: supporting, category: news}
+      executed_queries:
+        - {query: "iFood 99Food Keeta Brazil delivery platform", tool: last30days, providers: [grounding, reddit, linkedin], language: pt-BR, region: BR, purpose: supporting}
+        - {query: "Brazil food delivery restaurants commissions promotions marketplace", tool: last30days, providers: [grounding, reddit, linkedin], language: pt-BR, region: BR, purpose: supporting}
+        - {query: "Brazil iFood 99Food Keeta food delivery marketplace restaurants couriers November 2026", tool: host_search, providers: [], language: en, region: BR, purpose: supporting, category: news}
+        - {query: "site:valorinternational.globo.com Food delivery platforms take battle beyond Brazil's major cities commissions 20% 30%", tool: host_search, providers: [], language: en, region: BR, purpose: supporting, category: news}
+      route_status:
+        - {tool: last30days, provider: grounding, status: used}
+        - {tool: last30days, provider: reddit, status: used}
+        - {tool: last30days, provider: linkedin, status: used}
+        - {tool: host_search, provider: unknown, category: news, status: used}
+      manual_categories_used: [news]
+      unavailable_categories: []
+      coverage_gaps: ["Evidence of the commission change and expansion comes from one detailed Valor report; independent corroboration was not located in this round. X/Twitter was absent and Safari cookie access was denied."]
+    - run_id: run_20261203_004
+      as_of: 2026-12-03
+      window_start: 2026-11-03
+      window_end: 2026-12-03
+      locale: {primary_language: en, target_region: global, additional_languages: []}
+      planned_queries:
+        - {query: "frontline operations autonomy accountability leadership trust", tool: last30days, providers: [grounding, reddit, hackernews, linkedin], language: en, region: global, purpose: supporting}
+        - {query: "frontline autonomy failure operational control counterexamples", tool: last30days, providers: [grounding, reddit, hackernews, linkedin], language: en, region: global, purpose: disconfirming}
+        - {query: "operations leadership frontline autonomy accountability workforce November 2026", tool: host_search, providers: [], language: en, region: global, purpose: disconfirming, category: news}
+      executed_queries:
+        - {query: "frontline team autonomy operations leadership accountability", tool: last30days, providers: [grounding, reddit, hackernews, linkedin], language: en, region: global, purpose: supporting}
+        - {query: "operations leadership trust micromanagement frontline workforce", tool: last30days, providers: [grounding, reddit, hackernews, linkedin], language: en, region: global, purpose: supporting}
+        - {query: "frontline autonomy failure operational control leadership", tool: last30days, providers: [grounding, reddit, hackernews, linkedin], language: en, region: global, purpose: disconfirming}
+        - {query: "operations leadership frontline autonomy accountability workforce November 2026", tool: host_search, providers: [], language: en, region: global, purpose: supporting, category: news}
+      route_status:
+        - {tool: last30days, provider: grounding, status: used}
+        - {tool: last30days, provider: reddit, status: used}
+        - {tool: last30days, provider: hackernews, status: used}
+        - {tool: last30days, provider: linkedin, status: used}
+        - {tool: host_search, provider: unknown, category: news, status: used}
+      manual_categories_used: [news]
+      unavailable_categories: []
+      coverage_gaps: ["Results were generic leadership advice, isolated posts, and low-relevance discussion; no signal promoted. X/Twitter was absent and Safari cookie access was denied."]
+    - run_id: run_20261203_005
+      as_of: 2026-12-03
+      window_start: 2026-11-03
+      window_end: 2026-12-03
+      locale: {primary_language: en, target_region: global, additional_languages: []}
+      planned_queries:
+        - {query: "AI agent governance regulation compliance incident response resilience", tool: last30days, providers: [grounding, reddit, hackernews, linkedin, arxiv], language: en, region: global, purpose: supporting}
+        - {query: "AI governance implementation limits operational tradeoffs", tool: last30days, providers: [grounding, reddit, arxiv], language: en, region: global, purpose: disconfirming}
+        - {query: "UK agentic AI resilience measures government November 2026", tool: host_search, providers: [], language: en, region: GB, purpose: supporting, category: news}
+        - {query: "OECD governing agentic AI HAIP 2.0 December 2026", tool: host_search, providers: [], language: en, region: global, purpose: supporting, category: reports}
+        - {query: "Bank of England AI cyber resilience effective practices November 2026", tool: host_search, providers: [], language: en, region: GB, purpose: disconfirming, category: reports}
+      executed_queries:
+        - {query: "AI agent governance compliance regulation operational controls", tool: last30days, providers: [grounding, reddit, hackernews, linkedin, arxiv], language: en, region: global, purpose: supporting}
+        - {query: "AI incident response operational resilience agent failure", tool: last30days, providers: [grounding, reddit, hackernews, linkedin, arxiv], language: en, region: global, purpose: disconfirming}
+        - {query: "AI governance compliance operational resilience incident response November 2026", tool: host_search, providers: [], language: en, region: global, purpose: supporting, category: news}
+        - {query: "site:gov.uk Agentic AI resilience measures November 2026", tool: host_search, providers: [], language: en, region: GB, purpose: supporting, category: news}
+        - {query: "site:oecd.ai Governing agentic AI early findings HAIP 2.0 December 1 2026", tool: host_search, providers: [], language: en, region: global, purpose: supporting, category: reports}
+        - {query: "site:bankofengland.co.uk effective practices cyber risk resilience artificial intelligence December 2026", tool: host_search, providers: [], language: en, region: GB, purpose: disconfirming, category: reports}
+      route_status:
+        - {tool: last30days, provider: grounding, status: used}
+        - {tool: last30days, provider: reddit, status: used}
+        - {tool: last30days, provider: hackernews, status: used}
+        - {tool: last30days, provider: linkedin, status: used}
+        - {tool: last30days, provider: arxiv, status: no_results}
+        - {tool: host_search, provider: unknown, category: news, status: used}
+        - {tool: host_search, provider: unknown, category: reports, status: used}
+      manual_categories_used: [news, reports]
+      unavailable_categories: []
+      coverage_gaps: ["Official UK government, OECD, and financial-regulator material was found; most Last30Days social results were not independently corroborated. X/Twitter was absent and Safari cookie access was denied."]
+    - run_id: run_20261203_006
+      as_of: 2026-12-03
+      window_start: 2026-11-03
+      window_end: 2026-12-03
+      locale: {primary_language: en, target_region: global, additional_languages: [pt-BR]}
+      planned_queries:
+        - {query: "food supply chain operations waste sustainability cost", tool: last30days, providers: [grounding, reddit, hackernews, linkedin, arxiv], language: en, region: global, purpose: supporting}
+        - {query: "food sustainability initiative failure consumer cost evidence", tool: last30days, providers: [grounding, reddit, linkedin], language: en, region: global, purpose: disconfirming}
+        - {query: "food industry waste sustainability supply chain November 2026 evidence", tool: host_search, providers: [], language: en, region: global, purpose: disconfirming, category: news}
+      executed_queries:
+        - {query: "food supply chain operations waste innovation", tool: last30days, providers: [grounding, reddit, hackernews, linkedin, arxiv], language: en, region: global, purpose: supporting}
+        - {query: "food waste reduction cost sustainability margin", tool: last30days, providers: [grounding, reddit, hackernews, linkedin, arxiv], language: en, region: global, purpose: supporting}
+        - {query: "food industry food waste sustainability supply chain consumer November 2026", tool: host_search, providers: [], language: en, region: global, purpose: supporting, category: news}
+      route_status:
+        - {tool: last30days, provider: grounding, status: used}
+        - {tool: last30days, provider: reddit, status: used}
+        - {tool: last30days, provider: hackernews, status: used}
+        - {tool: last30days, provider: linkedin, status: used}
+        - {tool: last30days, provider: arxiv, status: no_results}
+        - {tool: host_search, provider: unknown, category: news, status: failed}
+      manual_categories_used: []
+      unavailable_categories: [news]
+      coverage_gaps: ["Host-search query failed; engine returned mostly irrelevant results and no corroborated food-sector event. X/Twitter was absent and Safari cookie access was denied."]
+    - run_id: run_20261203_007
+      as_of: 2026-12-03
+      window_start: 2026-11-03
+      window_end: 2026-12-03
+      locale: {primary_language: en, target_region: GB/global, additional_languages: []}
+      planned_queries:
+        - {query: "Modern COO Benchmark 2026 unowned work firefighting strategic planning", tool: last30days, providers: [grounding, reddit, hackernews, linkedin, arxiv], language: en, region: GB/global, purpose: supporting}
+        - {query: "COO role scope firefighting strategy benchmark survey limitations", tool: last30days, providers: [grounding, reddit, hackernews, linkedin, arxiv], language: en, region: GB/global, purpose: disconfirming}
+        - {query: "frontline operations execution gap manager autonomy shift work recent research", tool: last30days, providers: [grounding, reddit, hackernews, linkedin, arxiv], language: en, region: global, purpose: supporting}
+        - {query: "frontline operations execution gap staffing training resources research 2026", tool: last30days, providers: [grounding, reddit, hackernews, linkedin, arxiv], language: en, region: global, purpose: disconfirming}
+        - {query: "Modern COO Benchmark 2026 unowned work firefighting strategic planning", tool: host_search, providers: [], language: en, region: GB/global, purpose: supporting, category: reports}
+        - {query: "November 2026 operations leaders firefighting unclear ownership strategic planning COO benchmark counterpoint survey 2026", tool: host_search, providers: [], language: en, region: GB/global, purpose: disconfirming, category: reports}
+        - {query: "site:operationsnation.com 2026 COO benchmark operations leaders unclear owner firefighting 271", tool: host_search, providers: [], language: en, region: GB/global, purpose: supporting, category: reports}
+        - {query: "frontline leadership operations roles accountability unclaimed work operations leader survey 2026", tool: host_search, providers: [], language: en, region: global, purpose: disconfirming, category: reports}
+      executed_queries:
+        - {query: "Modern COO Benchmark 2026 unowned work firefighting strategy", tool: last30days, providers: [grounding, reddit, hackernews, linkedin, arxiv], language: en, region: GB/global, purpose: supporting}
+        - {query: "COO role scope firefighting strategy benchmark survey limitations", tool: last30days, providers: [grounding, reddit, hackernews, linkedin, arxiv], language: en, region: GB/global, purpose: disconfirming}
+        - {query: "frontline operations execution gap support task assignment rework", tool: last30days, providers: [grounding, reddit, hackernews, linkedin, arxiv], language: en, region: global, purpose: supporting}
+        - {query: "frontline operations execution gap staffing training resources research 2026", tool: last30days, providers: [grounding, reddit, hackernews, linkedin, arxiv], language: en, region: global, purpose: disconfirming}
+        - {query: "Modern COO Benchmark 2026 unowned work firefighting strategic planning", tool: host_search, providers: [], language: en, region: GB/global, purpose: supporting, category: reports}
+        - {query: "November 2026 operations leaders firefighting unclear ownership strategic planning COO benchmark counterpoint survey 2026", tool: host_search, providers: [], language: en, region: GB/global, purpose: disconfirming, category: reports}
+        - {query: "site:operationsnation.com 2026 COO benchmark operations leaders unclear owner firefighting 271", tool: host_search, providers: [], language: en, region: GB/global, purpose: supporting, category: reports}
+        - {query: "frontline leadership operations roles accountability unclaimed work operations leader survey 2026", tool: host_search, providers: [], language: en, region: global, purpose: disconfirming, category: reports}
+      route_status:
+        - {tool: last30days, provider: grounding, status: used}
+        - {tool: last30days, provider: reddit, status: used}
+        - {tool: last30days, provider: hackernews, status: used}
+        - {tool: last30days, provider: linkedin, status: partial}
+        - {tool: last30days, provider: arxiv, status: no_results}
+        - {tool: host_search, provider: unknown, category: reports, status: used}
+      manual_categories_used: [reports]
+      unavailable_categories: []
+      coverage_gaps: ["Host search found the Modern COO Benchmark and the Operations Nation resource page, which refer to the same survey rather than independent corroboration. Last30Days LinkedIn failed with HTTP 404 in the COO query; its frontline query returned mostly generic material. No independent counterpoint to the survey surfaced. X/Twitter was absent and Safari cookie access was denied. The new benchmark signal remains a singleton and does not form a topic."]
+    - run_id: run_20261203_008
+      as_of: 2026-12-03
+      window_start: 2026-11-03
+      window_end: 2026-12-03
+      locale: {primary_language: pt-BR, target_region: BR, additional_languages: [en]}
+      planned_queries:
+        - {query: "99Food Keeta iFood Brazil regional city expansion courier supply economics", tool: last30days, providers: [grounding, reddit, hackernews, linkedin, arxiv], language: en, region: BR, purpose: supporting}
+        - {query: "Brazil food delivery market share 99Food Keeta 45% São Paulo December 2026 evidence counterpoint restaurants courier profitability", tool: host_search, providers: [], language: pt-BR, region: BR, purpose: supporting, category: news}
+        - {query: "iFood operating loss USD 10 million six months September 2026 Prosus Brazil 99Food Keeta revenue", tool: host_search, providers: [], language: en, region: BR, purpose: supporting, category: reports}
+      executed_queries:
+        - {query: "99Food Keeta Brazil smaller cities courier supply regional expansion", tool: last30days, providers: [grounding, reddit, hackernews, linkedin, arxiv], language: en, region: BR, purpose: supporting}
+        - {query: "Brazil food delivery market share 99Food Keeta 45% São Paulo December 2026 evidence counterpoint restaurants courier profitability", tool: host_search, providers: [], language: pt-BR, region: BR, purpose: supporting, category: news}
+        - {query: "iFood operating loss USD 10 million six months September 2026 Prosus Brazil 99Food Keeta revenue", tool: host_search, providers: [], language: en, region: BR, purpose: supporting, category: reports}
+      route_status:
+        - {tool: last30days, provider: grounding, status: used}
+        - {tool: last30days, provider: reddit, status: used}
+        - {tool: last30days, provider: hackernews, status: used}
+        - {tool: last30days, provider: linkedin, status: partial}
+        - {tool: last30days, provider: arxiv, status: no_results}
+        - {tool: host_search, provider: unknown, category: news, status: used}
+        - {tool: host_search, provider: unknown, category: reports, status: used}
+      manual_categories_used: [news, reports]
+      unavailable_categories: []
+      coverage_gaps: ["Last30Days retornou principalmente material genérico e falhou no LinkedIn; busca web trouxe reportagem do NeoFeed e divulgação financeira primária da Prosus. O UOL reproduz os mesmos resultados divulgados pela Prosus, portanto não foi tratado como confirmação independente. A matéria do NeoFeed também se apoia em fontes setoriais e entrevistas, mas várias métricas de mercado são atribuídas à Abrasel ou a participantes. X/Twitter ausente; acesso aos cookies do Safari negado. A nova evidência reforça a disputa por margem e subsídios, mas não muda o contexto nem os atores que causaram a reprovação do topic_20261203_02."]
+    - run_id: run_20261203_009
+      as_of: 2026-12-03
+      window_start: 2026-11-03
+      window_end: 2026-12-03
+      locale: {primary_language: en, target_region: global, additional_languages: [pt-BR]}
+      planned_queries:
+        - {query: "EU packaging regulation implementation 2026 operations food supply chain compliance", tool: last30days, providers: [grounding, reddit, hackernews, linkedin, arxiv], language: en, region: EU, purpose: supporting}
+        - {query: "EU packaging regulation SME cost impact recyclability 2026 concerns", tool: last30days, providers: [grounding, reddit, hackernews, linkedin, arxiv], language: en, region: EU, purpose: disconfirming}
+        - {query: "last mile parcel delivery returns locker pickup failed delivery cost 2026 Europe US", tool: last30days, providers: [grounding, reddit, hackernews, linkedin, arxiv], language: en, region: global, purpose: supporting}
+        - {query: "parcel lockers accessibility rural delivery reliability criticism 2026", tool: last30days, providers: [grounding, reddit, hackernews, linkedin, arxiv], language: en, region: global, purpose: disconfirming}
+        - {query: "frontline staffing shift scheduling autonomy workforce operations 2026 report", tool: last30days, providers: [grounding, reddit, hackernews, linkedin, arxiv], language: en, region: global, purpose: supporting}
+        - {query: "frontline productivity metrics staffing workload unintended consequences 2026", tool: last30days, providers: [grounding, reddit, hackernews, linkedin, arxiv], language: en, region: global, purpose: disconfirming}
+        - {query: "EU PPWR authorised representative exemption 1 tonne EPR small business response", tool: host_search, providers: [], language: en, region: EU, purpose: supporting, category: news}
+        - {query: "CCIA EXPRA criticism PPWR EPR one tonne exemption December 2026", tool: host_search, providers: [], language: en, region: EU, purpose: disconfirming, category: news}
+        - {query: "Cook County court paper-only operations ransomware cyber incident November 2026 official", tool: host_search, providers: [], language: en, region: US, purpose: supporting, category: news}
+        - {query: "Waymo freeway restrictions California DMV NHTSA recall construction zones November 2026", tool: host_search, providers: [], language: en, region: US, purpose: supporting, category: news}
+      executed_queries:
+        - {query: "EU packaging regulation implementation 2026 operations food supply chain compliance", tool: last30days, providers: [grounding, reddit, hackernews, linkedin, arxiv], language: en, region: EU, purpose: supporting}
+        - {query: "EU packaging regulation SME cost impact recyclability 2026 concerns", tool: last30days, providers: [grounding, reddit, hackernews, linkedin, arxiv], language: en, region: EU, purpose: disconfirming}
+        - {query: "last mile parcel delivery returns locker pickup failed delivery cost 2026 Europe US", tool: last30days, providers: [grounding, reddit, hackernews, linkedin, arxiv], language: en, region: global, purpose: supporting}
+        - {query: "parcel lockers accessibility rural delivery reliability criticism 2026", tool: last30days, providers: [grounding, reddit, hackernews, linkedin, arxiv], language: en, region: global, purpose: disconfirming}
+        - {query: "frontline staffing shift scheduling autonomy workforce operations 2026 report", tool: last30days, providers: [grounding, reddit, hackernews, linkedin, arxiv], language: en, region: global, purpose: supporting}
+        - {query: "frontline productivity metrics staffing workload unintended consequences 2026", tool: last30days, providers: [grounding, reddit, hackernews, linkedin, arxiv], language: en, region: global, purpose: disconfirming}
+        - {query: "EU PPWR authorised representative exemption 1 tonne EPR small business response", tool: host_search, providers: [], language: en, region: EU, purpose: supporting, category: news}
+        - {query: "CCIA EXPRA criticism PPWR EPR one tonne exemption December 2026", tool: host_search, providers: [], language: en, region: EU, purpose: disconfirming, category: news}
+        - {query: "Cook County court paper-only operations ransomware cyber incident November 2026 official", tool: host_search, providers: [], language: en, region: US, purpose: supporting, category: news}
+        - {query: "Waymo freeway restrictions California DMV NHTSA recall construction zones November 2026", tool: host_search, providers: [], language: en, region: US, purpose: supporting, category: news}
+      route_status:
+        - {tool: last30days, provider: grounding, status: used}
+        - {tool: last30days, provider: reddit, status: used}
+        - {tool: last30days, provider: hackernews, status: used}
+        - {tool: last30days, provider: linkedin, status: used}
+        - {tool: last30days, provider: arxiv, status: no_results}
+        - {tool: host_search, provider: unknown, category: news, status: used}
+      manual_categories_used: [news]
+      unavailable_categories: []
+      coverage_gaps: ["Last30Days encontrou pouca evidência útil sobre PPWR e liderança; arXiv não retornou papers e X/Twitter não estava autenticado. A busca manual encontrou fontes oficiais e cobertura independente para PPWR, Cook County e Waymo. O debate sobre PPWR inclui posição de associação empresarial (CCIA), não uma avaliação independente de impacto; a exceção ainda depende de adoção formal. As fontes sobre Cook County reportam a mesma ocorrência, e a extensão dos dados comprometidos não está confirmada. As fontes sobre Waymo derivam em parte de declarações da DMV e de recall apresentado pela própria empresa à NHTSA."]
+signals:
+  - id: signal_20261203_001
+    title: "Agent reliability debate shifts from model quality to tool and handoff failures"
+    pillars: [ia_aplicada]
+    source: {type: reddit, publisher: r/LLMDevs, url: "https://www.reddit.com/r/LLMDevs/comments/1yasajj/what_is_the_biggest_source_of_unreliability_for/", published_at: 2026-12-02}
+    observation: "A practitioner discussion about agent unreliability centered on tool failure surfaces and agent handoffs rather than model choice alone."
+    analysis_lens:
+      reported_fact: "The thread received 12 points and 40 comments in the Last30Days result; a commenter described tools returning ambiguous prose, null, or empty results and agents failing to distinguish missing records from lost access."
+      source_interpretation: "Participants framed reliability as a property of the whole tool-and-orchestration path, not just the underlying model."
+      analysis_hypothesis: "Operational evaluations may need to test error semantics and handoff contracts as explicitly as model responses."
+    debate: {side_a: "Better models and prompts should reduce agent unreliability.", side_b: "Tool contracts, handoffs, and explicit error states may dominate failures in deployed workflows."}
+    evidence: ["The thread was published 2026-12-02 and had 40 comments when retrieved.", "Top comment: 'My #1 is the failure surface of the tools, not the model.'"]
+    possible_angle: "When an agent sees an empty result, does it know whether the data is absent or its access is broken?"
+    author_connection: "unknown"
+    scores: {freshness: 10, relevance: 8, debate: 8, evidence: 6, author_fit: 6, originality: 7, linkedin_fit: 7}
+    created_at: 2026-12-03
+    status: clustered
+    diversity: {context: [software_agent_workflows], mechanism: [tool_error_semantics_and_agent_handoffs], actor: [agent_developers, workflow_operators], change_type: [reliability_failure_analysis]}
+    source_metadata: {source_class: community_discussion, language: en, region: global, sponsored: false, independence_group: reddit}
+  - id: signal_20261203_002
+    title: "EnterpriseSim tests AI agents with transactional state and commit-time guardrails"
+    pillars: [ia_aplicada]
+    source: {type: article, publisher: arXiv, url: "https://arxiv.org/html/2612.01881", published_at: 2026-12-02}
+    observation: "A newly surfaced benchmark evaluates agents in transactional enterprise consoles and measures whether unsafe writes are stopped before commit."
+    analysis_lens:
+      reported_fact: "The benchmark description reports SQL state-diff grading, seven runtime guardrails, and evaluation in unguided 55-tool consoles."
+      source_interpretation: "The benchmark treats committed side effects and preventive controls as evaluation targets alongside task completion."
+      analysis_hypothesis: "For operational agents, a task-success score may be incomplete unless it also records state changes and blocked unsafe actions."
+    debate: {side_a: "Task completion and response quality provide a useful benchmark.", side_b: "Transactional state and guardrail behavior better expose operational risk."}
+    evidence: ["The arXiv HTML record was dated 2026-12-02.", "The abstract describes SQL state-diff grading and seven runtime guardrails."]
+    possible_angle: "Does an agent complete the task correctly, or merely produce an answer that looks correct?"
+    author_connection: "unknown"
+    scores: {freshness: 10, relevance: 9, debate: 7, evidence: 7, author_fit: 7, originality: 8, linkedin_fit: 8}
+    created_at: 2026-12-03
+    status: clustered
+    diversity: {context: [enterprise_agent_benchmark], mechanism: [transactional_state_grading_and_commit_gates], actor: [benchmark_researchers, enterprise_operators], change_type: [evaluation_method_expansion]}
+    source_metadata: {source_class: academic_preprint, language: en, region: global, sponsored: false, independence_group: arxiv}
+  - id: signal_20261203_003
+    title: "OECD reporting finds agent governance depends on shared developer and deployer controls"
+    pillars: [ia_aplicada, riscos_compliance_resiliencia]
+    source: {type: article, publisher: OECD.AI, url: "https://oecd.ai/en/wonk/governing-agentic-ai-early-findings-from-the-haip-2-0-reporting-framework", published_at: 2026-12-01}
+    observation: "An OECD analysis of HAIP 2.0 reports describes system-level risk assessment, agent transparency, and divided responsibilities between developers and deployers."
+    analysis_lens:
+      reported_fact: "The article says 8 of 26 reporting organisations assessed risk at system level and 11 of 26 reported agent-specific transparency practices; developers described technical controls while deployers described use-case limits and intervention procedures."
+      source_interpretation: "The authors argue that agent risk management is a shared responsibility requiring clarity about who limits, monitors, and can intervene."
+      analysis_hypothesis: "The operational control gap may sit at the handoff between provider safeguards and deployer authority."
+    debate: {side_a: "Model developers can supply identities, circuit breakers, and audit trails as core safeguards.", side_b: "Deployers must define permitted actions, escalation, and human approval within their workflows."}
+    evidence: ["OECD.AI published the analysis on 2026-12-01.", "The article reports system-level assessments by 8/26 organisations and agent-specific transparency practices by 11/26."]
+    possible_angle: "Who owns the stop button when an agent crosses a boundary between vendor and customer systems?"
+    author_connection: "unknown"
+    scores: {freshness: 10, relevance: 9, debate: 8, evidence: 8, author_fit: 7, originality: 8, linkedin_fit: 8}
+    created_at: 2026-12-03
+    status: clustered
+    diversity: {context: [enterprise_ai_governance], mechanism: [shared_responsibility_and_intervention_rights], actor: [model_developers, enterprise_deployers, risk_teams], change_type: [governance_role_definition]}
+    source_metadata: {source_class: intergovernmental_analysis, language: en, region: global, sponsored: false, independence_group: oecd}
+  - id: signal_20261203_004
+    title: "UK financial regulators publish non-binding AI cyber-resilience practices alongside a broader consultation"
+    pillars: [riscos_compliance_resiliencia, ia_aplicada]
+    source: {type: article, publisher: Bank of England, url: "https://www.bankofengland.co.uk/prudential-regulation/publication/2026/november/effective-practices-cyber-risk-and-resilience-management-relating-to-artificial-intelligence", published_at: 2026-11-19}
+    observation: "The Bank of England, PRA, and FCA published AI-related cyber-resilience practices while consulting on broader cyber-risk guidance for regulated firms."
+    analysis_lens:
+      reported_fact: "The regulators describe the AI practices as non-binding and separate from the consultation; the consultation closes 2027-02-26 and proposes clarification of existing requirements rather than new rules."
+      source_interpretation: "The package emphasizes governance, exposure management, remediation tradeoffs, and response/recovery planning as current operational responsibilities."
+      analysis_hypothesis: "Regulatory pressure may first appear as more concrete supervisory expectations and practice notes, rather than standalone AI rules."
+    debate: {side_a: "Non-binding practices can give firms useful flexibility to adapt controls proportionately.", side_b: "Without binding requirements, implementation may vary across firms and leave uneven resilience."}
+    evidence: ["Joint publication by PRA, FCA, and Bank of England dated 2026-11-19.", "The page explicitly says the AI effective practices are non-binding; associated consultation responses are due 2027-02-26."]
+    possible_angle: "When regulators add AI-specific operating practices but no new rules, what will firms treat as optional?"
+    author_connection: "unknown"
+    scores: {freshness: 9, relevance: 8, debate: 7, evidence: 9, author_fit: 7, originality: 7, linkedin_fit: 7}
+    created_at: 2026-12-03
+    status: clustered
+    diversity: {context: [uk_financial_services], mechanism: [nonbinding_practices_plus_existing_requirements], actor: [financial_regulators, regulated_firms], change_type: [supervisory_guidance]}
+    source_metadata: {source_class: regulator, language: en, region: GB, sponsored: false, independence_group: uk_financial_regulators}
+  - id: signal_20261203_005
+    title: "Brazil food-delivery competition moves into smaller cities as restaurant commissions fall"
+    pillars: [food_delivery]
+    source: {type: article, publisher: Valor International, url: "https://valorinternational.globo.com/business/news/2026/11/18/food-delivery-platforms-take-battle-beyond-brazils-major-cities.ghtml", published_at: 2026-11-18}
+    observation: "Valor reported that 99Food and Keeta expanded into additional Brazilian municipalities while established platforms broadened services, with competition extending to restaurants and couriers."
+    analysis_lens:
+      reported_fact: "Valor reported 99Food entered 35 new cities, reaching more than 150 municipalities; Keeta announced entry into 21 cities outside state capitals; Abrasel's CEO said app commissions were 20%-30% lower than before the entrants arrived."
+      source_interpretation: "The article presents regional expansion as a new competitive phase, while noting that profitable operations outside major urban centers remain a challenge."
+      analysis_hypothesis: "Expansion beyond capitals may redistribute bargaining leverage toward restaurants, while thinner local courier density could complicate service economics."
+    debate: {side_a: "More platforms and regional entry can improve restaurant reach and lower commissions.", side_b: "The same expansion raises questions about profitability, courier availability, and sustained service quality outside dense markets."}
+    evidence: ["Valor International published the report on 2026-11-18.", "The report attributes the 20%-30% commission decline to Abrasel's CEO and states the comparison is with levels before 99Food and Keeta entered."]
+    possible_angle: "A lower commission is a visible win for restaurants; does the thinner delivery density in smaller cities shift the cost somewhere else?"
+    author_connection: "unknown"
+    scores: {freshness: 9, relevance: 9, debate: 8, evidence: 7, author_fit: 7, originality: 8, linkedin_fit: 8}
+    created_at: 2026-12-03
+    status: clustered
+    diversity: {context: [brazil_regional_food_delivery], mechanism: [platform_entry_and_local_market_density], actor: [delivery_platforms, restaurants, couriers], change_type: [geographic_expansion_and_commission_pressure]}
+    source_metadata: {source_class: business_news, language: en, region: BR, sponsored: false, independence_group: valor_globo}
+  - id: signal_20261203_006
+    title: "UK factsheet proposes preparedness measures for loss-of-control incidents involving AI agents"
+    pillars: [riscos_compliance_resiliencia, ia_aplicada]
+    source: {type: article, publisher: GOV.UK, url: "https://www.gov.uk/government/publications/cyber-security-and-resilience-network-and-information-systems-bill-factsheets/agentic-ai-resilience-measures", published_at: 2026-11-03}
+    observation: "A UK government factsheet added in a November update outlines possible future resilience measures for regulated entities facing incidents caused by agentic AI."
+    analysis_lens:
+      reported_fact: "The factsheet describes possible monitoring and risk-assessment measures, notifications to affected organisations, and preservation of evidence about agent actions and attempted controls."
+      source_interpretation: "The government frames the proposals as preparation for agentic loss-of-control risks in essential and digital services."
+      analysis_hypothesis: "Evidence preservation and cross-organisation notification could become central operational duties if the delegated powers are exercised."
+    debate: {side_a: "Incident notification and evidence retention could improve shared learning and containment.", side_b: "Broader reporting duties may add operational burden before the scope and thresholds are clear."}
+    evidence: ["The factsheet was added in the 2026-11-03 update to the Cyber Security and Resilience Bill factsheets.", "The page describes examples of proposed measures; it does not itself establish that all such duties are already in force."]
+    possible_angle: "An AI incident can affect organisations beyond the one that deployed the agent; who should notify whom, and what evidence must survive?"
+    author_connection: "unknown"
+    scores: {freshness: 9, relevance: 8, debate: 7, evidence: 8, author_fit: 7, originality: 7, linkedin_fit: 7}
+    created_at: 2026-12-03
+    status: clustered
+    diversity: {context: [uk_essential_services], mechanism: [incident_notification_and_evidence_preservation], actor: [government, regulated_operators, affected_third_parties], change_type: [proposed_resilience_requirements]}
+    source_metadata: {source_class: government_policy, language: en, region: GB, sponsored: false, independence_group: uk_government}
+  - id: signal_20261203_007
+    title: "Pesquisa com líderes de operações aponta acúmulo de trabalho sem dono e pouco tempo para estratégia"
+    pillars: [lideranca_operacoes]
+    source: {type: report, publisher: Vestd / Operations Nation, url: "https://www.vestd.com/blog/the-modern-coo-benchmark-the-hidden-work", published_at: 2026-11-05}
+    observation: "Uma pesquisa com 271 líderes internos de operações relata que trabalho sem dono costuma chegar à área de operações, enquanto o combate a urgências ocupa mais tempo que planejamento estratégico."
+    analysis_lens:
+      reported_fact: "O relatório informa que 74% dos respondentes internos recebem trabalho sem responsável claro, 67% citam firefighting entre os três maiores usos do tempo e 72% querem mais tempo para planejamento estratégico."
+      source_interpretation: "Os autores descrevem o escopo da função como algo que frequentemente cresce por acumulação de tarefas e lacunas entre áreas."
+      analysis_hypothesis: "A sobrecarga pode ser menos um problema individual de priorização e mais um efeito do desenho de propriedade e autoridade entre funções."
+    debate: {side_a: "A capacidade transversal de operações ajuda a resolver lacunas e manter o negócio funcionando.", side_b: "Absorver trabalho sem mandato ou retirada de prioridades pode tornar a função responsável por resultados sem controlar a demanda."}
+    evidence: ["A pesquisa abrangeu 271 líderes internos e 22 operadores fracionários, recrutados pelas redes da Vestd e da Operations Nation.", "A amostra é majoritariamente britânica e inclui 58% de organizações com menos de 51 pessoas; os autores dizem que não é um censo da profissão.", "O material é patrocinado/produzido pela Vestd em parceria com a Operations Nation e inclui chamada comercial da Vestd."]
+    possible_angle: "Quando toda lacuna acaba na mesa de operações, isso é flexibilidade organizacional ou falta de decisão sobre quem deve ser dono do trabalho?"
+    author_connection: "medium - relaciona-se à experiência documentada como diretor de operações, sem inferir que a amostra represente a experiência do autor."
+    scores: {freshness: 8, relevance: 8, debate: 7, evidence: 7, author_fit: 8, originality: 7, linkedin_fit: 7}
+    created_at: 2026-12-03
+    status: discovered
+    diversity: {context: [operations_leadership_role_scope], mechanism: [unowned_work_accumulation_and_firefighting], actor: [operations_leaders, cross_functional_teams, ceos], change_type: [role_scope_expansion_and_time_allocation]}
+    source_metadata: {source_class: sponsored_industry_survey, language: en, region: GB, sponsored: true, independence_group: vestd_operations_nation_survey}
+  - id: signal_20261203_008
+    title: "A disputa entre iFood, Keeta e 99Food pressiona margem, descontos e custo de entrega"
+    pillars: [food_delivery]
+    source: {type: article, publisher: NeoFeed, url: "https://neofeed.com.br/negocios/na-guerra-do-delivery-a-queima-de-caixa-promete-ser-longa-a-corrida-do-ifood-contra-keeta-e-99food/", published_at: 2026-12-01}
+    observation: "Uma reportagem sobre os resultados semestrais do iFood relaciona a concorrência de Keeta e 99Food a maior gasto com subsídios e entregas, além de discutir a sustentabilidade de uma disputa prolongada."
+    analysis_lens:
+      reported_fact: "A reportagem informa prejuízo operacional de US$ 10 milhões no semestre abril-setembro de 2026, alta de 25% no GMV, crescimento de 92,6% nos custos de entrega e US$ 246 milhões em descontos, vouchers e frete grátis; atribui os números financeiros à divulgação de resultados da Prosus."
+      source_interpretation: "A matéria enquadra o resultado como sacrifício de rentabilidade para defender participação, enquanto o CEO do iFood o descreve como investimento estratégico e contesta o rótulo de queima de caixa."
+      analysis_hypothesis: "A queda reportada nas comissões pode coexistir com custo crescente de aquisição e atendimento; a disputa pode redistribuir valor entre restaurantes, entregadores, consumidores e plataformas sem garantir margem sustentável."
+    debate: {side_a: "Subsídios e custos maiores são investimento temporário para defender posição e construir escala; o iFood afirma que os resultados estavam dentro da expectativa.", side_b: "Uma disputa de anos pode corroer margem e tornar descontos, frete grátis e expansão regional dependentes de capital abundante."}
+    evidence: ["NeoFeed publicou a reportagem em 2026-12-01, com entrevistas do CEO do iFood, do presidente da Abrasel e de fontes do setor.", "A divulgação primária da Prosus para o semestre encerrado em 2026-09-30 confirma crescimento de investimento no negócio de alimentos e orienta a expectativa de retorno a crescimento de aEBITDA em FY2028: https://www.prosus.com/news-insights/2026/strong-ecosystem-execution-alongside-investment-in-food-adjusted-eps-up-12-percent", "Os números de market share e parte da atribuição causal são declarações da Abrasel, executivos ou fontes entrevistadas pela reportagem; não são apresentados aqui como medição independente."]
+    possible_angle: "Comissões menores são uma vitória imediata para restaurantes, mas quem financia a disputa quando custo de entrega e subsídios sobem mais rápido que o GMV?"
+    author_connection: "strong - conecta-se à experiência do autor em operações e economia de food delivery, sem presumir que métricas nacionais representem uma operação específica."
+    scores: {freshness: 10, relevance: 9, debate: 9, evidence: 8, author_fit: 8, originality: 8, linkedin_fit: 8}
+    created_at: 2026-12-03
+    status: clustered
+    diversity: {context: [brazil_food_delivery_platform_competition], mechanism: [promotional_subsidies_delivery_cost_and_margin_defense], actor: [delivery_platforms, restaurants, couriers, consumers], change_type: [profitability_sacrifice_to_defend_market_position]}
+    source_metadata: {source_class: business_reporting_with_primary_results_and_interviews, language: pt-BR, region: BR, sponsored: false, independence_group: neofeed_prosus_abrasel_interviews}
+  - id: signal_20261203_009
+    title: "Acordo provisório da PPWR reduz uma obrigação de representação, sem suspender o EPR"
+    pillars: [riscos_compliance_resiliencia, alimentos_consumo_sustentabilidade]
+    source: {type: article, publisher: European Commission, url: "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2610", published_at: 2026-12-01}
+    observation: "Comissão, Parlamento e Conselho chegaram a um acordo político provisório para suspender a obrigação de representante autorizado de EPR para produtores da UE que coloquem menos de uma tonelada de embalagens por ano em outro Estado-membro."
+    analysis_lens:
+      reported_fact: "O acordo prevê a exceção por país e volume, permite que Estados-membros também isentem microempresas acima do limite e ainda depende de adoção formal; registro e contribuições aos esquemas EPR continuam."
+      source_interpretation: "A Comissão enquadra a mudança como redução de carga administrativa e custo de adaptação para operadores menores, mantendo objetivos ambientais."
+      analysis_hypothesis: "A simplificação remove um intermediário obrigatório, mas deixa a fragmentação nacional de registros, taxas e reporte como possível fonte de custo e complexidade."
+    debate: {side_a: "Um limite por país reduz encargos desproporcionais para pequenos produtores sem eliminar a responsabilidade estendida.", side_b: "O limite e as exceções discricionárias podem preservar a fragmentação; produtores de fora da UE também ficam sem o alívio anunciado."}
+    evidence: ["A Comissão Europeia anunciou o acordo provisório em 2026-12-01; Parlamento e Conselho ainda precisam adotá-lo formalmente.", "A obrigação suspensa é a nomeação de representante autorizado prevista no Artigo 45(3); registro e contribuições EPR permanecem.", "A fonte é a instituição que negocia e apresenta a política; interpretações sobre alívio são atribuídas à Comissão, não tratadas como medição independente de economia."]
+    possible_angle: "Quando a UE simplifica uma obrigação por volume, ela remove a burocracia ou apenas muda o ponto em que começa a complexidade?"
+    author_connection: "medium - conecta-se a operações, compliance e cadeia de alimentos; não há evidência de atuação do autor em EPR europeu."
+    scores: {freshness: 10, relevance: 7, debate: 8, evidence: 9, author_fit: 6, originality: 8, linkedin_fit: 8}
+    created_at: 2026-12-03
+    status: clustered
+    diversity: {context: [eu_packaging_epr_cross_border_compliance], mechanism: [volume_threshold_for_authorised_representative_suspension], actor: [eu_small_producers, member_state_regulators, producer_responsibility_organisations], change_type: [provisional_epr_obligation_simplification]}
+    source_metadata: {source_class: intergovernmental_policy, language: en, region: EU, sponsored: false, independence_group: european_commission}
+  - id: signal_20261203_010
+    title: "Associação empresarial considera insuficiente o limite de uma tonelada na PPWR"
+    pillars: [riscos_compliance_resiliencia, alimentos_consumo_sustentabilidade]
+    source: {type: article, publisher: Resource Recycling / CCIA Europe, url: "https://resource-recycling.com/policy-now/2026/12/02/eu-pauses-packaging-epr-rule-for-some-sellers/", published_at: 2026-12-02}
+    observation: "A CCIA Europe celebrou a suspensão parcial da obrigação de representante EPR, mas criticou o limite de uma tonelada por país e as exceções nacionais opcionais."
+    analysis_lens:
+      reported_fact: "A reportagem registra que o alívio é apenas para produtores estabelecidos na UE abaixo do limite, que outras obrigações EPR permanecem e que a formalização ainda está pendente."
+      source_interpretation: "A CCIA argumenta que o teto mantém custos e fragmentação para vendedores transfronteiriços; a aliança EXPRA, por outro lado, alerta que uma suspensão mais ampla pode enfraquecer rastreabilidade e fiscalização."
+      analysis_hypothesis: "A disputa não é simplesmente entre regulação e desregulação: ela envolve como reduzir custo administrativo sem criar incentivos a free-riding ou deixar produtores externos em situação desigual."
+    debate: {side_a: "A exceção estreita protege a responsabilização e reduz risco de evasão de obrigações.", side_b: "Um limite baixo e discricionariedade nacional podem manter barreiras de acesso ao mercado único para pequenas empresas."}
+    evidence: ["Resource Recycling relata o acordo e cita diretamente a posição da CCIA Europe.", "A matéria identifica a EXPRA como contraponto que defende rastreabilidade e fiscalização de EPR.", "CCIA e EXPRA são associações com interesses representativos; suas estimativas e interpretações não equivalem a avaliação causal independente."]
+    possible_angle: "Uma exceção que preserva taxas e registro, mas remove o representante local, resolve o custo que mais pesa para o pequeno vendedor?"
+    author_connection: "medium - conexão com processos operacionais e compliance; sem experiência específica atribuída em regulação europeia de embalagens."
+    scores: {freshness: 10, relevance: 7, debate: 9, evidence: 8, author_fit: 6, originality: 8, linkedin_fit: 8}
+    created_at: 2026-12-03
+    status: clustered
+    diversity: {context: [eu_packaging_epr_cross_border_compliance], mechanism: [volume_threshold_and_national_epr_exemptions], actor: [eu_small_producers, member_state_regulators, producer_responsibility_organisations, industry_associations], change_type: [provisional_epr_obligation_simplification]}
+    source_metadata: {source_class: trade_reporting_and_industry_associations, language: en, region: EU, sponsored: false, independence_group: resource_recycling_ccia_expra}
+  - id: signal_20261203_011
+    title: "Tribunal de Cook County mantém audiências e filings com operação manual após ransomware"
+    pillars: [riscos_compliance_resiliencia]
+    source: {type: article, publisher: Clerk of the Circuit Court of Cook County, url: "https://www.cookcountyclerkofcourt.org/news/clerk-circuit-court-cook-county-announces-temporary-outage-ccc-portal-and-enterprise-justice", published_at: 2026-11-29}
+    observation: "Após um incidente cibernético que deixou fora do ar o portal e o sistema de processos, o tribunal determinou recebimento manual de petições para manter serviços essenciais."
+    analysis_lens:
+      reported_fact: "A ordem administrativa autorizou filing manual em todos os tipos de caso; audiências continuaram, enquanto intake, docketing e pedidos de registros passaram a ser processados manualmente, com atrasos esperados."
+      source_interpretation: "O tribunal descreve o procedimento manual como medida temporária para manter o serviço durante a investigação e recuperação dos sistemas."
+      analysis_hypothesis: "A contingência manteve a função essencial, mas transferiu o gargalo para trabalho manual, filas, sincronização posterior e tratamento de petições eletrônicas pendentes."
+    debate: {side_a: "Um procedimento manual conhecido preserva a continuidade de serviço quando plataformas críticas ficam indisponíveis.", side_b: "Sem capacidade manual, reconciliação e critérios de retorno testados, o fallback pode preservar a entrada enquanto degrada registro, prazo e acesso à informação."}
+    evidence: ["O comunicado do Clerk informa interrupção após incidente cibernético em 2026-11-26 e adoção de papel a partir de 2026-11-30.", "A General Administrative Order 2026-20 autorizou filing manual para todos os tipos de caso até ser rescindida.", "O órgão informou que não havia indicação de comprometimento de dados pessoais no momento do comunicado; isso não prova ausência definitiva de exfiltração."]
+    possible_angle: "O plano de continuidade funcionou ao manter audiências e receber petições, mas quem absorve a fila e o risco de reconciliação quando o sistema volta?"
+    author_connection: "medium - conecta-se a continuidade operacional, resposta a incidentes e processos de serviço; não há experiência do autor em tribunais."
+    scores: {freshness: 10, relevance: 8, debate: 8, evidence: 9, author_fit: 6, originality: 9, linkedin_fit: 8}
+    created_at: 2026-12-03
+    status: clustered
+    diversity: {context: [us_county_court_case_management_outage], mechanism: [manual_filing_and_hearing_continuity_during_ransomware], actor: [court_clerk, judges, attorneys, litigants, it_incident_responders], change_type: [temporary_manual_fallback_and_post_outage_reconciliation]}
+    source_metadata: {source_class: public_sector_primary_notice, language: en, region: US, sponsored: false, independence_group: cook_county_court}
+  - id: signal_20261203_012
+    title: "Ransomware mantém sistemas do tribunal de Cook County fora do ar por seis dias"
+    pillars: [riscos_compliance_resiliencia]
+    source: {type: article, publisher: WTTW News, url: "https://news.wttw.com/2026/12/01/cyberattack-impacting-cook-county-court-system-was-ransomware-issue-clerk-says", published_at: 2026-12-01}
+    observation: "A cobertura local informou que o FBI classificou o incidente como ransomware e que, após seis dias, o tribunal ainda operava com processos em papel e sem previsão de restauração."
+    analysis_lens:
+      reported_fact: "A reportagem registra que audiências seguiam e petições eram aceitas presencialmente, mas busca, intake e movimentação de documentos estavam sujeitos a atrasos; a extensão do comprometimento e a ligação com outro incidente no condado não estavam definidas."
+      source_interpretation: "A escrivã afirmou que procedimentos antigos em papel ajudavam a manter o funcionamento, ao mesmo tempo que pediu auditoria forense de sistemas do condado."
+      analysis_hypothesis: "A continuidade de uma função não equivale à recuperação do serviço digital: a redundância manual reduz indisponibilidade imediata, mas pode acumular dívida operacional e risco de reconciliação."
+    debate: {side_a: "Procedimentos manuais permitiram que audiências e recebimento de documentos prosseguissem durante a indisponibilidade.", side_b: "A operação em papel cria atrasos e não substitui busca eletrônica, visibilidade de status nem restauração segura dos registros."}
+    evidence: ["WTTW publicou a atualização em 2026-12-01 e atribuiu a classificação ransomware à escrivã, que por sua vez citou determinação do FBI.", "A matéria informa que o portal seguia indisponível após seis dias e sem prazo confirmado para restauração.", "A atribuição de ransomware é reportada via declaração oficial; o mecanismo técnico e a eventual exfiltração não foram publicados."]
+    possible_angle: "A operação voltou a funcionar em modo manual; qual indicador prova que ela está resiliente, e não apenas acumulando trabalho fora do sistema?"
+    author_connection: "medium - conecta-se a continuidade operacional e desenho de processos; sem alegação de experiência do autor em justiça pública."
+    scores: {freshness: 10, relevance: 8, debate: 8, evidence: 8, author_fit: 6, originality: 9, linkedin_fit: 8}
+    created_at: 2026-12-03
+    status: clustered
+    diversity: {context: [us_county_court_case_management_outage], mechanism: [manual_filing_and_hearing_continuity_during_ransomware], actor: [court_clerk, judges, attorneys, litigants, it_incident_responders], change_type: [temporary_manual_fallback_and_post_outage_reconciliation]}
+    source_metadata: {source_class: public_broadcast_reporting, language: en, region: US, sponsored: false, independence_group: wttw_cook_county_interview}
+  - id: signal_20261203_013
+    title: "Waymo protocola recall após veículos entrarem em faixas fechadas por obras"
+    pillars: [ia_aplicada, riscos_compliance_resiliencia]
+    source: {type: report, publisher: NHTSA / Waymo, url: "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26E086-1357.pdf", published_at: 2026-11-19}
+    observation: "O relatório de recall à NHTSA descreve uma falha em que veículos autônomos podiam entrar e seguir por faixas fechadas de rodovia por não reconhecer adequadamente o fechamento."
+    analysis_lens:
+      reported_fact: "Waymo informou que três veículos entraram em faixas de obras fechadas em 2026-11-09, sem colisões ou feridos; implantou controles temporários de escopo e roteamento em 2026-11-11 e submeteu recall voluntário de software."
+      source_interpretation: "O documento de recall identifica reconhecimento e evasão inadequados de faixas fechadas como condição a corrigir e descreve uma restrição operacional provisória enquanto a solução final é desenvolvida."
+      analysis_hypothesis: "Quando correção de software ainda está em desenvolvimento, limitar ODD, horários e rotas pode ser controle operacional tão importante quanto a atualização do modelo."
+    debate: {side_a: "Restringir o escopo de operação reduz exposição ao risco enquanto a correção final é validada.", side_b: "Uma restrição temporária mostra que a capacidade técnica e a regra de deploy podem não acompanhar o ritmo de expansão comercial."}
+    evidence: ["O recall Part 573 26E086 foi submetido em 2026-11-19 e identifica a falha de reconhecimento de faixa fechada.", "O relatório diz que o controle interino restringiu viagens em freeway e alterou roteamento/mapas em 2026-11-11; a solução final ainda estava em desenvolvimento.", "O documento é uma submissão regulatória do fabricante à NHTSA, não uma validação independente da eficácia da correção."]
+    possible_angle: "Quando uma correção definitiva ainda não existe, limitar o domínio de operação é prudência operacional ou uma admissão de que o sistema não está pronto para escalar?"
+    author_connection: "medium - conexão com avaliação de automação, gestão de risco e limites operacionais; não há atuação do autor em veículos autônomos."
+    scores: {freshness: 9, relevance: 8, debate: 9, evidence: 9, author_fit: 6, originality: 9, linkedin_fit: 8}
+    created_at: 2026-12-03
+    status: clustered
+    diversity: {context: [autonomous_robotaxi_freeway_operations], mechanism: [operational_design_domain_restriction_pending_recall_remedy], actor: [waymo, california_dmv, nhtsa, freeway_construction_workers, riders], change_type: [regulatory_operating_restriction_and_interim_scope_control]}
+    source_metadata: {source_class: regulatory_recall_filing_by_manufacturer, language: en, region: US, sponsored: false, independence_group: waymo_nhtsa_recall_26E086}
+  - id: signal_20261203_014
+    title: "DMV da Califórnia suspende operação da Waymo em rodovias até comprovação de correção"
+    pillars: [ia_aplicada, riscos_compliance_resiliencia]
+    source: {type: article, publisher: TechCrunch, url: "https://techcrunch.com/2026/11/17/waymo-suspends-freeway-rides-nationwide-after-california-dmv-order/", published_at: 2026-11-17}
+    observation: "Após incidentes repetidos em zonas de obras e uma interação com viaturas da CHP, o DMV proibiu operação e testes da Waymo em freeways da Califórnia até comprovação de medidas corretivas eficazes."
+    analysis_lens:
+      reported_fact: "A ordem entrou em vigor em 2026-11-11; Waymo também restringiu temporariamente o uso de freeways em outros mercados enquanto avalia o desempenho, mantendo operação em vias locais."
+      source_interpretation: "O DMV classificou a operação em rodovias como risco iminente à segurança pública; a empresa declarou que restringiu o domínio para avaliar o desempenho e retomar a operação com segurança."
+      analysis_hypothesis: "A exigência regulatória de evidência de correção desloca a conversa de promessa de segurança para demonstração verificável antes da retomada."
+    debate: {side_a: "Uma ordem de restrição com critérios de retorno força a validação de cenários críticos antes da expansão.", side_b: "A restrição após uma correção anterior sugere que mudanças operacionais e recalls ainda não provaram robustez diante de novos cenários de obra e emergência."}
+    evidence: ["TechCrunch atribui ao DMV a identificação de três veículos em uma zona de obras e outro incidente com veículos da California Highway Patrol.", "O DMV condicionou a retomada à demonstração de ações corretivas eficazes; o documento NHTSA 26E086 registra recall e controles temporários.", "Waymo contestou a caracterização de risco amplo e disse que os eventos não causaram colisão nem ferimento; isso é a posição da empresa."]
+    possible_angle: "O que deve ser provado para retomar uma operação autônoma depois de uma restrição: uma correção no software ou segurança demonstrada nos cenários de exceção?"
+    author_connection: "medium - conexão com decisão operacional sob risco e governança de automação; sem experiência específica com AVs."
+    scores: {freshness: 9, relevance: 8, debate: 9, evidence: 8, author_fit: 6, originality: 9, linkedin_fit: 8}
+    created_at: 2026-12-03
+    status: clustered
+    diversity: {context: [autonomous_robotaxi_freeway_operations], mechanism: [regulatory_restriction_and_evidence_gated_reactivation], actor: [waymo, california_dmv, nhtsa, freeway_construction_workers, riders], change_type: [regulatory_operating_restriction_and_interim_scope_control]}
+    source_metadata: {source_class: technology_reporting_with_regulatory_statement, language: en, region: US, sponsored: false, independence_group: techcrunch_dmv_waymo}

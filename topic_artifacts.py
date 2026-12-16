@@ -109,6 +109,8 @@ def resolve_topic_for_draft(
     if resolved_topics_dir is not None and not resolved_topics_dir.is_absolute():
         resolved_topics_dir = root_path / resolved_topics_dir
     for topic_id, topic, topic_file in _topic_records(resolved_topics_dir, topic_files=topic_files):
+        if topic.get("status") == "archived":
+            continue
         origin = topic.get("origin")
         draft_file = topic.get("draft_file")
         if draft_file is not None:

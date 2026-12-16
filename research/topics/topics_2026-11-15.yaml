@@ -33,7 +33,7 @@ topics:
     - enterprise_leaders
     change_type:
     - organizational_structure_and_workforce_redesign
-  draft_file: content/drafts/author_material_20261115_ia_estrutura_organizacional.md
+  draft_file: content/published/author_material_20261115_ia_estrutura_organizacional.md
   evidence_brief: research/briefs/author_material_20261115_ia_estrutura_organizacional.md
   diversity_score:
     distance_from_recent_topics: 8.5
@@ -52,4 +52,4 @@ topics:
     closest_topics: *id001
     overlap: *id002
     explanation: 'Sobreposição recente em: actor.'
-  status: drafted
+  status: published

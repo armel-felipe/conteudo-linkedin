@@ -35,7 +35,7 @@ Core principle: levar conteúdo APROVADO (marco lógico `approved`) de `content/
    - Ao trocar de rota, capturar snapshot/screenshot novos, redescobrir os controles e usar somente referências geradas pela rota atual. Referências do CUA, do agent-desktop e do Playwright não são intercambiáveis.
    - Se a ação anterior puder ter sido enviada, inspecionar o estado antes de qualquer mutação; não repetir por outra rota.
 7. **Playwright CDP de diagnóstico** (`npm run linkedin:check` ou `node scripts/linkedin_browser_check.js`) é read-only. Não o confundir com o Playwright MCP nem usá-lo para clicar, preencher ou agendar.
-8. Se uma ação puder ter sido enviada ou o resultado for incerto (`mayHaveChangedState: true`, timeout após envio ou equivalente), primeiro inspecionar a confirmação e a lista de agendamentos. Não repetir a mutação por outra rota; se o estado continuar ambíguo, aplicar `fail_closed`.
+8. Se uma ação puder ter sido enviada ou o resultado for incerto (`mayHaveChangedState: true`, timeout após envio ou equivalente), primeiro inspecionar a confirmação e o agendamento existente pelo fluxo visual descrito em "Verificação pós-agendamento". Não repetir a mutação por outra rota; se o estado continuar ambíguo, aplicar `fail_closed`.
 9. Colar o conteúdo no campo de texto.
 10. Aplicar agendamento:
    - Envio "agora": colar conteúdo, PAUSAR antes do clique final, informar que a pessoa pode anexar imagem manualmente, e aguardar o comando para concluir.
@@ -73,7 +73,7 @@ Regra prática: se o texto colado ainda contém `**`, `__` ou uma run de `# ` de
 
 - Texto em `content/drafts/` com marco `approved` já está aprovado → NÃO pedir nova confirmação textual.
 - Envio "agora": PAUSA obrigatória para anexo manual de imagem; concluir só ao receber comando.
-- Agendado: não há nova aprovação textual; a validação visual do resumo, da prévia final e da publicação em "Publicações agendadas" é obrigatória antes de registrar sucesso.
+- Agendado: não há nova aprovação textual; a validação visual do resumo, da prévia final e da entrada em "Agendamento realizado (N)" é obrigatória antes de registrar sucesso.
 
 ## Agendamento — detalhes
 
@@ -125,7 +125,7 @@ Para uma divergência pós-agendamento, localizar a publicação existente na li
 
 ## Registro do agendamento
 
-Antes de registrar, preencher `docs/schemas/linkedin-scheduling-checklist.yaml`. O gate é literal e fail-closed: `scheduled_list_confirmed` e `timestamp_registered` devem ser booleanos `true`, nunca strings truthy como `"pass"` ou `"fail"`. O receipt deve ser válido, `summary_confirmed` e `confirmation_received` devem estar confirmados, `requested_timestamp` e `displayed_timestamp` devem ser não vazios e exatamente iguais, e `failure_state` deve ser `null`. Se qualquer estado for `not_run`, `simulated`, `blocked` ou falho, não registrar o timestamp.
+Antes de registrar, preencher `docs/schemas/linkedin-scheduling-checklist.yaml`. O gate é literal e fail-closed: `scheduled_list_confirmed` (nome legado do campo; significa que a entrada foi confirmada na aba "Agendamento realizado (N)" pelo fluxo visual acima) e `timestamp_registered` devem ser booleanos `true`, nunca strings truthy como `"pass"` ou `"fail"`. O receipt deve ser válido, `summary_confirmed` e `confirmation_received` devem estar confirmados, `requested_timestamp` e `displayed_timestamp` devem ser não vazios e exatamente iguais, e `failure_state` deve ser `null`. Se qualquer estado for `not_run`, `simulated`, `blocked` ou falho, não registrar o timestamp.
 
 Após agendar com sucesso, anotar no arquivo do post (em `content/drafts/<arquivo>.md`) um bloco no final:
 
@@ -140,7 +140,7 @@ Após agendar com sucesso, anotar no arquivo do post (em `content/drafts/<arquiv
 
 ## Movimentação do arquivo (OBRIGATÓRIA após confirmação)
 
-A confirmação em "Publicações agendadas" conclui a publicação/agendamento do arquivo. Nesse momento, **mover literalmente** o arquivo de `content/drafts/` para `content/published/`:
+A confirmação da entrada correspondente em "Agendamento realizado (N)" conclui a publicação/agendamento do arquivo. Nesse momento, **mover literalmente** o arquivo de `content/drafts/` para `content/published/`:
 
 ```bash
 git mv content/drafts/<arquivo>.md content/published/<arquivo>.md
@@ -163,10 +163,10 @@ Ao concluir a tarefa (agendamento/publicação confirmado, ou encerramento por f
 3. Nunca deixar a página de trabalho (ex.: LinkedIn) aberta ao concluir.
 
 ```text
-scheduled_list_confirmed → timestamp_registered → move_file → browser_session_closed
+scheduled_list_confirmed (entrada conferida em "Agendamento realizado") → timestamp_registered → move_file → browser_session_closed
 ```
 
-O encerramento do navegador é tão obrigatório quanto a verificação em "Publicações agendadas" e a movimentação do arquivo; a tarefa só está concluída depois dele.
+O encerramento do navegador é tão obrigatório quanto a verificação da entrada em "Agendamento realizado (N)" e a movimentação do arquivo; a tarefa só está concluída depois dele.
 
 ## Sincronização do backlog (OBRIGATÓRIA após a movimentação)
 
@@ -182,7 +182,7 @@ O `--check` faz parte da conclusão do Bloco 3: se ele falhar, o backlog não es
 Sequência de conclusão:
 
 ```text
-scheduled_list_confirmed → timestamp_registered → move_file → sync_backlog → browser_session_closed
+scheduled_list_confirmed (entrada conferida em "Agendamento realizado") → timestamp_registered → move_file → sync_backlog → browser_session_closed
 ```
 
 ## Protocolo browser dry-run (rodadas 4 e 5)
@@ -213,13 +213,14 @@ registrado.
 
 ## Verificação pós-agendamento
 
-Após clicar em "Agendar", o LinkedIn mostra uma confirmação. Verificar:
+Verifique o agendamento pela interface como uma pessoa navegando no LinkedIn:
 
-1. A confirmação apareceu (se não apareceu, o agendamento pode não ter sido criado — parar e informar).
-2. Navegar até "Ver publicações agendadas" (menu de publicações) e confirmar que o post está na lista, com a data/hora corretas. No reagendamento, confirmar a nova data/hora do post alterado.
-3. Se o post NÃO estiver na lista ou a data/hora estiverem erradas, informar a pessoa e NÃO concluir como sucesso — o agendamento falhou silenciosamente.
+1. Na página do LinkedIn, clique em **Começar publicação**.
+2. No compositor, clique no **ícone do relógio** (o mesmo usado para abrir o agendamento depois de colar o conteúdo).
+3. No modal de agendamento, clique na aba **Agendamento realizado (N)**. O número entre parênteses indica quantos agendamentos já existem.
+4. Localize a entrada do post e confira visualmente **o dia, o horário e um trecho do texto**. O trecho deve corresponder ao conteúdo que acabou de ser agendado; dia e horário devem corresponder exatamente ao pedido.
 
-A confirmação final deve ocorrer em **Publicações agendadas**, com o post e o horário esperado visíveis na lista.
+Só marque `scheduled_list_confirmed: true` se a entrada correspondente estiver visível e os três itens (texto, data e hora) baterem. Se a aba não mostrar uma entrada correspondente, o texto não permitir identificar o post, ou data/hora divergirem, pare, não repita o agendamento e informe o resultado observado. Não use o aviso/toast pós-envio nem um link chamado "Ver publicações agendadas" como substituto desta verificação.
 
 ## Visão e rota de interação
 
@@ -260,7 +261,7 @@ Uma execução válida usa estes eventos na ordem indicada; `orca_browser_attemp
 visual e na ordem da cadeia:
 
 ```text
-approved_file → markdown_converted → browser_attempt → screenshot → visual_route → date_selected → time_selected → summary_confirmed → advance → final_preview_confirmed → schedule → confirmation → scheduled_list_confirmed → timestamp_registered
+approved_file → markdown_converted → browser_attempt → screenshot → visual_route → date_selected → time_selected → summary_confirmed → advance → final_preview_confirmed → schedule → confirmation → scheduled_list_confirmed (modal "Agendamento realizado") → timestamp_registered
 ```
 
 O screenshot é obrigatório quando a rota oferece screenshot; sem essa permissão, use `accessibility_tree` e registre o motivo. As rotas são `orca_browser`, `browser_native`, `agent_desktop`, `playwright_mcp`, `playwright` e `stop`: `orca_browser` é a primeira tentativa; `browser_native` vem em seguida; `agent_desktop` e `playwright_mcp` mantêm a ordem de fallback atual; `playwright` é read-only e só diagnóstico; `stop` encerra quando não há rota de mutação segura disponível. Registre todas as rotas tentadas quando houver fallback. O modo de visão (`native`, `image-analyzer` ou `accessibility_tree`) é registrado à parte da rota.
@@ -284,7 +285,7 @@ Para reagendamento, a sequência é `existing_post_menu → alter_schedule → d
  - Tentar autenticar — usar a sessão já logada.
  - Não validar que o arquivo está em `content/drafts/` e com marco `approved` — bloquear se não estiver.
 - Agendar sem confirmar o valor exibido no seletor — o LinkedIn pode manter data/hora padrão; confirmar antes de clicar em "Agendar".
-- Concluir como sucesso sem verificar "Ver publicações agendadas" — o agendamento pode ter falhado silenciosamente.
+- Usar o aviso/toast pós-envio ou procurar um caminho "Ver publicações agendadas" como verificação — confira a entrada em "Agendamento realizado (N)" pelo compositor e compare trecho do texto, dia e hora.
  - Pular o Orca quando a sessão estiver disponível — a ordem é `orca_browser → browser_native → agent_desktop → playwright_mcp`.
 - Tratar ferramenta do navegador embutido ausente como falha fatal — na v2 ela pode estar ausente/renomeada; registrar `unavailable` e seguir.
 - Usar `agent_desktop` sem confirmar a conta LinkedIn visível — confirmar com o autor antes da primeira mutação.

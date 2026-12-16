@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topics 2026-11-17 — Bloco 1</title>
+<style>
+  :root {
+    --bg:#0f1115; --panel:#171a21; --panel2:#1d2129; --line:#2a2f3a;
+    --txt:#e6e9ef; --dim:#9aa3b2; --accent:#6ea8fe; --ok:#4ade80;
+    --warn:#fbbf24; --bad:#f87171;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--txt);
+    font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+  header.page { padding:28px 32px 20px; border-bottom:1px solid var(--line); }
+  h1 { margin:0 0 6px; font-size:22px; letter-spacing:-.01em; }
+  .sub { color:var(--dim); font-size:13px; }
+  .sub a { color:var(--accent); text-decoration:none; }
+  .sub a:hover { text-decoration:underline; }
+  main { padding:24px 32px 60px; max-width:1100px; }
+  h2 { font-size:14px; text-transform:uppercase; letter-spacing:.06em;
+    color:var(--dim); margin:30px 0 12px; font-weight:600; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px;
+    padding:18px 20px; margin-bottom:14px; }
+  .card.ready { border-left:3px solid var(--ok); }
+  .card.cand { border-left:3px solid var(--warn); opacity:.85; }
+  .card.blocked { border-left:3px solid var(--bad); opacity:.85; }
+  .card-head { display:flex; gap:16px; align-items:flex-start; }
+  .score { font-size:26px; font-weight:700; font-variant-numeric:tabular-nums;
+    min-width:62px; color:var(--accent); }
+  .card.cand .score { color:var(--warn); }
+  .card.blocked .score { color:var(--bad); }
+  .head-main { flex:1; min-width:0; }
+  .head-main h3 { margin:0 0 6px; font-size:17px; font-weight:600; }
+  .ids { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .topic-id { font:13px ui-monospace,SFMono-Regular,Menlo,monospace;
+    color:var(--accent); background:var(--panel2); border:1px solid var(--line);
+    padding:2px 8px; border-radius:6px; user-select:all; }
+  .status { font-size:11px; padding:2px 8px; border-radius:999px;
+    border:1px solid var(--line); color:var(--dim); }
+  .status.ready { color:var(--ok); border-color:#2f5f3f; }
+  .status.cand { color:var(--warn); border-color:#5f4f2f; }
+  .status.blocked { color:var(--bad); border-color:#5f2f2f; }
+  .pillars { margin:12px 0 0; display:flex; gap:6px; flex-wrap:wrap; }
+  .pill { font-size:11px; padding:2px 8px; border-radius:999px;
+    background:var(--panel2); border:1px solid var(--line); color:var(--dim); }
+  .thesis { margin:12px 0 0; color:#cfd6e2; }
+  .q { margin:8px 0 0; color:var(--dim); font-style:italic; }
+  .nov { margin:12px 0 0; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .verdict { font-size:11px; font-weight:600; padding:2px 9px; border-radius:999px; }
+  .verdict.new { background:#14351f; color:var(--ok); border:1px solid #2f5f3f; }
+  .verdict.revisited { background:#3a2f14; color:var(--warn); border:1px solid #5f4f2f; }
+  .verdict.duplicate { background:#3a1a1a; color:var(--bad); border:1px solid #5f2f2f; }
+  .verdict.missing { background:#3a1a1a; color:var(--bad); border:1px solid #5f2f2f; }
+  .vs { font-size:12px; color:var(--dim); }
+  .vs code { color:var(--accent); }
+  .delta { margin:6px 0 0; font-size:13px; color:var(--dim); }
+  .delta b { color:var(--txt); }
+  .diversity-gate { margin-top:10px; padding:9px 11px; border:1px solid var(--line);
+    border-radius:8px; background:var(--panel2); color:var(--dim); font-size:12.5px; }
+  .card.ready .diversity-gate b:first-child { color:var(--ok); }
+  .card.blocked .diversity-gate b:first-child { color:var(--bad); }
+  .missing { color:var(--bad); font-size:13px; }
+  .bars { margin-top:14px; display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:6px 16px;
+    font-size:12px; color:var(--dim); }
+  .bar { display:flex; align-items:center; gap:8px; }
+  .bar span:first-child { width:82px; }
+  .track { flex:1; height:5px; background:var(--panel2); border-radius:3px; overflow:hidden; }
+  .fill { height:100%; background:var(--accent); border-radius:3px; }
+  .card.cand .fill { background:var(--warn); }
+  .bar span:last-child { width:16px; text-align:right; font-variant-numeric:tabular-nums; }
+  .meta { margin-top:14px; padding-top:12px; border-top:1px solid var(--line);
+    display:flex; gap:18px; flex-wrap:wrap; font-size:12.5px; color:var(--dim); }
+  .meta b { color:var(--txt); }
+  .origin { margin-top:12px; border-top:1px solid var(--line); padding-top:10px; }
+  .origin summary { cursor:pointer; font-size:12.5px; color:var(--dim);
+    text-transform:uppercase; letter-spacing:.05em; }
+  .src-list { list-style:none; margin:10px 0 0; padding:0; }
+  .src { display:flex; gap:10px; padding:8px 0; border-bottom:1px dashed var(--line); }
+  .src:last-child { border-bottom:none; }
+  .src code { font:11.5px ui-monospace,SFMono-Regular,Menlo,monospace;
+    color:var(--dim); min-width:150px; user-select:all; }
+  .src-body { flex:1; min-width:0; }
+  .src-title { font-size:13.5px; color:var(--txt); }
+  .src-meta { font-size:12px; color:var(--dim); margin-top:2px; }
+  .src-meta a { color:var(--accent); text-decoration:none; }
+  .src-meta a:hover { text-decoration:underline; }
+  .src-type { color:#7c8698; }
+  .src-missing { color:var(--bad); font-size:12px; }
+  .src-empty { color:var(--dim); font-size:13px; }
+  .links { margin-top:12px; display:flex; gap:14px; flex-wrap:wrap; font-size:12.5px; }
+  .links a { color:var(--accent); text-decoration:none; }
+  .links a:hover { text-decoration:underline; }
+  .note { background:var(--panel2); border:1px solid var(--line); border-radius:10px;
+    padding:14px 16px; color:var(--dim); font-size:13px; }
+  .note b { color:var(--txt); }
+</style>
+</head>
+<body>
+<header class="page">
+  <h1>Topics — leva 2026-11-17</h1>
+  <div class="sub">
+    7 topics · <b style="color:var(--ok)">7 ready_for_research</b> ·
+    <b style="color:var(--bad)">0 bloqueados</b> · <b style="color:var(--warn)">0 candidatos</b> ·
+    meta: <b>7/5</b><br>
+    Artefatos: <a href="research/topics/topics_2026-11-17.yaml">topics_2026-11-17.yaml</a>
+    <a href="research/signals/signals_2026-11-17.yaml">signals_2026-11-17.yaml</a>
+    · <a href="content/backlog.md">content/backlog.md</a>
+  </div>
+</header>
+<main>
+
+<section class="diversity-summary">
+  <h2>Diversidade da leva</h2>
+  <div class="note">
+    <b>Mecanismos:</b> chemical_substitution_and_exposure_association: 1, discounted_recovery_channels_and_process_level_waste_measurement: 1, peak_volume_forecasting_and_local_capacity_planning: 1, repeated_extreme_weather_yield_shock: 1, service_owner_access_restriction: 1, shared_evidence_acceptance_and_staged_corrective_action: 1, trace_level_state_verification_and_failure_subtype_benchmarking: 1<br>
+    <b>Contextos:</b> english_cereal_and_oilseed_supply: 1, food_contact_materials_and_prenatal_exposure: 1, food_service_and_grocery_surplus_recovery: 1, supplier_compliance_assessment_and_audit_remediation: 1, third_party_agent_access_to_airline_booking: 1, tool_using_agent_evaluation: 1, us_holiday_parcel_network: 1<br>
+    <b>Atores:</b> airlines: 1, assurance_platforms: 1, auditors: 1, benchmark_researchers: 1, buyers: 1, chemical_suppliers: 1, consumers: 1, customers: 1, enterprise_operators: 1, farmers: 1, food_buyers: 1, food_packagers: 1, food_rescue_platforms: 1, grocery_retailers: 1, kitchen_teams: 1, parcel_carriers: 1, personal_agent_providers: 1, policymakers: 1, regulators: 1, retailers: 1, shippers: 1, suppliers: 1, travelers: 1<br>
+    <b>Distância média dos topics recentes:</b> 9.36<br>
+    <b>Temas sem classificação completa:</b> 0
+    <ul><li>Nenhum alerta de concentração.</li></ul>
+  </div>
+</section>
+<h2>Fila do Bloco 2 — ready_for_research</h2>
+
+<article class="card ready" id="topic_20261117_01">
+  <header class="card-head">
+    <div class="score">89.5</div>
+    <div class="head-main">
+      <h3>A nota final do agente não prova que a ação terminou corretamente</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261117_01</code>
+        <span class="status ready">ready_for_research</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">IA Aplicada</span></div>
+  <p class="thesis">Avaliar agentes pelo texto final deixa escapar falhas de execução; operações precisam conferir o estado e os limites da ação, não apenas julgar a resposta.</p>
+  <p class="q">Como avaliar um agente que escreve respostas convincentes, mas pode executar uma ação proibida ou declarar sucesso sem cumprir o estado esperado?</p>
+   <div class="nov"><span class="verdict new">Novo</span></div>
+   <div class="diversity-gate"><b>Gate de diversidade:</b> APROVADO<br><b>Distância:</b> 10/10<br><b>Mínimo:</b> 7/10<br><b>Mais próximos:</b> <code>topic_20261109_11</code><br>Difere de benchmark de seleção de modelos: avalia efeito de ações, writes proibidos e reconhecimento de falhas.</div>
+   <div class="bars"><div class="bar"><span>freshness</span><div class="track"><div class="fill" style="width:100%"></div></div><span>10</span></div>
+<div class="bar"><span>relevance</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>debate</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>evidence</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>author_fit</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>originality</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>linkedin_fit</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>distância</span><div class="track"><div class="fill" style="width:100%"></div></div><span>10</span></div></div>
+  <div class="meta">
+    <span><b>4</b> sinais</span>
+    <span>conexão: <b>strong</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261117_001</code><div class="src-body"><div class="src-title">LLM judges missed forbidden writes that a simple state check caught</div><div class="src-meta"><a href="https://arxiv.org/abs/2611.14581" target="_blank" rel="noopener">arXiv</a> · 2026-11-10 · <span class="src-type">article</span></div></div></li><li class="src"><code>signal_20261117_002</code><div class="src-body"><div class="src-title">MCPHallu evaluates agent failures across reasoning, execution, and memory</div><div class="src-meta"><a href="https://arxiv.org/abs/2611.07689" target="_blank" rel="noopener">arXiv</a> · 2026-11-05 · <span class="src-type">article</span></div></div></li><li class="src"><code>signal_20261117_003</code><div class="src-body"><div class="src-title">DeputyBench finds missing permission evidence can increase restricted execution</div><div class="src-meta"><a href="https://arxiv.org/abs/2611.13355" target="_blank" rel="noopener">arXiv</a> · 2026-11-09 · <span class="src-type">article</span></div></div></li><li class="src"><code>signal_20261117_004</code><div class="src-body"><div class="src-title">AgentFaultBench tests recovery advice against verified task state</div><div class="src-meta"><a href="https://arxiv.org/abs/2611.20711" target="_blank" rel="noopener">arXiv</a> · 2026-11-16 · <span class="src-type">article</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="research/topics/topics_2026-11-17.yaml">topics yaml</a><a href="research/signals/signals_2026-11-17.yaml">signals yaml</a><a href="content/backlog.md">backlog</a></div>
+</article>
+
+<article class="card ready" id="topic_20261117_02">
+  <header class="card-head">
+    <div class="score">87.0</div>
+    <div class="head-main">
+      <h3>A capacidade do agente não substitui a permissão do dono do sistema</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261117_02</code>
+        <span class="status ready">ready_for_research</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">IA Aplicada</span><span class="pill">Riscos, compliance e resiliência</span></div>
+  <p class="thesis">A prontidão para agentes não é só integração e monitoramento: a autonomia termina onde o dono do sistema restringe acesso, credenciais ou transações.</p>
+  <p class="q">O que limita a autonomia de um agente quando o serviço que ele tenta operar não autoriza seu acesso?</p>
+   <div class="nov"><span class="verdict new">Novo</span></div>
+   <div class="diversity-gate"><b>Gate de diversidade:</b> APROVADO<br><b>Distância:</b> 10/10<br><b>Mínimo:</b> 7/10<br><b>Mais próximos:</b> <code>topic_20261109_03</code><br>Novo caso e contexto de booking de companhia aérea; mecanismo é a restrição do serviço ao agente externo.</div>
+   <div class="bars"><div class="bar"><span>freshness</span><div class="track"><div class="fill" style="width:100%"></div></div><span>10</span></div>
+<div class="bar"><span>relevance</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>debate</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>evidence</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>author_fit</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>originality</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>linkedin_fit</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>distância</span><div class="track"><div class="fill" style="width:100%"></div></div><span>10</span></div></div>
+  <div class="meta">
+    <span><b>2</b> sinais</span>
+    <span>conexão: <b>strong</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261117_005</code><div class="src-body"><div class="src-title">United Airlines restricts unauthorized third-party agents from booking flights</div><div class="src-meta"><a href="https://www.cbsnews.com/news/united-airlines-bans-ai-agents-booking-flights/" target="_blank" rel="noopener">CBS News</a> · 2026-11-11 · <span class="src-type">article</span></div></div></li><li class="src"><code>signal_20261117_006</code><div class="src-body"><div class="src-title">OutSystems survey reports a gap between agent deployment confidence and conflict readiness</div><div class="src-meta"><a href="https://www.outsystems.com/blog/posts/agentic-ai-sprawl-governance/" target="_blank" rel="noopener">OutSystems</a> · 2026-10-15 · <span class="src-type">report</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="research/topics/topics_2026-11-17.yaml">topics yaml</a><a href="research/signals/signals_2026-11-17.yaml">signals yaml</a><a href="content/backlog.md">backlog</a></div>
+</article>
+
+<article class="card ready" id="topic_20261117_03">
+  <header class="card-head">
+    <div class="score">74.8</div>
+    <div class="head-main">
+      <h3>Reduzir desperdício exige medir o canal que recupera o alimento</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261117_03</code>
+        <span class="status ready">ready_for_research</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">Alimentos, consumo e sustentabilidade</span></div>
+  <p class="thesis">Uma parceria de excedentes só vira resultado quando o processo localiza o alimento, prepara a oferta e mede o que foi redistribuído; lançamento e meta não provam impacto.</p>
+  <p class="q">Quando descontos e parcerias recuperam excedentes, como separar o volume anunciado do impacto operacional demonstrado?</p>
+   <div class="nov"><span class="verdict new">Novo</span></div>
+   <div class="diversity-gate"><b>Gate de diversidade:</b> APROVADO<br><b>Distância:</b> 8.5/10<br><b>Mínimo:</b> 7/10<br><b>Mais próximos:</b> <code>topic_20261109_04</code><br><b>Dimensões coincidentes:</b> actor<br>Compartilha atores de plataforma e cliente, mas muda o contexto e o mecanismo para recuperação de excedente alimentar.</div>
+   <div class="bars"><div class="bar"><span>freshness</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>relevance</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>debate</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>evidence</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>author_fit</span><div class="track"><div class="fill" style="width:60%"></div></div><span>6</span></div>
+<div class="bar"><span>originality</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>linkedin_fit</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>distância</span><div class="track"><div class="fill" style="width:85%"></div></div><span>8.5</span></div></div>
+  <div class="meta">
+    <span><b>3</b> sinais</span>
+    <span>conexão: <b>medium</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261117_007</code><div class="src-body"><div class="src-title">Loblaw and Too Good To Go launch a national prepared-food surplus partnership</div><div class="src-meta"><a href="https://loblaw.ca/en/loblaw-and-too-good-to-go" target="_blank" rel="noopener">Loblaw</a> · 2026-11-12 · <span class="src-type">article</span></div></div></li><li class="src"><code>signal_20261117_008</code><div class="src-body"><div class="src-title">Loblaw reports 182 million pounds of food diverted from landfill in 2025</div><div class="src-meta"><a href="https://www.globenewswire.com/news-release/2026/11/16/3403919/0/en/loblaw-earns-national-recognition-for-food-waste-reduction-efforts-as-it-advances-toward-2030-goal.html" target="_blank" rel="noopener">GlobeNewswire</a> · 2026-11-16 · <span class="src-type">report</span></div></div></li><li class="src"><code>signal_20261117_009</code><div class="src-body"><div class="src-title">A Brazilian community-restaurant study maps avoidable food waste across service processes</div><div class="src-meta"><a href="https://www.frontiersin.org/journals/sustainable-food-systems/articles/10.3389/fsufs.2026.1981661/pdf" target="_blank" rel="noopener">Frontiers in Sustainable Food Systems</a> · 2026-11-17 · <span class="src-type">article</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="research/topics/topics_2026-11-17.yaml">topics yaml</a><a href="research/signals/signals_2026-11-17.yaml">signals yaml</a><a href="content/backlog.md">backlog</a></div>
+</article>
+
+<article class="card ready" id="topic_20261117_04">
+  <header class="card-head">
+    <div class="score">81.5</div>
+    <div class="head-main">
+      <h3>O risco de abastecimento está na repetição das safras ruins</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261117_04</code>
+        <span class="status ready">ready_for_research</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">Alimentos, consumo e sustentabilidade</span><span class="pill">Riscos, compliance e resiliência</span></div>
+  <p class="thesis">O alerta operacional não é apenas uma colheita recorde de baixa, mas a concentração de safras ruins em poucos anos: sourcing e estoque não podem presumir que o choque é isolado.</p>
+  <p class="q">O que muda no planejamento de compras quando as safras ruins deixam de parecer exceção?</p>
+   <div class="nov"><span class="verdict new">Novo</span></div>
+   <div class="diversity-gate"><b>Gate de diversidade:</b> APROVADO<br><b>Distância:</b> 10/10<br><b>Mínimo:</b> 7/10<br>Contexto, mecanismo, atores e tipo de mudança não coincidem com outros topics da leva ou do histórico.</div>
+   <div class="bars"><div class="bar"><span>freshness</span><div class="track"><div class="fill" style="width:100%"></div></div><span>10</span></div>
+<div class="bar"><span>relevance</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>debate</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>evidence</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>author_fit</span><div class="track"><div class="fill" style="width:60%"></div></div><span>6</span></div>
+<div class="bar"><span>originality</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>linkedin_fit</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>distância</span><div class="track"><div class="fill" style="width:100%"></div></div><span>10</span></div></div>
+  <div class="meta">
+    <span><b>2</b> sinais</span>
+    <span>conexão: <b>medium</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261117_010</code><div class="src-body"><div class="src-title">England&#x27;s 2026 cereal and oilseed harvest is reported as the lowest on record</div><div class="src-meta"><a href="https://eciu.net/analysis/reports/england-cereals-and-oilseeds-harvests-ranked-harvest-2026" target="_blank" rel="noopener">Energy and Climate Intelligence Unit</a> · 2026-11-17 · <span class="src-type">report</span></div></div></li><li class="src"><code>signal_20261117_011</code><div class="src-body"><div class="src-title">The 2026 low harvest places four of England&#x27;s five worst harvests since 2020</div><div class="src-meta"><a href="https://farminguk.com/news/england-suffers-worst-cereal-and-oilseed-harvest-in-over-40-years_69271.html" target="_blank" rel="noopener">Farming UK</a> · 2026-11-17 · <span class="src-type">article</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="research/topics/topics_2026-11-17.yaml">topics yaml</a><a href="research/signals/signals_2026-11-17.yaml">signals yaml</a><a href="content/backlog.md">backlog</a></div>
+</article>
+
+<article class="card ready" id="topic_20261117_05">
+  <header class="card-head">
+    <div class="score">77.2</div>
+    <div class="head-main">
+      <h3>Uma alternativa química mais segura ainda precisa provar que é segura</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261117_05</code>
+        <span class="status ready">ready_for_research</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">Alimentos, consumo e sustentabilidade</span><span class="pill">Riscos, compliance e resiliência</span></div>
+  <p class="thesis">Trocar um composto conhecido por outro menos estudado pode reduzir um risco e abrir outro; a substituição só merece o rótulo de segura quando a evidência acompanha o uso real.</p>
+  <p class="q">Que evidência deve sustentar a substituição de um material de embalagem por uma alternativa considerada mais segura?</p>
+   <div class="nov"><span class="verdict new">Novo</span></div>
+   <div class="diversity-gate"><b>Gate de diversidade:</b> APROVADO<br><b>Distância:</b> 8.5/10<br><b>Mínimo:</b> 7/10<br><b>Mais próximos:</b> <code>topic_20261022_01</code><br><b>Dimensões coincidentes:</b> actor<br>A coincidência de ator é limitada a reguladores; não repete direitos comerciais de restaurantes, listagens ou cupons.</div>
+   <div class="bars"><div class="bar"><span>freshness</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>relevance</span><div class="track"><div class="fill" style="width:60%"></div></div><span>6</span></div>
+<div class="bar"><span>debate</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>evidence</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>author_fit</span><div class="track"><div class="fill" style="width:50%"></div></div><span>5</span></div>
+<div class="bar"><span>originality</span><div class="track"><div class="fill" style="width:90%"></div></div><span>9</span></div>
+<div class="bar"><span>linkedin_fit</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>distância</span><div class="track"><div class="fill" style="width:85%"></div></div><span>8.5</span></div></div>
+  <div class="meta">
+    <span><b>2</b> sinais</span>
+    <span>conexão: <b>medium</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261117_012</code><div class="src-body"><div class="src-title">A plasticizer marketed as a safer alternative was associated with lower birth weight</div><div class="src-meta"><a href="https://www.sciencedirect.com/science/article/pii/S0160412026005064" target="_blank" rel="noopener">Environment International</a> · 2026-11-07 · <span class="src-type">article</span></div></div></li><li class="src"><code>signal_20261117_013</code><div class="src-body"><div class="src-title">FoodNavigator reports a DINCH exposure association from a new study</div><div class="src-meta"><a href="https://foodnavigator.com/Article/2026/11/11/packaging-plasticiser-linked-to-lower-birthweight" target="_blank" rel="noopener">FoodNavigator</a> · 2026-11-11 · <span class="src-type">article</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="research/topics/topics_2026-11-17.yaml">topics yaml</a><a href="research/signals/signals_2026-11-17.yaml">signals yaml</a><a href="content/backlog.md">backlog</a></div>
+</article>
+
+<article class="card ready" id="topic_20261117_06">
+  <header class="card-head">
+    <div class="score">79.0</div>
+    <div class="head-main">
+      <h3>Previsão nacional de pico não mostra onde a promessa de entrega vai falhar</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261117_06</code>
+        <span class="status ready">ready_for_research</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">Logística, last mile e CX</span></div>
+  <p class="thesis">A previsão de volume ajuda a dimensionar o pico, mas não diz onde faltará capacidade nem quem absorverá o custo; o planejamento precisa descer do total nacional para o gargalo local.</p>
+  <p class="q">Como transformar uma previsão agregada de volume em capacidade e promessa confiáveis por região?</p>
+   <div class="nov"><span class="verdict new">Novo</span></div>
+   <div class="diversity-gate"><b>Gate de diversidade:</b> APROVADO<br><b>Distância:</b> 10/10<br><b>Mínimo:</b> 7/10<br><b>Mais próximos:</b> <code>topic_20261109_04</code><br>Mecanismo, contexto, atores e mudança diferem do tema sobre promessa e penalidade na última milha.</div>
+   <div class="bars"><div class="bar"><span>freshness</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>relevance</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>debate</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>evidence</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>author_fit</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>originality</span><div class="track"><div class="fill" style="width:60%"></div></div><span>6</span></div>
+<div class="bar"><span>linkedin_fit</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>distância</span><div class="track"><div class="fill" style="width:100%"></div></div><span>10</span></div></div>
+  <div class="meta">
+    <span><b>2</b> sinais</span>
+    <span>conexão: <b>strong</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261117_014</code><div class="src-body"><div class="src-title">ShipMatrix forecasts 2.4 billion parcels during the 2026 U.S. peak season</div><div class="src-meta"><a href="https://shipmatrix.com/wp-content/uploads/2026/10/SMx-press-release-on-2026-peak-forecast.pdf" target="_blank" rel="noopener">ShipMatrix</a> · 2026-10-01 · <span class="src-type">report</span></div></div></li><li class="src"><code>signal_20261117_015</code><div class="src-body"><div class="src-title">FreightWaves reports peak parcel volume growth alongside higher shipping rates</div><div class="src-meta"><a href="https://www.freightwaves.com/news/parcel-shipping-demand-to-increase-4-during-holidays-shipmatrix-says" target="_blank" rel="noopener">FreightWaves</a> · 2026-11-09 · <span class="src-type">article</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="research/topics/topics_2026-11-17.yaml">topics yaml</a><a href="research/signals/signals_2026-11-17.yaml">signals yaml</a><a href="content/backlog.md">backlog</a></div>
+</article>
+
+<article class="card ready" id="topic_20261117_07">
+  <header class="card-head">
+    <div class="score">73.8</div>
+    <div class="head-main">
+      <h3>Auditoria compartilhada só reduz trabalho se o comprador aceitar a evidência</h3>
+      <div class="ids">
+        <code class="topic-id">topic_20261117_07</code>
+        <span class="status ready">ready_for_research</span>
+      </div>
+    </div>
+  </header>
+  <div class="pillars"><span class="pill">Riscos, compliance e resiliência</span></div>
+  <p class="thesis">Consolidar formulários e auditorias não reduz a carga do fornecedor se cada comprador rejeita a evidência existente; a eficiência depende de aceitação, verificação e fechamento de ações.</p>
+  <p class="q">Quando compradores exigem evidências próprias, como fornecedores podem avançar em remediação sem repetir auditorias?</p>
+   <div class="nov"><span class="verdict new">Novo</span></div>
+   <div class="diversity-gate"><b>Gate de diversidade:</b> APROVADO<br><b>Distância:</b> 8.5/10<br><b>Mínimo:</b> 7/10<br><b>Mais próximos:</b> <code>topic_20261109_06, topic_20261014_105</code><br><b>Dimensões coincidentes:</b> actor<br>A coincidência de atores não repete a lacuna entre dados de risco e decisão de sourcing; o foco agora é duplicidade de auditorias e evidência de remediação.</div>
+   <div class="bars"><div class="bar"><span>freshness</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>relevance</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>debate</span><div class="track"><div class="fill" style="width:80%"></div></div><span>8</span></div>
+<div class="bar"><span>evidence</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>author_fit</span><div class="track"><div class="fill" style="width:60%"></div></div><span>6</span></div>
+<div class="bar"><span>originality</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>linkedin_fit</span><div class="track"><div class="fill" style="width:70%"></div></div><span>7</span></div>
+<div class="bar"><span>distância</span><div class="track"><div class="fill" style="width:85%"></div></div><span>8.5</span></div></div>
+  <div class="meta">
+    <span><b>5</b> sinais</span>
+    <span>conexão: <b>medium</b></span>
+  </div>
+  <details class="origin" open>
+    <summary>Origem — de onde vem este tema</summary>
+    <ul class="src-list"><li class="src"><code>signal_20261117_016</code><div class="src-body"><div class="src-title">Sedex proposes staged closure for some collaborative audit findings in 2027</div><div class="src-meta"><a href="https://www.sedex.com/knowledge-hub/news/smeta-cars-consultation-update/" target="_blank" rel="noopener">Sedex</a> · 2026-11-06 · <span class="src-type">article</span></div></div></li><li class="src"><code>signal_20261117_017</code><div class="src-body"><div class="src-title">UK government announces plans for mandatory human-rights supply-chain due diligence</div><div class="src-meta"><a href="https://www.mishcon.com/news/supply-chain-resilience-why-visibility-and-due-diligence-effectiveness-now-matter-more-than-compliance" target="_blank" rel="noopener">Mishcon de Reya</a> · 2026-11-13 · <span class="src-type">article</span></div></div></li><li class="src"><code>signal_20261117_018</code><div class="src-body"><div class="src-title">Currys adds environmental and labor indicators to risk review of 6,500 suppliers</div><div class="src-meta"><a href="https://resources.ecovadis.com/customer-stories/6-500-suppliers-risk-beyond-spend-how-currys-uses-ecovadis-iq-plus-to-decide-where-to-focus-2" target="_blank" rel="noopener">EcoVadis</a> · 2026-11-13 · <span class="src-type">report</span></div></div></li><li class="src"><code>signal_20261117_019</code><div class="src-body"><div class="src-title">Worldly combines environmental and labor supplier assessments in one compliance platform</div><div class="src-meta"><a href="https://worldly.io/resources/worldly-launches-higg-fem-2026/" target="_blank" rel="noopener">Worldly</a> · 2026-11-05 · <span class="src-type">article</span></div></div></li><li class="src"><code>signal_20261117_020</code><div class="src-body"><div class="src-title">Cascale reports that some buyers still reject shared supplier audits</div><div class="src-meta"><a href="https://www.ecotextile.com/2026111167232/news/social-compliance-and-csr/cascale-report-audit-duplication-persists-for-suppliers/" target="_blank" rel="noopener">Ecotextile News</a> · 2026-11-11 · <span class="src-type">article</span></div></div></li></ul>
+  </details>
+  <div class="links"><a href="research/topics/topics_2026-11-17.yaml">topics yaml</a><a href="research/signals/signals_2026-11-17.yaml">signals yaml</a><a href="content/backlog.md">backlog</a></div>
+</article>
+<h2>Rejeitados pelos gates — não elegíveis ao Bloco 2</h2>
+<div class="note">Nenhum tema bloqueado.</div>
+<h2>Candidatos ainda não aprovados</h2>
+<div class="note">Nenhum tema candidato.</div>
+<h2>Como ler esta página</h2>
+<div class="note">
+  Cada card traz o <code>topic_id</code> (copiável) e a <b>origem</b>: os signals que
+  compõem o tema, com título, fonte e link. O bloco <b>novidade</b> mostra o veredito do
+  gate: <b>Novo</b> (fenômeno inédito), <b>Revisitado</b> (com delta declarado) ou
+  <b>Duplicado</b> (bloqueado). O gate é fail-closed: sem veredito válido, o tema não
+  entra no Bloco 2.
+</div>
+</main>
+</body>
+</html>
