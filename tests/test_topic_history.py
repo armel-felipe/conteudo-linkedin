@@ -4,6 +4,7 @@ from pathlib import Path
 
 import yaml
 
+from diversity import DIMENSIONS, normalize_diversity
 from topic_history import load_topic_history
 
 
@@ -142,3 +143,26 @@ def test_topic_mapping_yaml_shape_is_supported(tmp_path):
     history = load_topic_history(topics_dir)
 
     assert history.records["topic_1"].topic["title"] == "Mapped"
+
+
+def test_published_archive_diversity_inventory():
+    repository_topics = Path(__file__).resolve().parents[1] / "research" / "topics"
+    history = load_topic_history(repository_topics)
+
+    assert history.issues == []
+    published_or_archived = {
+        topic_id: record
+        for topic_id, record in history.records.items()
+        if record.topic.get("status") in {"published", "archived"}
+    }
+    assert len(published_or_archived) == 101
+    missing = {
+        topic_id: [
+            dimension
+            for dimension in DIMENSIONS
+            if "unknown" in normalize_diversity(record.topic.get("diversity"))[dimension]
+        ]
+        for topic_id, record in published_or_archived.items()
+    }
+    missing = {topic_id: dimensions for topic_id, dimensions in missing.items() if dimensions}
+    assert missing == {}

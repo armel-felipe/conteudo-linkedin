@@ -1,2 +1,62 @@
 version: 1
-canonical_sources: {}
+canonical_sources:
+  topic_20260901_01:
+    path: archive/topics_2026-09-01.yaml
+    reason: "The dated source preserves the archived terminal status; the later scored snapshot changes it to approved."
+  topic_20260901_02:
+    path: archive/topics_2026-09-01.yaml
+    reason: "The dated source preserves published status; the later scored snapshot changes it to approved."
+  topic_20260901_03:
+    path: archive/topics_2026-09-01.yaml
+    reason: "The dated source preserves published status; the later scored snapshot changes it to approved."
+  topic_20260901_04:
+    path: archive/topics_2026-09-01.yaml
+    reason: "The dated source preserves published status; the later scored snapshot changes it to approved."
+  topic_20260901_05:
+    path: archive/topics_2026-09-01.yaml
+    reason: "The backfilled dated source is canonical; the equivalent scored snapshot remains preserved unchanged."
+  topic_20260907_01:
+    path: archive/topics_2026-09-07.yaml
+    reason: "The backfilled dated source is canonical; the equivalent scored snapshot remains preserved unchanged."
+  topic_20260907_02:
+    path: archive/topics_2026-09-07.yaml
+    reason: "The backfilled dated source is canonical; the equivalent scored snapshot remains preserved unchanged."
+  topic_20260907_03:
+    path: archive/topics_2026-09-07.yaml
+    reason: "The backfilled dated source is canonical; the equivalent scored snapshot remains preserved unchanged."
+  topic_20260907_04:
+    path: archive/topics_2026-09-07.yaml
+    reason: "The backfilled dated source is canonical; the equivalent scored snapshot remains preserved unchanged."
+  topic_20261014_01:
+    path: archive/reset-2026-10-14/topics_2026-10-14.yaml
+    reason: "The baseline snapshot preserves the original record; the scored copy only adds a derived diversity score."
+  topic_20261014_02:
+    path: archive/reset-2026-10-14/topics_2026-10-14.yaml
+    reason: "The baseline snapshot preserves the original record; the scored copy only adds a derived diversity score."
+  topic_20261014_03:
+    path: archive/reset-2026-10-14/topics_2026-10-14.yaml
+    reason: "The baseline snapshot preserves the original record; the scored copy only adds a derived diversity score."
+  topic_20261014_04:
+    path: archive/reset-2026-10-14/topics_2026-10-14.yaml
+    reason: "The baseline snapshot preserves the original record; the scored copy only adds a derived diversity score."
+  topic_20261014_05:
+    path: archive/reset-2026-10-14/topics_2026-10-14.yaml
+    reason: "The baseline snapshot preserves the original record; the scored copy only adds a derived diversity score."
+  topic_20261014_06:
+    path: archive/reset-2026-10-14/topics_2026-10-14.yaml
+    reason: "The baseline snapshot preserves the original record; the scored copy only adds a derived diversity score."
+  topic_20261014_101:
+    path: archive/reset-2026-10-14/topics_20261014.yaml
+    reason: "The baseline snapshot preserves the original record; the scored copy only adds a derived diversity score."
+  topic_20261014_102:
+    path: archive/reset-2026-10-14/topics_20261014.yaml
+    reason: "The baseline snapshot preserves the original record; the scored copy only adds a derived diversity score."
+  topic_20261014_103:
+    path: archive/reset-2026-10-14/topics_20261014.yaml
+    reason: "The baseline snapshot preserves the original record; the scored copy only adds a derived diversity score."
+  topic_20261014_104:
+    path: archive/reset-2026-10-14/topics_20261014.yaml
+    reason: "The baseline snapshot retains archive_reason; the scored copy only adds a derived diversity score."
+  topic_20261014_105:
+    path: archive/reset-2026-10-14/topics_20261014.yaml
+    reason: "The baseline snapshot preserves the original record; the scored copy only adds a derived diversity score."

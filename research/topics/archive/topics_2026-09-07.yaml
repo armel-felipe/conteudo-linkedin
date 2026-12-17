@@ -13,6 +13,11 @@ topics:
   possible_thesis: O indicador de maturidade de um agente não é a demo nem a conclusão
     da tarefa, mas o resultado de negócio e como o sistema é avaliado e corrigido
     depois do deploy.
+  diversity:
+    context: [production_ai_agent_evaluation]
+    mechanism: [business_outcome_measurement_and_post_deploy_correction]
+    actor: [agent_developers_and_enterprise_operators]
+    change_type: [continuous_production_evaluation]
   author_connection: medium
   scores:
     freshness: 9
@@ -40,6 +45,11 @@ topics:
   possible_thesis: Não falta política nem framework; falta a camada operacional que
     prova, no encanamento, que a regra está sendo cumprida e que cria consequências
     quando é violada.
+  diversity:
+    context: [enterprise_ai_governance]
+    mechanism: [operational_evidence_and_consequences_for_policy_compliance]
+    actor: [ai_operators_and_regulators]
+    change_type: [policy_to_runtime_governance]
   author_connection: weak
   scores:
     freshness: 9
@@ -62,6 +72,11 @@ topics:
   central_question: Quando um agente operacional deve parar e pedir a decisão ao humano?
   possible_thesis: O melhor indicador de um agente operacional é a taxa em que ele
     reconhece seus próprios limites e pede ajuda, não a autonomia que exibe.
+  diversity:
+    context: [operational_ai_human_oversight]
+    mechanism: [agent_limit_recognition_and_escalation_to_human]
+    actor: [ai_agents_and_human_approvers]
+    change_type: [bounded_operational_delegation]
   author_connection: medium
   scores:
     freshness: 8
@@ -85,6 +100,11 @@ topics:
   possible_thesis: O teste econômico da IA na entrega é se ela muda o custo unitário
     da última milha — porque é ali que a promessa vira experiência e a margem vira
     resultado.
+  diversity:
+    context: [last_mile_delivery_economics]
+    mechanism: [unit_cost_and_delivery_promise_tradeoffs]
+    actor: [delivery_platforms_couriers_and_customers]
+    change_type: [technology_investment_under_margin_constraints]
   author_connection: strong
   scores:
     freshness: 7

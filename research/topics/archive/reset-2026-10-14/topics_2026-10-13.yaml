@@ -5,6 +5,11 @@ topics:
     signals: [signal_20261013_001, signal_20261013_003, signal_20261013_004]
     central_question: "Como avaliar um agente quando a consulta executa, mas a resposta pode estar errada?"
     possible_thesis: "O sinal de maturidade não é a execução sem erro: é provar que o resultado resolve a tarefa e transformar falhas reais em regressões testáveis."
+    diversity:
+      context: [agent_response_correctness_evaluation]
+      mechanism: [validate_task_answer_and_turn_failures_into_regressions]
+      actor: [agent_evaluators_developers_and_operators]
+      change_type: [execution_success_to_task_correctness]
     author_connection: strong
     novelty:
       verdict: revisited
@@ -27,6 +32,11 @@ topics:
     signals: [signal_20261013_002, signal_20261013_005, signal_20261013_006]
     central_question: "O que precisa entrar na conta antes de ampliar agentes em processos reais?"
     possible_thesis: "Custo por tarefa inclui chamadas a ferramentas, retries, revisão humana e recuperação de falhas; escalar sem medir esse fluxo pode aumentar despesa sem provar valor."
+    diversity:
+      context: [enterprise_agent_workflow_economics]
+      mechanism: [measure_tool_calls_retries_human_review_and_recovery]
+      actor: [finance_operations_and_ai_teams]
+      change_type: [token_cost_to_end_to_end_task_cost]
     author_connection: strong
     novelty:
       verdict: revisited
@@ -49,6 +59,11 @@ topics:
     signals: [signal_20261013_007, signal_20261013_009]
     central_question: "Quem é dono da promessa quando o trajeto termina, mas o destinatário ou a instalação não estão prontos?"
     possible_thesis: "A última milha não termina na chegada do veículo: slot, doca, destinatário e instalação fazem parte do desenho da promessa e da recuperação."
+    diversity:
+      context: [last_mile_receiving_readiness]
+      mechanism: [coordinate_delivery_slots_docks_recipients_and_facilities]
+      actor: [carriers_recipients_and_site_operators]
+      change_type: [vehicle_arrival_to_completed_delivery]
     author_connection: strong
     novelty:
       verdict: revisited
@@ -71,6 +86,11 @@ topics:
     signals: [signal_20261013_011, signal_20261013_012]
     central_question: "Como distribuir decisões sem centralizar tudo nem perder controle sobre as exceções?"
     possible_thesis: "Delegar não é apenas pedir autonomia: é explicitar o que a equipe decide, o que exige guardrail e o que deve ser escalado."
+    diversity:
+      context: [operations_leadership_and_decision_rights]
+      mechanism: [define_decision_zones_guardrails_and_escalation]
+      actor: [managers_and_operational_teams]
+      change_type: [manager_bottleneck_to_distributed_decisions]
     author_connection: strong
     novelty:
       verdict: revisited
@@ -92,6 +112,11 @@ topics:
     signals: [signal_20261013_017, signal_20261013_018, signal_20261013_019]
     central_question: "Como localizar a etapa da cadeia em que o descarte se torna a opção economicamente mais fácil?"
     possible_thesis: "Campanha contra desperdício não muda a operação se o descarte continuar mais barato: é preciso localizar a perda e redesenhar incentivos, remarcação e fluxo de perecíveis."
+    diversity:
+      context: [perishable_retail_food_waste]
+      mechanism: [markdown_withdrawal_incentives_and_loss_location]
+      actor: [retailers_store_operators_and_suppliers]
+      change_type: [waste_awareness_to_incentive_and_unit_economics_redesign]
     author_connection: strong
     novelty:
       verdict: revisited

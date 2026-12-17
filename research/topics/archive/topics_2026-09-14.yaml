@@ -12,6 +12,11 @@ topics:
   possible_thesis: 'A autonomia de um agente se prova na última milha — o trecho onde
     a ação precisa ser commitada — e é ali que a demo vira prejuízo: 80.000 unidades
     de estoque perecível, writes com 4xx, integração que ninguém testou.'
+  diversity:
+    context: [agentic_transaction_execution]
+    mechanism: [commit_boundary_failures_in_transactional_workflows]
+    actor: [ai_agents_and_operations_teams]
+    change_type: [demo_to_production_execution_reliability]
   author_connection: strong
   status: archived
 - id: topic_20260914_02
@@ -28,6 +33,11 @@ topics:
   possible_thesis: 'A adoção em massa não prova nada: só ~130 vendors entregam autonomia
     real, 70-90% dos PoCs morrem antes da produção, e a linha divisória é simples
     — a ação transacional com write real e consequência.'
+  diversity:
+    context: [agent_vendor_and_supply_chain_adoption_claims]
+    mechanism: [distinguish_autonomy_by_real_transactional_writes]
+    actor: [ai_vendors_and_supply_chain_operators]
+    change_type: [agent_category_and_adoption_validation]
   author_connection: medium
   scores: {total: 78.0}
   status: archived
@@ -45,6 +55,11 @@ topics:
   possible_thesis: Não falta política nem framework — NIST, ISO 42001 e EU AI Act
     existem; falta a camada que prova, no encanamento, que a regra está sendo cumprida,
     e a fiscalização (RFIs da Comissão Europeia) chegou antes da prova.
+  diversity:
+    context: [enterprise_ai_governance_implementation]
+    mechanism: [operational_proof_of_policy_compliance]
+    actor: [ai_deployers_and_regulators]
+    change_type: [policy_to_runtime_controls]
   author_connection: weak
   status: archived
 - id: topic_20260914_04
@@ -61,6 +76,11 @@ topics:
   possible_thesis: 'O checkbox de human-in-the-loop não é controle: sem permissões
     claras, políticas fortes e um dono de C-level para os limites, o humano aprova
     rápido demais e confia na explicação da própria IA.'
+  diversity:
+    context: [human_approval_of_operational_ai]
+    mechanism: [reviewer_time_context_and_authority]
+    actor: [human_approvers_ai_systems_and_executive_owners]
+    change_type: [human_review_as_operational_control]
   author_connection: medium
   status: published
 - id: topic_20260914_05
@@ -76,6 +96,11 @@ topics:
   possible_thesis: O gargalo migrou do modelo para a infraestrutura — identidade,
     permissões, observabilidade e controle de custo no runtime; dado sujo e gasto
     desperdiçado são o teto real do resultado.
+  diversity:
+    context: [runtime_infrastructure_for_ai_agents]
+    mechanism: [identity_permissions_observability_and_cost_control]
+    actor: [ai_operators_and_infrastructure_providers]
+    change_type: [model_to_runtime_bottleneck_shift]
   author_connection: medium
   scores: {total: 78.0}
   status: archived
@@ -91,6 +116,11 @@ topics:
   possible_thesis: 'A régua de maturidade não é o benchmark nem a demo: é o resultado
     de negócio medido em produção (claims pagas, escalonamento, correção) e o ciclo
     contínuo que puxa casos novos de volta para o eval.'
+  diversity:
+    context: [production_ai_agent_evaluation]
+    mechanism: [real_data_exception_handling_and_regression_evaluation]
+    actor: [agent_developers_and_operations_teams]
+    change_type: [continuous_production_evaluation]
   author_connection: medium
   scores: {total: 78.0}
   status: archived
@@ -107,6 +137,11 @@ topics:
     milha — 53% do custo total da supply chain — e a promessa cumprida vale mais que
     a velocidade bruta: prometer 4 e entregar em 3 ganha; prometer 2 e entregar em
     3 quebra.'
+  diversity:
+    context: [last_mile_delivery_economics]
+    mechanism: [unit_cost_and_customer_promise_tradeoffs]
+    actor: [delivery_platforms_couriers_and_customers]
+    change_type: [service_quality_and_margin_tradeoff]
   author_connection: strong
   status: published
 - id: topic_20260914_08
@@ -121,6 +156,11 @@ topics:
   possible_thesis: 'O cliente não perdoa a falha, perdoa a demora — mas não perdoa
     ficar preso no loop: quando a operação quebra e não existe humano alcançável,
     o atraso vira crise de confiança.'
+  diversity:
+    context: [automated_customer_service_recovery]
+    mechanism: [reachable_human_escalation_after_service_failure]
+    actor: [customers_support_teams_and_service_operators]
+    change_type: [human_fallback_for_service_recovery]
   author_connection: strong
   status: published
 - id: topic_20260914_09
@@ -134,5 +174,10 @@ topics:
   possible_thesis: 'O que a IA acelera pode não ser o gargalo real: trocar código
     maduro por código gerado cria dívida que o time não sabe manter, e a produtividade
     do modelo não é a produtividade da operação.'
+  diversity:
+    context: [ai_assisted_software_delivery]
+    mechanism: [generated_code_and_maintenance_debt]
+    actor: [software_development_teams_and_maintainers]
+    change_type: [generation_speed_vs_production_throughput]
   author_connection: weak
   status: archived

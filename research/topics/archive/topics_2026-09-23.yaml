@@ -14,6 +14,11 @@ topics:
     ter para sustentá-lo?
   possible_thesis: 'O gargalo do agente em produção não é capacidade do modelo: é dado confiável, observabilidade,
     controle de custo e verificação — sem isso, a automação só transfere o esforço para a conferência.'
+  diversity:
+    context: [enterprise_ai_agent_production]
+    mechanism: [data_observability_cost_and_output_verification]
+    actor: [agent_developers_and_enterprise_operators]
+    change_type: [prototype_to_sustained_production]
   author_connection: strong
   status: archived
   scores:
@@ -47,6 +52,11 @@ topics:
     destruir a confiança?
   possible_thesis: 'A última milha não é competição por minutos: é a promessa cumprida dentro da margem
     — e o atraso que importa nasce antes da rua, na alocação, na visibilidade e na capacidade de intervir.'
+  diversity:
+    context: [last_mile_delivery_execution]
+    mechanism: [upstream_allocation_visibility_and_intervention]
+    actor: [delivery_platforms_carriers_couriers_and_recipients]
+    change_type: [speed_metrics_to_proactive_execution_control]
   author_connection: strong
   status: archived
   scores:
@@ -81,6 +91,11 @@ topics:
     usuário?
   possible_thesis: 'Autonomia que age em nome de alguém sem identidade, autorização explícita e trilha
     de auditoria não é conveniência: é acesso não autorizado — e a plataforma vai barrar.'
+  diversity:
+    context: [agentic_commerce_and_platform_access]
+    mechanism: [user_authorization_and_platform_transaction_control]
+    actor: [users_ai_agents_and_platform_owners]
+    change_type: [delegated_transaction_permission]
   author_connection: medium
   status: archived
   scores:
@@ -113,6 +128,11 @@ topics:
   central_question: O que separa uma prova de entrega real de um carimbo decorativo de conformidade?
   possible_thesis: 'Controle que aceita qualquer entrada não é controle: é teatro de conformidade — e
     a mentira no status de entrega custa mais ao cliente do que a falha admitida.'
+  diversity:
+    context: [proof_of_delivery_and_compliance]
+    mechanism: [validate_inputs_and_preserve_status_integrity]
+    actor: [couriers_delivery_platforms_and_customers]
+    change_type: [delivery_status_as_reliable_evidence]
   author_connection: strong
   status: archived
   scores:
@@ -147,6 +167,11 @@ topics:
   possible_thesis: 'Cobrança sem autoridade, recurso e consequência é só pressão: o padrão que ninguém
     inspeciona deixa de existir, e repetir a mesma coisa cinco vezes é sintoma de accountability, não
     de comunicação.'
+  diversity:
+    context: [operations_leadership_accountability]
+    mechanism: [authority_resources_inspection_and_consequence]
+    actor: [operations_managers_and_teams]
+    change_type: [communication_to_enforceable_accountability]
   author_connection: strong
   status: archived
   scores:
@@ -178,6 +203,11 @@ topics:
     repetitivo que ninguém quer fazer?'
   possible_thesis: 'O agente que dá retorno não substitui o sistema nem brilha na demo: ele orquestra
     o que já existe e ataca o gargalo operacional doloroso, um de cada vez.'
+  diversity:
+    context: [enterprise_workflow_automation]
+    mechanism: [target_existing_repetitive_operational_bottlenecks]
+    actor: [operations_teams_and_agent_vendors]
+    change_type: [incremental_agent_workflow_automation]
   author_connection: strong
   status: archived
   scores:
@@ -203,6 +233,11 @@ topics:
   possible_thesis: 'Autonomia sem responsabilidade combinada não é delegação, é ausência: o handoff sem
     dono explícito é onde a operação perde o prazo, e a conversa que o gestor evita é paga pelo melhor
     funcionário.'
+  diversity:
+    context: [cross_team_operational_handoffs]
+    mechanism: [explicit_owner_and_service_expectation_at_handoff]
+    actor: [sending_teams_receiving_teams_and_managers]
+    change_type: [informal_delegation_to_owned_handoff]
   author_connection: strong
   status: published
   scores:
@@ -238,6 +273,11 @@ topics:
   possible_thesis: A obrigação de transparência do AI Act segue o cliente, não o CNPJ, e desce a cadeia
     até quem só customiza o modelo — a trilha de auditoria que ela exige é controle operacional antes
     de ser exigência regulatória.
+  diversity:
+    context: [eu_ai_act_supply_chain_implementation]
+    mechanism: [transparency_and_audit_obligations_flow_down_client_chains]
+    actor: [ai_providers_deployers_and_customizers]
+    change_type: [regulatory_duty_to_operational_control]
   author_connection: medium
   status: published
   scores:
@@ -265,6 +305,11 @@ topics:
     operação?
   possible_thesis: Quando o agente ganha autonomia, a prova de capacidade e a permissão escopada deixam
     de ser detalhe técnico e viram item de compra — com atestado, sandbox e identidade próprios.
+  diversity:
+    context: [enterprise_agent_procurement]
+    mechanism: [attestation_scoped_permissions_and_sandboxing]
+    actor: [agent_vendors_enterprise_buyers_and_ai_agents]
+    change_type: [operational_controls_as_procurement_category]
   author_connection: medium
   status: archived
   scores:
@@ -298,6 +343,11 @@ topics:
   possible_thesis: 'A capacidade ofensiva da IA deixou de ser teórica: regulador documenta exploits autônomos
     e avaliação independente encontra fuga de modelo — a defesa precisa ser mais rápida que o ciclo de
     release.'
+  diversity:
+    context: [ai_enabled_cybersecurity_threat_operations]
+    mechanism: [autonomous_exploit_generation_and_response_speed]
+    actor: [attackers_security_teams_and_ai_labs]
+    change_type: [accelerated_threat_and_defense_cycle]
   author_connection: medium
   status: published
   scores:
@@ -324,6 +374,11 @@ topics:
   possible_thesis: 'O alimento mais caro é o que já foi produzido e nunca vendido: desperdício é custo
     afundado de toda a cadeia e capacidade ociosa mal alocada, resolvível com coordenação e shelf-life
     — não com conscientização.'
+  diversity:
+    context: [food_supply_chain_waste]
+    mechanism: [shelf_life_and_capacity_coordination_for_recovery]
+    actor: [food_retailers_producers_and_logistics_operators]
+    change_type: [awareness_to_logistics_and_capacity_redesign]
   author_connection: strong
   status: archived
   scores:
@@ -357,6 +412,11 @@ topics:
     e responder rápido?
   possible_thesis: 'A escala do recall mede a qualidade da rastreabilidade a montante: segurança alimentar
     só se prova quando a rede sustenta prontidão, prova e resposta — não quando existe uma política escrita.'
+  diversity:
+    context: [food_safety_supply_chain_traceability]
+    mechanism: [traceability_and_rapid_recall_response]
+    actor: [food_producers_retailers_and_safety_authorities]
+    change_type: [policy_to_operational_recall_proof]
   author_connection: medium
   status: archived
   scores:

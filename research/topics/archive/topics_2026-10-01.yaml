@@ -11,6 +11,11 @@ topics:
   central_question: O que transforma um agente de protótipo em operação controlável?
   possible_thesis: 'Agente em produção não se sustenta por autonomia: precisa de avaliação, observabilidade, limites
     e uma forma explícita de interromper o que não deveria ter feito.'
+  diversity:
+    context: [enterprise_ai_agent_production_control]
+    mechanism: [evaluation_observability_limits_and_runtime_interruption]
+    actor: [ai_developers_operators_and_enterprise_owners]
+    change_type: [prototype_to_controlled_production]
   author_connection: strong
   novelty:
     verdict: revisited
@@ -79,6 +84,11 @@ topics:
   central_question: Como a operação separa uma entrega realmente cumprida de um status que apenas encerra o chamado?
   possible_thesis: A última milha melhora quando a empresa conecta evento de entrega, feedback e causa raiz; velocidade
     sem prova e sem recuperação só transforma o atraso em perda de confiança.
+  diversity:
+    context: [last_mile_delivery_status_and_recovery]
+    mechanism: [connect_delivery_events_feedback_and_root_causes]
+    actor: [delivery_platforms_carriers_and_customers]
+    change_type: [status_reporting_to_verified_service_recovery]
   author_connection: strong
   novelty:
     verdict: revisited
@@ -111,6 +121,11 @@ topics:
     performance?
   possible_thesis: 'Accountability operacional começa antes da cobrança: exige desenho de capacidade, clareza de
     dono e liderança que entra na decisão em vez de administrar apenas o status.'
+  diversity:
+    context: [operations_leadership_during_growth]
+    mechanism: [capacity_design_clear_ownership_and_leadership_involvement]
+    actor: [operations_leaders_managers_and_teams]
+    change_type: [management_capacity_before_performance_accountability]
   author_connection: strong
   novelty:
     verdict: revisited
@@ -144,6 +159,11 @@ topics:
   central_question: O que faz sustentabilidade sair da promessa e entrar no desenho da cadeia de alimentos?
   possible_thesis: Na cadeia de alimentos, sustentabilidade só escala quando altera sourcing, capacidade, produção
     e dados operacionais; campanha sem desenho de execução não reduz o custo do sistema.
+  diversity:
+    context: [food_supply_chain_sustainability_operations]
+    mechanism: [sourcing_capacity_production_and_operational_data_design]
+    actor: [food_suppliers_producers_and_retailers]
+    change_type: [sustainability_promise_to_execution_design]
   author_connection: strong
   novelty:
     verdict: revisited
@@ -208,6 +228,11 @@ topics:
   central_question: Como provar que a governança mudou a decisão antes que o incidente aconteça?
   possible_thesis: 'Política de IA não é controle enquanto não aparece no runtime: governança útil mede eventos,
     limita decisões de alto impacto e deixa evidência de quem autorizou, interrompeu ou respondeu.'
+  diversity:
+    context: [runtime_ai_governance_decisions]
+    mechanism: [runtime_events_decision_limits_and_actor_evidence]
+    actor: [ai_owners_operators_and_regulators]
+    change_type: [policy_to_runtime_decision_controls]
   author_connection: strong
   novelty:
     verdict: revisited

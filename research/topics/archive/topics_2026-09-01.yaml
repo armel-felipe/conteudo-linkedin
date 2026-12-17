@@ -11,6 +11,11 @@ topics:
       - signal_20260901_012
     central_question: "O que determina a adoção de IA em operações: a qualidade do modelo ou sua integração ao fluxo de trabalho?"
     possible_thesis: "Em operações, a IA só escala quando reduz fricção no processo existente e acelera decisões sem retirar do humano o julgamento das exceções."
+    diversity:
+      context: [operations_ai_adoption]
+      mechanism: [workflow_integration_and_exception_handling]
+      actor: [operations_teams_and_ai_systems]
+      change_type: [workflow_redesign_for_ai_adoption]
     author_connection: weak
     scores: {freshness: 8, relevance: 10, debate: 9, evidence: 5, author_fit: 0, originality: 8, linkedin_fit: 9, total: 67.5}
     status: archived
@@ -25,6 +30,11 @@ topics:
       - signal_20260901_011
     central_question: "Como distinguir um agente que impressiona em demonstrações de um agente que sustenta um processo em produção?"
     possible_thesis: "O indicador mais honesto de maturidade de um agente não é sua capacidade de conversar ou ler, mas sua taxa de conclusão em fluxos transacionais reais."
+    diversity:
+      context: [production_agent_transactional_workflows]
+      mechanism: [end_to_end_task_completion_and_transaction_writes]
+      actor: [ai_agents_and_enterprise_operators]
+      change_type: [agent_production_reliability]
     author_connection: weak
     scores: {freshness: 8, relevance: 9, debate: 10, evidence: 5.5, author_fit: 0, originality: 9.5, linkedin_fit: 9.75, total: 69.75}
     status: published
@@ -38,6 +48,11 @@ topics:
       - signal_20260901_019
     central_question: "Quais controles tornam um agente operacional seguro quando ele falha, é manipulado ou precisa escalar?"
     possible_thesis: "Uma IA operacional confiável não é a que promete autonomia total, mas a que tem rastreabilidade, limites e um caminho explícito para pedir ajuda."
+    diversity:
+      context: [runtime_ai_governance]
+      mechanism: [traceability_permission_limits_and_escalation]
+      actor: [ai_operators_and_enterprise_governance_owners]
+      change_type: [operational_governance_controls]
     author_connection: weak
     scores: {freshness: 8, relevance: 8.3, debate: 9, evidence: 6, author_fit: 0, originality: 9.3, linkedin_fit: 8.3, total: 65.7}
     status: published
@@ -52,6 +67,11 @@ topics:
       - signal_20260901_017
     central_question: "Por que a conversa sobre IA industrial cresce mais rápido que a evidência de adoção em operações?"
     possible_thesis: "Na manufatura, o desafio não é encontrar mais um caso de uso, mas conectar engenharia, dados e operação a uma decisão que alguém realmente toma."
+    diversity:
+      context: [industrial_manufacturing_ai_adoption]
+      mechanism: [connect_engineering_data_to_operational_decisions]
+      actor: [manufacturers_and_industrial_operators]
+      change_type: [pilot_to_production_adoption]
     author_connection: weak
     scores: {freshness: 7.25, relevance: 9.25, debate: 8.5, evidence: 4.5, author_fit: 0, originality: 8.5, linkedin_fit: 8.5, total: 63.63}
     status: published
@@ -64,6 +84,11 @@ topics:
       - signal_20260901_020
     central_question: "O que a dependência de infraestrutura, custo e observabilidade muda na promessa de IA aplicada?"
     possible_thesis: "A vantagem operacional da IA depende tanto de custo, rastreabilidade e capacidade instalada quanto do modelo escolhido."
+    diversity:
+      context: [ai_infrastructure_for_operations]
+      mechanism: [cost_observability_capacity_and_runtime_dependencies]
+      actor: [ai_operators_and_infrastructure_providers]
+      change_type: [operational_ai_scaling_constraints]
     author_connection: weak
     scores: {freshness: 8, relevance: 7, debate: 8.5, evidence: 5, author_fit: 0, originality: 8, linkedin_fit: 7, total: 58.75}
     status: archived
