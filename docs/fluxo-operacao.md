@@ -126,6 +126,18 @@ flowchart TD
 Nenhum bloco chama automaticamente o bloco seguinte. A pessoa invoca cada rodada,
 e o sistema só avança depois dos gates definidos para aquela fronteira.
 
+## Histórico canônico dos gates autorais
+
+Na conversão autoral, novidade compara com topics publicados; diversidade considera
+publicados, arquivados e os estados ativos relevantes. A leitura é recursiva em
+`research/topics/`: um registro atual na raiz prevalece sobre snapshots arquivados
+com o mesmo ID, cópias arquivadas idênticas contam uma vez e cópias arquivadas
+divergentes exigem seleção revisada em
+`research/topics/archive/topic-history-canonical.yaml`. Conflitos, arquivos inválidos
+ou dimensões históricas necessárias ainda desconhecidas bloqueiam a conversão; não
+são motivo para ignorar registros, reduzir o limiar ou promover o topic. O bloqueio
+preserva draft e brief, e o topic autoral continua fora do backlog.
+
 ## Escopos de revisão Gauntlet
 
 Reviews antigas sem `review_scope` usam `strict`: coverage >=0.99, os 14 critérios >=9/10, hard failures e feedback vazios. `brief_review_gauntlet` usa `factual`: coverage, hard failures e credibilidade, uso de evidências, risco de alucinação e rastreabilidade são gates; estilo é diagnóstico. Crítica usa `editorial`: `required_fix`, coverage e hard failures bloqueiam; `optional_suggestion` não provoca retry. O `humanize_gauntlet` usa `humanization`: uma única aplicação prévia de `li-human-pt`, até três reviews totais e os 14 scores exatamente em 10/10; exige coverage >=0.99, ausência de hard failures e nenhum required fix pendente. O revisor só marca um required fix diante de padrão de LLM identificável, nunca por mera preferência estilística. Deve preservar contexto da fonte, identidade/tarefa dos agentes, clareza local dos parágrafos, evidência, narrativa, criatividade e voz. O QA humano continua obrigatório.

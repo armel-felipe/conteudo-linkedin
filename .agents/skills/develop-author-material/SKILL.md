@@ -40,6 +40,8 @@ Só converta quando o autor declarar que o material deve virar um post. Não rod
 4. Se `novelty` ou `diversity` falhar, o topic fica `blocked`, não entra no backlog, no QA nem no agendamento; apresente o motivo e não afrouxe os gates. Se passar, o topic fica `drafted` e o draft segue para `qa-draft`.
 5. A aprovação continua sendo uma decisão humana em `qa-draft`; só depois de o topic e o arquivo estarem marcados `approved` o Bloco 3 pode agendar. Nunca use `run-editorial-batch` para reescrever o draft já concluído pelo Modo A.
 
+Os gates consultam o histórico canônico em `research/topics/`: novidade inclui topics publicados; diversidade inclui publicados, arquivados e estados ativos relevantes. A leitura inclui arquivos arquivados em subpastas. Registros atuais na raiz prevalecem sobre snapshots arquivados do mesmo ID; snapshots arquivados idênticos são deduplicados, e cópias divergentes só são resolvidas por uma escolha revisada no manifesto `research/topics/archive/topic-history-canonical.yaml`. Conflitos não resolvidos, arquivos de topic inválidos ou dimensões históricas necessárias ainda `unknown` bloqueiam a conversão com o motivo registrado. Não ignore o histórico nem reduza o limiar para contornar o bloqueio; o draft e o brief permanecem preservados.
+
 Após a conversão explícita e salvamento do topic autoral, brief e draft, executar `python scripts/generate_conteudo_os.py`. Não executar para material apenas conversacional, consulta parcial, nem revisão sem salvamento.
 
 ### Artefatos temporários para revisão
