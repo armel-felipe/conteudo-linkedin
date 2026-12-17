@@ -212,6 +212,38 @@ def test_load_published_topics_reads_archived_history_directory(tmp_path):
     assert "topic_old" in published
 
 
+def test_load_published_topics_fails_closed_on_conflicting_archived_snapshots(tmp_path):
+    from topic_history import TopicHistoryError
+
+    archive = tmp_path / "archive"
+    archive.mkdir()
+    (archive / "topics_first.yaml").write_text(
+        textwrap.dedent(
+            """\
+            topics:
+              - id: topic_conflict
+                title: First
+                status: archived
+            """
+        ),
+        encoding="utf-8",
+    )
+    (archive / "topics_second.yaml").write_text(
+        textwrap.dedent(
+            """\
+            topics:
+              - id: topic_conflict
+                title: Second
+                status: published
+            """
+        ),
+        encoding="utf-8",
+    )
+
+    with pytest.raises(TopicHistoryError, match="canonical-source entry"):
+        load_published_topics(tmp_path)
+
+
 def test_batch_blocks_topic_without_novelty(tmp_path):
     (tmp_path / "topics_2026-09-23.yaml").write_text(
         yaml.safe_dump(

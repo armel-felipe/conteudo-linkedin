@@ -16,9 +16,7 @@ Camadas:
 from __future__ import annotations
 
 import re
-from pathlib import Path
-
-import yaml
+from topic_history import TopicHistoryError, load_topic_history
 
 VERDICTS = ("new", "revisited", "duplicate")
 
@@ -57,17 +55,14 @@ def _signature(topic: dict) -> set[str]:
 
 def load_published_topics(topics_dir) -> dict[str, dict]:
     """Topics com status `published` ou `archived` em `topics_*.yaml`."""
-    published: dict[str, dict] = {}
-    # O histórico é arquivado em `research/topics/archive/`; limitar a busca à
-    # raiz fazia o gate ignorar justamente os topics publicados mais antigos.
-    for path in sorted(Path(topics_dir).rglob("topics_*.yaml")):
-        document = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
-        for topic in document.get("topics", []):
-            if topic.get("status") in ("published", "archived"):
-                topic_id = topic.get("id") or topic.get("topic_id")
-                if topic_id:
-                    published[topic_id] = topic
-    return published
+    history = load_topic_history(topics_dir)
+    if history.issues:
+        raise TopicHistoryError(history.issues)
+    return {
+        topic_id: record.topic
+        for topic_id, record in history.records.items()
+        if record.topic.get("status") in ("published", "archived")
+    }
 
 
 def detect_overlap(topic: dict, published: dict[str, dict]) -> list[tuple[float, str]]:
