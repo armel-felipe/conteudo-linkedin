@@ -16,6 +16,7 @@ import yaml
 
 from diversity import DIMENSIONS, normalize_diversity, topic_distance
 from novelty_gate import validate_novelty
+from topic_history import TopicHistory, load_topic_history
 
 
 ROOT = Path(__file__).resolve().parent
@@ -73,46 +74,6 @@ def _relative_file(value: object, *, root: Path, allowed_parent: tuple[str, str]
     if not resolved.is_file():
         raise ValueError(f"{field} does not exist: {relative.as_posix()}")
     return relative.as_posix(), resolved
-
-
-def _topic_items(document: object, *, source: Path) -> list[dict[str, Any]]:
-    if not isinstance(document, dict):
-        raise ValueError(f"{source}: topic file must contain a mapping")
-    entries = document.get("topics", [])
-    if isinstance(entries, list):
-        topics = []
-        for entry in entries:
-            if not isinstance(entry, dict):
-                raise ValueError(f"{source}: topic entries must be mappings")
-            topics.append(dict(entry))
-        return topics
-    if isinstance(entries, dict):
-        topics = []
-        for topic_id, entry in entries.items():
-            if not isinstance(topic_id, str) or not isinstance(entry, dict):
-                raise ValueError(f"{source}: topic map keys must be IDs and values mappings")
-            topic = dict(entry)
-            topic.setdefault("id", topic_id)
-            topics.append(topic)
-        return topics
-    raise ValueError(f"{source}: `topics` must be a list or mapping")
-
-
-def _load_all_topics(topics_dir: Path) -> list[dict[str, Any]]:
-    topics: list[dict[str, Any]] = []
-    seen: set[str] = set()
-    for topic_file in sorted(topics_dir.glob("topics_*.yaml")):
-        document = yaml.safe_load(topic_file.read_text(encoding="utf-8")) or {}
-        for topic in _topic_items(document, source=topic_file):
-            topic_id = topic.get("id") or topic.get("topic_id")
-            if not isinstance(topic_id, str) or not topic_id:
-                raise ValueError(f"{topic_file}: every topic must have a non-empty id")
-            if topic_id in seen:
-                raise ValueError(f"duplicate topic id in topic history: {topic_id}")
-            seen.add(topic_id)
-            topic["id"] = topic_id
-            topics.append(topic)
-    return topics
 
 
 def _normalize_request(request: object, *, root: Path) -> dict[str, Any]:
@@ -238,7 +199,8 @@ def create_author_topic(
         raise ValueError("topics_file must be named topics_*.yaml or topics_*.yml")
 
     topics_dir = root_path / "research" / "topics"
-    all_topics = _load_all_topics(topics_dir)
+    stored_history = load_topic_history(topics_dir)
+    all_topics = [record.topic for record in stored_history.records.values()]
     for existing in all_topics:
         existing_draft = existing.get("draft_file")
         if existing_draft:
@@ -290,13 +252,25 @@ def create_author_topic(
                 return {"result": "existing_identical", "topic_id": topic_id, "topic": existing}
             raise ValueError(f"topic id already exists: {topic_id}")
 
+    if isinstance(recent_topics, TopicHistory):
+        history_issues = recent_topics.issues
+        comparison_topics = [
+            record.topic for record in recent_topics.records.values()
+        ]
+    else:
+        history_issues = stored_history.issues
+        comparison_topics = recent_topics
     recent = [
-        topic for topic in recent_topics
+        topic for topic in comparison_topics
         if isinstance(topic, dict)
         and topic.get("id") != topic_id
         and topic.get("status") in ACTIVE_DIVERSITY_STATUSES
     ]
     block_reasons: list[str] = []
+    for issue in history_issues:
+        block_reasons.append(
+            f"topic history {issue.kind}: {issue.message}"
+        )
     if not recent:
         block_reasons.append("comparison history unavailable for novelty/diversity gates")
     else:
@@ -358,11 +332,24 @@ def create_author_topic(
     diversity_gate = {
         "decision": (
             "pass"
-            if recent and distance >= minimum_distance and not incomplete_history and not incomplete_candidate
+            if recent
+            and distance >= minimum_distance
+            and not incomplete_history
+            and not incomplete_candidate
+            and not history_issues
             else "reject"
         ),
         "minimum_distance": minimum_distance,
         "distance": distance,
+        "history_issues": [
+            {
+                "kind": issue.kind,
+                "topic_id": issue.topic_id,
+                "message": issue.message,
+                "sources": [str(source) for source in issue.sources],
+            }
+            for issue in history_issues
+        ],
         **diversity_score,
     }
     topic["diversity_score"] = diversity_score
@@ -396,8 +383,9 @@ def create_author_topic(
     }
 
 
-def _load_recent_topics(topics_dir: Path) -> list[dict[str, Any]]:
-    return _load_all_topics(topics_dir)
+def _load_recent_topics(topics_dir: Path) -> TopicHistory:
+    """Load canonical current and archived topics plus any blocking history issues."""
+    return load_topic_history(topics_dir)
 
 
 def main(argv: list[str] | None = None) -> int:

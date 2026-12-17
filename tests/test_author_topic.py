@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-from author_topic import create_author_topic, main, make_author_topic_id
+from author_topic import create_author_topic, main, make_author_topic_id, _load_recent_topics
 
 
 def request_for(draft_file: str, brief_file: str, **overrides):
@@ -450,3 +450,102 @@ def test_author_topic_history_accepts_archived_draft_file(tmp_path):
 
     assert result["result"] == "created"
     assert draft.is_file()
+
+
+def test_author_topic_diversity_uses_topics_in_nested_archive_history(tmp_path):
+    draft, brief, topics_file, _ = make_inputs(tmp_path)
+    archive = tmp_path / "research" / "topics" / "archive" / "topics_2026-10-20.yaml"
+    archive.parent.mkdir(parents=True, exist_ok=True)
+    archived_topic = recent_topic(
+        id="topic_archived_close",
+        status="archived",
+        diversity={
+            "context": ["emergency_election_operations"],
+            "mechanism": ["decision_latency_execution_window"],
+            "actor": ["operational_decision_owner"],
+            "change_type": ["late_emergency_order"],
+        },
+    )
+    archive.write_text(yaml.safe_dump({"topics": [archived_topic]}), encoding="utf-8")
+    request = request_for("content/drafts/author-source.md", "research/briefs/evidence.md")
+
+    result = create_author_topic(
+        request,
+        root=tmp_path,
+        topics_file=topics_file,
+        recent_topics=_load_recent_topics(tmp_path / "research" / "topics"),
+        conversion_date=date(2026, 10, 30),
+    )
+
+    topic = yaml.safe_load(topics_file.read_text(encoding="utf-8"))["topics"][0]
+    assert result["result"] == "blocked"
+    assert topic["diversity_gate"]["distance"] == 0
+    assert topic["diversity_gate"]["closest_topics"] == ["topic_archived_close"]
+    assert draft.read_text(encoding="utf-8") == "Texto autoral original.\n"
+    assert brief.read_text(encoding="utf-8").startswith("Registro de evidências")
+
+
+def test_author_topic_novelty_can_compare_against_archived_topic(tmp_path):
+    _, _, topics_file, _ = make_inputs(tmp_path)
+    archive = tmp_path / "research" / "topics" / "archive" / "topics_2026-10-20.yaml"
+    archive.parent.mkdir(parents=True, exist_ok=True)
+    archived_topic = recent_topic(
+        id="topic_archived_01",
+        status="archived",
+        title="Operação de entrega no mesmo dia",
+        possible_thesis="Entrega no mesmo dia depende de estoque perto do cliente.",
+    )
+    archive.write_text(yaml.safe_dump({"topics": [archived_topic]}), encoding="utf-8")
+    request = request_for(
+        "content/drafts/author-source.md",
+        "research/briefs/evidence.md",
+        novelty={
+            "verdict": "revisited",
+            "vs_published": ["topic_archived_01"],
+            "delta": (
+                "Um novo caso documenta interrupção de automação em armazém após "
+                "migração de fornecedor, com uma via de falha distinta para a operação."
+            ),
+        },
+    )
+
+    result = create_author_topic(
+        request,
+        root=tmp_path,
+        topics_file=topics_file,
+        recent_topics=_load_recent_topics(tmp_path / "research" / "topics"),
+        conversion_date=date(2026, 10, 30),
+    )
+
+    assert result["result"] == "created"
+    assert yaml.safe_load(topics_file.read_text(encoding="utf-8"))["topics"][0]["status"] == "drafted"
+
+
+def test_author_topic_blocks_unresolved_history_without_modifying_artifacts(tmp_path):
+    draft, brief, topics_file, _ = make_inputs(tmp_path)
+    original_draft = draft.read_bytes()
+    original_brief = brief.read_bytes()
+    archive = tmp_path / "research" / "topics" / "archive"
+    archive.mkdir(parents=True)
+    (archive / "topics_first.yaml").write_text(
+        yaml.safe_dump({"topics": [{"id": "topic_conflict", "status": "archived", "title": "First"}]}),
+        encoding="utf-8",
+    )
+    (archive / "topics_second.yaml").write_text(
+        yaml.safe_dump({"topics": [{"id": "topic_conflict", "status": "published", "title": "Second"}]}),
+        encoding="utf-8",
+    )
+
+    result = create_author_topic(
+        request_for("content/drafts/author-source.md", "research/briefs/evidence.md"),
+        root=tmp_path,
+        topics_file=topics_file,
+        recent_topics=_load_recent_topics(tmp_path / "research" / "topics"),
+        conversion_date=date(2026, 10, 30),
+    )
+
+    topic = yaml.safe_load(topics_file.read_text(encoding="utf-8"))["topics"][0]
+    assert result["result"] == "blocked"
+    assert any("conflicting_archived_records" in reason for reason in topic["block_reasons"])
+    assert draft.read_bytes() == original_draft
+    assert brief.read_bytes() == original_brief
