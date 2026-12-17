@@ -1,11 +1,16 @@
 # Roadmap ativo do pipeline editorial
 
-Última atualização: 2026-12-11.
+Última atualização: 2026-12-17.
 
 Este arquivo lista somente trabalho **não concluído e atualmente ativo**.
 Itens concluídos, adiados, bloqueados ou excluídos ficam fora do roadmap ativo.
 
 ## Pendências ativas
+
+- **Endurecer a validação de signals em conversões autorais** — tratar YAML
+  malformado e documentos/listas de signals com estrutura inválida com erros
+  claros antes de qualquer gravação; cobrir também IDs vazios e tipos inválidos
+  com testes que confirmem que o tópico não é escrito.
 
 - **Reduzir e medir o consumo de tokens do pipeline editorial** — execução em
   três frentes: registrar uso de tokens por stage/modelo, reutilizar pesquisas

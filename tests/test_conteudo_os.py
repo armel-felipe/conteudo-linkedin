@@ -1,7 +1,9 @@
 from pathlib import Path
+from datetime import date
 
 import pytest
 
+from author_topic import create_author_topic
 from scripts.conteudo_os_data import DashboardInputError, collect_dashboard_data
 from scripts.generate_conteudo_os import build_conteudo_os_html, generate_dashboard
 
@@ -187,3 +189,59 @@ def test_author_topic_uses_registered_artifact_paths_independent_of_topic_id(tmp
     assert by_id["topic_author_20261204_independent_id"].brief_file == brief.resolve()
     assert by_id["topic_author_20261204_alias"].draft_file == alias_draft.resolve()
     assert by_id["topic_author_20261204_alias"].brief_file == alias_brief.resolve()
+
+
+def test_signal_reaction_author_topic_links_its_signal_in_dashboard(dashboard_root):
+    _write(dashboard_root / "content/drafts/signal-reaction.md", "draft")
+    _write(dashboard_root / "research/briefs/signal-reaction.md", "brief")
+    topics_file = dashboard_root / "research/topics/topics_2026-12-17.yaml"
+    result = create_author_topic(
+        {
+            "explicit_conversion": True,
+            "source_signal_id": "s3",
+            "draft_file": "content/drafts/signal-reaction.md",
+            "evidence_brief_path": "research/briefs/signal-reaction.md",
+            "title": "Reaction to one signal",
+            "pillars": ["lideranca_operacoes"],
+            "central_question": "What does this signal change?",
+            "possible_thesis": "One signal can motivate an author-led reaction.",
+            "author_connection": "medium",
+            "novelty": {
+                "verdict": "new",
+                "vs_published": [],
+                "new_case": "A new signal selected by the author.",
+            },
+            "diversity": {
+                "context": ["operations_leadership"],
+                "mechanism": ["signal_led_author_reaction"],
+                "actor": ["author_and_operations_leaders"],
+                "change_type": ["author_led_response"],
+            },
+        },
+        root=dashboard_root,
+        topics_file=topics_file,
+        recent_topics=[
+            {
+                "id": "published_older_topic",
+                "status": "published",
+                "diversity": {
+                    "context": ["food_delivery"],
+                    "mechanism": ["marketplace_density"],
+                    "actor": ["restaurants"],
+                    "change_type": ["platform_expansion"],
+                },
+            }
+        ],
+        conversion_date=date(2026, 12, 17),
+        minimum_distance=0,
+    )
+
+    data = collect_dashboard_data(dashboard_root)
+    topic = next(item for item in data.topics if item.raw["id"] == result["topic_id"])
+    html = build_conteudo_os_html(data, dashboard_root)
+
+    assert result["result"] == "created"
+    assert topic.raw["signals"] == ["s3"]
+    assert [signal.raw["id"] for signal in topic.signals] == ["s3"]
+    assert "s3" not in {signal.raw["id"] for signal in data.unassigned_signals}
+    assert "Reaction to one signal" in html

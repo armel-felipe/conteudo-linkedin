@@ -64,6 +64,16 @@ def recent_topic(**overrides):
     return topic
 
 
+def make_source_signal(root: Path, signal_id: str):
+    signal_file = root / "research" / "signals" / "signals_2026-10-30.yaml"
+    signal_file.parent.mkdir(parents=True, exist_ok=True)
+    signal_file.write_text(
+        yaml.safe_dump({"signals": [{"id": signal_id, "status": "discovered"}]}),
+        encoding="utf-8",
+    )
+    return signal_file
+
+
 def test_make_author_topic_id_uses_local_date_and_ascii_slug():
     assert make_author_topic_id(
         "Decisão e Latência Operacional", date(2026, 10, 30)
@@ -147,6 +157,82 @@ def test_author_topic_conversion_creates_drafted_topic_without_fake_signals_or_s
     assert draft.read_bytes() == original_draft
     assert backlog.read_bytes() == original_backlog
     assert brief.is_file()
+
+
+def test_author_topic_conversion_links_an_existing_source_signal(tmp_path):
+    _, _, topics_file, _ = make_inputs(tmp_path)
+    make_source_signal(tmp_path, "signal_20261030_001")
+    request = request_for(
+        "content/drafts/author-source.md",
+        "research/briefs/evidence.md",
+        source_signal_id="signal_20261030_001",
+    )
+
+    result = create_author_topic(
+        request,
+        root=tmp_path,
+        topics_file=topics_file,
+        recent_topics=[recent_topic()],
+        conversion_date=date(2026, 10, 30),
+    )
+
+    topic = yaml.safe_load(topics_file.read_text(encoding="utf-8"))["topics"][0]
+    assert result["result"] == "created"
+    assert topic["source_signal_id"] == "signal_20261030_001"
+    assert topic["signals"] == ["signal_20261030_001"]
+
+
+def test_author_topic_conversion_rejects_a_missing_source_signal_before_writing(tmp_path):
+    _, _, topics_file, backlog = make_inputs(tmp_path)
+    original_topics = topics_file.read_bytes()
+    original_backlog = backlog.read_bytes()
+    request = request_for(
+        "content/drafts/author-source.md",
+        "research/briefs/evidence.md",
+        source_signal_id="signal_missing_001",
+    )
+
+    with pytest.raises(ValueError, match="source_signal_id does not match an existing signal"):
+        create_author_topic(
+            request,
+            root=tmp_path,
+            topics_file=topics_file,
+            recent_topics=[recent_topic()],
+            conversion_date=date(2026, 10, 30),
+        )
+
+    assert topics_file.read_bytes() == original_topics
+    assert backlog.read_bytes() == original_backlog
+
+
+def test_author_topic_idempotency_does_not_ignore_an_omitted_existing_source_signal(tmp_path):
+    _, _, topics_file, _ = make_inputs(tmp_path)
+    make_source_signal(tmp_path, "signal_20261030_001")
+    linked_request = request_for(
+        "content/drafts/author-source.md",
+        "research/briefs/evidence.md",
+        source_signal_id="signal_20261030_001",
+    )
+    create_author_topic(
+        linked_request,
+        root=tmp_path,
+        topics_file=topics_file,
+        recent_topics=[recent_topic()],
+        conversion_date=date(2026, 10, 30),
+    )
+
+    request_without_signal = request_for(
+        "content/drafts/author-source.md",
+        "research/briefs/evidence.md",
+    )
+    with pytest.raises(ValueError, match="draft is already linked to a different topic"):
+        create_author_topic(
+            request_without_signal,
+            root=tmp_path,
+            topics_file=topics_file,
+            recent_topics=[recent_topic()],
+            conversion_date=date(2026, 10, 30),
+        )
 
 
 def test_author_topic_is_idempotent_for_the_same_draft(tmp_path):

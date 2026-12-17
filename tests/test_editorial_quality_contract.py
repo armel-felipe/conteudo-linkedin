@@ -368,6 +368,21 @@ def test_author_material_skill_converts_only_on_explicit_post_intent():
     assert "não entra no backlog" in author
 
 
+def test_signal_reaction_mode_requires_explicit_intent_and_separates_author_comments():
+    author = (ROOT / ".agents/skills/develop-author-material/SKILL.md").read_text(encoding="utf-8").lower()
+    agents = (ROOT / "AGENTS.md").read_text(encoding="utf-8").lower()
+    map_doc = (ROOT / "mapa.md").read_text(encoding="utf-8").lower()
+
+    assert "modo c — reação a um signal" in author
+    assert "source_signal_id" in author
+    assert "discussion" in author and "comentários do autor" in author
+    assert "perspectiva autoral" in author and "não são evidência" in author
+    assert "sem persistência por padrão" in author
+    assert "não exige clusterização" in author and "não entra no backlog" in author
+    assert "modo c" in agents and "modo c" in map_doc
+    assert "qa humano" in author and "não aprova, publica ou agenda" in author
+
+
 def test_qa_skill_approves_author_origin_topic_humanly():
     qa = (ROOT / ".agents/skills/qa-draft/SKILL.md").read_text(encoding="utf-8").lower()
     assert "origin: author_material" in qa and "approved" in qa

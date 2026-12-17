@@ -7,9 +7,9 @@ description: Use quando o autor fornecer um rascunho integral para pesquisar e r
 
 ## Objetivo e fronteira
 
-Entrada alternativa do Bloco 2 para material fornecido pelo autor. Não é uma seleção do backlog nem modifica o lote `run-editorial-batch`. Modo B e Modo A sem pedido de conversão não criam topic. Se o autor disser explicitamente que o texto deve virar um post do LinkedIn, Modo A cria um topic de origem `author_material` após pesquisa e gates de novidade/diversidade; ele entra em `drafted`, fora do backlog e sem busca de keywords/sinais do Bloco 1. Seguir as regras editoriais e de fontes de `docs/guia-escrita.md`.
+Entrada alternativa do Bloco 2 para material fornecido pelo autor ou reação autoral a um signal. Não é uma seleção do backlog nem modifica o lote `run-editorial-batch`. Modo B, Modo C sem pedido de conversão e Modo A sem pedido de conversão não criam topic. Se o autor pedir explicitamente que o texto ou a reação a um signal vire um post do LinkedIn, cria-se um topic de origem `author_material` após pesquisa e gates de novidade/diversidade; ele entra em `drafted`, fora do backlog e sem busca de keywords/sinais do Bloco 1. Seguir as regras editoriais e de fontes de `docs/guia-escrita.md`.
 
-Há dois modos. Identifique o modo pela solicitação; se não estiver claro se o autor quer incorporar a resposta no texto, pergunte antes de editar.
+Há três modos. Identifique o modo pela solicitação; se não estiver claro se o autor quer incorporar a resposta no texto, pergunte antes de editar.
 
 ## Modo A — Rascunho integral
 
@@ -45,6 +45,19 @@ Após a conversão explícita e salvamento do topic autoral, brief e draft, exec
 ### Artefatos temporários para revisão
 
 Quando for necessário materializar um arquivo para o Gauntlet sem pedido de salvamento, use somente diretório temporário aprovado pelo host e chame `run_gauntlet(..., persistence_dir=None)`. Remova os artefatos temporários ao final. Se `last30days` salvar dados brutos, passe `--save-dir` apontando para esse diretório temporário e remova-os após a revisão. Não use `content/drafts/`, `runs/` ou a biblioteca pessoal como cache implícito. Se não houver diretório temporário aprovado, faça a revisão em conversa, sem criar persistência permanente.
+
+## Modo C — Reação a um signal
+
+Use quando o autor identificar explicitamente um signal existente e pedir uma reação autoral, por exemplo: “quero reagir ao signal_20261203_007”. A invocação autoriza pesquisar e preparar a resposta/draft na conversa; não autoriza salvar arquivos, criar topic, aprovar ou publicar. Sem persistência por padrão: não aprova, publica ou agenda.
+
+1. Localize o signal pelo ID nos artefatos ativos de `research/signals/`; leia fonte, data, `analysis_lens`, evidências e `discussion`, se houver. Se o ID não existir ou não puder ser verificado, pare e informe isso.
+2. Defina a pergunta de aprofundamento a partir do signal e da intenção do autor. Pesquise evidências favoráveis e desconfirmadoras usando diagnóstico de providers, `research_source_policy.py`, `config/sources.yaml` e a rota `last30days --plan`; use busca manual somente nas categorias autorizadas e disponíveis. Prefira fontes primárias e independentes. Registre claims, fontes, limitações e lacunas; se não houver confirmação independente, diga isso, sem inventar uma segunda fonte.
+3. Separe fatos reportados pela fonte, interpretação da fonte, hipótese analítica e posição/comentário do autor. Texto em `discussion` escrito pelo agente pode mapear o debate, mas não é automaticamente a opinião do autor. Comentários do autor são perspectiva autoral e não são evidência externa. Use comentários ou posições como voz autoral somente quando fornecidos ou explicitamente aprovados pelo autor. Se não houver posição autoral clara, pergunte qual reação ele quer defender antes de redigir.
+4. Não rode `discover-signals`, `cluster-signals`, `score-opportunities` nem `run-editorial-batch`; não exija um segundo signal nem force clusterização para reagir a uma notícia: a reação não exige clusterização. Não altere o status do signal.
+5. Sem persistência por padrão: entregue na conversa a análise, o registro de evidências e o draft publicável, sem salvar brief, topic ou draft. Essa reação não entra no backlog. Para revisão sem persistência, use somente artefatos temporários aprovados e remova-os ao final, como em “Artefatos temporários para revisão”.
+6. Persista somente se o autor pedir explicitamente que a reação vire um post e seja salva no pipeline. Faça pesquisa e registro de evidências, revisão factual/editorial e humanização conforme os gates do Modo A. Desenvolva o contexto completo antes de condensar para até 3.000 caracteres de texto, sem contar o bloco interno de fontes. Não aprove nem publique.
+7. Antes de gravar, apresente metadados do topic para confirmação, incluindo ID do signal, pergunta, tese, novidade, distância/diversidade e limitações das evidências. Após autorização explícita, salve brief e draft e chame `author_topic.py --confirm-conversion` com `source_signal_id` igual ao signal existente. O topic mantém `origin: author_material`, `signals: [<signal_id>]`, gates de novidade/diversidade, `status: drafted` e `draft_file`; não invente signals ou scores. Fica fora do backlog e da seleção do lote. Se qualquer gate falhar, persista como `blocked` e não avance para QA.
+8. Após persistência autorizada, execute `python scripts/generate_conteudo_os.py`; o painel deve associar o topic ao signal. Convide ao QA humano posterior. `approved` é decisão exclusiva do autor; publicar/agendar exige invocação explícita posterior do Bloco 3.
 
 ### Aprendizado editorial opcional (opt-in)
 

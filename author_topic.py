@@ -31,6 +31,7 @@ REQUEST_FIELDS = {
     "novelty",
     "diversity",
 }
+OPTIONAL_REQUEST_FIELDS = {"source_signal_id"}
 ACTIVE_DIVERSITY_STATUSES = {
     "candidate",
     "ready_for_research",
@@ -118,7 +119,7 @@ def _normalize_request(request: object, *, root: Path) -> dict[str, Any]:
     if not isinstance(request, dict):
         raise ValueError("author-topic request must be a mapping")
     missing = REQUEST_FIELDS - set(request)
-    extra = set(request) - REQUEST_FIELDS
+    extra = set(request) - REQUEST_FIELDS - OPTIONAL_REQUEST_FIELDS
     if missing:
         raise ValueError(f"author-topic request is missing fields: {', '.join(sorted(missing))}")
     if extra:
@@ -127,6 +128,25 @@ def _normalize_request(request: object, *, root: Path) -> dict[str, Any]:
         raise PermissionError("explicit author conversion is required")
 
     normalized: dict[str, Any] = {}
+    source_signal_id = request.get("source_signal_id")
+    if source_signal_id is not None:
+        if not isinstance(source_signal_id, str) or not source_signal_id.strip():
+            raise ValueError("source_signal_id must be a non-empty string")
+        source_signal_id = source_signal_id.strip()
+        signal_found = False
+        for signal_file in sorted((root / "research" / "signals").glob("signals_*.yaml")):
+            signal_document = yaml.safe_load(signal_file.read_text(encoding="utf-8")) or {}
+            signals = signal_document.get("signals", []) if isinstance(signal_document, dict) else []
+            if isinstance(signals, list) and any(
+                isinstance(signal, dict) and signal.get("id") == source_signal_id
+                for signal in signals
+            ):
+                signal_found = True
+                break
+        if not signal_found:
+            raise ValueError("source_signal_id does not match an existing signal")
+        normalized["source_signal_id"] = source_signal_id
+
     normalized["draft_file"], _ = _relative_file(
         request["draft_file"],
         root=root,
@@ -252,6 +272,12 @@ def create_author_topic(
                     "novelty": normalized["novelty"],
                     "diversity": normalized["diversity"],
                     "evidence_brief": normalized["evidence_brief_path"],
+                    "source_signal_id": normalized.get("source_signal_id"),
+                    "signals": (
+                        [normalized["source_signal_id"]]
+                        if normalized.get("source_signal_id")
+                        else []
+                    ),
                 }
                 if all(existing.get(key) == value for key, value in comparable.items()):
                     return {"result": "existing_identical", "topic_id": existing["id"], "topic": existing}
@@ -289,7 +315,7 @@ def create_author_topic(
         "origin": "author_material",
         "title": normalized["title"],
         "pillars": normalized["pillars"],
-        "signals": [],
+        "signals": [normalized["source_signal_id"]] if normalized.get("source_signal_id") else [],
         "central_question": normalized["central_question"],
         "possible_thesis": normalized["possible_thesis"],
         "author_connection": normalized["author_connection"],
@@ -298,6 +324,8 @@ def create_author_topic(
         "draft_file": normalized["draft_file"],
         "evidence_brief": normalized["evidence_brief_path"],
     }
+    if normalized.get("source_signal_id"):
+        topic["source_signal_id"] = normalized["source_signal_id"]
 
     published = {
         str(item["id"]): item
