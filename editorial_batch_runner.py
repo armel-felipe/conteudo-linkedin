@@ -28,6 +28,7 @@ from editorial_batch import (
     event_path, freeze_manifest, max_cycles_for_stage,
     load_and_select_topics, persist_stage, resume_stage, state_path,
     _queue_fingerprint, _atomic_write,
+    freeze_recovered_run,
 )
 import gauntlet_loop
 from gauntlet_loop import run_gauntlet, validate_review
@@ -155,6 +156,23 @@ def _locations(workspace_root, runs_dir, run_id):
     return root, runs
 
 
+def _validated_topics_dir(workspace_root, topics_dir):
+    """Return a workspace-local topics directory with no symlink components."""
+    root = Path(workspace_root).resolve()
+    requested = Path(topics_dir or "research/topics")
+    candidate = Path(os.path.abspath(requested if requested.is_absolute() else root / requested))
+    if not candidate.is_relative_to(root):
+        raise ValueError("topics directory must stay inside workspace")
+    component = root
+    for part in candidate.relative_to(root).parts:
+        component = component / part
+        if component.is_symlink():
+            raise ValueError("topics directory path must not contain symlinks")
+    if not candidate.is_dir():
+        raise ValueError("topics directory is missing")
+    return candidate
+
+
 def _load_recovery_source(manifest_path, run_id):
     """Load the minimal trusted queue contract without trusting its fingerprint."""
     try:
@@ -266,6 +284,49 @@ def prepare_batch(workspace_root, runs_dir, backlog_path, topics_dir, selection,
         _atomic_write(staged_manifest, frozen)
         os.replace(staging_runs / run_id, destination)
     return frozen
+
+
+def recover_blocked_run(
+    workspace_root, runs_dir, source_run_id, topic_id, new_run_id, reason,
+    *, confirm, topics_dir=None,
+):
+    """Create a new, auditable run that resumes one terminally blocked topic."""
+    root, runs = _locations(workspace_root, runs_dir, new_run_id)
+    if not isinstance(confirm, bool) or confirm is not True:
+        raise ValueError("explicit recovery confirmation is required")
+    if not isinstance(reason, str) or not reason.strip():
+        raise ValueError("recovery reason must be non-empty")
+    if not _valid_id(source_run_id, "run_") or source_run_id == new_run_id:
+        raise ValueError("recovery source run id is invalid")
+    if not _valid_id(topic_id, "topic_"):
+        raise ValueError("recovery topic id is invalid")
+
+    _, _, manifest, states, events = _snapshot(root, runs, source_run_id)
+    topic_root = _validated_topics_dir(root, topics_dir)
+    if _topic_status_plan(topic_root, manifest, states, events):
+        raise ValueError("source topic status is not synchronized with its checkpoint")
+    source_state = states.get(topic_id)
+    source_items = [item for item in manifest["queue"] if item["topic_id"] == topic_id]
+    if len(source_items) != 1 or source_state is None:
+        raise ValueError("recovery topic is missing from source run")
+    source_item = source_items[0]
+    blocked_stage = source_state.get("current_stage")
+    if (source_state.get("status") != "blocked" or source_item.get("status") != "blocked"
+            or blocked_stage not in CANONICAL_STAGES
+            or source_item.get("current_stage") != blocked_stage):
+        raise ValueError("source topic is not terminally blocked")
+    pending_intents = [
+        event for event in events
+        if event.get("phase") == "intent"
+        and event.get("idempotency_key", [])[:3] == [source_run_id, topic_id, blocked_stage]
+    ]
+    if pending_intents:
+        raise ValueError("source blocked stage has a pending intent")
+
+    return freeze_recovered_run(
+        runs, new_run_id, source_run_id, topic_id, reason,
+        manifest, source_state, events, blocked_stage, confirm=confirm,
+    )
 
 
 def _snapshot(workspace_root, runs_dir, run_id):
@@ -839,18 +900,23 @@ def _validate_block_metadata(payload, action, state):
 def main(argv=None):
     parser = _JSONParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    for name in ("prepare", "next", "attempt", "commit", "block"):
+    for name in ("prepare", "next", "attempt", "commit", "block", "recover"):
         command = commands.add_parser(name)
         command.add_argument("--run-id", required=True)
         if name == "prepare":
             command.add_argument("--selection", required=True)
             command.add_argument("--recovered-from")
-        if name in {"attempt", "commit", "block"}:
+        if name in {"attempt", "commit", "block", "recover"}:
             command.add_argument("--topic-id", required=True)
+        if name in {"attempt", "commit", "block"}:
             command.add_argument("--input", required=True)
         if name in {"attempt", "commit"}:
             command.add_argument("--stage", required=True, choices=CANONICAL_STAGES)
             command.add_argument("--cycle", required=True, type=int)
+        if name == "recover":
+            command.add_argument("--source-run-id", required=True)
+            command.add_argument("--reason", required=True)
+            command.add_argument("--confirm", action="store_true")
     try:
         args = parser.parse_args(argv)
         root = Path.cwd()
@@ -868,6 +934,11 @@ def main(argv=None):
             operation = attempt_stage if args.command == "attempt" else commit_stage
             result = operation(root, runs, args.run_id, args.topic_id, args.stage,
                                args.cycle, StageArtifact(**payload))
+        elif args.command == "recover":
+            result = recover_blocked_run(
+                root, runs, args.source_run_id, args.topic_id, args.run_id, args.reason,
+                confirm=args.confirm,
+            )
         else:
             payload = _input_object(args.input)
             allowed = {"error", "artifact_fingerprint", "review", "feedback", "cycle_count", "failure_reasons"}

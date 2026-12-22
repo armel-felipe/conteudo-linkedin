@@ -1,0 +1,80 @@
+research_coverage:
+  runs:
+    - run_id: run_20261216_002
+      as_of: 2026-12-16
+      window_start: 2026-10-17
+      window_end: 2026-12-16
+      locale:
+        primary_language: pt-BR
+        target_region: BR
+        additional_languages: [en]
+      planned_queries:
+        - {query: "Brazil food delivery AI generated modified menu photos restaurants 99Food customer complaints", tool: last30days, providers: [arxiv, grounding, hackernews, linkedin, reddit], language: pt-BR, region: BR, purpose: supporting}
+        - {query: "AI enhanced food menu images customer trust disclosure benefits restaurant accuracy counterevidence", tool: last30days, providers: [arxiv, grounding, hackernews, linkedin, reddit], language: en, region: global, purpose: disconfirming}
+        - {query: "99Food revisa moderação após alterar fotos de comida com IA contra vontade de restaurantes", tool: host_search, providers: [], language: pt-BR, region: BR, purpose: supporting, category: news}
+        - {query: "AI generated restaurant menu food images inaccurate delivery apps 2026 restaurants customers case", tool: host_search, providers: [], language: en, region: global, purpose: supporting, category: news}
+        - {query: "AI-generated food images risks misleading consumers restaurant delivery platforms study", tool: host_search, providers: [], language: en, region: global, purpose: disconfirming, category: reports}
+      executed_queries:
+        - {query: "Brazil food delivery AI generated modified menu photos restaurants 99Food customer complaints", tool: last30days, providers: [github, grounding, hackernews, instagram, reddit, tiktok, youtube], language: pt-BR, region: BR, purpose: supporting}
+        - {query: "AI enhanced food menu images customer trust disclosure benefits restaurant accuracy counterevidence", tool: last30days, providers: [github, grounding, hackernews, instagram, reddit, tiktok, youtube], language: en, region: global, purpose: disconfirming}
+        - {query: "99Food revisa moderação após alterar fotos de comida com IA contra vontade de restaurantes", tool: host_search, providers: [], language: pt-BR, region: BR, purpose: supporting, category: news}
+        - {query: "AI generated restaurant menu food images inaccurate delivery apps 2026 restaurants customers case", tool: host_search, providers: [], language: en, region: global, purpose: supporting, category: news}
+        - {query: "AI-generated food images risks misleading consumers restaurant delivery platforms study", tool: host_search, providers: [], language: en, region: global, purpose: disconfirming, category: reports}
+      route_status:
+        - {tool: last30days, provider: grounding, status: used}
+        - {tool: last30days, provider: reddit, status: used}
+        - {tool: last30days, provider: hackernews, status: used}
+        - {tool: last30days, provider: tiktok, status: used}
+        - {tool: last30days, provider: youtube, status: used}
+        - {tool: last30days, provider: github, status: used}
+        - {tool: last30days, provider: instagram, status: partial}
+        - {tool: last30days, provider: linkedin, status: failed}
+        - {tool: last30days, provider: digg, status: failed}
+        - {tool: last30days, provider: polymarket, status: failed}
+        - {tool: last30days, provider: arxiv, status: no_results}
+        - {tool: last30days, provider: techmeme, status: no_results}
+        - {tool: last30days, provider: x, status: unavailable}
+        - {tool: host_search, provider: unknown, category: news, status: used}
+        - {tool: host_search, provider: unknown, category: reports, status: partial}
+      manual_categories_used: [news, reports]
+      unavailable_categories: []
+      coverage_gaps:
+        - "A Folha report found a direct Brazilian restaurant case and the platform's acknowledgement of an inconsistency, but not the number of merchants affected or an independent measurement of customer impact."
+        - "The contrasting consumer study is a small scenario experiment with Indonesian university students; it does not establish effects in Brazil or in a live delivery marketplace."
+        - "Last30days had partial or failed Instagram, LinkedIn, Digg and Polymarket routes, and X was unavailable; host news search supplied the direct cases."
+signals:
+  - id: signal_20261216_001
+    title: "Restaurantes relatam substituição recorrente de fotos por imagens de IA na 99Food"
+    pillars: [food_delivery, ia_aplicada, logistica_last_mile_cx]
+    source:
+      type: article
+      publisher: Folha de S.Paulo / C-Level
+      url: https://c-level.folha.uol.com.br/ia/2026/11/99food-revisa-moderacao-apos-alterar-fotos-de-comida-com-ia-contra-vontade-de-restaurantes.shtml
+      published_at: 2026-11-10
+    observation: "Restaurantes disseram à Folha que a 99Food substituiu fotos reais de pratos por imagens criadas ou modificadas com IA, inclusive depois de os comerciantes restaurarem as originais; a empresa reconheceu uma inconsistência e disse rever seus fluxos."
+    analysis_lens:
+      reported_fact: "A Folha relata reclamações de estabelecimentos desde abril, o caso de uma chocolateria de Santo André que diz ter enfrentado substituições repetidas, cláusulas contratuais sobre edição de imagens com IA e a resposta da 99Food de que revisava políticas, sem detalhar a origem do problema ou quantos restaurantes foram atingidos."
+      source_interpretation: "A reportagem contrapõe a autorização contratual para aprimorar ou substituir imagens às condições de notificação, identificação visível ao consumidor e possibilidade de remoção pelo restaurante."
+      analysis_hypothesis: "Quando a plataforma altera a imagem do produto e o restaurante continua responsável por corresponder à representação exibida, controle de versão, consentimento e revisão podem ser tão importantes quanto a geração visual."
+    debate:
+      side_a: "Edição assistida por IA pode melhorar a qualidade e preencher lacunas de catálogo sem exigir fotografia profissional de cada item."
+      side_b: "Substituir imagens sem controle efetivo do restaurante pode criar divergência sobre o produto e transferir para o comerciante o custo de reclamações, estornos e reputação."
+    evidence:
+      - "Folha de S.Paulo / C-Level, 10/11/2026: restaurantes relatam substituições repetidas; o contrato prevê aviso, identificação das imagens de IA e direito de remoção; a empresa afirma rever fluxos: https://c-level.folha.uol.com.br/ia/2026/11/99food-revisa-moderacao-apos-alterar-fotos-de-comida-com-ia-contra-vontade-de-restaurantes.shtml"
+      - "O mesmo artigo informa que a plataforma não detalhou quantos restaurantes foram afetados nem a origem da inconsistência."
+    possible_angle: "No marketplace, quem controla a imagem também precisa controlar autorização, revisão e restauração: não basta gerar uma foto plausível se o restaurante responde pelo que o cliente espera receber."
+    author_connection: "Forte: conecta a experiência do autor em food delivery, operações, atendimento, promessa ao cliente e aplicação operacional de IA."
+    scores: {freshness: 6, relevance: 9, debate: 9, evidence: 8, author_fit: 9, originality: 9, linkedin_fit: 9}
+    created_at: 2026-12-16
+    status: clustered
+    diversity:
+      context: [brazilian_food_delivery_menu_catalog]
+      mechanism: [platform_ai_image_editing_and_replacement]
+      actor: [delivery_platforms, restaurants, customers]
+      change_type: [merchant_image_control_and_product_representation]
+    source_metadata:
+      source_class: news
+      language: pt-BR
+      region: BR
+      sponsored: false
+      independence_group: folha

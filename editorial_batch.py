@@ -1,8 +1,10 @@
 """Small, reusable contracts for selecting and checkpointing editorial batches."""
 
+import math
 import os
 import re
 import tempfile
+from copy import deepcopy
 from datetime import datetime, timezone
 from hashlib import sha256
 from pathlib import Path
@@ -296,6 +298,254 @@ def freeze_manifest(runs_dir, run_id, selection, topics):
     }
     manifest["queue_fingerprint"] = _queue_fingerprint(manifest["queue"])
     _atomic_write(path, manifest)
+    return manifest
+
+
+def freeze_recovered_run(
+    runs_dir, new_run_id, source_run_id, topic_id, reason,
+    source_manifest, source_state, source_events, blocked_stage, *, confirm,
+):
+    """Create an immutable, lineage-linked run starting at a blocked stage."""
+    runs_input = Path(runs_dir)
+    if runs_input.is_symlink():
+        raise ValueError("recovery runs directory must not be a symlink")
+    runs = runs_input.resolve()
+    if (not isinstance(confirm, bool) or confirm is not True):
+        raise ValueError("explicit recovery confirmation is required")
+    if not isinstance(reason, str) or not reason.strip():
+        raise ValueError("recovery reason must be non-empty")
+    if (not _valid_id(new_run_id, "run_") or not _valid_id(source_run_id, "run_")
+            or not _valid_id(topic_id, "topic_") or new_run_id == source_run_id):
+        raise ValueError("recovery identities are invalid")
+    if blocked_stage not in CANONICAL_STAGES:
+        raise ValueError("recovery stage is not canonical")
+
+    root = runs.parent
+    source_dir = runs / source_run_id
+    source_manifest_path = source_dir / "manifest.yaml"
+    source_state_path = source_dir / "topics" / topic_id / "state.yaml"
+    source_events_path = source_dir / "events.yaml"
+    destination = runs / new_run_id
+    for path in (runs, source_dir, source_manifest_path, source_state_path, source_events_path):
+        if path.is_symlink():
+            raise ValueError("recovery source paths must not be symlinks")
+    if not source_dir.is_dir() or destination.exists() or destination.is_symlink():
+        raise ValueError("recovery source is missing or destination is occupied")
+    for path in (source_manifest_path, source_state_path, source_events_path):
+        relative = path.relative_to(source_dir)
+        component = source_dir
+        if any((component := component / part).is_symlink() for part in relative.parts):
+            raise ValueError("recovery source paths must not contain symlinks")
+
+    persisted_manifest = _load_manifest(source_manifest_path, source_run_id)
+    persisted_state = _load_yaml(source_state_path, "source state")
+    persisted_events = _load_events(source_events_path)["events"]
+    if (persisted_manifest != source_manifest or persisted_state != source_state
+            or persisted_events != source_events):
+        raise ValueError("recovery source snapshot is divergent")
+
+    queue_items = [
+        item for item in persisted_manifest["queue"]
+        if item.get("topic_id") == topic_id
+    ]
+    if len(queue_items) != 1:
+        raise ValueError("recovery topic must occur exactly once in source queue")
+    source_item = queue_items[0]
+    if (source_item.get("status") != "blocked"
+            or source_item.get("current_stage") != blocked_stage
+            or persisted_state.get("status") != "blocked"
+            or persisted_state.get("current_stage") != blocked_stage
+            or persisted_state.get("run_id") != source_run_id
+            or persisted_state.get("topic_id") != topic_id):
+        raise ValueError("source topic is not terminally blocked at the requested stage")
+    blocking_events = [
+        event for event in persisted_events
+        if isinstance(event, dict)
+        and event.get("type") == "topic_blocked"
+        and event.get("phase") == "commit"
+        and event.get("idempotency_key") == [source_run_id, topic_id, "blocked", 0]
+    ]
+    if len(blocking_events) != 1 or blocking_events[0].get("stage") != blocked_stage:
+        raise ValueError("source run lacks a unique blocked-stage event")
+
+    blocked_index = CANONICAL_STAGES.index(blocked_stage)
+    completed = persisted_state.get("completed_stages")
+    expected_prefix = CANONICAL_STAGES[:blocked_index]
+    if completed != expected_prefix:
+        raise ValueError("blocked source does not have the canonical approved prefix")
+
+    inherited_events = []
+    inherited_checkpoints = []
+    for stage in expected_prefix:
+        matching = [
+            event for event in persisted_events
+            if isinstance(event, dict)
+            and event.get("phase") == "commit"
+            and event.get("idempotency_key", [])[:3] == [source_run_id, topic_id, stage]
+        ]
+        for event in matching:
+            for field in ("artifact_path", "result_path", "review_path"):
+                if not _clean_relative_path(event.get(field)):
+                    raise ValueError("recovery source event path is invalid")
+                component = root
+                if any((component := component / part).is_symlink()
+                       for part in Path(event[field]).parts):
+                    raise ValueError("recovery source evidence must not contain symlinks")
+        if len(matching) != 1 or not _valid_commit_event(matching[0], root):
+            raise ValueError(f"source prefix has no unique valid commit for {stage}")
+        event = matching[0]
+        if not _review_passes(event["review"], event["artifact_path"]):
+            raise ValueError(f"source prefix review is not approved for {stage}")
+        inherited_events.append(event)
+
+    if expected_prefix:
+        checkpoint = persisted_state.get("checkpoint")
+        last_stage = expected_prefix[-1]
+        last_event = inherited_events[-1]
+        if (
+            not isinstance(checkpoint, dict)
+            or checkpoint.get("stage") != last_stage
+            or checkpoint.get("result") != last_event["result"]
+            or checkpoint.get("review") != last_event["review"]
+            or checkpoint.get("last_artifact") != last_event["artifact_path"]
+        ):
+            raise ValueError("source checkpoint does not match the approved prefix")
+        running_source_state = deepcopy(persisted_state)
+        running_source_state.update(status="running", current_stage=blocked_stage)
+        if not checkpoint_valid(running_source_state, root):
+            raise ValueError("source checkpoint is invalid")
+    elif persisted_state.get("checkpoint") is not None:
+        raise ValueError("source state has a checkpoint without a completed prefix")
+
+    source_score = source_item.get("score")
+    if (isinstance(source_score, bool) or not isinstance(source_score, (int, float))
+            or not math.isfinite(source_score)):
+        raise ValueError("source queue score is invalid")
+
+    with tempfile.TemporaryDirectory(prefix=".recovery-", dir=runs) as staging_root:
+        staging_runs = Path(staging_root)
+        staged_run = staging_runs / new_run_id
+        imported_events = []
+        imported_metadata = []
+        for index, source_event in enumerate(inherited_events, start=1):
+            stage = source_event["stage"]
+            cycle = source_event["cycle"]
+            key = [new_run_id, topic_id, stage, cycle]
+            result_path = _canonical_result_path(*key)
+            review_path = str(_canonical_review_path(*key))
+            result = deepcopy(source_event["result"])
+            review = deepcopy(source_event["review"])
+            _atomic_write(staged_run / result_path.removeprefix(f"runs/{new_run_id}/"), result)
+            _atomic_write(staged_run / review_path.removeprefix(f"runs/{new_run_id}/"), review)
+            imported = {
+                "event_id": f"evt_{index:04d}",
+                "phase": "commit",
+                "idempotency_key": key,
+                "stage": stage,
+                "cycle": cycle,
+                "artifact_path": source_event["artifact_path"],
+                "result_path": result_path,
+                "review_path": review_path,
+                "committed_at": source_event["committed_at"],
+                "result": result,
+                "review": review,
+            }
+            imported_events.append(imported)
+            artifact_bytes = (root / source_event["artifact_path"]).read_bytes()
+            result_bytes = (root / source_event["result_path"]).read_bytes()
+            review_bytes = (root / source_event["review_path"]).read_bytes()
+            imported_metadata.append({
+                "stage": stage,
+                "cycle": cycle,
+                "source_event_id": source_event["event_id"],
+                "source_result_path": source_event["result_path"],
+                "source_review_path": source_event["review_path"],
+                "artifact_fingerprint": "sha256:" + sha256(artifact_bytes).hexdigest(),
+                "result_fingerprint": "sha256:" + sha256(result_bytes).hexdigest(),
+                "review_fingerprint": "sha256:" + sha256(review_bytes).hexdigest(),
+            })
+
+        queue = [{
+            "topic_id": topic_id,
+            "position": 1,
+            "status": "running",
+            "current_stage": blocked_stage,
+            "score": source_score,
+        }]
+        manifest = {
+            "contract_version": "1",
+            "run_id": new_run_id,
+            "created_at": datetime.now(timezone.utc).isoformat(),
+            "selection": topic_id,
+            "queue_frozen": True,
+            "queue": queue,
+            "topics": {},
+            "metrics": {**DEFAULT_METRICS, "queue_size": 1},
+            "queue_fingerprint": _queue_fingerprint(queue),
+            "recovered_from": source_run_id,
+            "recovery": {
+                "recovered_from": source_run_id,
+                "topic_id": topic_id,
+                "blocked_stage": blocked_stage,
+                "restart_stage": blocked_stage,
+                "reason": reason.strip(),
+                "confirmed": True,
+                "inherited_checkpoints": imported_metadata,
+            },
+        }
+        inherited_reviews = [event["review"] for event in imported_events]
+        coverages = [
+            review["coverage"] for review in inherited_reviews
+            if isinstance(review.get("coverage"), (int, float))
+        ]
+        human_coverages = [
+            event["review"]["coverage"] for event in imported_events
+            if event["stage"] == "humanize_gauntlet"
+            and isinstance(event["review"].get("coverage"), (int, float))
+        ]
+        cycles_per_stage = {}
+        for event in imported_events:
+            stage = event["stage"]
+            cycles_per_stage[stage] = max(
+                cycles_per_stage.get(stage, 0), event["cycle"],
+            )
+        manifest["metrics"]["reviewer_coverage"] = (
+            sum(coverages) / len(coverages) if coverages else 0.0
+        )
+        manifest["metrics"]["human_writing_conformity"] = (
+            sum(human_coverages) / len(human_coverages) if human_coverages else 0.0
+        )
+        manifest["metrics"]["cycles_per_stage"] = cycles_per_stage
+        recovered_state = {
+            "contract_version": "1",
+            "run_id": new_run_id,
+            "topic_id": topic_id,
+            "status": "running",
+            "current_stage": blocked_stage,
+            "completed_stages": list(expected_prefix),
+        }
+        if expected_prefix:
+            checkpoint = deepcopy(persisted_state["checkpoint"])
+            last_event = imported_events[-1]
+            checkpoint["result_path"] = last_event["result_path"]
+            checkpoint["review_path"] = last_event["review_path"]
+            checkpoint["paths"] = [
+                last_event["artifact_path"],
+                last_event["result_path"],
+                last_event["review_path"],
+            ]
+            recovered_state["checkpoint"] = checkpoint
+
+        _atomic_write(staged_run / "manifest.yaml", manifest)
+        _atomic_write(staged_run / "events.yaml", {
+            "contract_version": "1",
+            "events": imported_events,
+        })
+        _atomic_write(
+            staged_run / "topics" / topic_id / "state.yaml",
+            recovered_state,
+        )
+        os.replace(staged_run, destination)
     return manifest
 
 

@@ -600,7 +600,7 @@ signals:
     author_connection: "Forte: experiência documentada em food delivery, customer experience, atendimento, SLA e promessa cumprida ao cliente."
     scores: {freshness: 9, relevance: 9, debate: 8, evidence: 8, author_fit: 10, originality: 8, linkedin_fit: 9}
     created_at: 2026-11-09
-    status: discovered
+    status: clustered
     diversity: {context: [uk_food_delivery_marketplace_catalog], mechanism: [ai_generated_menu_images_without_adequate_semantic_validation], actor: [just_eat, restaurants, consumers], change_type: [ai_feature_paused_after_customer_facing_errors]}
     source_metadata: {source_class: public_broadcaster, language: en, region: UK, sponsored: false, independence_group: bbc}
 

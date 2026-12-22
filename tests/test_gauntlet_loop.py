@@ -64,7 +64,8 @@ def test_editorial_scope_keeps_existing_nine_point_threshold():
 
 
 def test_humanization_low_coverage_requires_a_declared_coverage_fix(tmp_path):
-    from gauntlet_loop import evaluate_cycle
+    import pytest
+    from gauntlet_loop import evaluate_cycle, validate_review
 
     review = _humanization_review()
     review["coverage"] = 0.98
@@ -76,16 +77,18 @@ def test_humanization_low_coverage_requires_a_declared_coverage_fix(tmp_path):
         "kind": "required_fix",
     }]
 
-    result = evaluate_cycle(
-        review,
-        cycle=1,
-        max_cycles=3,
-        artifact_path="artifact.md",
-        workspace_root=tmp_path,
-    )
+    validation = validate_review(review)
 
-    assert result["status"] == "blocked"
-    assert "coverage below 0.99" in result["failure_reasons"][0]
+    assert validation["valid"] is False
+    assert any("coverage_gap" in error for error in validation["errors"])
+    with pytest.raises(ValueError, match="invalid review or artifact"):
+        evaluate_cycle(
+            review,
+            cycle=1,
+            max_cycles=3,
+            artifact_path="artifact.md",
+            workspace_root=tmp_path,
+        )
 
 
 def test_one_cycle_persists_retry_without_terminal_state(tmp_path):

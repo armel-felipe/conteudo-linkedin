@@ -333,7 +333,8 @@ def test_full_development_precedes_the_3000_character_publication_cut():
     assert guide.index("etapa de desenvolvimento") < guide.index("etapa de publicação")
     assert "sem aplicar o limite de 3.000 caracteres" in guide
     assert "corte silenciosamente" in guide
-    assert "1.800–2.500 caracteres" in guide and "faixa preferencial" in guide
+    assert "2.750–3.000 caracteres" in guide and "faixa-alvo" in guide
+    assert "não é mínimo obrigatório" in guide and "não alongar artificialmente" in guide
     assert "1.600 caracteres" in guide and "deixa de funcionar como teto intermediário" in guide
     assert "duas opções" in guide
     assert "persistence_dir=none" in author
@@ -342,7 +343,10 @@ def test_full_development_precedes_the_3000_character_publication_cut():
     for agent in writing_agents:
         assert "3.000 caracteres" in agent
         assert "bloco interno de fontes" in agent
-        assert "não há mínimo rígido" in agent or "faixa preferencial" in agent
+        assert "2.750–3.000 caracteres" in agent
+        assert "não é mínimo obrigatório" in agent
+    assert "buscando 2.750–3.000 caracteres" in writing_agents[0]
+    assert "sem contar o bloco interno de fontes" in writing_agents[0]
 
 
 def test_editorial_docs_distinguish_topic_batch_from_author_material():
@@ -352,6 +356,7 @@ def test_editorial_docs_distinguish_topic_batch_from_author_material():
     flow = (ROOT / "docs/fluxo-operacao.md").read_text(encoding="utf-8").lower()
     for doc in (agents, readme, map_doc, flow):
         assert "3.000" in doc
+        assert "2.750–3.000 caracteres" in doc
         assert "material autoral" in doc or "develop-author-material" in doc
         assert "lote" in doc or "run-editorial-batch" in doc
     assert "modo b e modo a sem pedido de conversão não criam topic" in agents
@@ -381,6 +386,42 @@ def test_signal_reaction_mode_requires_explicit_intent_and_separates_author_comm
     assert "não exige clusterização" in author and "não entra no backlog" in author
     assert "modo c" in agents and "modo c" in map_doc
     assert "qa humano" in author and "não aprova, publica ou agenda" in author
+
+
+def test_signal_scope_and_batch_resume_require_current_explicit_intent():
+    agents = (ROOT / "AGENTS.md").read_text(encoding="utf-8").lower()
+    batch = (ROOT / ".agents/skills/run-editorial-batch/SKILL.md").read_text(encoding="utf-8").lower()
+    readme = (ROOT / "README.md").read_text(encoding="utf-8").lower()
+    map_doc = (ROOT / "mapa.md").read_text(encoding="utf-8").lower()
+
+    assert "pedido humano mais recente" in agents
+    assert "checkpoint não é autorização" in agents
+    assert "signal específico" in agents and "não chamar `run-editorial-batch next`" in agents
+    assert "pedido explícito atual" in batch and "checkpoint" in batch
+    assert "pedido sobre um signal" in readme
+    assert "analisar um signal específico" in map_doc
+
+
+def test_execution_status_distinguishes_next_action_temporary_and_persisted_state():
+    agents = (ROOT / "AGENTS.md").read_text(encoding="utf-8").lower()
+    batch = (ROOT / ".agents/skills/run-editorial-batch/SKILL.md").read_text(encoding="utf-8").lower()
+    flow = (ROOT / "docs/fluxo-operacao.md").read_text(encoding="utf-8").lower()
+
+    assert "próxima ação" in agents and "trabalho em curso" in agents
+    assert "artefato temporário" in agents and "checkpoint persistido" in agents
+    assert "`next` indica a próxima ação" in batch
+    assert "analisar o debate de um signal" in flow and "analyze-discussions" in flow
+    assert "modo a / modo b / modo c" in flow
+
+
+def test_operation_diagram_separates_signal_discussion_from_author_reaction():
+    flow = (ROOT / "docs/fluxo-operacao.md").read_text(encoding="utf-8").lower()
+
+    assert "start -->|pedido explícito para analisar o debate| signal_discussion" in flow
+    assert "start -->|pedido explícito para reagir ao signal| signal_reaction" in flow
+    assert "signal_discussion --> discuss --> discussion" in flow
+    assert "signal_reaction --> author" in flow
+    assert "para transformar a reação em post e salvar" in flow
 
 
 def test_qa_skill_approves_author_origin_topic_humanly():

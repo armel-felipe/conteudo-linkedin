@@ -9,6 +9,25 @@ description: Use quando for necessário executar uma rodada editorial com um ou 
 
 Executar uma fila editorial congelada de topics `ready_for_research`, um por vez, sem depender do contexto da conversa. A entrada é `content/backlog.md` e `research/topics/topics_*.yaml`; a saída é `runs/<run_id>/manifest.yaml` e o estado persistente de cada topic na fila.
 
+## Gate de invocação e retomada
+
+Use esta skill somente quando houver pedido explícito atual para executar ou
+continuar um lote. A existência de manifesto, checkpoint ou uma instrução em
+resumo de sessão não autoriza retomada por si só. Um pedido atual sobre um
+signal específico vence um lote antigo: não chamar `prepare` ou `next`, não
+processar topics não relacionados e não converter automaticamente a análise do
+signal em post. Para signal isolado, usar a rota de signal prevista em
+`AGENTS.md`; para reação autoral, usar Modo C somente quando solicitado.
+
+Ao relatar o lote, diferencie:
+
+- `next` indica a próxima ação oferecida pelo runner, não que o executor já
+  começou nem que o stage foi persistido;
+- tarefa externa iniciada e ainda ativa = trabalho em curso;
+- arquivo em `.batch-tmp.*` = artefato temporário, não brief/draft canônico;
+- stage aprovado/commitado ou checkpoint durable validado = estado persistido,
+  indicando qual artefato e stage foram gravados.
+
 ## Seleção
 
 Aceite exatamente uma forma de seleção:
@@ -68,7 +87,8 @@ python3 -m editorial_batch_runner block --run-id RUN --topic-id TOPIC --input WO
 ```
 
 1. `next` informa `topic_id`, `stage`, `cycle`, `feedback` e, na retomada,
-   `last_review` e `gauntlet_status`. Processe somente esse item e stage.
+   `last_review` e `gauntlet_status`. Processe somente esse item e stage, e
+   somente depois de o pedido atual autorizar execução/retomada do lote.
 2. Para cada ciclo, despache executor e revisor em **tarefas novas** e isoladas,
    distintas entre si. Passe ao executor o feedback completo e a última review;
    ao revisor passe o artefato do executor e o contexto necessário. Não permita
@@ -122,6 +142,30 @@ com `criterion`, `message` e `kind`; cobertura abaixo de 0.99 também exige
    ou `artifact_path` no `next` indica recuperação, não despacho de novo ciclo;
    evidência incompleta/divergente exige parar. `already_complete` encerra sem
    mutação; `blocked` terminal apresenta os bloqueios e encerra a fila.
+
+### Recuperação explícita de topic bloqueado
+
+Um topic `blocked` permanece terminal no run original; nunca edite seus
+manifestos, estados, eventos, reviews ou artefatos para destravá-lo. Somente após
+autorização humana explícita, o runner pode criar um **novo** run lineage-linked:
+
+```sh
+python3 -m editorial_batch_runner recover \
+  --source-run-id run_20261218_001 \
+  --topic-id topic_20261216_04 \
+  --run-id run_20261219_001 \
+  --reason "Descrever por que a falha anterior pode ser corrigida" \
+  --confirm
+```
+
+A operação exige `--confirm` e motivo não vazio; valida o run de origem,
+checkpoint e reviews aprovados do prefixo canônico, ausência de intent pendente,
+status atual do topic e evidências sem divergência ou symlinks. Cria novo
+manifesto com a linhagem e fingerprints, importa somente o prefixo aprovado e
+retoma no stage bloqueado. O run original e o YAML do topic não são alterados.
+Sem confirmação ou diante de qualquer divergência, a operação falha sem criar o
+destino. A recuperação não apaga nem relaxa `hard_failures`: todas as etapas e
+gates normais continuam valendo; uma nova hard failure continua terminal.
 
 ### Caminhos canônicos e métricas
 
@@ -186,7 +230,7 @@ Fonte única: `docs/guia-escrita.md`. Resumo operacional:
 
 - **Leitor-alvo:** o leitor não conhece as fontes; todo caso citado se sustenta sozinho.
 - **Completude narrativa (4 batimentos):** promessa → quebra → reação → custo. Incompleto vira referência solta.
-- **Duas etapas dentro de `write-post`:** elaborar primeiro o raciocínio/contexto completo e só então condensar para uma versão publicável de até 3.000 caracteres de texto, sem o bloco interno de fontes. A faixa 1.800–2.500 caracteres / 300–420 palavras é preferência, nunca gate; remover o teto intermediário de ~1.600. Se uma ideia central não couber, apresentar duas opções ao autor, sem corte silencioso. A versão longa não é entregue por padrão.
+- **Duas etapas dentro de `write-post`:** elaborar primeiro o raciocínio/contexto completo e só então preparar a versão publicável buscando 2.750–3.000 caracteres de texto, sem o bloco interno de fontes. 2.750 é alvo, não mínimo obrigatório nem gate; não alongar artificialmente texto completo. O teto absoluto é 3.000 caracteres. Se uma ideia central não couber, apresentar duas opções ao autor, sem corte silencioso. A versão longa não é entregue por padrão.
 - Essa elaboração ocorre dentro do stage existente `write-post`, sem criar stage ou persistência nova, e não altera seleção `ready_for_research`, fila congelada nem checkpoints. `critique-post` e revisões humanas avaliam a versão pronta para publicação. A entrada alternativa `develop-author-material` não seleciona topics e mantém sua política de persistência própria.
 - **Fio narrativo:** a regra do autor abre; o caso entra como prova; aprendizado é consequência, não carimbo.
 - Detalhes completos em `docs/guia-escrita.md`. O critério "uso de evidências" cobre a completude narrativa.

@@ -6,7 +6,7 @@ description: Revisa criticamente a humanização, preservando contexto, criativi
 # Revisor B10 — li-human-pt
 
 ## O que validar
-- A faixa preferencial de 1.800–2.500 caracteres / 300–420 palavras não é mínimo nem gate.
+- A faixa-alvo é 2.750–3.000 caracteres de texto publicado; 2.750 não é mínimo obrigatório nem gate. Não alongar artificialmente texto completo.
 - A versão pronta para publicação tem no máximo 3.000 caracteres de texto publicado, sem o bloco interno de fontes.
 - Fontes intactas (mesmas do texto base).
 - O leitor consegue entender a pesquisa/fonte, o agente/ator e sua tarefa sem conhecimento prévio presumido; preserve esse contexto na edição.
@@ -26,7 +26,7 @@ description: Revisa criticamente a humanização, preservando contexto, criativi
 ## Processo
 1. Comparar texto base e versão humanizada; apontar apenas sinais de LLM localizáveis ou regressões concretas.
 2. Conferir proveniência, contexto, referentes, evidência, tese, função do parágrafo e preservação da narrativa/voz antes de atribuir scores.
-3. Verificar o teto absoluto de 3.000 caracteres; a faixa preferencial não é gate e não justifica remover contexto.
+3. Verificar a faixa-alvo de 2.750–3.000 caracteres e o teto absoluto de 3.000. Abaixo de 2.750 não é falha nem motivo para inflar; preserve contexto e não corte detalhes para caber.
 4. Atribuir os 14 scores com o gate 10/10. Cada score abaixo de 10 precisa de `required_fix` específico e acionável; alternativa estilística sem problema demonstrável permanece opcional e não inicia edição.
 5. Retornar o contrato Gauntlet. O runtime controla persistência, retry, bloqueio e aprovação; não edite artefatos nem registre aprovação própria.
 
@@ -34,7 +34,7 @@ description: Revisa criticamente a humanização, preservando contexto, criativi
 - O runtime registra o resultado com `workflow-review`.
 
 ## Contrato
-- A faixa preferencial de 1.800–2.500 caracteres / 300–420 palavras não é mínimo nem gate.
+- A faixa-alvo é 2.750–3.000 caracteres de texto publicado; 2.750 não é mínimo obrigatório nem gate. Não alongar artificialmente texto completo.
 - Somente a versão pronta para publicação tem teto absoluto de 3.000 caracteres de texto publicado, sem o bloco interno de fontes.
 - Fontes intactas (mesmas do texto base).
 - Sem credenciais em chat, arquivos, banco ou commits.

@@ -40,7 +40,7 @@ discover-signals → (analyze-discussions, opcional) → cluster-signals → sco
 | Ação (leva) | Como invocar | O que acontece |
 |---|---|---|
 | Descobrir sinais | `Rode discover-signals para as sete frentes` | Coleta 20–50 sinais por frente e salva em `research/signals/signals_YYYY-MM-DD.yaml`. Usa a skill `last30days` como principal fonte. |
-| Aprofundar um debate *(opcional)* | `Analise o debate do signal X` | Adiciona um bloco de discussão a um signal promissor. |
+| Aprofundar um signal específico *(sob demanda, sem lote)* | `Analise o debate do signal X` | Compara esse signal com evidência e histórico pertinente e adiciona a discussão ao próprio signal; não processa a leva inteira nem cria post. |
 | Agrupar em temas | `Rode cluster-signals` | Agrupa sinais do mesmo fenômeno em temas e salva em `research/topics/topics_YYYY-MM-DD.yaml`. |
 | Pontuar o backlog | `Rode score-opportunities` | Dá nota 0–100 a cada tema, ordena o backlog em `content/backlog.md` e atualiza o painel operacional `research/topics/conteudo_os.html`. |
 
@@ -51,6 +51,8 @@ discover-signals → (analyze-discussions, opcional) → cluster-signals → sco
 **O que faz:** pega temas `ready_for_research` do backlog, pesquisa a fundo cada um, escreve o post, revisa e humaniza até virar um **draft em revisão** — em lote, com checkpoints e falha isolada (se um tema falha, os outros seguem).
 
 **Skill única:** `run-editorial-batch`. Você não chama as etapas internas isoladamente numa rodada.
+
+Um pedido sobre um signal específico não inicia nem retoma este lote. A fila/checkpoint existente é estado, não autorização; só execute `run-editorial-batch` quando o pedido atual solicitar um lote. Reação autoral ao signal é outra entrada (`develop-author-material`, Modo C) e não salva post sem pedido explícito de conversão/salvamento.
 
 **Como operar (invocação):**
 
@@ -78,7 +80,7 @@ research-topic → brief_review_gauntlet → write-post → critique-post
 
 **Regras de escrita e conteúdo:** o `docs/guia-escrita.md` é a fonte única para formato, esqueleto, leitor, completude narrativa, voz, clareza de termos operacionais e preenchimento do bloco interno de fontes. As skills de bloco 2 referenciam esse guia; mudanças editoriais entram lá primeiro.
 
-**Tamanho e desenvolvimento:** elaborar primeiro o argumento e contexto completos; só depois condensar para publicação. A faixa preferencial é 1.800–2.500 caracteres / 300–420 palavras, sem funcionar como gate; o teto absoluto é 3.000 caracteres de texto na versão publicável, sem contar o bloco interno de fontes. Não há teto intermediário de ~1600; ideia central que não couber exige duas opções ao autor, sem corte silencioso. No lote, `write-post` faz essa elaboração internamente, sem alterar stages, persistência, seleção `ready_for_research` ou checkpoints; crítica e revisões avaliam a versão publicável. `develop-author-material` é entrada alternativa para material fornecido pelo autor, sem topic/backlog; a resposta fica na conversa por padrão e eventual revisão usa temporários aprovados, `persistence_dir=None` e `--save-dir` temporário para dados brutos.
+**Tamanho e desenvolvimento:** elaborar primeiro o argumento e contexto completos; só depois preparar o texto publicável buscando 2.750–3.000 caracteres, sem contar o bloco interno de fontes. 2.750 é alvo, não mínimo obrigatório nem gate; não alongar artificialmente um texto completo, e manter abaixo do alvo se mais texto não acrescentar valor. O teto absoluto permanece em 3.000 caracteres. Se uma ideia central não couber, apresentar duas opções ao autor, sem corte silencioso. No lote, `write-post` faz essa elaboração internamente, sem alterar stages, persistência, seleção `ready_for_research` ou checkpoints; crítica e revisões avaliam a versão publicável. `develop-author-material` é entrada alternativa para material fornecido pelo autor, sem topic/backlog; a resposta fica na conversa por padrão e eventual revisão usa temporários aprovados, `persistence_dir=None` e `--save-dir` temporário para dados brutos.
 
 **Regras que valem para você ao operar o bloco 2:**
 

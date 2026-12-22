@@ -110,6 +110,47 @@ def test_factual_evidence_feedback_cannot_be_optional():
     assert "factual evidence feedback must be required_fix" in result["errors"]
 
 
+def test_factual_low_scores_require_required_fix_for_every_failed_criterion():
+    payload = review(
+        review_scope="factual",
+        decision="feedback",
+        criteria={
+            **{name: 10 for name in NORMATIVE_CRITERIA},
+            "uso de evidências": 8,
+            "risco de alucinação": 8,
+        },
+        feedback=[{
+            "criterion": "uso de evidências",
+            "message": "A afirmação material precisa de uma fonte primária.",
+            "kind": "required_fix",
+        }],
+    )
+
+    result = validate_review(payload)
+
+    assert result["valid"] is False
+    assert any("risco de alucinação" in error for error in result["errors"])
+
+
+def test_low_coverage_requires_a_required_fix_matching_a_declared_gap():
+    payload = review(
+        review_scope="factual",
+        decision="feedback",
+        coverage=0.90,
+        coverage_gaps=["uso de evidências", "rastreabilidade das fontes"],
+        feedback=[{
+            "criterion": "credibilidade",
+            "message": "Uma ressalva estilística poderia deixar o texto mais claro.",
+            "kind": "required_fix",
+        }],
+    )
+
+    result = validate_review(payload)
+
+    assert result["valid"] is False
+    assert any("coverage_gap" in error for error in result["errors"])
+
+
 def test_editorial_optional_suggestion_passes_without_retry_payload(tmp_path):
     artifact = tmp_path / "draft.md"
     calls = []

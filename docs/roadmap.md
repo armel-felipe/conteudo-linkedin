@@ -1,6 +1,6 @@
 # Roadmap ativo do pipeline editorial
 
-Última atualização: 2026-12-17.
+Última atualização: 2026-12-22.
 
 Este arquivo lista somente trabalho **não concluído e atualmente ativo**.
 Itens concluídos, adiados, bloqueados ou excluídos ficam fora do roadmap ativo.
@@ -42,6 +42,12 @@ Itens concluídos, adiados, bloqueados ou excluídos ficam fora do roadmap ativo
 
 ## Trabalho concluído nesta atualização
 
+- Em 22/12: pedidos sobre um signal ficaram separados de retomada de lote;
+  `next` e artefatos temporários passaram a ser reportados sem sugerir execução
+  ou persistência; o gate factual rejeita reviews incompletas antes de consumir
+  ciclo. Diagrama agora separa análise de debate e reação autoral. Plano e
+  evidências: `docs/superpowers/plans/2026-12-22-signal-scoped-flow-and-gauntlet.md`
+  e `docs/superpowers/specs/2026-12-22-signal-scoped-flow-and-gauntlet-design.md`.
 - Contratos ativos alinhados: `approved` é marco editorial; o arquivo permanece em
   `content/drafts/` até o Bloco 3 confirmar a mutação no LinkedIn.
 - Rota normativa atualizada em 07/11/2026 para **`browser_native` →

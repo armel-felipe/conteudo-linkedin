@@ -299,6 +299,32 @@ def approved_stage_artifact(root, topic_id, stage):
     )
 
 
+def blocked_source_run(root):
+    from dataclasses import replace
+    from editorial_batch_runner import run_batch
+
+    fixture_one_ready_topic(root)
+
+    def callback(topic_id, stage, context):
+        output = approved_stage_artifact(root, topic_id, stage)
+        if stage == CANONICAL_STAGES[2]:
+            review = {**output.review, "hard_failures": ["fixture terminal review"]}
+            return replace(output, review=review)
+        return output
+
+    result = run_batch(
+        root, root / "runs", root / "content/backlog.md",
+        root / "research/topics", "1", "run_001", callback,
+    )
+    assert result["status"] == "blocked"
+    manifest = yaml.safe_load((root / "runs/run_001/manifest.yaml").read_text())
+    state = yaml.safe_load(
+        (root / "runs/run_001/topics/topic_a/state.yaml").read_text()
+    )
+    events = yaml.safe_load((root / "runs/run_001/events.yaml").read_text())["events"]
+    return manifest, state, events
+
+
 def test_run_batch_executes_one_topic_in_canonical_order(tmp_path):
     fixture_one_ready_topic(tmp_path)
     from editorial_batch_runner import run_batch
@@ -317,6 +343,43 @@ def test_run_batch_executes_one_topic_in_canonical_order(tmp_path):
 
     assert seen == [("topic_a", stage) for stage in CANONICAL_STAGES]
     assert result["status"] == "completed"
+
+
+def test_incomplete_factual_review_does_not_consume_runner_cycle(tmp_path):
+    from editorial_batch_runner import (
+        StageArtifact, attempt_stage, next_action, prepare_batch,
+    )
+
+    fixture_one_ready_topic(tmp_path)
+    prepare_batch(
+        tmp_path, tmp_path / "runs", tmp_path / "content/backlog.md",
+        tmp_path / "research/topics", "1", "run_001",
+    )
+    action = next_action(tmp_path, tmp_path / "runs", "run_001")
+    artifact_path = "fixtures/topic_a/research-topic.md"
+    review = approved_review(artifact_path, "factual")
+    review["criteria"]["risco de alucinação"] = 8
+    output = StageArtifact(
+        artifact_path=artifact_path,
+        artifact_content="Brief de fixture.",
+        result={"artifact": artifact_path},
+        review=review,
+    )
+
+    with pytest.raises(ValueError, match="invalid review or artifact"):
+        attempt_stage(
+            tmp_path, tmp_path / "runs", "run_001", action["topic_id"],
+            action["stage"], action["cycle"], output,
+        )
+
+    after = next_action(tmp_path, tmp_path / "runs", "run_001")
+    assert (after["topic_id"], after["stage"], after["cycle"]) == (
+        action["topic_id"], action["stage"], action["cycle"],
+    )
+    assert not (
+        tmp_path / "runs/run_001/topics/topic_a/reviews"
+        / "research-topic-cycle-01.yaml"
+    ).exists()
 
 
 def test_prepare_cli_returns_run_id_and_queue(tmp_path):
@@ -413,6 +476,340 @@ def test_prepare_recovered_run_accepts_invalid_legacy_fingerprint_and_is_idempot
     assert again == recovered
     assert recovered_path.read_bytes() == recovered_bytes
     assert source_manifest.read_bytes() == source_bytes
+
+
+def test_freeze_recovered_run_imports_approved_prefix_without_mutating_source(tmp_path):
+    from editorial_batch import (
+        _load_events, _load_manifest, _valid_commit_event, freeze_recovered_run,
+    )
+
+    manifest, state, events = blocked_source_run(tmp_path)
+    source_dir = tmp_path / "runs/run_001"
+    topic_path = tmp_path / "research/topics/topics_2026-11-09.yaml"
+    source_before = {
+        path: path.read_bytes()
+        for path in [*source_dir.rglob("*"), topic_path]
+        if path.is_file()
+    }
+
+    recovered = freeze_recovered_run(
+        tmp_path / "runs", "run_002", "run_001", "topic_a",
+        "A corrected review classifies the length issue as fixable.",
+        manifest, state, events, CANONICAL_STAGES[2], confirm=True,
+    )
+
+    destination_manifest_path = tmp_path / "runs/run_002/manifest.yaml"
+    destination_events = _load_events(tmp_path / "runs/run_002/events.yaml")["events"]
+    assert _load_manifest(destination_manifest_path, "run_002") == recovered
+    assert len(destination_events) == len(CANONICAL_STAGES[:2])
+    assert all(_valid_commit_event(event, tmp_path) for event in destination_events)
+    recovery = recovered["recovery"]
+    assert recovered["metrics"]["reviewer_coverage"] == pytest.approx(1.0)
+    assert recovered["metrics"]["cycles_per_stage"] == {
+        CANONICAL_STAGES[0]: 1,
+        CANONICAL_STAGES[1]: 1,
+    }
+    assert recovery["recovered_from"] == "run_001"
+    assert recovery["topic_id"] == "topic_a"
+    assert recovery["restart_stage"] == CANONICAL_STAGES[2]
+    assert recovery["reason"] == "A corrected review classifies the length issue as fixable."
+    assert recovery["confirmed"] is True
+    assert [item["stage"] for item in recovery["inherited_checkpoints"]] == CANONICAL_STAGES[:2]
+    assert all(
+        {"artifact_fingerprint", "result_fingerprint", "review_fingerprint"} <= item.keys()
+        for item in recovery["inherited_checkpoints"]
+    )
+    assert recovered["queue"] == [{
+        "topic_id": "topic_a", "position": 1, "status": "running",
+        "current_stage": CANONICAL_STAGES[2], "score": 90,
+    }]
+
+    recovered_state = yaml.safe_load(
+        (tmp_path / "runs/run_002/topics/topic_a/state.yaml").read_text()
+    )
+    assert recovered_state["status"] == "running"
+    assert recovered_state["current_stage"] == CANONICAL_STAGES[2]
+    assert recovered_state["completed_stages"] == CANONICAL_STAGES[:2]
+    assert recovered_state["checkpoint"]["stage"] == CANONICAL_STAGES[1]
+    assert all(
+        (tmp_path / "runs/run_002/topics/topic_a/results"
+         / f"{stage}-cycle-01.yaml").is_file()
+        for stage in CANONICAL_STAGES[:2]
+    )
+    assert all(
+        (tmp_path / "runs/run_002/topics/topic_a/reviews"
+         / f"{stage}-cycle-01.yaml").is_file()
+        for stage in CANONICAL_STAGES[:2]
+    )
+    assert source_before == {
+        path: path.read_bytes()
+        for path in [*source_dir.rglob("*"), topic_path]
+        if path.is_file()
+    }
+
+
+@pytest.mark.parametrize(
+    "damage",
+    ["identity", "non_approved_prefix", "fingerprint", "event_key", "blocked_event"],
+)
+def test_freeze_recovered_run_rejects_invalid_source_without_partial_destination(
+    tmp_path, damage,
+):
+    from editorial_batch import freeze_recovered_run
+
+    manifest, state, events = blocked_source_run(tmp_path)
+    if damage == "identity":
+        manifest["run_id"] = "run_other"
+    elif damage == "non_approved_prefix":
+        event = next(
+            item for item in events
+            if item.get("stage") == CANONICAL_STAGES[1]
+            and item.get("phase") == "commit"
+        )
+        event["review"] = {**event["review"], "decision": "feedback"}
+    elif damage == "fingerprint":
+        state["checkpoint"]["input_fingerprint"] = "sha256:" + "0" * 64
+    elif damage == "blocked_event":
+        events[:] = [event for event in events if event.get("type") != "topic_blocked"]
+    else:
+        event = next(
+            item for item in events
+            if item.get("stage") == CANONICAL_STAGES[0]
+            and item.get("phase") == "commit"
+        )
+        event["idempotency_key"] = ["run_wrong", "topic_a", CANONICAL_STAGES[0], 1]
+
+    source_dir = tmp_path / "runs/run_001"
+    source_before = {path: path.read_bytes() for path in source_dir.rglob("*") if path.is_file()}
+    with pytest.raises(ValueError):
+        freeze_recovered_run(
+            tmp_path / "runs", "run_002", "run_001", "topic_a", "explicit recovery",
+            manifest, state, events, CANONICAL_STAGES[2], confirm=True,
+        )
+
+    assert not (tmp_path / "runs/run_002").exists()
+    assert source_before == {
+        path: path.read_bytes() for path in source_dir.rglob("*") if path.is_file()
+    }
+
+
+def test_freeze_recovered_run_requires_confirmation_and_preserves_occupied_destination(tmp_path):
+    from editorial_batch import freeze_recovered_run
+
+    manifest, state, events = blocked_source_run(tmp_path)
+    with pytest.raises(ValueError, match="confirm"):
+        freeze_recovered_run(
+            tmp_path / "runs", "run_002", "run_001", "topic_a", "explicit recovery",
+            manifest, state, events, CANONICAL_STAGES[2], confirm=False,
+        )
+    destination = tmp_path / "runs/run_002"
+    destination.mkdir()
+    marker = destination / "do-not-overwrite"
+    marker.write_text("preserve")
+    with pytest.raises(ValueError):
+        freeze_recovered_run(
+            tmp_path / "runs", "run_002", "run_001", "topic_a", "explicit recovery",
+            manifest, state, events, CANONICAL_STAGES[2], confirm=True,
+        )
+    assert marker.read_text() == "preserve"
+
+
+def test_freeze_recovered_run_rejects_symlinked_source_evidence(tmp_path):
+    from editorial_batch import freeze_recovered_run
+
+    manifest, state, events = blocked_source_run(tmp_path)
+    artifact_path = tmp_path / "fixtures/topic_a/research-topic.md"
+    artifact_bytes = artifact_path.read_bytes()
+    external = tmp_path / "external-artifact.md"
+    external.write_bytes(artifact_bytes)
+    artifact_path.unlink()
+    artifact_path.symlink_to(external)
+
+    with pytest.raises(ValueError, match="symlink"):
+        freeze_recovered_run(
+            tmp_path / "runs", "run_002", "run_001", "topic_a", "explicit recovery",
+            manifest, state, events, CANONICAL_STAGES[2], confirm=True,
+        )
+
+    assert artifact_path.is_symlink()
+    assert external.read_bytes() == artifact_bytes
+    assert not (tmp_path / "runs/run_002").exists()
+
+
+def test_recover_blocked_run_resumes_at_source_stage_without_mutating_source_or_topic(tmp_path):
+    from editorial_batch_runner import next_action, recover_blocked_run
+
+    blocked_source_run(tmp_path)
+    source_dir = tmp_path / "runs/run_001"
+    topic_path = tmp_path / "research/topics/topics_2026-11-09.yaml"
+    source_before = {
+        path: path.read_bytes()
+        for path in [*source_dir.rglob("*"), topic_path]
+        if path.is_file()
+    }
+
+    recovered = recover_blocked_run(
+        tmp_path, tmp_path / "runs", "run_001", "topic_a", "run_002",
+        "Correctable review classification", confirm=True,
+        topics_dir=tmp_path / "research/topics",
+    )
+
+    assert recovered["recovered_from"] == "run_001"
+    action = next_action(tmp_path, tmp_path / "runs", "run_002")
+    assert (action["topic_id"], action["stage"], action["cycle"]) == (
+        "topic_a", CANONICAL_STAGES[2], 1,
+    )
+    assert source_before == {
+        path: path.read_bytes()
+        for path in [*source_dir.rglob("*"), topic_path]
+        if path.is_file()
+    }
+    assert topic_status(tmp_path) == "researched"
+
+
+@pytest.mark.parametrize(
+    "damage",
+    ["no_confirmation", "blank_reason", "topic_status", "source_not_blocked",
+     "unapproved_prefix", "occupied_destination"],
+)
+def test_recover_blocked_run_rejects_invalid_recovery_without_partial_destination(
+    tmp_path, damage,
+):
+    from editorial_batch_runner import recover_blocked_run
+
+    blocked_source_run(tmp_path)
+    topics_path = tmp_path / "research/topics/topics_2026-11-09.yaml"
+    if damage == "topic_status":
+        document = yaml.safe_load(topics_path.read_text())
+        document["topics"][0]["status"] = "ready_for_research"
+        topics_path.write_text(yaml.safe_dump(document))
+    elif damage == "source_not_blocked":
+        state_path = tmp_path / "runs/run_001/topics/topic_a/state.yaml"
+        state = yaml.safe_load(state_path.read_text())
+        state["status"] = "running"
+        state_path.write_text(yaml.safe_dump(state))
+    elif damage == "unapproved_prefix":
+        review_path = (
+            tmp_path / "runs/run_001/topics/topic_a/reviews"
+            / f"{CANONICAL_STAGES[1]}-cycle-01.yaml"
+        )
+        review = yaml.safe_load(review_path.read_text())
+        review["decision"] = "feedback"
+        review_path.write_text(yaml.safe_dump(review))
+    elif damage == "occupied_destination":
+        destination = tmp_path / "runs/run_002"
+        destination.mkdir()
+        (destination / "keep").write_text("preserve")
+
+    with pytest.raises(ValueError):
+        recover_blocked_run(
+            tmp_path, tmp_path / "runs", "run_001", "topic_a", "run_002",
+            "" if damage == "blank_reason" else "explicit recovery",
+            confirm=damage != "no_confirmation",
+            topics_dir=tmp_path / "research/topics",
+        )
+
+    assert not (tmp_path / "runs/run_002/manifest.yaml").exists()
+    if damage == "occupied_destination":
+        assert (tmp_path / "runs/run_002/keep").read_text() == "preserve"
+
+
+def test_recovered_run_retries_required_fix_without_hard_failure(tmp_path):
+    from dataclasses import replace
+    from editorial_batch_runner import attempt_stage, recover_blocked_run
+
+    blocked_source_run(tmp_path)
+    recover_blocked_run(
+        tmp_path, tmp_path / "runs", "run_001", "topic_a", "run_002",
+        "Correctable review classification", confirm=True,
+        topics_dir=tmp_path / "research/topics",
+    )
+    output = approved_stage_artifact(tmp_path, "topic_a", CANONICAL_STAGES[2])
+    output = replace(output, review=required_fix_review(output.artifact_path))
+
+    result = attempt_stage(
+        tmp_path, tmp_path / "runs", "run_002", "topic_a",
+        CANONICAL_STAGES[2], 1, output,
+        topics_dir=tmp_path / "research/topics",
+    )
+
+    assert result["status"] == "retry"
+    assert result["feedback"] == output.review["feedback"]
+
+
+def test_recovered_run_keeps_real_hard_failure_terminal(tmp_path):
+    from dataclasses import replace
+    from editorial_batch_runner import attempt_stage, recover_blocked_run
+
+    blocked_source_run(tmp_path)
+    recover_blocked_run(
+        tmp_path, tmp_path / "runs", "run_001", "topic_a", "run_002",
+        "Correctable review classification", confirm=True,
+        topics_dir=tmp_path / "research/topics",
+    )
+    output = approved_stage_artifact(tmp_path, "topic_a", CANONICAL_STAGES[2])
+    output = replace(output, review={
+        **output.review, "hard_failures": ["still a hard failure"],
+    })
+
+    result = attempt_stage(
+        tmp_path, tmp_path / "runs", "run_002", "topic_a",
+        CANONICAL_STAGES[2], 1, output,
+        topics_dir=tmp_path / "research/topics",
+    )
+
+    assert result["status"] == "blocked"
+    recovered_state = yaml.safe_load(
+        (tmp_path / "runs/run_002/topics/topic_a/state.yaml").read_text()
+    )
+    assert recovered_state["status"] == "blocked"
+    assert recovered_state["current_stage"] == CANONICAL_STAGES[2]
+
+
+@pytest.mark.parametrize("link_parent", [False, True])
+def test_recover_blocked_run_rejects_symlinked_topics_directory(tmp_path, link_parent):
+    from editorial_batch_runner import recover_blocked_run
+
+    blocked_source_run(tmp_path)
+    if link_parent:
+        external = tmp_path / "external-research"
+        external.mkdir()
+        (external / "topics").symlink_to(
+            tmp_path / "research/topics", target_is_directory=True,
+        )
+        (tmp_path / "research").rename(tmp_path / "research-original")
+        (tmp_path / "research").symlink_to(external, target_is_directory=True)
+    else:
+        topics_alias = tmp_path / "topics-alias"
+        topics_alias.symlink_to(
+            tmp_path / "research/topics", target_is_directory=True,
+        )
+
+    with pytest.raises(ValueError, match="symlink"):
+        recover_blocked_run(
+            tmp_path, tmp_path / "runs", "run_001", "topic_a", "run_002",
+            "explicit recovery", confirm=True,
+            topics_dir=tmp_path / "research/topics" if link_parent else topics_alias,
+        )
+
+    assert not (tmp_path / "runs/run_002").exists()
+
+
+def test_cli_recover_requires_explicit_confirmation_and_creates_recovery_run(tmp_path):
+    blocked_source_run(tmp_path)
+    args = (
+        "recover", "--source-run-id", "run_001", "--topic-id", "topic_a",
+        "--run-id", "run_002", "--reason", "Correctable review classification",
+    )
+    refused = cli(tmp_path, *args)
+    assert refused.returncode != 0
+    assert not (tmp_path / "runs/run_002").exists()
+
+    accepted = cli(tmp_path, *args, "--confirm")
+    assert accepted.returncode == 0, accepted.stderr
+    assert json.loads(accepted.stdout)["recovered_from"] == "run_001"
+    next_result = cli(tmp_path, "next", "--run-id", "run_002")
+    assert json.loads(next_result.stdout)["stage"] == CANONICAL_STAGES[2]
 
 
 @pytest.mark.parametrize("damage", [

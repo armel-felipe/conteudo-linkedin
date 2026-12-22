@@ -1,0 +1,124 @@
+research_coverage:
+  runs:
+    - run_id: run_20261217_001
+      as_of: 2026-12-17
+      window_start: 2026-11-17
+      window_end: 2026-12-17
+      locale:
+        primary_language: en
+        target_region: global
+        additional_languages: []
+      planned_queries:
+        - {query: "COO operations leadership unowned work firefighting strategy", tool: last30days, providers: [reddit, hackernews, linkedin, grounding, arxiv], language: en, region: global, purpose: supporting}
+        - {query: "cross-functional ownership competing priorities COO operations capacity", tool: last30days, providers: [reddit, linkedin, grounding, hackernews, arxiv], language: en, region: global, purpose: disconfirming}
+        - {query: "operations leadership firefighting prevention root causes time capacity December 2026", tool: host_search, providers: [], language: en, region: global, purpose: supporting, category: news}
+        - {query: "operations leadership unowned work firefighting strategic planning benchmark survey limitations", tool: host_search, providers: [], language: en, region: global, purpose: disconfirming, category: reports}
+      executed_queries:
+        - {query: "COO operations leadership unowned work firefighting strategy", tool: last30days, providers: [reddit, hackernews, linkedin, grounding, arxiv], language: en, region: global, purpose: supporting}
+        - {query: "cross-functional ownership competing priorities COO operations capacity", tool: last30days, providers: [reddit, linkedin, grounding, hackernews, arxiv], language: en, region: global, purpose: disconfirming}
+        - {query: "\"Christmas firefighting feels like leadership\" Claire Balcombe December 2026 operations leadership", tool: host_search, providers: [], language: en, region: global, purpose: supporting, category: news}
+        - {query: "site:linkedin.com/posts/coo-forum \"When a problem lands on your desk\" December 2026 operations", tool: host_search, providers: [], language: en, region: global, purpose: supporting, category: linkedin_public}
+        - {query: "\"operations leaders\" \"unowned work\" firefighting strategic planning 2026 evidence leaders survey counterpoint", tool: host_search, providers: [], language: en, region: global, purpose: disconfirming, category: reports}
+        - {query: "operations leaders firefighting leadership prevent root causes slack delegation December 2026 COO", tool: host_search, providers: [], language: en, region: global, purpose: supporting, category: news}
+      route_status:
+        - {tool: last30days, provider: grounding, status: used}
+        - {tool: last30days, provider: linkedin, status: used}
+        - {tool: last30days, provider: hackernews, status: partial}
+        - {tool: last30days, provider: reddit, status: partial}
+        - {tool: last30days, provider: arxiv, status: no_results}
+        - {tool: last30days, provider: x, status: unavailable}
+        - {tool: host_search, provider: unknown, category: news, status: used}
+        - {tool: host_search, provider: unknown, category: reports, status: partial}
+        - {tool: host_search, provider: unknown, category: linkedin_public, status: used}
+      manual_categories_used: [news, linkedin_public]
+      unavailable_categories: []
+      coverage_gaps:
+        - "A busca encontrou comentários e artigos de prática, mas não uma segunda pesquisa ou medição independente que confirme os percentuais do Modern COO Benchmark; as peças encontradas são perspectivas, não validação do survey."
+        - "O Last30Days trouxe resultados de baixa relevância em Reddit e Hacker News; o material relevante do LinkedIn é majoritariamente opinião/promocional. X/Twitter não estava disponível devido à permissão negada para ler cookies do Safari; arXiv não retornou resultados."
+        - "Esta foi uma busca dirigida a um signal existente, não uma rodada ampla de descoberta; só um novo signal relacionado foi retido."
+    - run_id: run_20261220_002
+      topic_id: topic_20261220_01
+      as_of: 2026-12-21
+      window_start: 2026-10-22
+      window_end: 2026-12-21
+      locale:
+        primary_language: en
+        target_region: global
+        additional_languages: []
+      planned_queries:
+        - {query: "daily management operations recurring problems ownership root cause escalation frontline authority continuous improvement 2026", tool: last30days, providers: [grounding, linkedin, reddit, hackernews, arxiv], language: en, region: global, purpose: supporting}
+        - {query: "operations leaders firefighting prevention frontline authority workload root cause accountability limits evidence 2026", tool: last30days, providers: [grounding, linkedin, reddit, hackernews, arxiv], language: en, region: global, purpose: disconfirming}
+        - {query: "daily management system recurring operational issues ownership escalation process improvement empirical field study", tool: host_search, providers: [], language: en, region: global, purpose: supporting, category: reports}
+        - {query: "daily management delegation interruptions helpful interaction workload unintended effects evidence", tool: host_search, providers: [], language: en, region: global, purpose: disconfirming, category: reports}
+      executed_queries:
+        - {query: "daily management operations recurring problems ownership root cause escalation frontline authority continuous improvement 2026", tool: last30days, providers: [grounding, linkedin, reddit, hackernews, arxiv], language: en, region: global, purpose: supporting}
+        - {query: "operations leaders firefighting prevention frontline authority workload root cause accountability limits evidence 2026", tool: last30days, providers: [grounding, linkedin, reddit, hackernews, arxiv], language: en, region: global, purpose: disconfirming}
+        - {query: "Harvey Leach Lean Community daily management system November 29 2026 problem solving ownership escalation firefighting", tool: host_search, providers: [], language: en, region: global, purpose: supporting, category: news}
+        - {query: "Repenning Sterman 2001 Nobody Ever Gets Credit for Fixing Problems That Never Happened capability trap firefighting root cause paper DOI", tool: host_search, providers: [], language: en, region: global, purpose: supporting, category: reports}
+        - {query: "evidence daily management routines recurring operational problems frontline ownership escalation root cause counterpoint workload decision rights study operations", tool: host_search, providers: [], language: en, region: global, purpose: disconfirming, category: reports}
+        - {query: "frontline empowerment delegation operational decision authority risks escalation management workload study evidence", tool: host_search, providers: [], language: en, region: global, purpose: disconfirming, category: reports}
+        - {query: "Lean Enterprise Institute daily management system problem solving escalation ownership standard work", tool: host_search, providers: [], language: en, region: global, purpose: supporting, category: reports}
+        - {query: "recurring operations issues delegation frontline autonomy escalation evidence escalation criteria leaders operational management counterexample", tool: host_search, providers: [], language: en, region: global, purpose: disconfirming, category: reports}
+        - {query: "The capability trap Repenning Sterman 2001 system dynamics process improvement models empirical data root cause management firefighting", tool: host_search, providers: [], language: en, region: global, purpose: supporting, category: reports}
+        - {query: "Leslie Perlow The Time Famine 1999 protected quiet time software engineers findings interruption schedule study", tool: host_search, providers: [], language: en, region: global, purpose: disconfirming, category: reports}
+        - {query: "daily management system operational performance empirical study root cause problem solving limitations frontline autonomy escalation", tool: host_search, providers: [], language: en, region: global, purpose: supporting, category: reports}
+        - {query: "Leslie Perlow 1999 The Time Famine interruptions helpful interactions 96 percent urgency study quiet time original paper counterpoint", tool: host_search, providers: [], language: en, region: global, purpose: disconfirming, category: reports}
+      route_status:
+        - {tool: last30days, provider: grounding, status: used}
+        - {tool: last30days, provider: linkedin, status: used}
+        - {tool: last30days, provider: hackernews, status: used}
+        - {tool: last30days, provider: reddit, status: used}
+        - {tool: last30days, provider: arxiv, status: no_results}
+        - {tool: host_search, provider: unknown, category: news, status: used}
+        - {tool: host_search, provider: unknown, category: reports, status: used}
+      manual_categories_used: [news, reports]
+      unavailable_categories: []
+      coverage_gaps:
+        - "A busca Last30Days recuperou 56 itens em Web, Hacker News, LinkedIn e Reddit, mas a precisão temática foi baixa em boa parte do material, especialmente no Hacker News; as peças sociais pertinentes eram sobretudo relatos ou recomendações, não avaliações independentes de eficácia."
+        - "O modo opcional deep-research parou antes da recuperação por exigir uma credencial Perplexity ou OpenRouter indisponível. A busca planejada normal foi executada sem esse modo."
+        - "O estudo de campo de 2026 sobre gestão diária foi publicado em janeiro, fora da janela de 60 dias; é uma intervenção quase experimental de um único local, sem grupo de controle, e não permite atribuir o resultado a um componente isolado."
+        - "A busca foi conduzida em inglês para contexto global; não foi feita busca específica de evidência operacional brasileira ou em português."
+signals:
+  - id: signal_20261217_001
+    title: "Autores de operações contrapõem liderança de urgência a desenho preventivo do trabalho"
+    pillars: [lideranca_operacoes]
+    source:
+      type: article
+      publisher: Claire Balcombe / Better Work. Better Business.
+      url: "https://clairebalcombe.substack.com/p/christmas-firefighting-feels-like"
+      published_at: 2026-12-13
+    observation: "Um ensaio recente argumenta que a liderança celebrada por resolver crises recorrentes pode manter invisível o trabalho preventivo que reduziria essas crises."
+    analysis_lens:
+      reported_fact: "Claire Balcombe publicou em 13 de dezembro um ensaio sobre a pressão operacional no período de Natal; em separado, a Lean Community publicou em 29 de novembro um artigo prático sobre sistemas diários de gestão para reduzir firefighting."
+      source_interpretation: "Balcombe relaciona urgência recorrente a falta de tempo, slack e reconhecimento para prevenção; a Lean Community enfatiza visibilidade, ownership e limites claros para resolver ou escalar problemas sem transferir a responsabilidade."
+      analysis_hypothesis: "O acúmulo de trabalho sem dono descrito pelo Modern COO Benchmark pode ser enfrentado não apenas redistribuindo tarefas, mas tornando explícitos os responsáveis, a autoridade para agir e a capacidade reservada para eliminar causas recorrentes."
+    debate:
+      side_a: "Em momentos de pressão, a intervenção direta da liderança protege clientes e mantém a operação funcionando."
+      side_b: "Se a mesma urgência retorna, premiar a intervenção sem criar espaço para prevenção transforma o líder em gargalo e perpetua o ciclo."
+    evidence:
+      - "Claire Balcombe, 2026-12-13: recomenda registrar problemas recorrentes, corrigir uma causa de cada vez, criar slack e delegar com autoridade; o ensaio cita pesquisas anteriores de Repenning e Sterman (2001) e Perlow (1999), não um novo estudo de 2026."
+      - "Harvey Leach, Lean Community, 2026-11-29: descreve rotina diária com medidas visíveis, ownership, decisão local e critérios de escalonamento; o texto informa que expande um caso publicado no LinkedIn."
+      - "As duas fontes oferecem comentários e práticas, não uma amostra representativa nem confirmação independente das estatísticas do Modern COO Benchmark."
+    possible_angle: "Quando toda lacuna e recorrência volta para operações, a próxima crise pede mais esforço do líder ou um sistema que dê ownership, autoridade e tempo para evitar a repetição?"
+    author_connection: "medium - conecta-se à experiência documentada do autor em liderança de equipes operacionais e tomada de decisão sob pressão, sem inferir que os exemplos das fontes descrevam sua própria operação."
+    scores: {freshness: 8, relevance: 8, debate: 8, evidence: 6, author_fit: 8, originality: 7, linkedin_fit: 7}
+    created_at: 2026-12-17
+    status: clustered
+    diversity:
+      context: [operations_leadership_and_daily_management]
+      mechanism: [recurring_issues_prevention_ownership_and_escalation]
+      actor: [operations_leaders, frontline_teams]
+      change_type: [shift_from_heroic_response_to_preventive_work_design]
+    source_metadata:
+      source_class: practitioner_commentary
+      language: en
+      region: global
+      sponsored: unknown
+      independence_group: claire_balcombe
+    discussion:
+      question: "Quando uma crise operacional se repete, a liderança deve continuar intervindo diretamente para proteger o cliente ou redesenhar o trabalho para reduzir a recorrência?"
+      position_a: "Em momentos de pressão, a intervenção direta da liderança pode proteger clientes e manter a operação funcionando."
+      position_b: "Quando a urgência se repete, premiar a intervenção sem reservar tempo e autoridade para prevenção mantém o líder como gargalo e o ciclo ativo."
+      disagreement: "O conflito não é entre agir e planejar em abstrato; é como equilibrar resposta imediata às exceções com capacidade operacional para eliminar causas recorrentes, sem transferir o risco ao cliente."
+      unanswered_question: "Como distinguir uma exceção que exige escalonamento de um problema recorrente que deveria ter ownership, autoridade de decisão e tempo reservado para correção?"
+      content_opportunity: "A partir da experiência do autor em liderança operacional e decisões sob pressão, explorar como dar resposta rápida sem transformar o líder em ponto único de resolução: tornar recorrências visíveis, definir ownership e limites de escalonamento e reservar capacidade para corrigir causas — sem alegar que isso elimina toda crise."

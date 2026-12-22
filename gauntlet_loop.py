@@ -160,6 +160,26 @@ def validate_review(review):
     if review_scope in {"factual", "editorial", "humanization"} and review.get("decision") == "feedback" and not blocking_feedback:
         errors.append(f"{review_scope} feedback decision requires a required_fix")
 
+    if not errors and review_scope == "factual" and isinstance(criteria, dict):
+        score_failures = [name for name in FACTUAL_CRITERIA if criteria[name] < 9]
+        missing_score_fixes = sorted(set(score_failures) - set(blocking_feedback))
+        if missing_score_fixes:
+            errors.append(
+                "failed gate scores require required_fix feedback for each criterion: "
+                + ", ".join(missing_score_fixes)
+            )
+
+    if (
+        not errors
+        and review_scope in {"factual", "editorial", "humanization"}
+        and _number(coverage)
+        and coverage < 0.99
+        and not (set(blocking_feedback) & set(coverage_gaps or []))
+    ):
+        errors.append(
+            "coverage below 0.99 requires required_fix feedback for a declared coverage_gap"
+        )
+
     gate_passed = (
         not errors and _number(coverage) and coverage >= 0.99
         and not quality_feedback and not review.get("hard_failures")

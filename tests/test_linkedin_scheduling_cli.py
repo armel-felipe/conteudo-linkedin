@@ -215,7 +215,7 @@ def test_complete_receipt_accepts_agent_desktop_with_accessibility_evidence(tmp_
     )
     receipt_path = prepare_run(request, run_id="agent-run", runs_dir=tmp_path / "runs")
     complete_receipt(
-        receipt_path,
+        str(receipt_path),
         displayed_timestamp="2026-09-20T10:00 America/Sao_Paulo",
         browser_state={
             "scheduled_list": "confirmed",

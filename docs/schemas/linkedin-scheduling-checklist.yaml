@@ -16,6 +16,6 @@ scheduled_list_confirmed: true
 reschedule_existing_post: false
 timestamp_registered: true
 receipt_valid: true
-requested_timestamp: '2026-12-16T10:00 America/Sao_Paulo'
-displayed_timestamp: '2026-12-16T10:00 America/Sao_Paulo'
+requested_timestamp: '2026-12-29T10:00 America/Sao_Paulo'
+displayed_timestamp: '2026-12-29T10:00 America/Sao_Paulo'
 failure_state: null

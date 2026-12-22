@@ -4,11 +4,12 @@ Fonte única de regras editoriais. As skills e o `AGENTS.md` referenciam este ar
 
 ## 1. Formato
 
-- 1.800–2.500 caracteres / 300–420 palavras como faixa preferencial, nunca como mínimo, máximo ou gate de aprovação.
-- A referência antiga de ~1600 caracteres deixa de funcionar como teto intermediário; versões publicáveis acima de 2.500 são válidas quando contexto ou evidências exigirem.
+- 2.750–3.000 caracteres como faixa-alvo do texto publicável, sem contar o bloco interno de fontes.
+- 2.750 caracteres não é mínimo obrigatório nem gate: não alongar artificialmente um texto completo para alcançar o alvo; abaixo da faixa continua válido quando o argumento está completo.
+- Não cortar contexto, evidência ou ideia central para caber na faixa. Se uma ideia central não couber, apresentar duas opções concretas de corte ao autor.
 - O antigo teto de aproximadamente 1.600 caracteres deixa de funcionar como teto intermediário.
 - Teto absoluto da versão pronta para publicação: 3.000 caracteres de texto, sem contar o bloco interno de fontes.
-- A versão de desenvolvimento não tem teto de caracteres: construir primeiro o argumento e contexto completos; condensar depois, sem cortar silenciosamente uma ideia central. Se ela não couber, apresentar duas opções concretas de corte ao autor.
+- A versão de desenvolvimento não tem teto de caracteres: construir primeiro o argumento e contexto completos; condensar depois, sem cortar silenciosamente uma ideia central.
 - A versão de desenvolvimento é etapa de trabalho, não uma entrega longa adicional por padrão.
 - Formato de publicação: texto + imagem (anexo manual na publicação).
 
@@ -22,7 +23,7 @@ Fonte única de regras editoriais. As skills e o `AGENTS.md` referenciam este ar
 
 **Etapa de desenvolvimento:** depois da pesquisa, montar o raciocínio completo, com contexto e evidências, sem aplicar o limite de 3.000 caracteres. Preservar títulos, ordem, tese e voz do autor por padrão. Revisar o argumento completo antes de decidir o que condensar; não corte silenciosamente uma ideia central.
 
-**Etapa de publicação:** preparar a versão final para LinkedIn, com no máximo 3.000 caracteres de texto; o bloco interno de fontes não entra na contagem. A faixa preferencial de 1.800–2.500 caracteres / 300–420 palavras não bloqueia uma versão mais longa. Informar as nuances ou evidências relevantes que ficaram de fora; se a condensação exigir remover uma ideia central, oferecer duas opções ao autor. Não entregar a versão longa além da final por padrão.
+**Etapa de publicação:** preparar a versão final para LinkedIn buscando 2.750–3.000 caracteres de texto; o bloco interno de fontes não entra na contagem. 2.750 não é mínimo obrigatório: não preencher espaço com repetição ou contexto dispensável, e manter abaixo do alvo quando o texto completo não se beneficia de mais conteúdo. O teto absoluto é 3.000 caracteres. Informar as nuances ou evidências relevantes que ficaram de fora; se a condensação exigir remover uma ideia central, oferecer duas opções ao autor. Não entregar a versão longa além da final por padrão.
 
 No lote de topics, `write-post` faz internamente a versão contextual antes da condensação. Isso não cria stage ou persistência adicional e não altera a seleção `ready_for_research`, a fila congelada ou os checkpoints de `run-editorial-batch`. `critique-post` e as revisões humanas avaliam a versão pronta para publicação.
 

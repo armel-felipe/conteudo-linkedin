@@ -180,6 +180,7 @@ def create_author_topic(
     recent_topics: list[dict],
     conversion_date: date,
     minimum_distance: float = 7.0,
+    revalidate_blocked: bool = False,
 ) -> dict[str, Any]:
     """Persist an explicitly converted author draft as a gated topic record."""
     root_path = Path(root).resolve()
@@ -201,6 +202,7 @@ def create_author_topic(
     topics_dir = root_path / "research" / "topics"
     stored_history = load_topic_history(topics_dir)
     all_topics = [record.topic for record in stored_history.records.values()]
+    blocked_revalidation: dict[str, Any] | None = None
     for existing in all_topics:
         existing_draft = existing.get("draft_file")
         if existing_draft:
@@ -242,6 +244,36 @@ def create_author_topic(
                     ),
                 }
                 if all(existing.get(key) == value for key, value in comparable.items()):
+                    if existing.get("status") == "blocked":
+                        if not revalidate_blocked:
+                            return {
+                                "result": "existing_blocked",
+                                "topic_id": existing["id"],
+                                "topic": existing,
+                                "block_reasons": existing.get("block_reasons", []),
+                            }
+                        previous_reasons = existing.get("block_reasons")
+                        allowed_prefix = "incomplete diversity comparison history:"
+                        if (
+                            not isinstance(previous_reasons, list)
+                            or not previous_reasons
+                            or any(
+                                not isinstance(reason, str)
+                                or not reason.startswith(allowed_prefix)
+                                for reason in previous_reasons
+                            )
+                            or existing.get("gate_revalidation")
+                        ):
+                            raise ValueError(
+                                "blocked author topic may be revalidated only once "
+                                "when its sole blocker was incomplete diversity history"
+                            )
+                        blocked_revalidation = existing
+                        continue
+                    if revalidate_blocked:
+                        raise ValueError(
+                            "--revalidate-blocked requires the matching author topic to be blocked"
+                        )
                     return {"result": "existing_identical", "topic_id": existing["id"], "topic": existing}
                 raise ValueError(f"draft is already linked to a different topic: {existing['id']}")
         elif existing.get("id") == Path(normalized["draft_file"]).stem:
@@ -251,6 +283,9 @@ def create_author_topic(
             if existing.get("origin") == "author_material" and existing.get("draft_file") == normalized["draft_file"]:
                 return {"result": "existing_identical", "topic_id": topic_id, "topic": existing}
             raise ValueError(f"topic id already exists: {topic_id}")
+
+    if revalidate_blocked and blocked_revalidation is None:
+        raise ValueError("--revalidate-blocked requires an existing blocked author topic")
 
     if isinstance(recent_topics, TopicHistory):
         history_issues = recent_topics.issues
@@ -354,6 +389,11 @@ def create_author_topic(
     }
     topic["diversity_score"] = diversity_score
     topic["diversity_gate"] = diversity_gate
+    if blocked_revalidation is not None:
+        topic["gate_revalidation"] = {
+            "revalidated_on": datetime.now(ZoneInfo("America/Sao_Paulo")).date().isoformat(),
+            "previous_block_reasons": blocked_revalidation.get("block_reasons", []),
+        }
     if distance < minimum_distance:
         block_reasons.append("diversity distance below configured minimum")
     topic["status"] = "blocked" if block_reasons else "drafted"
@@ -369,12 +409,32 @@ def create_author_topic(
     entries = document.get("topics", [])
     if not isinstance(entries, list):
         raise ValueError("author-origin conversion requires topics to be a list")
-    if any(isinstance(item, dict) and item.get("id") == topic_id for item in entries):
-        raise ValueError(f"topic id already exists in destination: {topic_id}")
-    document["topics"] = [*entries, topic]
+    matching_indexes = [
+        index for index, item in enumerate(entries)
+        if isinstance(item, dict) and item.get("id") == topic_id
+    ]
+    if blocked_revalidation is not None:
+        if len(matching_indexes) != 1:
+            raise ValueError("blocked author topic is missing or duplicated in destination")
+        index = matching_indexes[0]
+        existing = entries[index]
+        if (
+            existing.get("status") != "blocked"
+            or existing.get("origin") != "author_material"
+            or existing.get("draft_file") != normalized["draft_file"]
+        ):
+            raise ValueError("destination no longer matches the blocked author topic")
+        entries[index] = topic
+        result_status = "revalidated" if topic["status"] == "drafted" else "revalidated_blocked"
+        document["topics"] = entries
+    else:
+        if matching_indexes:
+            raise ValueError(f"topic id already exists in destination: {topic_id}")
+        document["topics"] = [*entries, topic]
+        result_status = "blocked" if topic["status"] == "blocked" else "created"
     _atomic_write_yaml(topic_file, document)
     return {
-        "result": "blocked" if topic["status"] == "blocked" else "created",
+        "result": result_status,
         "topic_id": topic_id,
         "topic": topic,
         "block_reasons": topic.get("block_reasons", []),
@@ -391,6 +451,7 @@ def _load_recent_topics(topics_dir: Path) -> TopicHistory:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Create a gated author-origin topic.")
     parser.add_argument("--confirm-conversion", action="store_true")
+    parser.add_argument("--revalidate-blocked", action="store_true")
     parser.add_argument("--root", type=Path, default=ROOT)
     parser.add_argument("--conversion-date")
     args = parser.parse_args(argv)
@@ -416,13 +477,14 @@ def main(argv: list[str] | None = None) -> int:
             recent_topics=recent_topics,
             conversion_date=conversion_date,
             minimum_distance=minimum_distance,
+            revalidate_blocked=args.revalidate_blocked,
         )
     except (OSError, ValueError, PermissionError, json.JSONDecodeError, TypeError) as error:
         parser.error(str(error))
     print(f"{result['result']}: {result['topic_id']}")
     if result.get("block_reasons"):
         print("blockers: " + "; ".join(result["block_reasons"]))
-    return 0 if result["result"] in {"drafted", "existing_identical"} else 1
+    return 0 if result["result"] in {"drafted", "created", "revalidated", "existing_identical"} else 1
 
 
 if __name__ == "__main__":

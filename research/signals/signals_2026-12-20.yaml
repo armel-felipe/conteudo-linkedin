@@ -1,0 +1,120 @@
+research_coverage:
+  runs:
+    - run_id: run_20261220_001
+      as_of: 2026-12-20
+      window_start: 2026-11-20
+      window_end: 2026-12-20
+      locale:
+        primary_language: en
+        target_region: global
+        additional_languages: [pt-BR]
+      planned_queries:
+        - {query: "operations leadership frontline accountability delegation workload", tool: last30days, providers: [arxiv, grounding, hackernews, linkedin, reddit], language: en, region: global, purpose: supporting}
+        - {query: "last mile delivery service recovery customer complaints reliability", tool: last30days, providers: [arxiv, grounding, hackernews, linkedin, reddit], language: en, region: global, purpose: supporting}
+        - {query: "iFood 99Food Keeta restaurantes entregadores comissões mercado Brasil", tool: last30days, providers: [arxiv, grounding, hackernews, linkedin, reddit], language: pt-BR, region: BR, purpose: supporting}
+        - {query: "AI adoption pilot production operating model human oversight failures", tool: last30days, providers: [arxiv, grounding, hackernews, linkedin, reddit], language: en, region: global, purpose: supporting}
+        - {query: "2026 restaurant delivery shared kitchen production line peak capacity quality independent evidence", tool: host_search, providers: [], language: pt-BR, region: BR, purpose: disconfirming, category: reports}
+      executed_queries:
+        - {query: "operations leadership frontline accountability delegation workload", tool: last30days, providers: [reddit, tiktok, instagram, youtube, hackernews, github, digg, arxiv, techmeme, grounding, linkedin], language: en, region: global, purpose: supporting}
+        - {query: "last mile delivery service recovery customer complaints reliability", tool: last30days, providers: [reddit, tiktok, instagram, youtube, hackernews, github, digg, arxiv, techmeme, grounding, linkedin], language: en, region: global, purpose: supporting}
+        - {query: "site:cbs.dk \"Late deliveries and unfriendly drivers cost online retailers stars\"", tool: host_search, providers: [], language: en, region: global, purpose: supporting, category: news}
+        - {query: "site:abrasel.com.br 2026 \"78%\" cozinhas delivery salão pesquisa 1.710", tool: host_search, providers: [], language: pt-BR, region: BR, purpose: supporting, category: reports}
+        - {query: "site:valorinternational.globo.com 2026 99Food Keeta expansion cities Brazil restaurant delivery market commissions", tool: host_search, providers: [], language: en, region: BR, purpose: disconfirming, category: news}
+        - {query: "2026 restaurant delivery shared kitchen separate production dining room quality peak demand study Brazil counterpoint", tool: host_search, providers: [], language: en, region: BR, purpose: disconfirming, category: reports}
+        - {query: "2026 proactive delivery delay notification customer experience study third party courier inoculation messages Journal of Service Research DOI", tool: host_search, providers: [], language: en, region: global, purpose: supporting, category: reports}
+      route_status:
+        - {tool: last30days, provider: grounding, status: partial}
+        - {tool: last30days, provider: linkedin, status: partial}
+        - {tool: last30days, provider: hackernews, status: partial}
+        - {tool: last30days, provider: reddit, status: partial}
+        - {tool: last30days, provider: arxiv, status: partial}
+        - {tool: last30days, provider: tiktok, status: partial}
+        - {tool: last30days, provider: instagram, status: partial}
+        - {tool: last30days, provider: youtube, status: partial}
+        - {tool: last30days, provider: github, status: partial}
+        - {tool: last30days, provider: digg, status: partial}
+        - {tool: last30days, provider: techmeme, status: partial}
+        - {tool: host_search, provider: unknown, category: news, status: used}
+        - {tool: host_search, provider: unknown, category: reports, status: partial}
+      manual_categories_used: [news, reports]
+      unavailable_categories: []
+      coverage_gaps:
+        - "O plano do Last30Days foi reduzido pelo planejador a duas subconsultas; as consultas de food delivery no Brasil e IA aplicada planejadas não foram executadas nessa rota."
+        - "O Last30Days reportou duas subconsultas, mas o resultado disponível não permite confirmar cobertura completa nem resultados úteis por provider; por isso as rotas estão marcadas como partial."
+        - "A busca manual localizou evidência primária da Abrasel sobre capacidade de cozinhas, mas não uma medição independente. A pesquisa foi encomendada pela 99Food, usa associados da Abrasel e não é probabilística; republicações não são corroboradores independentes."
+        - "A busca manual foi dirigida a dois candidatos para reposição, não uma varredura ampla de 20-50 sinais; os resultados não sustentaram mais candidatos distintos com evidência suficiente nesta execução."
+signals:
+  - id: signal_20261220_002
+    title: "Aviso antecipado pode amortecer o efeito de falhas na última milha"
+    pillars: [logistica_last_mile_cx]
+    source:
+      type: article
+      publisher: Copenhagen Business School
+      url: "https://www.cbs.dk/en/latest/late-deliveries-and-unfriendly-drivers-cost-online-retailers-stars"
+      published_at: 2026-12-18
+    observation: "Uma divulgação da Copenhagen Business School relata que avisos prévios sobre possíveis atrasos podem melhorar a experiência e as avaliações de varejistas online."
+    analysis_lens:
+      reported_fact: "A notícia da CBS descreve análise de 35.822 avaliações de 28 varejistas e experimentos; um experimento com 276 participantes encontrou avaliações mais favoráveis após uma mensagem que avisava sobre possíveis problemas de entrega."
+      source_interpretation: "A escola interpreta a comunicação preventiva como forma de reduzir o impacto de falhas que podem ocorrer fora do controle direto do varejista; também relata que a terceirização pode amortecer parte do efeito negativo de experiências ruins."
+      analysis_hypothesis: "Na última milha, avisar antes da falha pode reduzir surpresa e dano reputacional, mas não substitui confiabilidade nem resolve a entrega atrasada."
+    debate:
+      side_a: "Avisar sobre um problema que talvez não aconteça pode chamar atenção para a falha e tornar o cliente mais crítico."
+      side_b: "Um aviso útil e antecipado pode calibrar expectativas e reduzir a reação negativa, mesmo sem eliminar a falha operacional."
+    evidence:
+      - "CBS, 2026-12-18: análise de 35.822 avaliações de 28 varejistas; experiências ruins de entrega se associaram a notas menores para o varejista."
+      - "CBS, 2026-12-18: experimento descrito com 276 participantes indicou que uma mensagem antecipando possíveis problemas melhorou a forma como participantes avaliaram o varejista."
+      - "Funke, Walsh e Schäfers, Journal of Service Research, publicado online em 2026-08-09, DOI 10.1177/10946705261464334: quatro experimentos e análise de mais de 35 mil avaliações; mensagens de inoculação podem mitigar efeitos negativos sobre o boca a boca. A evidência é de varejo online, não uma medição direta do mercado brasileiro."
+      - "A recomendação citada pela CBS de internalizar entregas em áreas locais é uma interpretação cautelosa do pesquisador, não resultado geral demonstrado para todos os varejistas."
+    possible_angle: "Quando uma entrega pode atrasar, comunicar o risco é recuperação de serviço ou apenas gestão de expectativa? O que o aviso não consegue corrigir?"
+    author_connection: "strong - relaciona-se à experiência documentada do autor com last mile, prazo, confiabilidade, promessa ao cliente, atendimento e SLA."
+    scores: {freshness: 9, relevance: 9, debate: 8, evidence: 9, author_fit: 9, originality: 8, linkedin_fit: 9}
+    created_at: 2026-12-20
+    status: clustered
+    diversity:
+      context: [online_retail_delivery_experience]
+      mechanism: [proactive_delay_notification_and_courier_service_design]
+      actor: [customers, online_retailers]
+      change_type: [expectation_management_and_reputation_recovery]
+    source_metadata:
+      source_class: academic_research_coverage
+      language: en
+      region: global
+      sponsored: false
+      independence_group: cbs_journal_of_service_research_study
+  - id: signal_20261220_003
+    title: "Delivery representa vendas, mas cozinhas compartilhadas relatam saturação no pico"
+    pillars: [food_delivery]
+    source:
+      type: report
+      publisher: Abrasel
+      url: "https://abrasel.com.br/noticias/noticias/aplicativos-geram-58-das-vendas-por-delivery-mas-operacao-fisica-dos-restaurantes-nao-acompanha-avanco-digital/"
+      published_at: 2026-09-16
+    observation: "Levantamento da Abrasel, encomendado pela 99Food, relata que a produção de salão e delivery frequentemente disputa a mesma linha de cozinha e que alguns estabelecimentos percebem perda de qualidade no pico."
+    analysis_lens:
+      reported_fact: "A Abrasel informa que sua pesquisa de agosto de 2026 ouviu 1.710 empresários associados; 78% dos respondentes usavam a mesma linha de produção para salão e delivery, 33% apresentavam sinais de saturação e 35% relatavam perda de qualidade nos horários de maior movimento."
+      source_interpretation: "A entidade atribui o gargalo à expansão do canal sem redesenho equivalente da operação física e aponta planejamento manual como prática frequente."
+      analysis_hypothesis: "Parte do crescimento do delivery pode estar limitada menos pela demanda do que pelo desenho do fluxo, capacidade de pico e coordenação entre canais."
+    debate:
+      side_a: "Mais pedidos de aplicativos ampliam alcance e receita sem exigir que cada restaurante construa uma operação separada."
+      side_b: "Quando salão e delivery disputam capacidade no pico, crescimento do canal pode degradar qualidade e pressionar a operação; volume por si só não prova capacidade sustentável."
+    evidence:
+      - "Abrasel, 2026-09-16: pesquisa encomendada pela 99Food e realizada em agosto com 1.710 empresários associados; 78% informaram usar a mesma linha para pedidos do salão e delivery."
+      - "Abrasel, 2026-09-16: 33% dos respondentes apresentavam sinais de saturação simultânea; 35% relataram perda de qualidade em horários de maior movimento, com delivery como canal mais afetado."
+      - "Limitação declarada pela Abrasel: a amostra é composta por associados e não é probabilística; os resultados refletem os respondentes e não podem ser projetados para todo o setor."
+      - "Busca por contraponto encontrou republicações dos mesmos números, mas nenhuma medição independente; elas não foram tratadas como confirmação."
+    possible_angle: "A próxima restrição do delivery de restaurantes pode estar dentro da cozinha: como planejar pico e proteger a qualidade antes de comprar mais demanda?"
+    author_connection: "strong - conecta-se diretamente à experiência documentada do autor em food delivery, operações, produtividade, escala, consistência e experiência do cliente."
+    scores: {freshness: 7, relevance: 10, debate: 8, evidence: 7, author_fit: 10, originality: 8, linkedin_fit: 9}
+    created_at: 2026-12-20
+    status: clustered
+    diversity:
+      context: [restaurant_delivery_production_capacity]
+      mechanism: [shared_kitchen_line_and_manual_peak_planning]
+      actor: [restaurants]
+      change_type: [delivery_channel_growth_exposes_peak_capacity_and_quality_constraint]
+    source_metadata:
+      source_class: sponsored_survey
+      language: pt-BR
+      region: BR
+      sponsored: true
+      independence_group: abrasel_99food_survey_2026

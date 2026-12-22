@@ -291,7 +291,7 @@ def complete_receipt(
     audit_receipt = {field: receipt[field] for field in AUDIT_RECEIPT_FIELDS if field != "timestamp_registered"}
     audit_receipt["timestamp_registered"] = "pass"
     validate_receipt(audit_receipt)
-    receipt_path.with_name("audit-receipt.yaml").write_text(
+    path.with_name("audit-receipt.yaml").write_text(
         yaml.safe_dump(audit_receipt, sort_keys=False, allow_unicode=True),
         encoding="utf-8",
     )

@@ -1,0 +1,58 @@
+topics:
+- id: topic_author_20261218_trabalho_sem_dono_firefighting_e_tempo_estrategico_em_operacoes
+  origin: author_material
+  title: Trabalho sem dono, firefighting e tempo estratégico em operações
+  pillars:
+  - lideranca_operacoes
+  signals:
+  - signal_20261203_007
+  central_question: Quando trabalho sem dono cai em operações, quem decide o que sai
+    da fila e como a capacidade liberada por IA será usada?
+  possible_thesis: O benchmark mostra a tensão entre absorver trabalho sem dono, apagar
+    incêndios e abrir espaço para estratégia. Adotar IA não garante que a capacidade
+    eventualmente liberada seja protegida para esse fim.
+  author_connection: A reação conecta-se à experiência documentada do autor como diretor
+    de operações, sem tratar a amostra da pesquisa como representativa da sua experiência
+    nem atribuir a ele fatos não fornecidos.
+  novelty:
+    verdict: revisited
+    vs_published:
+    - topic_20261001_04
+    delta: Benchmark de 2026 com dados de autorrelato sobre trabalho sem dono, firefighting,
+      desejo de tempo estratégico e prioridade versus adoção de IA. O topic publicado
+      anterior trata de sinais antecipados de falhas logísticas e autoridade para
+      agir antes de o indicador de atraso piorar; esta proposta trata do escopo da
+      função, demandas concorrentes e alocação de eventual capacidade de IA.
+  diversity:
+    context:
+    - operations_leadership_benchmark_and_AI_adoption
+    mechanism:
+    - default_ownership_of_unclaimed_work_and_capacity_capture
+    actor:
+    - operations_leaders_managers_and_teams
+    change_type:
+    - protecting_strategic_time_and_allocating_AI_capacity
+  draft_file: content/published/signal_20261203_007-draft-provisional.md
+  evidence_brief: research/briefs/author_material_signal_20261203_007.md
+  source_signal_id: signal_20261203_007
+  diversity_score:
+    distance_from_recent_topics: 8.5
+    closest_topics: &id001
+    - topic_20261001_04
+    overlap: &id002
+    - actor
+    explanation: 'Sobreposição recente em: actor.'
+  diversity_gate:
+    decision: pass
+    minimum_distance: 7.0
+    distance: 8.5
+    history_issues: []
+    distance_from_recent_topics: 8.5
+    closest_topics: *id001
+    overlap: *id002
+    explanation: 'Sobreposição recente em: actor.'
+  gate_revalidation:
+    revalidated_on: '2026-12-18'
+    previous_block_reasons:
+    - 'incomplete diversity comparison history: topic_20261001_02, topic_20261001_06'
+  status: published

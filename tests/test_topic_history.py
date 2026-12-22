@@ -167,3 +167,23 @@ def test_published_archive_diversity_inventory():
     }
     missing = {topic_id: dimensions for topic_id, dimensions in missing.items() if dimensions}
     assert missing == {}
+
+
+def test_archived_candidates_have_complete_diversity_dimensions():
+    repository_topics = Path(__file__).resolve().parents[1] / "research" / "topics"
+    history = load_topic_history(repository_topics)
+    candidates = {
+        topic_id: record
+        for topic_id, record in history.records.items()
+        if record.topic.get("status") == "candidate"
+    }
+    missing = {
+        topic_id: [
+            dimension
+            for dimension in DIMENSIONS
+            if "unknown" in normalize_diversity(record.topic.get("diversity"))[dimension]
+        ]
+        for topic_id, record in candidates.items()
+    }
+    missing = {topic_id: dimensions for topic_id, dimensions in missing.items() if dimensions}
+    assert missing == {}

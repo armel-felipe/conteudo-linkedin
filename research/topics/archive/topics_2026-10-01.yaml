@@ -48,6 +48,16 @@ topics:
     entre si?
   possible_thesis: Quando agentes acessam dados, coordenam ações e atravessam fronteiras de segurança, identidade,
     trilha de ação e isolamento deixam de ser detalhes técnicos e viram condição de confiança operacional.
+  diversity:
+    context:
+    - conversational_ai_agents_and_multi_agent_infrastructure
+    mechanism:
+    - agent_identity_privacy_audit_trails_and_isolation
+    actor:
+    - conversational_ai_agents
+    - platform_owners_and_security_operators
+    change_type:
+    - model_intelligence_to_identity_and_boundary_controls
   author_connection: medium
   novelty:
     verdict: revisited
@@ -197,6 +207,17 @@ topics:
   central_question: Onde a automação melhora a experiência e onde ela destrói o vínculo com o produto real?
   possible_thesis: Automação de experiência só gera valor quando respeita a realidade da operação; imagem sintética,
     interface conveniente ou atualização remota não compensam quando o cliente perde confiança no que recebeu.
+  diversity:
+    context:
+    - consumer_food_products_and_automated_experience_design
+    mechanism:
+    - synthetic_food_representation_ai_ordering_and_connected_device_updates
+    actor:
+    - restaurants_and_food_service_platforms
+    - consumers
+    - connected_product_manufacturers
+    change_type:
+    - aligning_automated_experience_with_real_product_and_service_outcomes
   author_connection: medium
   novelty:
     verdict: new

@@ -23,7 +23,7 @@ description: Aplica li-human-pt uma vez e faz correções pontuais guiadas por r
 - `artifact_path` é o caminho do texto refinado e `cycle` é o ciclo recebido do runtime.
 
 ## Contrato
-- A faixa preferencial de 1.800–2.500 caracteres / 300–420 palavras não é mínimo nem gate.
+- A faixa-alvo é 2.750–3.000 caracteres de texto publicado; 2.750 não é mínimo obrigatório nem gate. Não alongar artificialmente texto completo.
 - Somente a versão pronta para publicação tem teto absoluto de 3.000 caracteres de texto publicado, sem o bloco interno de fontes.
 - Fontes intactas (mesmas do texto base).
 - Sem credenciais em chat, arquivos, banco ou commits.

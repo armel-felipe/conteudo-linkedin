@@ -255,6 +255,107 @@ def test_author_topic_is_idempotent_for_the_same_draft(tmp_path):
     assert len(yaml.safe_load(original)["topics"]) == 1
 
 
+def test_author_topic_revalidates_only_after_incomplete_history_is_repaired(tmp_path):
+    _, _, topics_file, _ = make_inputs(tmp_path)
+    history_file = tmp_path / "research" / "topics" / "topics_2026-10-01.yaml"
+    history_file.write_text(
+        yaml.safe_dump(
+            {
+                "topics": [
+                    {
+                        "id": "topic_old_candidate",
+                        "title": "Old candidate",
+                        "status": "candidate",
+                        "central_question": "What changed?",
+                        "possible_thesis": "A distinct mechanism changed.",
+                    }
+                ]
+            },
+            allow_unicode=True,
+            sort_keys=False,
+        ),
+        encoding="utf-8",
+    )
+    request = request_for("content/drafts/author-source.md", "research/briefs/evidence.md")
+    kwargs = {
+        "root": tmp_path,
+        "topics_file": topics_file,
+        "conversion_date": date(2026, 10, 30),
+    }
+
+    first = create_author_topic(
+        request,
+        recent_topics=_load_recent_topics(history_file.parent),
+        **kwargs,
+    )
+    assert first["result"] == "blocked"
+    assert first["block_reasons"] == [
+        "incomplete diversity comparison history: topic_old_candidate"
+    ]
+    blocked_bytes = topics_file.read_bytes()
+    repeated = create_author_topic(
+        request,
+        recent_topics=_load_recent_topics(history_file.parent),
+        **kwargs,
+    )
+    assert repeated["result"] == "existing_blocked"
+    assert topics_file.read_bytes() == blocked_bytes
+
+    historical = yaml.safe_load(history_file.read_text(encoding="utf-8"))
+    historical["topics"][0]["diversity"] = {
+        "context": ["global_retail_inventory"],
+        "mechanism": ["inventory_proximity"],
+        "actor": ["retailers"],
+        "change_type": ["business_model_shift"],
+    }
+    history_file.write_text(
+        yaml.safe_dump(historical, allow_unicode=True, sort_keys=False),
+        encoding="utf-8",
+    )
+
+    retried = create_author_topic(
+        request,
+        recent_topics=_load_recent_topics(history_file.parent),
+        revalidate_blocked=True,
+        **kwargs,
+    )
+
+    stored = yaml.safe_load(topics_file.read_text(encoding="utf-8"))
+    topic = stored["topics"][0]
+    assert retried["result"] == "revalidated"
+    assert topic["status"] == "drafted"
+    assert topic["gate_revalidation"]["previous_block_reasons"] == first["block_reasons"]
+    assert topic["diversity_gate"]["decision"] == "pass"
+    assert len(stored["topics"]) == 1
+
+
+def test_author_topic_cannot_revalidate_a_diversity_rejection(tmp_path):
+    _, _, topics_file, _ = make_inputs(tmp_path)
+    request = request_for(
+        "content/drafts/author-source.md",
+        "research/briefs/evidence.md",
+        diversity={
+            "context": ["retail_delivery"],
+            "mechanism": ["inventory_proximity"],
+            "actor": ["merchant"],
+            "change_type": ["business_model_shift"],
+        },
+    )
+    kwargs = {
+        "root": tmp_path,
+        "topics_file": topics_file,
+        "recent_topics": [recent_topic()],
+        "conversion_date": date(2026, 10, 30),
+    }
+    first = create_author_topic(request, **kwargs)
+    blocked_bytes = topics_file.read_bytes()
+
+    assert first["result"] == "blocked"
+    with pytest.raises(ValueError, match="only once when its sole blocker was incomplete diversity history"):
+        create_author_topic(request, revalidate_blocked=True, **kwargs)
+    assert topics_file.read_bytes() == blocked_bytes
+
+
 def test_author_topic_does_not_overwrite_a_conflicting_id(tmp_path):
     draft, _, topics_file, _ = make_inputs(tmp_path)
     request = request_for("content/drafts/author-source.md", "research/briefs/evidence.md")

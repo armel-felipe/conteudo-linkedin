@@ -361,6 +361,13 @@ signals:
     debate: {side_a: "A capacidade transversal de operações ajuda a resolver lacunas e manter o negócio funcionando.", side_b: "Absorver trabalho sem mandato ou retirada de prioridades pode tornar a função responsável por resultados sem controlar a demanda."}
     evidence: ["A pesquisa abrangeu 271 líderes internos e 22 operadores fracionários, recrutados pelas redes da Vestd e da Operations Nation.", "A amostra é majoritariamente britânica e inclui 58% de organizações com menos de 51 pessoas; os autores dizem que não é um censo da profissão.", "O material é patrocinado/produzido pela Vestd em parceria com a Operations Nation e inclui chamada comercial da Vestd."]
     possible_angle: "Quando toda lacuna acaba na mesa de operações, isso é flexibilidade organizacional ou falta de decisão sobre quem deve ser dono do trabalho?"
+    discussion:
+      question: "Como a área de operações pode responder a lacunas entre equipes sem se tornar a dona permanente de todo trabalho que não tem responsável claro?"
+      position_a: "A capacidade transversal de operações permite preencher lacunas, coordenar áreas e manter o negócio funcionando enquanto a organização se adapta."
+      position_b: "Quando operações absorve demandas sem mandato, autoridade ou capacidade adicional, a área pode responder por resultados que não controla e perder tempo de planejamento estratégico."
+      disagreement: "O conflito é entre continuidade e flexibilidade no curto prazo e clareza de responsabilidade, autoridade e capacidade sustentável no longo prazo."
+      unanswered_question: "Que critérios ajudam a distinguir uma intervenção temporária de operações de uma transferência permanente de responsabilidade — e quem decide quando a demanda deve ser priorizada, financiada ou devolvida à área de origem?"
+      content_opportunity: "A partir da experiência do autor em liderança de operações, explorar como tornar visíveis as lacunas de ownership sem transformar priorização em simples recusa: explicitar responsável, autoridade, capacidade e o que será despriorizado. A pesquisa serve como ponto de partida, não como retrato universal nem como prova sobre a experiência do autor."
     author_connection: "medium - relaciona-se à experiência documentada como diretor de operações, sem inferir que a amostra represente a experiência do autor."
     scores: {freshness: 8, relevance: 8, debate: 7, evidence: 7, author_fit: 8, originality: 7, linkedin_fit: 7}
     created_at: 2026-12-03

@@ -1,0 +1,195 @@
+topics:
+  - id: topic_20261222_01
+    title: "AI Hulud leva a supply chain até as configurações que agentes carregam"
+    pillars:
+      - ia_aplicada
+      - riscos_compliance_resiliencia
+    signals:
+      - signal_20261222_001
+    central_question: "Como uma equipe deve avaliar repositórios confiáveis quando arquivos de configuração de agentes podem executar código ao abrir um projeto?"
+    possible_thesis: "O AI Hulud desloca a superfície de supply chain para configurações que agentes carregam automaticamente em repositórios confiáveis. Revisar hooks, regras e workflows como código passa a ser parte da proteção; a contagem de repositórios atingidos, porém, não prova execução ou exfiltração em cada caso."
+    author_connection: medium
+    novelty:
+      verdict: revisited
+      vs_published:
+        - topic_20260923_05
+      delta: "O tema publicado tratou da capacidade ofensiva da IA e da aceleração do ciclo entre ameaça e defesa. AI Hulud é um caso posterior de campanha que usa configurações carregadas por agentes e workflows em repositórios confiáveis para executar malware, deslocando o vetor de entrada de pacotes e geração de exploits para arquivos de configuração do projeto."
+      new_case: "A AIR Research Lab publicou em 10/12/2026 uma análise de AI Hulud, campanha que plantou configurações de agentes e workflows maliciosos em centenas de repositórios."
+    diversity:
+      context:
+        - coding_agent_repository_supply_chain
+      mechanism:
+        - auto_loaded_agent_configuration_and_credential_stealer
+      actor:
+        - ai_agents
+        - threat_actors
+        - repository_owners
+      change_type:
+        - supply_chain_entry_moves_to_agent_configuration
+    diversity_score:
+      distance_from_recent_topics: 8.5
+      closest_topics:
+        - topic_20261014_05
+        - topic_20261014_207
+        - topic_20261109_01
+        - topic_20261109_02
+        - topic_20261109_03
+        - topic_20261109_08
+        - topic_20261221_01
+        - topic_author_20261115_a_ia_muda_a_estrutura_das_organizacoes_nao_so_as_tarefas
+        - topic_author_20261213_a_ia_no_meu_ano_ferramentas_modelos_e_organizacao_do_trabalho
+      overlap:
+        - actor
+      explanation: "Compartilha o ator amplo de agentes e ameaças, mas o contexto de confiança em repositório, o mecanismo de configuração autoexecutável e a mudança do vetor de supply chain diferem de tópicos anteriores sobre exploração por IA, permissões e governança de runtime."
+    diversity_gate:
+      decision: pass
+      minimum_distance: 7.0
+      distance: 8.5
+      closest_topics:
+        - topic_20261014_05
+        - topic_20261014_207
+        - topic_20261109_01
+        - topic_20261109_02
+        - topic_20261109_03
+        - topic_20261109_08
+        - topic_20261221_01
+        - topic_author_20261115_a_ia_muda_a_estrutura_das_organizacoes_nao_so_as_tarefas
+        - topic_author_20261213_a_ia_no_meu_ano_ferramentas_modelos_e_organizacao_do_trabalho
+      overlap:
+        - actor
+      explanation: "A coincidência controlada é o ator amplo de agentes. O mecanismo específico é a execução de configuração maliciosa em repositório confiável, diferente de autonomia em runtime, geração de exploits ou controle de acesso."
+    scores:
+      freshness: 10
+      relevance: 9
+      debate: 8
+      evidence: 7
+      author_fit: 7
+      originality: 8
+      linkedin_fit: 8
+      distance_from_recent_topics: 8.5
+      total: 82.75
+    status: ready_for_research
+
+  - id: topic_20261222_03
+    title: "Licenciar a última milha muda quem responde pelo trabalho terceirizado"
+    pillars:
+      - logistica_last_mile_cx
+      - lideranca_operacoes
+      - riscos_compliance_resiliencia
+    signals:
+      - signal_20261222_003
+    central_question: "Quem deve responder por segurança e condições de trabalho quando a empresa que define rotas e metas opera por meio de carriers e subcontratados?"
+    possible_thesis: "A Introduction 518-A de Nova York tenta aproximar responsabilidade e controle: exige licença para certos operadores de last mile e permite emprego direto, common carriers ou carriers genuinamente independentes, com regras de treinamento e proteção. A associação de carriers aponta custos e restrições para pequenas transportadoras; além disso, a maior parte da lei ainda depende da assinatura do prefeito e do cronograma de implementação."
+    author_connection: strong
+    novelty:
+      verdict: new
+      vs_published: []
+      new_case: "O Conselho Municipal de Nova York aprovou a Introduction 518-A em 17/12/2026; em 22/12, o Legistar indicava o texto no gabinete do prefeito aguardando assinatura."
+    diversity:
+      context:
+        - outsourced_parcel_delivery_labor_and_safety
+      mechanism:
+        - facility_licensing_and_direct_or_genuinely_independent_carrier_requirements
+      actor:
+        - delivery_platforms
+        - couriers
+        - municipal_regulators
+        - carriers
+      change_type:
+        - subcontracting_accountability_and_worker_safety_rules
+    diversity_score:
+      distance_from_recent_topics: 8.5
+      closest_topics:
+        - topic_20261022_01
+        - topic_20261022_02
+        - topic_20261022_04
+        - topic_20261022_05
+        - topic_20261022_06
+        - topic_20261109_04
+        - topic_20261109_10
+        - topic_20261203_02
+        - topic_20261216_08
+      overlap:
+        - actor
+      explanation: "Compartilha entregadores ou operadores como atores, mas o contexto de regulação de centros de encomendas, o licenciamento e a definição de carrier independente diferem de promessa ao cliente, expansão de plataforma e automação urbana."
+    diversity_gate:
+      decision: pass
+      minimum_distance: 7.0
+      distance: 8.5
+      closest_topics:
+        - topic_20261022_01
+        - topic_20261022_02
+        - topic_20261022_04
+        - topic_20261022_05
+        - topic_20261022_06
+        - topic_20261109_04
+        - topic_20261109_10
+        - topic_20261203_02
+        - topic_20261216_08
+      overlap:
+        - actor
+      explanation: "A sobreposição é o ator amplo de entregadores e operadores. O mecanismo de licenciamento e accountability de subcontratação e o tipo de mudança regulatória diferem dos temas de serviço, expansão, programas para parceiros e automação."
+    scores:
+      freshness: 10
+      relevance: 9
+      debate: 9
+      evidence: 9
+      author_fit: 9
+      originality: 8
+      linkedin_fit: 9
+      distance_from_recent_topics: 8.5
+      total: 89.75
+    status: ready_for_research
+
+  - id: topic_20261222_04
+    title: "A IA pode aumentar produtividade e adicionar fricção à linha de frente"
+    pillars:
+      - ia_aplicada
+      - lideranca_operacoes
+      - futuro_do_trabalho
+    signals:
+      - signal_20261222_004
+    central_question: "Como medir o efeito da IA na linha de frente quando trabalhadores relatam ganhos de produtividade e, ao mesmo tempo, novas dificuldades?"
+    possible_thesis: "Os resultados da UKG sugerem que produtividade e fricção podem coexistir: 77% dos trabalhadores pesquisados dizem que a IA aumentou sua produtividade, mas 65% selecionaram ao menos uma dificuldade. A avaliação da liderança não substitui a experiência de quem executa o trabalho; como o estudo é patrocinado pela fornecedora e compara perguntas diferentes, ele indica um problema a medir, não prova causalidade nem resultado brasileiro."
+    author_connection: strong
+    novelty:
+      verdict: new
+      vs_published: []
+      new_case: "A UKG divulgou em 07/12/2026 resultados da Global Frontline Study sobre IA, produtividade percebida e dificuldades relatadas por trabalhadores."
+    diversity:
+      context:
+        - frontline_employee_ai_experience
+      mechanism:
+        - executive_assessment_compared_with_worker_reported_productivity_and_friction
+      actor:
+        - frontline_workers
+        - workforce_executives
+      change_type:
+        - ai_adoption_assessed_by_productivity_and_workload_together
+    diversity_score:
+      distance_from_recent_topics: 8.5
+      closest_topics:
+        - topic_20261216_04
+      overlap:
+        - actor
+      explanation: "Compartilha trabalhadores da linha de frente como ator com temas de autonomia e delegação, mas o contexto de adoção de IA e o mecanismo de percepção executiva versus produtividade e fricção relatadas são diferentes."
+    diversity_gate:
+      decision: pass
+      minimum_distance: 7.0
+      distance: 8.5
+      closest_topics:
+        - topic_20261216_04
+      overlap:
+        - actor
+      explanation: "A coincidência é o ator amplo de trabalhadores e gestores. O tema não repete desenho de direitos de decisão nem projeções de emprego: trata da medição de produtividade e fricção na adoção de IA, com ressalvas sobre método e patrocínio."
+    scores:
+      freshness: 10
+      relevance: 9
+      debate: 9
+      evidence: 8
+      author_fit: 9
+      originality: 8
+      linkedin_fit: 9
+      distance_from_recent_topics: 8.5
+      total: 88.75
+    status: ready_for_research

@@ -34,17 +34,24 @@ flowchart TD
         BATCH --> R --> BG --> W --> CG --> H --> Q2
     end
 
-    AUTHOR[develop-author-material<br/>Modo A / Modo B]
-    CONVERT{Modo A + pedido explícito<br/>para virar post?}
-    TEMP[Resposta ou draft autoral salvo<br/>sem topic]
+    AUTHOR[develop-author-material<br/>Modo A / Modo B / Modo C]
+    CONVERT{Modo A: converter e salvar;<br/>Modo C: pedido explícito<br/>para transformar a reação em post e salvar?}
+    TEMP[Resposta conversacional<br/>sem topic/post persistido]
     AUTHOR --> CONVERT
     CONVERT -->|não / Modo B| TEMP
     AG[Novelty + diversity<br/>fail-closed; sem keyword discovery]
     AT[Topic origin author_material<br/>drafted + draft_file; sem backlog]
     BLOCKED[Topic bloqueado<br/>QA/agendamento não elegíveis]
-    CONVERT -->|sim, após Modo A| AG
+    CONVERT -->|sim, após Modo A ou C| AG
     AG -->|passa| AT
     AG -->|falha| BLOCKED
+
+    SIGNAL_DISCUSSION[Pedido explícito para<br/>analisar o debate de um signal]
+    DISCUSS[analyze-discussions<br/>um signal + histórico pertinente]
+    DISCUSSION[(discussion anexada<br/>ao signal)]
+    SIGNAL_REACTION[Pedido explícito para<br/>reagir ao signal]
+    SIGNAL_DISCUSSION --> DISCUSS --> DISCUSSION
+    SIGNAL_REACTION --> AUTHOR
 
     subgraph B25[Bloco 2.5 — QA]
         QA{Decisão humana sobre o draft}
@@ -88,8 +95,10 @@ flowchart TD
     STOP([stop / fail-closed])
     AUTO[Automação recorrente<br/>não ativa no estado atual]
 
-    START --> D
-    Q1 -->|invocação posterior| BATCH
+    START -->|pedido de descoberta/por leva| D
+    START -->|pedido explícito para analisar o debate| SIGNAL_DISCUSSION
+    START -->|pedido explícito para reagir ao signal| SIGNAL_REACTION
+    Q1 -->|pedido explícito atual de lote| BATCH
     Q2 --> QA
     AT --> Q2
     APPROVE --> OPEN
@@ -148,7 +157,7 @@ O redator não presume que o leitor conhece a fonte ou o caso. Quando disponíve
 
 ## Tamanho e duas entradas do Bloco 2
 
-Desenvolver primeiro o argumento e contexto completos; a faixa preferencial de 1.800–2.500 caracteres / 300–420 palavras não é gate. Só a versão pronta para publicação tem teto absoluto de 3.000 caracteres de texto, sem contar o bloco interno de fontes; o teto intermediário de ~1600 foi removido. Não cortar ideia central silenciosamente: apresentar duas opções ao autor. No `run-editorial-batch`, a versão contextual é interna ao `write-post`, sem novo stage, persistência ou alteração da fila `ready_for_research`/checkpoints; crítica e reviews avaliam a versão publicável. `develop-author-material` atende texto/pergunta fornecidos pelo autor sem selecionar topic ou mexer no backlog; resposta padrão fica na conversa, e artefatos necessários à revisão usam temporários aprovados com `persistence_dir=None` (e `--save-dir` temporário para bruto), removidos ao final.
+Desenvolver primeiro o argumento e contexto completos; buscar 2.750–3.000 caracteres na versão publicável, sem contar o bloco interno de fontes. 2.750 é alvo, não mínimo obrigatório nem gate; não alongar artificialmente texto completo. Só a versão pronta para publicação tem teto absoluto de 3.000 caracteres. Não cortar contexto ou ideia central silenciosamente: apresentar duas opções ao autor quando uma ideia central não couber. No `run-editorial-batch`, a versão contextual é interna ao `write-post`, sem novo stage, persistência ou alteração da fila `ready_for_research`/checkpoints; crítica e reviews avaliam a versão publicável. `develop-author-material` atende texto/pergunta fornecidos pelo autor sem selecionar topic ou mexer no backlog; resposta padrão fica na conversa, e artefatos necessários à revisão usam temporários aprovados com `persistence_dir=None` (e `--save-dir` temporário para bruto), removidos ao final.
 
 ## Modo diversidade do Bloco 1
 

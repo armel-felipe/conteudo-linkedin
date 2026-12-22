@@ -71,6 +71,41 @@ research_coverage:
         - "Last30days retrieved broad, mixed-relevance results in several fronts; only individually source-grounded candidates were retained."
         - "Global English searches do not establish local evidence for every front; Brazil-specific evidence was separately searched for future-of-work and food-delivery."
         - "Counterpoint searches were executed in the last30days plans; for several fronts they returned limited directly relevant material, so single-source candidates remain provisional."
+    - run_id: run_20261220_002
+      topic_id: topic_20261216_06
+      as_of: 2026-12-20
+      window_start: 2026-10-21
+      window_end: 2026-12-20
+      locale:
+        primary_language: en
+        target_region: UK
+        additional_languages: []
+      planned_queries:
+        - {query: "Bank of England PRA FCA effective practices cyber risk resilience management AI recovery environment agents manual fallback immutable backups 2026", tool: last30days, providers: [grounding, linkedin, reddit, hackernews], language: en, region: UK, purpose: supporting}
+        - {query: "Bank of England CP17/26 GC26/9 cyber risk resilience management no new rules existing requirements consultation November 2026", tool: last30days, providers: [grounding, linkedin, reddit, hackernews], language: en, region: UK, purpose: supporting}
+        - {query: "UK financial firms AI cyber resilience guidance non-binding implementation recovery validation manual fallback cost operational burden 2026", tool: last30days, providers: [grounding, linkedin, reddit, hackernews], language: en, region: UK, purpose: disconfirming}
+      executed_queries:
+        - {query: "Bank of England PRA FCA effective practices cyber risk resilience management AI recovery environment agents manual fallback immutable backups 2026", tool: last30days, providers: [grounding, linkedin, reddit, hackernews], language: en, region: UK, purpose: supporting}
+        - {query: "Bank of England CP17/26 GC26/9 cyber risk resilience management no new rules existing requirements consultation November 2026", tool: last30days, providers: [grounding, linkedin, reddit, hackernews], language: en, region: UK, purpose: supporting}
+        - {query: "Bank of England effective practices artificial intelligence cyber resilience non-binding recovery plans manual fallback immutable backups discussion", tool: host_search, providers: [], language: en, region: UK, purpose: supporting, category: news}
+        - {query: "Bank of England CP17/26 GC26/9 consultation impact firms no new rules Freshfields cyber risk resilience 2026", tool: host_search, providers: [], language: en, region: UK, purpose: supporting, category: news}
+        - {query: "UK financial institutions AI cyber resilience recovery plan guidance non-binding industry analysis 2026", tool: host_search, providers: [], language: en, region: UK, purpose: disconfirming, category: news}
+        - {query: "PRA SS1/21 operational resilience recovery plans important business services severe but plausible scenario impact tolerance", tool: host_search, providers: [], language: en, region: UK, purpose: supporting, category: news}
+        - {query: "site:bankofengland.co.uk/prudential-regulation/publication/2026/november/effective-practices-cyber-risk-and-resilience-management-relating-to-artificial-intelligence recovery environment agents service validation manual fallbacks immutable backups non-binding", tool: host_search, providers: [], language: en, region: UK, purpose: supporting, category: news}
+        - {query: "site:bankofengland.co.uk/prudential-regulation/publication/2026/november/cyber-risk-and-resilience-management-consultation-paper CP17/26 no new rules scope consultation deadline February 2027 existing requirements", tool: host_search, providers: [], language: en, region: UK, purpose: supporting, category: news}
+        - {query: "UK regulators cyber risk resilience joint guidance consultation 2026 implementation burden principles based outcomes focused AI effective practices not binding analysis", tool: host_search, providers: [], language: en, region: UK, purpose: disconfirming, category: news}
+        - {query: 'site:bankofengland.co.uk/prudential-regulation/publication/2026/november/effective-practices-cyber-risk-and-resilience-management-relating-to-artificial-intelligence "not part of the regulators’ formal expectations" "16 December"', tool: host_search, providers: [], language: en, region: UK, purpose: supporting, category: news}
+      route_status:
+        - {tool: last30days, provider: grounding, status: used}
+        - {tool: last30days, provider: reddit, status: used}
+        - {tool: last30days, provider: hackernews, status: used}
+        - {tool: last30days, provider: linkedin, status: failed}
+        - {tool: host_search, provider: unknown, category: news, status: used}
+      manual_categories_used: [news]
+      unavailable_categories: []
+      coverage_gaps:
+        - "The last30days planner executed two of the three planned subqueries; LinkedIn failed with HTTP 404. Reddit and Hacker News returned mostly tangential material, so their results do not establish an active sector-wide debate."
+        - "Primary regulatory documents and one independent legal analysis were located, but no independent empirical study or firm-level evidence of adoption, recovery outcomes, or implementation costs was found."
 signals:
   - id: signal_20261215_001
     title: "Enterprise agent success is being measured beyond answer quality"
@@ -87,7 +122,7 @@ signals:
     author_connection: "unknown"
     scores: {freshness: 8, relevance: 9, debate: 8, evidence: 7, author_fit: 8, originality: 7, linkedin_fit: 8}
     created_at: 2026-12-15
-    status: discovered
+    status: clustered
     diversity: {context: [enterprise_support], mechanism: [outcome_evaluation], actor: [operations_team], change_type: [measurement_change]}
     source_metadata: {source_class: technology_media, language: en, region: global, sponsored: unknown, independence_group: cio}
   - id: signal_20261215_002
@@ -105,7 +140,7 @@ signals:
     author_connection: "unknown"
     scores: {freshness: 8, relevance: 9, debate: 7, evidence: 6, author_fit: 8, originality: 7, linkedin_fit: 8}
     created_at: 2026-12-15
-    status: discovered
+    status: clustered
     diversity: {context: [enterprise_technology], mechanism: [least_privilege_and_observability], actor: [sre_and_security], change_type: [control_plane_adoption]}
     source_metadata: {source_class: technology_media, language: en, region: global, sponsored: unknown, independence_group: infoworld}
   - id: signal_20261215_003
@@ -123,7 +158,7 @@ signals:
     author_connection: "unknown"
     scores: {freshness: 8, relevance: 9, debate: 8, evidence: 8, author_fit: 8, originality: 7, linkedin_fit: 8}
     created_at: 2026-12-15
-    status: discovered
+    status: clustered
     diversity: {context: [organizational_governance], mechanism: [emergency_interruption], actor: [risk_and_ai_teams], change_type: [control_adoption]}
     source_metadata: {source_class: intergovernmental_report, language: en, region: global, sponsored: false, independence_group: oecd}
   - id: signal_20261215_004
@@ -172,14 +207,21 @@ signals:
       source_interpretation: "The launch signals an attempt to expose financial services through an agent-compatible protocol."
       analysis_hypothesis: "Financial institutions may shift from building only consumer-facing apps toward defining permissioned agent access."
     debate: {side_a: "Agent-compatible interfaces can make financial workflows more accessible.", side_b: "Delegated access raises questions about identity, consent, fraud, and accountability."}
-    evidence: ["Nubank MCP: https://nu-mcp.nubank.com.br/?lang=en", "Hacker News discussion, 2026-12-15 (122 points, 59 comments): https://nu-mcp.nubank.com.br/?lang=en"]
+    evidence: ["Nubank MCP: https://nu-mcp.nubank.com.br/?lang=en", "Hacker News discussion, 2026-12-15 (122 points, 59 comments): https://news.ycombinator.com/item?id=50899739"]
     possible_angle: "What must be designed before an AI agent can act through a banking interface."
     author_connection: "unknown"
     scores: {freshness: 10, relevance: 8, debate: 8, evidence: 6, author_fit: 8, originality: 8, linkedin_fit: 8}
     created_at: 2026-12-15
-    status: discovered
+    status: clustered
     diversity: {context: [financial_services], mechanism: [agent_protocol_access], actor: [bank_and_customers], change_type: [interface_launch]}
     source_metadata: {source_class: company_product, language: en, region: BR, sponsored: unknown, independence_group: nubank}
+    discussion:
+      question: "Até onde o cliente pode delegar consultas e preparo de pagamentos a uma IA sem perder o controle sobre seus dados e o dinheiro?"
+      position_a: "Uma conexão compatível com agentes pode facilitar a consulta de informações financeiras e a preparação de pagamentos no fluxo de IA que a pessoa já usa."
+      position_b: "Acesso a dados e preparo de transações criam riscos de exposição, fraude e erro de intenção; o cliente precisa entender o que autorizou e conseguir impedir ou contestar a ação."
+      disagreement: "O conflito não é apenas entre conveniência e segurança. É quanto trabalho financeiro pode ser delegado sem transformar a autorização inicial em poder amplo, e se limites, aprovação por pagamento e revogação mantêm controle real sem gerar aprovações automáticas por hábito."
+      unanswered_question: "Em uso real, como serão delimitados os dados compartilhados, registrados os passos do agente e tratados erros, contestação e responsabilidade entre banco, ferramenta de IA e cliente? A confirmação de cada Pix mostrará contexto suficiente para evitar rubber-stamping?"
+      content_opportunity: "Um recorte defensável é separar quatro atos que a palavra 'acesso' costuma misturar: conectar a IA, compartilhar dados, preparar um Pix e aprovar a transferência. A página do Nubank descreve autorização no app, limites por pagamento e por dia, aprovação de cada pagamento e possibilidade de desconectar; em 21/12/2026 ainda indicava lista de espera e disponibilidade futura no Brasil. Isso permite discutir desenho de delegação em finanças pessoais sem alegar adoção ou eficácia em produção, e se distingue dos temas publicados sobre permissão de agentes no executor empresarial: aqui o mecanismo é o controle do cliente sobre uma ação financeira."
   - id: signal_20261215_007
     title: "Retailers are diversifying last-mile carriers for local flexibility"
     pillars: [logistica_last_mile_cx]
@@ -195,7 +237,7 @@ signals:
     author_connection: "unknown"
     scores: {freshness: 9, relevance: 9, debate: 7, evidence: 6, author_fit: 9, originality: 7, linkedin_fit: 8}
     created_at: 2026-12-15
-    status: discovered
+    status: clustered
     diversity: {context: [ecommerce_retail], mechanism: [carrier_diversification], actor: [retailers_and_carriers], change_type: [network_redesign]}
     source_metadata: {source_class: business_media, language: en, region: US, sponsored: false, independence_group: cnbc}
   - id: signal_20261215_008
@@ -213,7 +255,7 @@ signals:
     author_connection: "unknown"
     scores: {freshness: 8, relevance: 9, debate: 7, evidence: 7, author_fit: 8, originality: 7, linkedin_fit: 8}
     created_at: 2026-12-15
-    status: discovered
+    status: clustered
     diversity: {context: [us_final_mile], mechanism: [promise_reliability], actor: [delivery_operators], change_type: [priority_shift]}
     source_metadata: {source_class: industry_report, language: en, region: US, sponsored: true, independence_group: geodis_fareye}
   - id: signal_20261215_009
@@ -231,7 +273,7 @@ signals:
     author_connection: "unknown"
     scores: {freshness: 9, relevance: 9, debate: 8, evidence: 6, author_fit: 9, originality: 8, linkedin_fit: 8}
     created_at: 2026-12-15
-    status: discovered
+    status: clustered
     diversity: {context: [us_peak_parcel], mechanism: [carrier_surcharge_and_routing], actor: [retailers_and_carriers], change_type: [procurement_adjustment]}
     source_metadata: {source_class: trade_media, language: en, region: US, sponsored: unknown, independence_group: total_retail}
   - id: signal_20261215_010
@@ -267,7 +309,7 @@ signals:
     author_connection: "unknown"
     scores: {freshness: 8, relevance: 9, debate: 8, evidence: 5, author_fit: 9, originality: 8, linkedin_fit: 9}
     created_at: 2026-12-15
-    status: discovered
+    status: clustered
     diversity: {context: [frontline_operations], mechanism: [decision_rights], actor: [team_lead_and_supervisor], change_type: [delegation_redesign]}
     source_metadata: {source_class: practitioner_blog, language: en, region: global, sponsored: unknown, independence_group: wordelman}
   - id: signal_20261215_012
@@ -285,7 +327,7 @@ signals:
     author_connection: "unknown"
     scores: {freshness: 8, relevance: 9, debate: 8, evidence: 7, author_fit: 9, originality: 8, linkedin_fit: 9}
     created_at: 2026-12-15
-    status: discovered
+    status: clustered
     diversity: {context: [it_support], mechanism: [workflow_human_involvement], actor: [employees_and_ai_teams], change_type: [work_design]}
     source_metadata: {source_class: university_business_media, language: en, region: AU, sponsored: unknown, independence_group: unsw}
   - id: signal_20261215_013
@@ -303,7 +345,7 @@ signals:
     author_connection: "unknown"
     scores: {freshness: 9, relevance: 8, debate: 8, evidence: 5, author_fit: 9, originality: 7, linkedin_fit: 8}
     created_at: 2026-12-15
-    status: discovered
+    status: clustered
     diversity: {context: [service_operations], mechanism: [frontline_feedback_testing], actor: [frontline_workers_and_leaders], change_type: [decision_process]}
     source_metadata: {source_class: practitioner_blog, language: en, region: global, sponsored: unknown, independence_group: outcomeslab}
   - id: signal_20261215_014
@@ -321,7 +363,7 @@ signals:
     author_connection: "unknown"
     scores: {freshness: 10, relevance: 10, debate: 8, evidence: 9, author_fit: 9, originality: 8, linkedin_fit: 9}
     created_at: 2026-12-15
-    status: discovered
+    status: clustered
     diversity: {context: [brazilian_labor_market], mechanism: [task_exposure_classification], actor: [workers_and_employers], change_type: [occupation_redesign]}
     source_metadata: {source_class: industry_observatory_report, language: pt-BR, region: BR, sponsored: false, independence_group: firjan}
   - id: signal_20261215_015
@@ -339,7 +381,7 @@ signals:
     author_connection: "unknown"
     scores: {freshness: 9, relevance: 9, debate: 8, evidence: 9, author_fit: 8, originality: 7, linkedin_fit: 9}
     created_at: 2026-12-15
-    status: discovered
+    status: clustered
     diversity: {context: [global_employment], mechanism: [employer_forecasting_and_reskilling], actor: [employers_and_workers], change_type: [labor_market_transition]}
     source_metadata: {source_class: intergovernmental_survey_report, language: en, region: global, sponsored: false, independence_group: wef}
   - id: signal_20261215_016
@@ -357,7 +399,7 @@ signals:
     author_connection: "unknown"
     scores: {freshness: 9, relevance: 9, debate: 8, evidence: 8, author_fit: 9, originality: 8, linkedin_fit: 9}
     created_at: 2026-12-15
-    status: discovered
+    status: clustered
     diversity: {context: [brazilian_employers], mechanism: [skills_shortage_and_retraining], actor: [employers_and_workers], change_type: [workforce_planning]}
     source_metadata: {source_class: intergovernmental_survey_report, language: en, region: BR, sponsored: false, independence_group: wef}
   - id: signal_20261215_017
@@ -375,7 +417,7 @@ signals:
     author_connection: "unknown"
     scores: {freshness: 8, relevance: 9, debate: 8, evidence: 9, author_fit: 8, originality: 8, linkedin_fit: 8}
     created_at: 2026-12-15
-    status: discovered
+    status: clustered
     diversity: {context: [uk_financial_services], mechanism: [supervisory_clarification], actor: [regulators_and_firms], change_type: [compliance_expectation]}
     source_metadata: {source_class: regulator, language: en, region: UK, sponsored: false, independence_group: bank_of_england}
   - id: signal_20261215_018
@@ -393,7 +435,7 @@ signals:
     author_connection: "unknown"
     scores: {freshness: 8, relevance: 9, debate: 8, evidence: 9, author_fit: 8, originality: 8, linkedin_fit: 8}
     created_at: 2026-12-15
-    status: discovered
+    status: clustered
     diversity: {context: [financial_cyber_resilience], mechanism: [recovery_and_containment], actor: [security_and_operations], change_type: [scenario_expansion]}
     source_metadata: {source_class: regulator_guidance, language: en, region: UK, sponsored: false, independence_group: bank_of_england}
   - id: signal_20261215_019
@@ -447,7 +489,7 @@ signals:
     author_connection: "unknown"
     scores: {freshness: 8, relevance: 10, debate: 8, evidence: 8, author_fit: 10, originality: 8, linkedin_fit: 9}
     created_at: 2026-12-15
-    status: discovered
+    status: clustered
     diversity: {context: [brazilian_regional_cities], mechanism: [market_entry_and_density], actor: [delivery_platforms_and_restaurants], change_type: [geographic_expansion]}
     source_metadata: {source_class: business_media, language: pt-BR, region: BR, sponsored: false, independence_group: valor}
   - id: signal_20261215_022
@@ -465,7 +507,7 @@ signals:
     author_connection: "unknown"
     scores: {freshness: 8, relevance: 10, debate: 9, evidence: 7, author_fit: 10, originality: 8, linkedin_fit: 9}
     created_at: 2026-12-15
-    status: discovered
+    status: clustered
     diversity: {context: [brazilian_food_marketplace], mechanism: [commission_competition_and_courier_supply], actor: [platforms_restaurants_and_couriers], change_type: [commercial_terms_shift]}
     source_metadata: {source_class: business_media, language: pt-BR, region: BR, sponsored: false, independence_group: valor}
   - id: signal_20261215_023
@@ -483,7 +525,7 @@ signals:
     author_connection: "unknown"
     scores: {freshness: 8, relevance: 10, debate: 9, evidence: 7, author_fit: 10, originality: 8, linkedin_fit: 9}
     created_at: 2026-12-15
-    status: discovered
+    status: clustered
     diversity: {context: [brazilian_delivery_market], mechanism: [subsidized_growth_and_unit_economics], actor: [platforms_and_investors], change_type: [profitability_pressure]}
     source_metadata: {source_class: business_media, language: pt-BR, region: BR, sponsored: false, independence_group: neofeed}
   - id: signal_20261215_024

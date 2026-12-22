@@ -1,0 +1,535 @@
+topics:
+- id: topic_20261216_01
+  title: Agente de suporte só teve sucesso quando o cliente confirmou a resolução
+  pillars:
+  - ia_aplicada
+  - lideranca_operacoes
+  signals:
+  - signal_20261215_001
+  - signal_20261215_012
+  central_question: Como medir o valor de um agente de suporte sem confundir resposta
+    convincente, ticket encerrado e problema realmente resolvido?
+  possible_thesis: A métrica de sucesso de um agente precisa chegar ao resultado confirmado
+    pelo cliente; e, quando o julgamento humano entra no fluxo antes da execução,
+    a equipe pode resolver melhor do que revisando tudo apenas no final.
+  author_connection: 'Forte: conecta avaliação operacional a resolução, FCR, experiência
+    do cliente e desenho do trabalho, temas presentes na experiência profissional
+    e nas opiniões registradas do autor.'
+  novelty:
+    verdict: revisited
+    vs_published:
+    - topic_20261117_01
+    delta: O post publicado tratou de conferir estado e trajetória da ação do agente.
+      Este tema avança para a confirmação do resultado pelo cliente e para a posição
+      do julgamento humano dentro do fluxo de suporte; a diferença é sustentada por
+      novos relatos/estudos de dezembro de 2026.
+    new_case: CIO, 2026-12-02, descreve resolução contada após confirmação do cliente;
+      UNSW BusinessThink, 2026-12-01, relata estudo que compara intervenção humana
+      dentro do fluxo com revisão apenas no fim.
+  diversity:
+    context:
+    - enterprise_customer_support_workflows
+    mechanism:
+    - customer_confirmed_resolution_and_in_workflow_human_judgment
+    actor:
+    - enterprise_operators
+    - customers
+    change_type:
+    - outcome_based_agent_evaluation_and_work_design
+  diversity_score:
+    distance_from_recent_topics: 8.5
+    closest_topics:
+    - topic_20261109_04
+    - topic_20261117_01
+    - topic_20261117_03
+    - topic_20261203_05
+    overlap:
+    - actor
+    explanation: Compartilha operadores empresariais com o topic de avaliação de agentes,
+      mas muda de validação de estado/ação para resolução confirmada pelo cliente
+      e desenho do trabalho de suporte.
+  diversity_gate:
+    decision: pass
+    minimum_distance: 7
+    distance: 8.5
+    closest_topics:
+    - topic_20261109_04
+    - topic_20261117_01
+    - topic_20261117_03
+    - topic_20261203_05
+    overlap:
+    - actor
+    explanation: Compartilha operadores empresariais com o topic de avaliação de agentes,
+      mas muda de validação de estado/ação para resolução confirmada pelo cliente
+      e desenho do trabalho de suporte.
+  scores:
+    freshness: 9
+    relevance: 9
+    debate: 8
+    evidence: 7
+    author_fit: 9
+    originality: 8
+    linkedin_fit: 9
+    distance_from_recent_topics: 8.5
+    total: 84.75
+  status: published
+  draft_file: content/published/topic_20261216_01.md
+- id: topic_20261216_02
+  title: Agentes em produção precisam de controles operacionais que interrompam ações
+  pillars:
+  - ia_aplicada
+  - riscos_compliance_resiliencia
+  signals:
+  - signal_20261215_002
+  - signal_20261215_003
+  central_question: Quais controles tornam uma operação com agentes observável, limitada
+    e interrompível depois da implantação?
+  possible_thesis: Em produção, governar um agente exige controles executáveis de
+    acesso, confiabilidade, custo, rastreabilidade e interrupção; uma política escrita
+    não substitui um plano operacional testável.
+  author_connection: 'Forte: relaciona governança de IA a confiabilidade, controle
+    operacional, dados e capacidade de manter sistemas em produção.'
+  novelty:
+    verdict: revisited
+    vs_published:
+    - topic_20261109_03
+    delta: 'O tema publicado examinou onde a permissão é efetivamente aplicada. Os
+      novos relatos deslocam a discussão para o plano operacional contínuo de agentes:
+      limites de confiabilidade e custo, rastros de ação e controles de emergência
+      após a implantação.'
+    new_case: InfoWorld, 2026-12-02, descreve controles de operação de agentes; os
+      achados iniciais do framework HAIP 2.0, publicados pela OECD.AI em 2026-12-01,
+      registram controles emergenciais pós-implantação.
+  diversity:
+    context:
+    - enterprise_agent_identity_and_access
+    mechanism:
+    - runtime_control_plane_and_emergency_interruption
+    actor:
+    - ai_agents
+    - security_teams
+    change_type:
+    - production_control_plane_adoption
+  diversity_score:
+    distance_from_recent_topics: 5
+    closest_topics:
+    - topic_20261109_03
+    - topic_20261203_01
+    overlap:
+    - context
+    - actor
+    explanation: O tema permanece no contexto de agentes empresariais em produção
+      e envolve equipes de segurança, como os topics anteriores; embora amplie os
+      mecanismos para rastreabilidade, confiabilidade, custo e interrupção emergencial,
+      a distância calculada fica abaixo do mínimo.
+  diversity_gate:
+    decision: reject
+    reason: below_minimum_distance
+    minimum_distance: 7
+    distance: 5
+    closest_topics:
+    - topic_20261109_03
+    - topic_20261203_01
+    overlap:
+    - context
+    - actor
+    explanation: Proximidade de contexto e atores com os temas de permissão de agentes
+      e governança do ciclo de vida; não promover nem reconsiderar nesta leva.
+  block_reason: below_minimum_distance
+  status: blocked
+- id: topic_20261216_03
+  title: O custo entregue e a previsibilidade dependem do desenho da rede de carriers
+  pillars:
+  - logistica_last_mile_cx
+  signals:
+  - signal_20261215_007
+  - signal_20261215_008
+  - signal_20261215_009
+  central_question: Como redes de entrega devem equilibrar previsibilidade, custo
+    total e velocidade quando transportadoras, estoques e regiões têm desempenhos
+    diferentes?
+  possible_thesis: 'A promessa de entrega não se corrige apenas acelerando o transporte:
+    a escolha de carriers por pacote e a localização do estoque definem a previsibilidade
+    e o custo que o cliente recebe.'
+  author_connection: 'Forte: trata diretamente de last mile, confiabilidade, fulfillment,
+    prazo, custo e promessa cumprida ao cliente.'
+  novelty:
+    verdict: revisited
+    vs_published:
+    - topic_20261117_06
+    - topic_20261109_04
+    delta: Os posts anteriores trataram de previsão de capacidade sazonal e de desenho/penalidade
+      da promessa. Este conjunto examina a arquitetura da rede — mix de carriers,
+      sobretaxas, confiabilidade por região e localização do estoque — como alavanca
+      de custo total e previsibilidade.
+    new_case: Reportagens de dezembro de 2026 descrevem diversificação de carriers,
+      sobretaxas por pacote e diferenças regionais de atraso; o índice GEODIS de novembro
+      registra a preferência declarada de operadores por previsibilidade em vez de
+      velocidade máxima.
+  diversity:
+    context:
+    - us_holiday_parcel_network
+    mechanism:
+    - carrier_diversification_and_package_level_surcharge_routing
+    actor:
+    - retailers
+    - parcel_carriers
+    change_type:
+    - carrier_portfolio_adjustment_for_cost_and_reliability
+  diversity_score:
+    distance_from_recent_topics: 5
+    closest_topics:
+    - topic_20261117_06
+    overlap:
+    - context
+    - actor
+    explanation: O mecanismo de portfólio de carriers e localização de estoque difere
+      da previsão de capacidade, mas contexto de rede parcelada e atores varejo/carriers
+      coincidem com o topic de capacidade sazonal.
+  diversity_gate:
+    decision: reject
+    reason: below_minimum_distance
+    minimum_distance: 7
+    distance: 5
+    closest_topics:
+    - topic_20261117_06
+    overlap:
+    - context
+    - actor
+    explanation: O tema continua próximo da rede de encomendas e dos mesmos operadores
+      do topic de capacidade sazonal; a distância fica abaixo do limite.
+  block_reason: below_minimum_distance
+  status: blocked
+- id: topic_20261216_04
+  title: Delegar responsabilidade sem autoridade só aumenta escaladas
+  pillars:
+  - lideranca_operacoes
+  signals:
+  - signal_20261215_011
+  - signal_20261215_013
+  central_question: Como aproveitar a visão de quem está na operação sem confundir
+    autonomia com delegação sem limites ou adotar toda solução sugerida?
+  possible_thesis: Dar ownership sem explicitar direitos de decisão transfere a responsabilidade,
+    não a autonomia; ouvir o frontline exige testar a mudança proposta contra controles
+    e resultados.
+  author_connection: 'Forte: conecta liderança operacional, autonomia, tomada de decisão
+    sob pressão e escuta das equipes, alinhadas à experiência e às opiniões documentadas
+    do autor.'
+  novelty:
+    verdict: new
+    vs_published: []
+  diversity:
+    context:
+    - frontline_operations
+    mechanism:
+    - decision_rights_and_tested_frontline_feedback
+    actor:
+    - frontline_supervisors
+    - frontline_workers
+    change_type:
+    - delegation_and_feedback_process_design
+  diversity_score:
+    distance_from_recent_topics: 8.5
+    closest_topics:
+    - topic_20261109_07
+    overlap:
+    - actor
+    explanation: Há sobreposição de atores com o topic arquivado sobre passagem de
+      turno, mas o mecanismo muda de continuidade de informação para direitos de decisão
+      e validação de feedback.
+  diversity_gate:
+    decision: pass
+    minimum_distance: 7
+    distance: 8.5
+    closest_topics:
+    - topic_20261109_07
+    overlap:
+    - actor
+    explanation: A coincidência de atores é parcial; o contexto, mecanismo e tipo
+      de mudança são distintos do desenho de passagem de turno.
+  scores:
+    freshness: 9
+    relevance: 8
+    debate: 8
+    evidence: 4
+    author_fit: 9
+    originality: 8
+    linkedin_fit: 8
+    distance_from_recent_topics: 8.5
+    total: 79.75
+  status: published
+  draft_file: content/published/topic_20261216_04.md
+- id: topic_20261216_05
+  title: Projeções de emprego e competências até 2032 orientam decisões de talento
+  pillars:
+  - futuro_do_trabalho
+  - ia_aplicada
+  signals:
+  - signal_20261215_014
+  - signal_20261215_015
+  - signal_20261215_016
+  central_question: Como empresas devem planejar contratação e capacitação diante
+    de projeções de mudança nas ocupações e competências?
+  possible_thesis: O saldo projetado de empregos não revela quem terá acesso às novas
+    funções nem a capacidade de desenvolver as competências necessárias.
+  author_connection: 'Forte: conecta planejamento de força de trabalho, operação e
+    desenvolvimento de talentos.'
+  novelty:
+    verdict: duplicate
+    vs_published:
+    - topic_author_20261211_como_as_projecoes_de_trabalho_ate_2032_mudam_decisoes_de_talento
+    delta: ''
+  diversity:
+    context:
+    - global_and_brazilian_labour_market_forecasts_2027_to_2032
+    mechanism:
+    - employer_projected_job_creation_displacement_and_occupation_level_skill_change
+    actor:
+    - business_employers
+    - business_leaders
+    - workers
+    - world_economic_forum
+    change_type:
+    - labour_force_composition_and_talent_development_forecast
+  diversity_score:
+    distance_from_recent_topics: 0
+    closest_topics:
+    - topic_author_20261211_como_as_projecoes_de_trabalho_ate_2032_mudam_decisoes_de_talento
+    overlap:
+    - context
+    - mechanism
+    - actor
+    - change_type
+    explanation: Reproduz o contexto, mecanismo, atores e tipo de mudança do topic
+      autoral publicado em 2026-12-11, utilizando o mesmo relatório WEF e o mesmo
+      recorte de planejamento de talentos.
+  diversity_gate:
+    decision: reject
+    reason: below_minimum_distance
+    minimum_distance: 7
+    distance: 0
+    closest_topics:
+    - topic_author_20261211_como_as_projecoes_de_trabalho_ate_2032_mudam_decisoes_de_talento
+    overlap:
+    - context
+    - mechanism
+    - actor
+    - change_type
+    explanation: Mesmo fenômeno e horizonte de trabalho/talentos; duplicate confirmado
+      pelo gate de novidade.
+  block_reason: duplicate
+  status: duplicate
+- id: topic_20261216_06
+  title: Resiliência cibernética muda antes de surgir uma regra nova
+  pillars:
+  - riscos_compliance_resiliencia
+  - ia_aplicada
+  signals:
+  - signal_20261215_017
+  - signal_20261215_018
+  central_question: Como instituições financeiras devem adaptar seus planos de recuperação
+    quando orientações regulatórias passam a incluir cenários de IA?
+  possible_thesis: 'A ausência de uma regra nova não significa ausência de mudança
+    operacional: a orientação sobre IA exige testar recuperação, contenção e validação
+    de serviços em cenários em que o sistema continua ativo, mas age errado.'
+  author_connection: 'Forte: relaciona gestão de risco, continuidade operacional,
+    fallback e execução sob restrições.'
+  novelty:
+    verdict: new
+    vs_published: []
+    new_case: Publicações do Bank of England em novembro e dezembro de 2026 esclarecem
+      práticas de resiliência cibernética e cenários de recuperação relacionados a
+      IA.
+  diversity:
+    context:
+    - uk_financial_cyber_resilience
+    mechanism:
+    - ai_specific_recovery_scenarios_and_supervisory_clarification
+    actor:
+    - regulators
+    - financial_firms
+    change_type:
+    - cyber_resilience_practice_expectations
+  diversity_score:
+    distance_from_recent_topics: 8.5
+    closest_topics:
+    - topic_20261014_204
+    - topic_20261022_01
+    - topic_20261022_03
+    - topic_20261109_05
+    - topic_20261117_05
+    - topic_20261203_01
+    overlap:
+    - actor
+    explanation: O topic publicado mais próximo envolve reguladores e escopo operacional,
+      mas em robotáxis; este trata de recuperação cibernética de instituições financeiras.
+  diversity_gate:
+    decision: pass
+    minimum_distance: 7
+    distance: 8.5
+    closest_topics:
+    - topic_20261014_204
+    - topic_20261022_01
+    - topic_20261022_03
+    - topic_20261109_05
+    - topic_20261117_05
+    - topic_20261203_01
+    overlap:
+    - actor
+    explanation: Compartilha o ator regulatório, mas contexto, mecanismo e tipo de
+      mudança são diferentes.
+  scores:
+    freshness: 8
+    relevance: 8
+    debate: 8
+    evidence: 9
+    author_fit: 8
+    originality: 8
+    linkedin_fit: 8
+    distance_from_recent_topics: 8.5
+    total: 81.75
+  status: drafted
+- id: topic_20261216_07
+  title: A expansão regional do delivery muda comissões e custos de aquisição
+  pillars:
+  - food_delivery
+  signals:
+  - signal_20261215_021
+  - signal_20261215_022
+  - signal_20261215_023
+  central_question: A entrada de plataformas em cidades menores cria economia local
+    sustentável ou compra volume com subsídios?
+  possible_thesis: 'Menor comissão e mais cidades não provam que o marketplace ficou
+    mais saudável: densidade local, custo de fulfillment, subsídios e retenção determinam
+    se a expansão se sustenta.'
+  author_connection: 'Forte: conecta food delivery, densidade de oferta, unidade econômica,
+    execução e concorrência de plataformas.'
+  novelty:
+    verdict: duplicate
+    vs_published:
+    - topic_20261203_02
+    delta: ''
+  diversity:
+    context:
+    - brazil_regional_food_delivery_market
+    mechanism:
+    - platform_entry_local_density_and_commission_competition
+    actor:
+    - delivery_platforms
+    - restaurants
+    - couriers
+    change_type:
+    - geographic_expansion_and_commission_pressure
+  diversity_score:
+    distance_from_recent_topics: 0
+    closest_topics:
+    - topic_20261203_02
+    overlap:
+    - context
+    - mechanism
+    - actor
+    - change_type
+    explanation: Repete a expansão regional da 99Food/Keeta, disputa por comissões
+      e densidade local que já foi registrada no topic arquivado.
+  diversity_gate:
+    decision: reject
+    reason: below_minimum_distance
+    minimum_distance: 7
+    distance: 0
+    closest_topics:
+    - topic_20261203_02
+    overlap:
+    - context
+    - mechanism
+    - actor
+    - change_type
+    explanation: O conjunto usa as mesmas notícias e o mesmo fenômeno de entrada regional
+      e competição comercial; duplicate confirmado pelo gate de novidade.
+  block_reason: duplicate
+  status: duplicate
+- id: topic_20261216_08
+  title: Imagens de cardápio com IA exigem controle e fidelidade do produto
+  pillars:
+  - food_delivery
+  - ia_aplicada
+  - logistica_last_mile_cx
+  signals:
+  - signal_20261109_008
+  - signal_20261216_001
+  central_question: Quem responde pela fidelidade do prato quando a plataforma usa
+    IA para criar ou alterar a imagem que o cliente vê?
+  possible_thesis: 'Preencher o catálogo com IA só reduz atrito se a plataforma preservar
+    autorização, revisão e rastreabilidade: quando uma imagem muda sem controle do
+    restaurante, o custo da divergência pode recair sobre quem vende e sobre a confiança
+    do cliente.'
+  author_connection: 'Forte: liga experiência documentada em food delivery, operações
+    e customer experience a um uso de IA que altera a promessa visual apresentada
+    ao cliente.'
+  novelty:
+    verdict: new
+    vs_published: []
+    new_case: 'Depois do post de 2026-09-15 sobre atraso e acesso a atendimento humano
+      na Just Eat, reportagens de 2026-10-21 e 2026-11-10 trouxeram um fenômeno diferente:
+      geração e substituição de imagens de cardápio por IA, com pausa de um teste
+      no Reino Unido e reclamações de restaurantes no Brasil.'
+  diversity:
+    context:
+    - food_delivery_menu_catalog
+    mechanism:
+    - generative_ai_image_creation_and_modification
+    actor:
+    - delivery_platforms
+    - restaurants
+    - customers
+    change_type:
+    - menu_representation_accuracy_and_platform_governance
+  diversity_score:
+    distance_from_recent_topics: 8.5
+    closest_topics:
+    - topic_20261022_01
+    - topic_20261022_02
+    - topic_20261022_05
+    - topic_20261022_06
+    - topic_20261109_04
+    - topic_20261109_10
+    - topic_20261117_03
+    - topic_20261203_02
+    - topic_20261216_01
+    - topic_20261216_07
+    overlap:
+    - actor
+    explanation: Compartilha atores de plataforma, restaurantes ou clientes com temas
+      anteriores, mas o contexto de catálogo, o mecanismo de geração/alteração de
+      imagens e o tipo de mudança são distintos.
+  diversity_gate:
+    decision: pass
+    minimum_distance: 7
+    distance: 8.5
+    closest_topics:
+    - topic_20261022_01
+    - topic_20261022_02
+    - topic_20261022_05
+    - topic_20261022_06
+    - topic_20261109_04
+    - topic_20261109_10
+    - topic_20261117_03
+    - topic_20261203_02
+    - topic_20261216_01
+    - topic_20261216_07
+    overlap:
+    - actor
+    explanation: A coincidência limita-se aos atores amplos do marketplace; os temas
+      próximos tratam de entrada regional, condições comerciais, suporte ou economia
+      do delivery, não de fidelidade e governança de imagens de catálogo.
+  scores:
+    freshness: 7
+    relevance: 9
+    debate: 9
+    evidence: 8
+    author_fit: 9
+    originality: 9
+    linkedin_fit: 9
+    distance_from_recent_topics: 8.5
+    total: 85.25
+  status: published
+  draft_file: content/published/topic_20261216_08.md
