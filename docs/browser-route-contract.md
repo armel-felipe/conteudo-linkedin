@@ -16,10 +16,19 @@ passo da cadeia.
 
 Os nomes normativos das rotas de browser são:
 
+### Gate da conta LinkedIn
+
+Antes da primeira mutação em qualquer rota, leia somente `LINKEDIN_EXPECTED_ACCOUNT`
+do `.env`; não use `source .env` nem mostre o arquivo. Compare por igualdade exata o
+nome da conta visível com o valor configurado, removendo apenas rótulos de interface
+como “Eu”. Se corresponder, prossiga sem pedir confirmação ao autor. Se divergir, a
+variável estiver ausente/vazia ou a conta não puder ser identificada, pare antes da
+mutação e peça intervenção humana. Nunca tente outra conta ou perfil para contornar
+a divergência.
+
 - `orca_browser`: primeira tentativa, usando `ORCA tab`/`ORCA goto`/`ORCA
   snapshot`/`ORCA click` do Orca CLI, na aba do worktree ativo. Verifica o estado
-  da sessão; antes da primeira mutação, confirmar com o autor o nome da conta
-  LinkedIn visível. Se a conta estiver errada ou não puder ser confirmada, parar.
+  da sessão; aplica o gate da conta LinkedIn acima antes da primeira mutação.
   Login ausente exige parar para login manual nessa mesma sessão.
 - `browser_native`: segunda tentativa, navegador embutido exposto pelo harness do agente, distinto
   da aba do Orca (CUA embedded browser). Quando disponível, deve abrir ou selecionar a aba, capturar
@@ -27,12 +36,13 @@ Os nomes normativos das rotas de browser são:
   de qualquer mutação; também resume conteúdo, data, hora, botões, menus e prévia.
 - `agent_desktop`: rota de mutação no desktop, executada pela CLI
   `agent-desktop` sobre o Chrome já aberto e autenticado. Lê a árvore de
-  acessibilidade, confirma o nome da conta LinkedIn visível com o autor antes da
-  primeira mutação e nunca lê senha, cookie ou token.
+  acessibilidade, aplica o gate da conta antes da primeira mutação e nunca lê
+  senha, cookie ou token.
 - `playwright_mcp`: último recurso de mutação. Usa o Playwright MCP com perfil
   Chrome próprio e persistente, distinto do CDP do OpenWork, que não suporta
-  criação de aba. Na primeira execução, se o perfil não estiver autenticado, a
-  rota para com `auth_required` e instrui o login manual; não tenta credenciais.
+  criação de aba. Aplica o gate da conta antes da primeira mutação. Na primeira
+  execução, se o perfil não estiver autenticado, a rota para com `auth_required` e
+  instrui o login manual; não tenta credenciais.
 - `playwright`: script read-only via CDP (`scripts/linkedin_browser_check.js`),
   somente diagnóstico. Nunca é rota de mutação.
 - `stop`: encerramento fail-closed quando nenhuma rota conclui a operação.
@@ -67,12 +77,12 @@ Termos de resultado:
 2. Se Orca estiver indisponível ou falhar **antes do envio**
    (`dispatched: false` e `mayHaveChangedState: false`), tentar `browser_native`;
    se essa rota também estiver indisponível ou falhar antes do envio, usar
-   `agent_desktop` sobre o Chrome aberto. Antes de mutar, confirmar com o
-   autor o nome da conta LinkedIn visível; se não for a conta esperada, parar.
-   Ler a tela pela árvore de acessibilidade quando não houver screenshot.
+   `agent_desktop` sobre o Chrome aberto. Aplicar o gate da conta LinkedIn acima
+   antes de mutar; ler a tela pela árvore de acessibilidade quando não houver screenshot.
 3. Se `agent_desktop` estiver indisponível ou falhar antes do envio, tentar
    `playwright_mcp` com o perfil próprio. Se a identidade da conta estiver errada
-   ou não puder ser confirmada, parar; não tentar outra conta ou perfil. Se a
+   ou não puder ser identificada conforme o gate, parar; não tentar outra conta
+   ou perfil. Se a
    página abrir em
    login/`authwall`, parar com `auth_required` e pedir login manual na janela do
    Playwright; nunca tentar credenciais.
@@ -125,9 +135,10 @@ uma delas:
 - usar `orca_browser` como primeira tentativa, depois `browser_native` e
   `agent_desktop` quando cada rota anterior estiver indisponível ou falhar antes
   do envio;
-- confirmar o nome da conta LinkedIn visível antes da primeira mutação por
-  `orca_browser` ou `agent_desktop`; se estiver errada ou não puder ser
-  confirmada, parar sem trocar de conta/perfil;
+- aplicar o gate da conta LinkedIn antes da primeira mutação em qualquer rota:
+  conta correspondente a `LINKEDIN_EXPECTED_ACCOUNT` prossegue sem confirmação;
+  divergência, variável ausente/vazia ou identidade ilegível exige parar sem
+  trocar de conta/perfil;
 - usar `playwright_mcp` com perfil próprio como último recurso, parando em
   `auth_required` quando o login manual for necessário;
 - usar `image-analyzer` quando não houver visão nativa ou ela falhar; usar

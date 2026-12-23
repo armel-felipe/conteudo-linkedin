@@ -55,16 +55,19 @@ def test_orca_auth_wall_stops_in_the_same_session_without_route_hopping():
     assert "mutação ambígua" in text
 
 
-def test_orca_route_confirms_linkedin_account_with_author_before_mutation():
+def test_orca_route_uses_expected_account_without_reconfirmation_on_match():
     text = " ".join(contract_text().split())
+    account_gate = text[text.index("### Gate da conta LinkedIn") : text.index("- `orca_browser`")]
     orca_section = text[text.index("- `orca_browser`") : text.index("- `browser_native`")]
-    assert "nome da conta LinkedIn" in orca_section
-    assert "confirmar com o autor" in orca_section
+    assert "LINKEDIN_EXPECTED_ACCOUNT" in account_gate
+    assert "prossiga sem pedir confirmação ao autor" in account_gate
+    assert "aplica o gate da conta LinkedIn acima" in orca_section
 
 
-def test_wrong_or_unconfirmed_account_stops_without_switching_profiles():
+def test_wrong_or_unreadable_account_stops_without_switching_profiles():
     text = " ".join(contract_text().split())
-    assert "Se a conta estiver errada ou não puder ser confirmada, parar" in text
+    assert "Se divergir, a variável estiver ausente/vazia" in text
+    assert "a conta não puder ser identificada, pare antes da mutação" in text
     assert "não tentar outra conta ou perfil" in text
 
 
