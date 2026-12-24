@@ -1,10 +1,15 @@
+import html
+import re
 from pathlib import Path
 from datetime import date
 
 import pytest
 
 from author_topic import create_author_topic
-from scripts.conteudo_os_data import DashboardInputError, collect_dashboard_data
+from scripts.conteudo_os_data import (
+    DashboardInputError,
+    collect_dashboard_data,
+)
 from scripts.generate_conteudo_os import build_conteudo_os_html, generate_dashboard
 
 
@@ -39,7 +44,7 @@ def dashboard_root(tmp_path):
     )
     _write(
         root / "research/signals/signals_2026-12-01.yaml",
-        "signals:\n- {id: s1, title: Attached signal, topic_id: candidate_1}\n"
+        "signals:\n- {id: s1, title: Attached signal, topic_id: candidate_1, source: {publisher: Example, url: https://example.com}}\n"
         "- {id: s2, title: Researched signal}\n"
         "- {id: s3, title: Unattached signal, status: discovered}\n"
         "- {id: s5, title: Unassigned clustered signal, status: clustered}\n",
@@ -56,6 +61,7 @@ def dashboard_root(tmp_path):
     _write(root / "research/briefs/author_1.md", "brief")
     _write(root / "content/drafts/drafted_1.md", "draft")
     _write(root / "content/drafts/author_1.md", "draft")
+    _write(root / "content/backlog.md", "backlog")
     return root
 
 
@@ -132,8 +138,125 @@ def test_dashboard_groups_active_topics_and_renders_local_controls(dashboard_roo
     assert "../briefs/drafted_1.md" in page
     assert "../../content/drafts/drafted_1.md" in page
     assert "../../content/backlog.md" in page
+    assert 'aria-label="Copiar ID drafted_1"' in page
+    assert 'data-copy-id="drafted_1"' in page
+    assert '<a href="https://example.com" target="_blank" rel="noopener">Example</a>' in page
+    assert "navigator.clipboard.writeText" in page
+    assert "execCommand('copy')" in page
+    assert "finally{field.remove();button.focus();}" in page
     assert "file://" not in page
-    assert "https://" not in page
+
+
+def test_local_links_are_direct_and_safe(dashboard_root):
+    page = build_conteudo_os_html(
+        collect_dashboard_data(dashboard_root), dashboard_root
+    )
+
+    anchor_tags = re.findall(r"<a\b[^>]*>", page)
+    local_anchor_tags = [
+        tag
+        for tag in anchor_tags
+        if not re.search(r'href=["\']https?://', tag)
+    ]
+
+    assert local_anchor_tags
+    assert all('target="_blank"' in tag for tag in local_anchor_tags)
+    assert all('rel="noopener"' in tag for tag in local_anchor_tags)
+    assert "data-open-path" not in page
+    assert "127.0.0.1:8766/open" not in page
+    assert "Abertura disponível somente no Orca integrado" not in page
+    assert 'href="../../content/backlog.md"' in page
+    assert "href=\"../signals/signals_2026-12-02%20with%20spaces.yaml\"" in page
+
+
+def test_action_notice_is_mounted_and_keyboard_dismissible(dashboard_root):
+    page = build_conteudo_os_html(
+        collect_dashboard_data(dashboard_root), dashboard_root
+    )
+    notice = re.search(r"<span\b[^>]*id=\"actionNoticeText\"[^>]*>", page)
+    dismiss = re.search(r"<button\b[^>]*id=\"actionNoticeDismiss\"[^>]*>", page)
+
+    assert notice is not None
+    assert 'role="status"' in notice.group(0)
+    assert 'aria-live="polite"' in notice.group(0)
+    assert dismiss is not None
+    assert 'aria-label="Fechar notificação"' in dismiss.group(0)
+
+
+def test_out_of_repo_default_draft_symlink_is_not_rendered_as_a_link(
+    dashboard_root, tmp_path
+):
+    outside = tmp_path / "outside-draft.md"
+    outside.write_text("draft", encoding="utf-8")
+    draft = dashboard_root / "content/drafts/drafted_1.md"
+    draft.unlink()
+    draft.symlink_to(outside)
+
+    page = build_conteudo_os_html(collect_dashboard_data(dashboard_root), dashboard_root)
+
+    assert "draft indisponível" in page
+    assert outside.name not in page
+
+
+def test_out_of_repo_topic_yaml_symlink_is_rendered_without_a_link(
+    dashboard_root, tmp_path
+):
+    outside = tmp_path / "outside-topics.yaml"
+    outside.write_text(
+        "topics:\n- {id: outside_topic, title: Outside, status: candidate, signals: []}\n",
+        encoding="utf-8",
+    )
+    topic_file = dashboard_root / "research/topics/topics_2026-12-03.yaml"
+    topic_file.symlink_to(outside)
+
+    page = build_conteudo_os_html(collect_dashboard_data(dashboard_root), dashboard_root)
+
+    assert "topics yaml indisponível" in page
+    assert 'href="topics_2026-12-03.yaml"' not in page
+    assert outside.name not in page
+
+
+def test_out_of_repo_unassigned_signal_symlink_is_rendered_without_a_link(
+    dashboard_root, tmp_path
+):
+    outside = tmp_path / "outside-signals.yaml"
+    outside.write_text(
+        "signals:\n- {id: s4, title: Signal from outside, status: discovered}\n",
+        encoding="utf-8",
+    )
+    signal_file = dashboard_root / "research/signals/signals_2026-12-02 with spaces.yaml"
+    signal_file.unlink()
+    signal_file.symlink_to(outside)
+
+    page = build_conteudo_os_html(collect_dashboard_data(dashboard_root), dashboard_root)
+
+    assert "signals yaml indisponível" in page
+    assert outside.name not in page
+
+
+def test_out_of_repo_backlog_symlink_is_not_rendered_as_a_link(dashboard_root, tmp_path):
+    outside = tmp_path / "outside-backlog.md"
+    outside.write_text("backlog", encoding="utf-8")
+    backlog = dashboard_root / "content/backlog.md"
+    backlog.parent.mkdir(parents=True, exist_ok=True)
+    backlog.unlink()
+    backlog.symlink_to(outside)
+    data = collect_dashboard_data(dashboard_root)
+
+    page = build_conteudo_os_html(data, dashboard_root)
+
+    assert "content/backlog.md indisponível" in page
+    assert 'href="../../content/backlog.md"' not in page
+    assert outside.name not in page
+
+
+def test_missing_backlog_is_rendered_without_a_link(dashboard_root):
+    (dashboard_root / "content/backlog.md").unlink()
+
+    page = build_conteudo_os_html(collect_dashboard_data(dashboard_root), dashboard_root)
+
+    assert "content/backlog.md indisponível" in page
+    assert 'href="../../content/backlog.md"' not in page
 
 
 def test_generation_preserves_previous_panel_when_inputs_are_invalid(tmp_path):

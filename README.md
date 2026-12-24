@@ -46,6 +46,10 @@ discover-signals → (analyze-discussions, opcional) → cluster-signals → sco
 
 **Saída do bloco:** backlog com temas `status: ready_for_research` e painel operacional atualizado em `research/topics/conteudo_os.html`. YAMLs por leva continuam versionados; HTMLs datados existentes são preservados e podem ser reproduzidos pelo gerador histórico. **Este bloco não escreve posts.**
 
+### Abrir artefatos pelo painel
+
+Os links de YAML e Markdown abrem o arquivo local em uma nova aba do Orca, sem iniciar um processo auxiliar. O browser pode exibir o conteúdo como texto; esses links não abrem um editor nativo. Artefatos ausentes ou com caminho inseguro aparecem como indisponíveis.
+
 ## Bloco 2 — Gerar o post (de tema a draft em revisão)
 
 **O que faz:** pega temas `ready_for_research` do backlog, pesquisa a fundo cada um, escreve o post, revisa e humaniza até virar um **draft em revisão** — em lote, com checkpoints e falha isolada (se um tema falha, os outros seguem).

@@ -168,11 +168,13 @@ def _signals_block(topic: dict, signals: dict[str, dict]) -> str:
 def _card(
     topic: dict,
     signals: dict[str, dict],
-    topics_file: str,
-    signals_files: list[str],
+    topics_file: str | None,
+    signals_files: list[str | None],
     *,
-    artifact_links: list[tuple[str, str]] | None = None,
+    artifact_links: list[tuple[str, str | None]] | None = None,
     searchable_text: str | None = None,
+    copy_id_button: bool = False,
+    open_paths: dict[str, str] | None = None,
 ) -> str:
     scores = topic.get("scores") or {}
     total = scores.get("total")
@@ -189,13 +191,24 @@ def _card(
         for p in topic.get("pillars", [])
     )
     signal_ids = topic.get("signals") or []
-    links = [f'<a href="{_esc(topics_file)}">topics yaml</a>']
+
+    def artifact_anchor(label: str, href: str | None) -> str:
+        open_path = (open_paths or {}).get(href)
+        if href is None or (open_paths is not None and open_path is None):
+            return (
+                f'<span class="artifact-unavailable">'
+                f'{_esc(label)} indisponível</span>'
+            )
+        new_tab_attr = ' target="_blank" rel="noopener"' if open_paths is not None else ""
+        return f'<a href="{_esc(href)}"{new_tab_attr}>{_esc(label)}</a>'
+
+    links = [artifact_anchor("topics yaml", topics_file)]
     for sf in signals_files:
-        links.append(f'<a href="{_esc(sf)}">signals yaml</a>')
+        links.append(artifact_anchor("signals yaml", sf))
     if artifact_links is None:
-        links.append('<a href="content/backlog.md">backlog</a>')
+        links.append(artifact_anchor("backlog", "content/backlog.md"))
     else:
-        links.extend(f'<a href="{_esc(href)}">{_esc(label)}</a>' for label, href in artifact_links)
+        links.extend(artifact_anchor(label, href) for label, href in artifact_links)
 
     data_attrs = ""
     if searchable_text is not None:
@@ -205,6 +218,16 @@ def _card(
             f' data-search="{_esc(searchable_text)}"'
         )
 
+    topic_id = topic.get("id", "")
+    copy_button = ""
+    if copy_id_button and isinstance(topic_id, str) and topic_id.strip():
+        escaped_id = _esc(topic_id)
+        copy_button = f'''<button type="button" class="copy-id" data-copy-id="{escaped_id}" aria-label="Copiar ID {escaped_id}" title="Copiar ID">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="6.5" y="3.5" width="9" height="11" rx="1.5"></rect><path d="M4.5 6.5v9A1.5 1.5 0 0 0 6 17h7"></path></svg>
+        </button>'''
+    copy_line = f"        {copy_button}\n" if copy_button else ""
+    topic_id_display = escaped_id if copy_button else _esc(topic_id)
+
     return f"""
 <article class="card {css}" id="{_esc(topic.get('id',''))}"{data_attrs}>
   <header class="card-head">
@@ -212,8 +235,8 @@ def _card(
     <div class="head-main">
       <h3>{_esc(topic.get("title", ""))}</h3>
       <div class="ids">
-        <code class="topic-id">{_esc(topic.get("id", ""))}</code>
-        <span class="status {css}">{_esc(status)}</span>
+        <code class="topic-id">{topic_id_display}</code>
+{copy_line}        <span class="status {css}">{_esc(status)}</span>
       </div>
     </div>
   </header>

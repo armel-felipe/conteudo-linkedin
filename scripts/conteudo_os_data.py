@@ -39,6 +39,14 @@ class DashboardData:
     generated_at: datetime
 
 
+ACTIVE_DASHBOARD_STATUSES = (
+    "candidate",
+    "ready_for_research",
+    "researched",
+    "drafted",
+)
+
+
 def _load_yaml(path: Path) -> Any:
     try:
         return yaml.safe_load(path.read_text(encoding="utf-8"))
@@ -164,3 +172,81 @@ def collect_dashboard_data(root: Path) -> DashboardData:
         source_files=source_files,
         generated_at=datetime.now(timezone.utc),
     )
+
+
+def topic_openable_paths(topic: DashboardTopic, root: Path) -> set[str]:
+    """Return the repository-relative paths linked from one visible topic card."""
+    if topic.raw.get("status") not in ACTIVE_DASHBOARD_STATUSES:
+        return set()
+
+    root = Path(root).resolve()
+    paths = [
+        topic.topic_file,
+        *(signal.signal_file for signal in topic.signals),
+        *([topic.brief_file] if topic.brief_file else []),
+        *([topic.draft_file] if topic.draft_file else []),
+    ]
+    relative_paths: set[str] = set()
+    for path in paths:
+        relative = dashboard_artifact_relative_path(path, root)
+        if relative is not None:
+            relative_paths.add(relative)
+    backlog = dashboard_backlog_relative_path(root)
+    if backlog is not None:
+        relative_paths.add(backlog)
+    return relative_paths
+
+
+def dashboard_backlog_relative_path(root: Path) -> str | None:
+    relative = dashboard_artifact_relative_path(
+        Path(root) / "content/backlog.md", root
+    )
+    return relative if relative == "content/backlog.md" else None
+
+
+def dashboard_artifact_relative_path(path: Path, root: Path) -> str | None:
+    """Resolve a path only when it is both in-repo and a supported dashboard artifact."""
+    relative = dashboard_relative_path(path, root)
+    if relative is None:
+        return None
+
+    parts = Path(relative).parts
+    supported = (
+        relative == "content/backlog.md"
+        or (
+            len(parts) == 3
+            and parts[:2] == ("research", "topics")
+            and parts[2].startswith("topics_")
+            and Path(relative).suffix == ".yaml"
+        )
+        or (
+            len(parts) == 3
+            and parts[:2] == ("research", "signals")
+            and parts[2].startswith("signals_")
+            and Path(relative).suffix == ".yaml"
+        )
+        or (
+            len(parts) >= 3
+            and parts[:2] == ("research", "briefs")
+            and Path(relative).suffix == ".md"
+        )
+        or (
+            len(parts) >= 3
+            and parts[:2] == ("content", "drafts")
+            and Path(relative).suffix == ".md"
+        )
+    )
+    return relative if supported else None
+
+
+def dashboard_relative_path(path: Path, root: Path) -> str | None:
+    """Resolve an existing regular file within the repository, or return None."""
+    root = Path(root).resolve()
+    try:
+        target = Path(path).resolve(strict=True)
+        if not target.is_file():
+            return None
+        relative = target.relative_to(root)
+    except (OSError, RuntimeError, ValueError):
+        return None
+    return relative.as_posix()

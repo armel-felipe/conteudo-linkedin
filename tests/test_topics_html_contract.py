@@ -5,6 +5,8 @@ import subprocess
 
 import pytest
 
+from scripts.generate_topics_html import _card
+
 ROOT = Path(__file__).resolve().parents[1]
 
 # Documentos que declaram o contrato do HTML de temas.
@@ -52,6 +54,46 @@ def test_historical_generator_remains_available():
     text = (ROOT / "scripts" / "generate_topics_html.py").read_text(encoding="utf-8")
     assert "def build_html" in text
     assert "topics_path.with_suffix(\".html\")" in text
+
+
+def test_historical_cards_keep_plain_id_and_links_by_default():
+    card = _card(
+        {"id": "historical_1", "title": "Historical card", "status": "candidate"},
+        {},
+        "topics.yaml",
+        ["signals.yaml"],
+    )
+
+    assert '<code class="topic-id">historical_1</code>' in card
+    assert 'class="copy-id"' not in card
+    assert "data-open-path=" not in card
+    assert "\n        \n" not in card
+
+
+def test_historical_card_renders_explicit_null_topic_id_as_empty():
+    card = _card(
+        {"id": None, "title": "Malformed historical card", "status": "candidate"},
+        {},
+        "topics.yaml",
+        [],
+    )
+
+    assert '<code class="topic-id"></code>' in card
+    assert 'class="copy-id"' not in card
+
+
+def test_dashboard_card_does_not_offer_copy_for_null_topic_id():
+    card = _card(
+        {"id": None, "title": "Malformed dashboard card", "status": "candidate"},
+        {},
+        "topics.yaml",
+        [],
+        copy_id_button=True,
+        open_paths={},
+    )
+
+    assert '<code class="topic-id"></code>' in card
+    assert 'class="copy-id"' not in card
 
 
 def test_html_includes_diversity_summary(tmp_path):
