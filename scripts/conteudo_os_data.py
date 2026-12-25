@@ -250,3 +250,19 @@ def dashboard_relative_path(path: Path, root: Path) -> str | None:
     except (OSError, RuntimeError, ValueError):
         return None
     return relative.as_posix()
+
+
+def dashboard_openable_paths(data: DashboardData, root: Path) -> set[str]:
+    """Return repository-relative artifacts currently exposed by the dashboard."""
+    root = Path(root).resolve()
+    paths: set[str] = set()
+    for topic in data.topics:
+        paths.update(topic_openable_paths(topic, root))
+    for signal in data.unassigned_signals:
+        relative = dashboard_artifact_relative_path(signal.signal_file, root)
+        if relative is not None:
+            paths.add(relative)
+    backlog = dashboard_backlog_relative_path(root)
+    if backlog is not None:
+        paths.add(backlog)
+    return paths

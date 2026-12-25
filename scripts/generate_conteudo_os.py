@@ -102,8 +102,8 @@ def _unassigned_signal(signal, root: Path) -> str:
     )
     signal_path = dashboard_artifact_relative_path(signal.signal_file, root)
     signal_link = (
-        f'<a href="{_esc(_relative_href(root / signal_path, root))}" '
-        f'target="_blank" rel="noopener">signals yaml</a>'
+        f'<button type="button" class="artifact-open-button" '
+        f'data-open-path="{_esc(signal_path)}">signals yaml</button>'
         if signal_path is not None
         else '<span class="artifact-unavailable">signals yaml indisponível</span>'
     )
@@ -138,13 +138,14 @@ def build_conteudo_os_html(data: DashboardData, root: Path) -> str:
     backlog_relative = dashboard_backlog_relative_path(root)
     backlog_href = _relative_href(root / backlog_relative, root) if backlog_relative else None
     backlog_link = (
-        f'<a href="{_esc(backlog_href)}" target="_blank" rel="noopener">'
-        f'content/backlog.md</a>'
+        f'<button type="button" class="artifact-open-button" '
+        f'data-open-path="{_esc(backlog_relative)}">content/backlog.md</button>'
         if backlog_href is not None and backlog_relative is not None
         else '<span class="artifact-unavailable">content/backlog.md indisponível</span>'
     )
     return f'''<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<script>if(location.protocol==='file:'){{location.replace('http://127.0.0.1:8766/');}}</script>
 <title>conteudo_os — painel operacional</title>
 <style>
 :root{{--bg:#0f1115;--panel:#171a21;--panel2:#1d2129;--line:#2a2f3a;--txt:#e6e9ef;--dim:#9aa3b2;--accent:#6ea8fe;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171}}
@@ -159,7 +160,8 @@ main{{padding:22px 32px 60px;max-width:1200px}} h2{{font-size:14px;text-transfor
 .status{{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--dim)}} .pillars{{margin:12px 0 0;display:flex;gap:6px;flex-wrap:wrap}} .pill{{font-size:11px;padding:2px 8px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:var(--dim)}} .thesis{{margin:12px 0 0;color:#cfd6e2}} .q{{margin:8px 0 0;color:var(--dim);font-style:italic}}
 .nov{{margin:12px 0 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}} .verdict{{font-size:11px;font-weight:600;padding:2px 9px;border-radius:999px}} .verdict.new{{background:#14351f;color:var(--ok)}} .verdict.revisited{{background:#3a2f14;color:var(--warn)}} .verdict.duplicate,.verdict.missing{{background:#3a1a1a;color:var(--bad)}} .vs,.delta{{font-size:12px;color:var(--dim)}} .diversity-gate{{margin-top:10px;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--dim);font-size:12.5px}} .bars{{margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px 16px;font-size:12px;color:var(--dim)}} .bar{{display:flex;align-items:center;gap:8px}} .bar span:first-child{{width:82px}} .track{{flex:1;height:5px;background:var(--panel2);border-radius:3px;overflow:hidden}} .fill{{height:100%;background:var(--accent)}}
 .meta{{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;color:var(--dim)}} .origin{{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}} .origin summary{{cursor:pointer;font-size:12.5px;color:var(--dim);text-transform:uppercase}} .src-list{{list-style:none;margin:10px 0 0;padding:0}} .src{{display:flex;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}} .src code{{font:11.5px ui-monospace,monospace;color:var(--dim);min-width:150px}} .src-body{{flex:1}} .src-title{{font-size:13.5px}} .src-meta,.src-empty{{font-size:12px;color:var(--dim)}} .links{{margin-top:12px;display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px}} .artifact-issues{{margin-top:12px;padding:9px 11px;border:1px solid #5f2f2f;color:var(--bad);border-radius:8px;font-size:12px}} .artifact-issues ul{{margin:3px 0 0;padding-left:20px}}
- .signal-item{{display:flex;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:12px;margin-bottom:8px}} .signal-item code{{min-width:160px;color:var(--dim)}} .signal-item div{{flex:1}} .signal-item small{{display:block;color:var(--dim)}} .note{{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:var(--dim);font-size:13px}}
+ .artifact-open-button{{border:0;padding:0;background:transparent;color:var(--accent);font:inherit;cursor:pointer}} .artifact-open-button:hover{{text-decoration:underline}} .artifact-open-button:disabled{{opacity:.6;cursor:wait}} .artifact-open-button:focus-visible{{outline:2px solid var(--accent);outline-offset:3px}}
+.signal-item{{display:flex;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:12px;margin-bottom:8px}} .signal-item code{{min-width:160px;color:var(--dim)}} .signal-item div{{flex:1}} .signal-item small{{display:block;color:var(--dim)}} .note{{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:var(--dim);font-size:13px}}
  .action-notice{{position:fixed;right:20px;bottom:20px;z-index:5;display:flex;align-items:flex-start;gap:12px;max-width:min(420px,calc(100vw - 32px));padding:10px 14px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;color:var(--txt);box-shadow:0 8px 24px #0006;font-size:13px}} .action-notice:not(.visible){{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}} .notice-dismiss{{border:0;padding:0 2px;background:transparent;color:var(--dim);font:inherit;font-size:18px;line-height:1;cursor:pointer}} .notice-dismiss:hover{{color:var(--txt)}} .notice-dismiss:focus-visible{{outline:2px solid var(--accent);outline-offset:2px}}
 @media(max-width:650px){{header.page,main{{padding-left:16px;padding-right:16px}}.signal-item{{align-items:flex-start;flex-wrap:wrap}}.signal-item code{{min-width:100%}}}}
 </style></head><body>
@@ -183,6 +185,7 @@ main{{padding:22px 32px 60px;max-width:1200px}} h2{{font-size:14px;text-transfor
   }}; [search,status,pillar].forEach(el=>el.addEventListener('input',apply));[status,pillar].forEach(el=>el.addEventListener('change',apply));
   const fallbackCopy=(text,button)=>{{const field=document.createElement('textarea');field.value=text;field.setAttribute('readonly','');field.style.position='fixed';field.style.opacity='0';try{{document.body.appendChild(field);field.select();if(!document.execCommand('copy'))throw new Error('clipboard unavailable');}}finally{{field.remove();button.focus();}}}};
    document.querySelectorAll('.copy-id').forEach(button=>button.addEventListener('click',async()=>{{const id=button.dataset.copyId||'';try{{if(navigator.clipboard&&navigator.clipboard.writeText){{try{{await navigator.clipboard.writeText(id);}}catch{{fallbackCopy(id,button);}}}}else{{fallbackCopy(id,button);}}showNotice('ID copiado: '+id);}}catch{{showNotice('Não foi possível copiar o ID.',true);}}}}));
+  document.querySelectorAll('.artifact-open-button').forEach(button=>button.addEventListener('click',async()=>{{const path=button.dataset.openPath||'';const inOrca=navigator.userAgent.includes('Electron/');button.disabled=true;showNotice(inOrca?'Abrindo no Orca…':'Abrindo no aplicativo padrão…',true);try{{const response=await fetch('/api/open',{{method:'POST',headers:{{'Content-Type':'application/json'}},body:JSON.stringify({{path}})}});if(!response.ok)throw new Error('open request failed');showNotice(inOrca?'Solicitação de abertura enviada ao Orca.':'Solicitação de abertura enviada ao aplicativo padrão.');}}catch{{showNotice('Não foi possível abrir. Abra o painel em http://127.0.0.1:8766/ e tente novamente.',true);}}finally{{button.disabled=false;}}}}));
 }})();
 </script></body></html>'''
 

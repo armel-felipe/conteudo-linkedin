@@ -1,7 +1,7 @@
 # Design: links locais diretos no conteudo_os
 
 **Data:** 2026-12-23
-**Status:** aprovado pelo autor em 2026-12-23
+**Status:** superseded em 2026-12-24 por `docs/superpowers/specs/2026-12-24-conteudo-os-local-orca-service-design.md`.
 
 ## Intenção
 

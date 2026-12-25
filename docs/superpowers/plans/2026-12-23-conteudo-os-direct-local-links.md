@@ -1,5 +1,7 @@
 # Direct Local Links Implementation Plan
 
+> **Superseded:** The dashboard now opens artifacts through the approved local Orca service design in `docs/superpowers/specs/2026-12-24-conteudo-os-local-orca-service-design.md` and implementation plan `docs/superpowers/plans/2026-12-24-conteudo-os-local-orca-service.md`.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Let dashboard artifact links open local YAML/Markdown in a new Orca browser tab without requiring a helper process.

@@ -48,7 +48,13 @@ discover-signals → (analyze-discussions, opcional) → cluster-signals → sco
 
 ### Abrir artefatos pelo painel
 
-Os links de YAML e Markdown abrem o arquivo local em uma nova aba do Orca, sem iniciar um processo auxiliar. O browser pode exibir o conteúdo como texto; esses links não abrem um editor nativo. Artefatos ausentes ou com caminho inseguro aparecem como indisponíveis.
+O painel abre cada artefato no aplicativo adequado ao navegador em uso: no navegador integrado do Orca, o YAML ou Markdown abre como aba nativa do editor do Orca; em um navegador externo, abre no aplicativo padrão do macOS. Para isso, inicie o serviço local na raiz do projeto:
+
+```bash
+python scripts/conteudo_os_dashboard_server.py
+```
+
+Abra `http://127.0.0.1:8766/` no Orca (ou abra `research/topics/conteudo_os.html` em um navegador: a página redireciona para o serviço). Os botões de artefato validam o destino e enviam o pedido ao serviço; o painel continua aberto. O serviço escuta somente em `127.0.0.1`; mantenha o terminal aberto enquanto usa os botões e encerre com `Ctrl+C`.
 
 ## Bloco 2 — Gerar o post (de tema a draft em revisão)
 

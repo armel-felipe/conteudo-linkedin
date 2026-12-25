@@ -124,7 +124,7 @@ def test_dashboard_groups_active_topics_and_renders_local_controls(dashboard_roo
     assert 'id="revisited_1"' in page
     assert "Unattached signal" in page
     assert "Signal from spaced filename" in page
-    assert "signals_2026-12-02%20with%20spaces.yaml" in page
+    assert "signals_2026-12-02 with spaces.yaml" in page
     assert "Diversity" not in page
     assert "Gate de diversidade" in page or "diversidade" in page.lower()
     assert "Brief esperado ausente" in page
@@ -134,10 +134,10 @@ def test_dashboard_groups_active_topics_and_renders_local_controls(dashboard_roo
     assert "pillarFilter" in page
     assert "s2" in page and "Researched signal" in page
     assert "topic_drafted_1" not in page
-    assert "../signals/signals_2026-12-01.yaml" in page
-    assert "../briefs/drafted_1.md" in page
-    assert "../../content/drafts/drafted_1.md" in page
-    assert "../../content/backlog.md" in page
+    assert 'data-open-path="research/signals/signals_2026-12-01.yaml"' in page
+    assert 'data-open-path="research/briefs/drafted_1.md"' in page
+    assert 'data-open-path="content/drafts/drafted_1.md"' in page
+    assert 'data-open-path="content/backlog.md"' in page
     assert 'aria-label="Copiar ID drafted_1"' in page
     assert 'data-copy-id="drafted_1"' in page
     assert '<a href="https://example.com" target="_blank" rel="noopener">Example</a>' in page
@@ -147,7 +147,7 @@ def test_dashboard_groups_active_topics_and_renders_local_controls(dashboard_roo
     assert "file://" not in page
 
 
-def test_local_links_are_direct_and_safe(dashboard_root):
+def test_dashboard_local_artifact_actions_post_to_same_origin(dashboard_root):
     page = build_conteudo_os_html(
         collect_dashboard_data(dashboard_root), dashboard_root
     )
@@ -158,15 +158,49 @@ def test_local_links_are_direct_and_safe(dashboard_root):
         for tag in anchor_tags
         if not re.search(r'href=["\']https?://', tag)
     ]
+    open_buttons = re.findall(
+        r'<button\b[^>]*class="artifact-open-button"[^>]*>', page
+    )
 
-    assert local_anchor_tags
-    assert all('target="_blank"' in tag for tag in local_anchor_tags)
-    assert all('rel="noopener"' in tag for tag in local_anchor_tags)
-    assert "data-open-path" not in page
-    assert "127.0.0.1:8766/open" not in page
-    assert "Abertura disponível somente no Orca integrado" not in page
-    assert 'href="../../content/backlog.md"' in page
-    assert "href=\"../signals/signals_2026-12-02%20with%20spaces.yaml\"" in page
+    assert open_buttons
+    assert local_anchor_tags == []
+    assert all("data-open-path=" in tag for tag in open_buttons)
+    assert 'data-open-path="content/backlog.md"' in page
+    assert 'data-open-path="research/signals/signals_2026-12-02 with spaces.yaml"' in page
+    assert "fetch('/api/open'" in page
+
+
+def test_dashboard_unassigned_signals_use_open_buttons(dashboard_root):
+    page = build_conteudo_os_html(
+        collect_dashboard_data(dashboard_root), dashboard_root
+    )
+
+    assert (
+        '<button type="button" class="artifact-open-button" '
+        'data-open-path="research/signals/signals_2026-12-01.yaml">'
+        "signals yaml</button>"
+    ) in page
+    assert "Unattached signal" in page
+    assert 'href="../signals/signals_2026-12-01.yaml"' not in page
+
+
+def test_dashboard_open_action_has_accessible_pending_success_and_error_states(
+    dashboard_root,
+):
+    page = build_conteudo_os_html(
+        collect_dashboard_data(dashboard_root), dashboard_root
+    )
+
+    assert 'role="status" aria-live="polite"' in page
+    assert "Abrindo no Orca…" in page
+    assert "Solicitação de abertura enviada ao Orca." in page
+    assert "Abrindo no aplicativo padrão…" in page
+    assert "Solicitação de abertura enviada ao aplicativo padrão." in page
+    assert "navigator.userAgent.includes('Electron/')" in page
+    assert "if(location.protocol==='file:')" in page
+    assert "location.replace('http://127.0.0.1:8766/')" in page
+    assert "Abra o painel em http://127.0.0.1:8766/" in page
+    assert 'aria-label="Fechar notificação"' in page
 
 
 def test_action_notice_is_mounted_and_keyboard_dismissible(dashboard_root):

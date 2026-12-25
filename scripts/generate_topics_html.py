@@ -199,8 +199,12 @@ def _card(
                 f'<span class="artifact-unavailable">'
                 f'{_esc(label)} indisponível</span>'
             )
-        new_tab_attr = ' target="_blank" rel="noopener"' if open_paths is not None else ""
-        return f'<a href="{_esc(href)}"{new_tab_attr}>{_esc(label)}</a>'
+        if open_paths is not None:
+            return (
+                f'<button type="button" class="artifact-open-button" '
+                f'data-open-path="{_esc(open_path)}">{_esc(label)}</button>'
+            )
+        return f'<a href="{_esc(href)}">{_esc(label)}</a>'
 
     links = [artifact_anchor("topics yaml", topics_file)]
     for sf in signals_files:

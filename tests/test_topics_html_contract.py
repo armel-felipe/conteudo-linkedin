@@ -82,6 +82,47 @@ def test_historical_card_renders_explicit_null_topic_id_as_empty():
     assert 'class="copy-id"' not in card
 
 
+def test_dashboard_external_sources_and_historical_cards_remain_links():
+    topic = {
+        "id": "dashboard_1",
+        "title": "Dashboard topic",
+        "status": "ready_for_research",
+        "signals": ["signal_1"],
+    }
+    signals = {
+        "signal_1": {
+            "title": "External source",
+            "source": {"publisher": "Example", "url": "https://example.com"},
+        }
+    }
+    historical = _card(
+        topic,
+        signals,
+        "topics.yaml",
+        ["signals.yaml"],
+    )
+    dashboard = _card(
+        topic,
+        signals,
+        "topics.yaml",
+        ["signals.yaml"],
+        open_paths={
+            "topics.yaml": "research/topics/topics.yaml",
+            "signals.yaml": "research/signals/signals.yaml",
+            "content/backlog.md": "content/backlog.md",
+        },
+    )
+
+    assert '<a href="topics.yaml">topics yaml</a>' in historical
+    assert '<a href="signals.yaml">signals yaml</a>' in historical
+    assert (
+        '<button type="button" class="artifact-open-button" '
+        'data-open-path="research/topics/topics.yaml">topics yaml</button>'
+    ) in dashboard
+    assert '<a href="https://example.com" target="_blank" rel="noopener">Example</a>' in dashboard
+    assert '<a href="topics.yaml">' not in dashboard
+
+
 def test_dashboard_card_does_not_offer_copy_for_null_topic_id():
     card = _card(
         {"id": None, "title": "Malformed dashboard card", "status": "candidate"},
