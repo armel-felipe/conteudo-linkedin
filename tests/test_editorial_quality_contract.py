@@ -81,6 +81,22 @@ def test_humanization_contract_has_one_application_and_three_review_cycles():
     assert "required_fix" in text
 
 
+def test_li_human_pt_approval_threshold_is_total_90_with_existing_floor():
+    text = (ROOT / ".agents/skills/li-human-pt/SKILL.md").read_text(
+        encoding="utf-8"
+    ).lower()
+    normalized = " ".join(text.split())
+
+    assert "aprovado: 90 ou mais" in normalized
+    assert "nenhuma checagem abaixo de 55" in normalized
+    assert "revisar: total >=50 e <90" in normalized
+    assert "marcado: total <50" in normalized
+    assert "classifique pelo total não arredondado" in normalized
+    assert "89,99 continua revisar" in normalized
+    assert "não altere o texto, as notas ou os critérios apenas para alcançar 90" in normalized
+    assert "as cinco notas e o veredicto são estimativas diagnósticas, não gates" in normalized
+
+
 def test_discovery_and_research_read_source_policy_and_report_gaps():
     sources = (ROOT / "config/sources.yaml").read_text(encoding="utf-8").lower()
     discover = (ROOT / ".agents/skills/discover-signals/SKILL.md").read_text(encoding="utf-8").lower()

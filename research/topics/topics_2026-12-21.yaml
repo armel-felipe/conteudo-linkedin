@@ -1,71 +1,86 @@
 topics:
-  - id: topic_20261221_01
-    title: "Conectar uma IA ao banco não equivale a autorizar pagamentos automáticos"
-    pillars:
-      - ia_aplicada
-      - riscos_compliance_resiliencia
-    signals:
-      - signal_20261215_006
-    central_question: "Até onde o cliente pode delegar consultas e preparo de pagamentos a uma IA sem perder o controle sobre dados, limites e aprovação final?"
-    possible_thesis: "No caso anunciado pelo Nubank, o cliente autoriza a conexão, define limites e aprova cada Pix no app; isso descreve delegação com controles, não autonomia financeira comprovada em uso público."
-    author_connection: medium
-    novelty:
-      verdict: revisited
-      vs_published:
-        - topic_20261109_03
-        - topic_20260914_04
-        - topic_20260923_03
-      delta: "Os posts anteriores discutem controles gerais de agentes em operações empresariais e o papel do revisor humano. Este caso desloca o recorte para finanças pessoais no Brasil: o cliente autoriza o compartilhamento de dados e o preparo de pagamentos, mas o app mantém limites e aprovação de cada Pix. A página ainda descreve uma lista de espera, não uso público comprovado."
-      new_case: "Página oficial do Nubank para IAs e discussão no Hacker News de 15/12/2026; em 21/12/2026, a página oficial ainda indicava disponibilidade futura e lista de espera no Brasil."
-    diversity:
-      context:
-        - brazilian_consumer_banking
-      mechanism:
-        - customer_authorized_agent_access_and_per_transaction_pix_approval
-      actor:
-        - ai_agents
-        - bank_customers
-        - financial_institution
-      change_type:
-        - customer_controlled_agent_mediated_payment
-    diversity_score:
-      distance_from_recent_topics: 8.5
-      closest_topics:
-        - topic_20261014_05
-        - topic_20261014_207
-        - topic_20261109_01
-        - topic_20261109_02
-        - topic_20261109_03
-        - topic_20261109_08
-        - topic_author_20261115_a_ia_muda_a_estrutura_das_organizacoes_nao_so_as_tarefas
-        - topic_author_20261213_a_ia_no_meu_ano_ferramentas_modelos_e_organizacao_do_trabalho
-      overlap:
-        - actor
-      explanation: "A comparação controlada encontra sobreposição apenas no ator amplo de agentes de IA. O contexto de banco de varejo no Brasil, o mecanismo de autorização do cliente e confirmação por transação e a mudança para pagamentos mediados por IA diferem dos topics mais próximos."
-    diversity_gate:
-      decision: pass
-      minimum_distance: 7
-      distance: 8.5
-      closest_topics:
-        - topic_20261014_05
-        - topic_20261014_207
-        - topic_20261109_01
-        - topic_20261109_02
-        - topic_20261109_03
-        - topic_20261109_08
-        - topic_author_20261115_a_ia_muda_a_estrutura_das_organizacoes_nao_so_as_tarefas
-        - topic_author_20261213_a_ia_no_meu_ano_ferramentas_modelos_e_organizacao_do_trabalho
-      overlap:
-        - actor
-      explanation: "Passa o mínimo de 7. A semelhança mais relevante é o ator agente; não repete o mecanismo de permissão no executor, pois o recorte é o consentimento do cliente e a aprovação de cada pagamento no app bancário."
-    scores:
-      freshness: 9
-      relevance: 7
-      debate: 8
-      evidence: 6
-      author_fit: 6
-      originality: 7
-      linkedin_fit: 8
-      distance_from_recent_topics: 8.5
-      total: 74.75
-    status: ready_for_research
+- id: topic_20261221_01
+  title: Conectar uma IA ao banco não equivale a autorizar pagamentos automáticos
+  pillars:
+  - ia_aplicada
+  - riscos_compliance_resiliencia
+  signals:
+  - signal_20261215_006
+  central_question: Até onde o cliente pode delegar consultas e preparo de pagamentos
+    a uma IA sem perder o controle sobre dados, limites e aprovação final?
+  possible_thesis: No caso anunciado pelo Nubank, o cliente autoriza a conexão, define
+    limites e aprova cada Pix no app; isso descreve delegação com controles, não autonomia
+    financeira comprovada em uso público.
+  author_connection: medium
+  novelty:
+    verdict: revisited
+    vs_published:
+    - topic_20261109_03
+    - topic_20260914_04
+    - topic_20260923_03
+    delta: 'Os posts anteriores discutem controles gerais de agentes em operações
+      empresariais e o papel do revisor humano. Este caso desloca o recorte para finanças
+      pessoais no Brasil: o cliente autoriza o compartilhamento de dados e o preparo
+      de pagamentos, mas o app mantém limites e aprovação de cada Pix. A página ainda
+      descreve uma lista de espera, não uso público comprovado.'
+    new_case: Página oficial do Nubank para IAs e discussão no Hacker News de 15/12/2026;
+      em 21/12/2026, a página oficial ainda indicava disponibilidade futura e lista
+      de espera no Brasil.
+  diversity:
+    context:
+    - brazilian_consumer_banking
+    mechanism:
+    - customer_authorized_agent_access_and_per_transaction_pix_approval
+    actor:
+    - ai_agents
+    - bank_customers
+    - financial_institution
+    change_type:
+    - customer_controlled_agent_mediated_payment
+  diversity_score:
+    distance_from_recent_topics: 8.5
+    closest_topics:
+    - topic_20261014_05
+    - topic_20261014_207
+    - topic_20261109_01
+    - topic_20261109_02
+    - topic_20261109_03
+    - topic_20261109_08
+    - topic_author_20261115_a_ia_muda_a_estrutura_das_organizacoes_nao_so_as_tarefas
+    - topic_author_20261213_a_ia_no_meu_ano_ferramentas_modelos_e_organizacao_do_trabalho
+    overlap:
+    - actor
+    explanation: A comparação controlada encontra sobreposição apenas no ator amplo
+      de agentes de IA. O contexto de banco de varejo no Brasil, o mecanismo de autorização
+      do cliente e confirmação por transação e a mudança para pagamentos mediados
+      por IA diferem dos topics mais próximos.
+  diversity_gate:
+    decision: pass
+    minimum_distance: 7
+    distance: 8.5
+    closest_topics:
+    - topic_20261014_05
+    - topic_20261014_207
+    - topic_20261109_01
+    - topic_20261109_02
+    - topic_20261109_03
+    - topic_20261109_08
+    - topic_author_20261115_a_ia_muda_a_estrutura_das_organizacoes_nao_so_as_tarefas
+    - topic_author_20261213_a_ia_no_meu_ano_ferramentas_modelos_e_organizacao_do_trabalho
+    overlap:
+    - actor
+    explanation: Passa o mínimo de 7. A semelhança mais relevante é o ator agente;
+      não repete o mecanismo de permissão no executor, pois o recorte é o consentimento
+      do cliente e a aprovação de cada pagamento no app bancário.
+  scores:
+    freshness: 9
+    relevance: 7
+    debate: 8
+    evidence: 6
+    author_fit: 6
+    originality: 7
+    linkedin_fit: 8
+    distance_from_recent_topics: 8.5
+    total: 74.75
+  status: published
+  draft_file: content/published/topic_20261221_01.md

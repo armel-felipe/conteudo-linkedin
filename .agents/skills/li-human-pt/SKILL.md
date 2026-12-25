@@ -142,9 +142,13 @@ Encontre estes padrões e reescreva cada um você mesmo, sem perder o sentido:
 Interpole entre os extremos. Texto com menos de 25 palavras: 50 e diga "muito curto para julgar".
 
 **Total** = (média das cinco x 0,6) + (a mais baixa x 0,4).
-- APROVADO: 70 ou mais e nenhuma checagem abaixo de 55
-- REVISAR: 50 a 69
-- MARCADO: abaixo de 50
+- APROVADO: 90 ou mais e nenhuma checagem abaixo de 55
+- REVISAR: total >=50 e <90
+- MARCADO: total <50
+
+Classifique pelo total não arredondado. Por exemplo, 89,99 continua REVISAR, mesmo se o valor arredondado aparecer como 90,0.
+
+Não altere o texto, as notas ou os critérios apenas para alcançar 90, nem mude a estimativa para caber no limiar. Se a avaliação honesta ficar abaixo de 90, use REVISAR quando o total for >=50 e MARCADO quando for <50; indique a checagem mais fraca e a correção que mais ajuda.
 
 ## Passo 4. Entrega
 
