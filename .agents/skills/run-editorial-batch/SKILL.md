@@ -125,17 +125,42 @@ O caminho deve ser relativo e igual em `artifact_path`, `result.artifact` e
 `review.artifact`. Reviews scoped incluem `review_scope` e itens de `feedback`
 com `criterion`, `message` e `kind`; cobertura abaixo de 0.99 também exige
 `coverage_gaps`. O objeto `result` pode incluir outros dados do stage.
-4. Chame `attempt` com exatamente o cycle de `next`. Após sucesso, remova o
-   payload JSON e o diretório temporário exclusivo; não apague nem edite journals.
-   Em `retry`, chame `next` e despache novo executor e revisor com o feedback
-   retornado. Em `approved`, o runner já fez o commit canônico: chame `next`.
-   Em `blocked`, chame `next` para o próximo topic; não avance o bloqueado.
-5. Para output inválido ou indisponibilidade de executor/revisor, não invente
-   review nem tente commitar: informe a falha via `block` com JSON transitório
-   `{"error":"descrição da falha"}`, remova-o após sucesso e consulte `next`.
-   Erros de persistência ou divergência de journal/intent exigem parar para
-   inspeção, sem chamar `block`, repetir mutação ou apagar arquivos.
-6. `commit` somente para recuperar aprovação terminal já durável ou intent
+4. Chame `attempt` com exatamente o cycle de `next`. Decida o próximo passo pelo
+   `status` devolvido antes de limpar payload ou diretório temporário. Não apague
+   nem edite journals. Em `retry`, remova o payload e o diretório temporário,
+   chame `next` e despache novo executor e revisor com o feedback retornado. Em
+   `approved`, remova os temporários; o runner já fez o commit canônico, então
+   chame `next`. Em `blocked`, remova os temporários e chame `next` para o
+   próximo topic; não avance o bloqueado.
+5. Se `attempt` devolver `status: review_retry`, **retenha o payload original
+   integral e o artefato exato**. O runner rejeitou somente o
+   contrato da review antes de gravar intent, journal, checkpoint ou artefato.
+   Esse resultado só é emitido após preflight somente de leitura do snapshot,
+   da ação/ciclo atuais, do artefato e caminho, do journal e de evidência órfã.
+   Isso **não** bloqueia o topic. Chame `next` e confirme que retorna o mesmo
+   run, topic, stage e cycle, sem `artifact_path`; se divergir, pare para
+   inspeção. Despache então um revisor novo para avaliar o **mesmo artefato** e
+   produzir uma review completa com anchors copiados literalmente do texto.
+   Não edite, complete ou reescreva a review em nome do revisor. Reenvie o
+   payload corrigido a `attempt`, preservando byte a byte o artefato e
+   substituindo somente `review`; run, topic, stage e cycle permanecem iguais.
+   Permita exatamente uma nova review após `review_retry`. Se a segunda saída
+   ainda retornar `review_retry`, se executor/revisor estiver indisponível, ou
+   se o erro identificar `artifact empty`,
+   confirme novamente que `next` continua na mesma ação e só então registre a
+   falha via `block` com JSON transitório
+   `{"error":"descrição da falha"}`. Remova os temporários somente após o block
+   ser confirmado e consulte `next`.
+6. Se `attempt` devolver o status `review_block`, não solicite uma review
+   substituta: isso indica que uma saída inválida também continha um
+   `hard_failure` explícito, que não pode ser descartado por retry. Confirme
+   que `next` continua na mesma ação e chame `block` com o `error` e os
+   `failure_reasons` exatos da resposta; não inclua nem invente uma review.
+   Remova os temporários somente após o block ser confirmado e consulte `next`.
+   Se o runner devolver erro operacional, mudança inesperada de `next` ou
+   divergência de journal/intent, pare para inspeção, sem chamar `block`,
+   repetir mutação ou apagar arquivos.
+7. `commit` somente para recuperar aprovação terminal já durável ou intent
    canônico completo, usando o StageArtifact aprovado idêntico ao registrado,
    incluindo `gauntlet_reviews` no `result` quando houver múltiplos ciclos.
    Nunca use `commit` para reviews intermediárias. `gauntlet_status=approved`
@@ -163,6 +188,11 @@ checkpoint e reviews aprovados do prefixo canônico, ausência de intent pendent
 status atual do topic e evidências sem divergência ou symlinks. Cria novo
 manifesto com a linhagem e fingerprints, importa somente o prefixo aprovado e
 retoma no stage bloqueado. O run original e o YAML do topic não são alterados.
+Todos os componentes dos caminhos de evidência do run de origem são verificados
+contra symlinks antes da leitura. Para uma recuperação bloqueada no primeiro
+stage, o destino só é retomável sem stages concluídos/checkpoint e sem novos
+eventos, ou com exatamente um intent completo do primeiro stage; qualquer prefixo,
+intent ou evidência divergente falha fechado.
 Sem confirmação ou diante de qualquer divergência, a operação falha sem criar o
 destino. A recuperação não apaga nem relaxa `hard_failures`: todas as etapas e
 gates normais continuam valendo; uma nova hard failure continua terminal.

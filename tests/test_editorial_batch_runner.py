@@ -435,6 +435,83 @@ def prepare_recovered(root, source="run_001", run_id="run_002", selection="1"):
                          recovered_from=source)
 
 
+def recover_first_stage_block(root, run_id="run_002"):
+    from editorial_batch_runner import continue_after_failure, recover_blocked_run
+
+    fixture_one_ready_topic(root)
+    prepare(root)
+    continue_after_failure(
+        root / "runs", root, "run_001", "topic_a",
+        "Reviewer response had an invalid literal evidence anchor.",
+    )
+    return recover_blocked_run(
+        root, root / "runs", "run_001", "topic_a", run_id,
+        "Correct the review output and continue the authorized topic.",
+        confirm=True,
+        topics_dir=root / "research/topics",
+    )
+
+
+def install_first_stage_intent(root, run_id="run_002", *, complete):
+    from editorial_batch_runner import StageArtifact
+
+    artifact_path = "research/briefs/topic_a.md"
+    artifact_content = (
+        "A literal evidence anchor appears here. "
+        + "The rest of this factual fixture checks pending intent recovery. " * 10
+    )
+    review = approved_review(artifact_path, "factual")
+    review["evidence"] = {
+        "context": "context",
+        "causal_chain": "causal chain",
+        "decision": "decision",
+        "consequence": "consequence",
+        "limits": "limits",
+        "anchors": ["A literal evidence anchor appears here."],
+    }
+    output = StageArtifact(
+        artifact_path, artifact_content, {"artifact": artifact_path}, review,
+    )
+    key = [run_id, "topic_a", CANONICAL_STAGES[0], 1]
+    result_path = (
+        f"runs/{run_id}/topics/topic_a/results/research-topic-cycle-01.yaml"
+    )
+    review_path = (
+        f"runs/{run_id}/topics/topic_a/reviews/research-topic-cycle-01.yaml"
+    )
+    event = {
+        "event_id": "evt_0001",
+        "phase": "intent",
+        "idempotency_key": key,
+        "stage": CANONICAL_STAGES[0],
+        "cycle": 1,
+        "artifact_path": artifact_path,
+        "result_path": result_path,
+        "review_path": review_path,
+        "result": output.result,
+        "review": review,
+        "artifact_fingerprint": "sha256:" + hashlib.sha256(
+            artifact_content.encode()
+        ).hexdigest(),
+    }
+    events_path = root / f"runs/{run_id}/events.yaml"
+    events_path.write_text(yaml.safe_dump({
+        "contract_version": "1",
+        "events": [event],
+    }), encoding="utf-8")
+    if complete:
+        artifact = root / artifact_path
+        artifact.parent.mkdir(parents=True, exist_ok=True)
+        artifact.write_text(artifact_content, encoding="utf-8")
+        result_file = root / result_path
+        review_file = root / review_path
+        result_file.parent.mkdir(parents=True, exist_ok=True)
+        review_file.parent.mkdir(parents=True, exist_ok=True)
+        result_file.write_text(yaml.safe_dump(output.result), encoding="utf-8")
+        review_file.write_text(yaml.safe_dump(review), encoding="utf-8")
+    return output
+
+
 def test_prepare_recovered_run_preserves_frozen_queue_and_is_idempotent(tmp_path):
     fixture_one_ready_topic(tmp_path)
     source = prepare(tmp_path)
@@ -450,7 +527,7 @@ def test_prepare_recovered_run_preserves_frozen_queue_and_is_idempotent(tmp_path
     assert recovered["selection"] == source["selection"]
     assert recovered["queue"] == source["queue"]
     assert recovered["queue_fingerprint"] == source["queue_fingerprint"]
-    from editorial_batch_runner import next_action
+    from editorial_batch_runner import StageArtifact, next_action
     assert next_action(tmp_path, tmp_path / "runs", "run_002")["stage"] == CANONICAL_STAGES[0]
     assert again == recovered
     assert recovered_path.read_bytes() == recovered_bytes
@@ -665,6 +742,167 @@ def test_recover_blocked_run_resumes_at_source_stage_without_mutating_source_or_
         if path.is_file()
     }
     assert topic_status(tmp_path) == "researched"
+
+
+def test_recover_first_stage_block_returns_runnable_research_action(tmp_path):
+    from editorial_batch_runner import (
+        continue_after_failure,
+        next_action,
+        recover_blocked_run,
+    )
+
+    fixture_one_ready_topic(tmp_path)
+    prepare(tmp_path)
+    continue_after_failure(
+        tmp_path / "runs", tmp_path, "run_001", "topic_a",
+        "Reviewer response had an invalid literal evidence anchor.",
+    )
+    source_dir = tmp_path / "runs/run_001"
+    topic_path = tmp_path / "research/topics/topics_2026-11-09.yaml"
+    source_before = {
+        path: path.read_bytes()
+        for path in [*source_dir.rglob("*"), topic_path]
+        if path.is_file()
+    }
+
+    recovered = recover_blocked_run(
+        tmp_path, tmp_path / "runs", "run_001", "topic_a", "run_002",
+        "Correct the review output and continue the authorized topic.",
+        confirm=True,
+        topics_dir=tmp_path / "research/topics",
+    )
+
+    assert recovered["recovered_from"] == "run_001"
+    action = next_action(tmp_path, tmp_path / "runs", "run_002")
+    assert (action["topic_id"], action["stage"], action["cycle"]) == (
+        "topic_a", CANONICAL_STAGES[0], 1,
+    )
+    assert source_before == {
+        path: path.read_bytes()
+        for path in [*source_dir.rglob("*"), topic_path]
+        if path.is_file()
+    }
+
+
+@pytest.mark.parametrize(
+    "damage",
+    [
+        "missing_source_ids",
+        "self_reference",
+        "contradictory_blocked_stage",
+        "blank_reason",
+        "selection_mismatch",
+        "missing_source_block_event",
+        "empty_target_checkpoint",
+        "empty_source_checkpoint",
+    ],
+)
+def test_recovered_first_stage_rejects_invalid_lineage(tmp_path, damage):
+    from editorial_batch_runner import next_action
+
+    recover_first_stage_block(tmp_path)
+    manifest_path = tmp_path / "runs/run_002/manifest.yaml"
+    manifest = yaml.safe_load(manifest_path.read_text())
+    recovery = manifest["recovery"]
+    if damage == "missing_source_ids":
+        manifest.pop("recovered_from")
+        recovery.pop("recovered_from")
+    elif damage == "self_reference":
+        manifest["recovered_from"] = "run_002"
+        recovery["recovered_from"] = "run_002"
+    elif damage == "contradictory_blocked_stage":
+        recovery["blocked_stage"] = CANONICAL_STAGES[1]
+    elif damage == "blank_reason":
+        recovery["reason"] = " "
+    elif damage == "selection_mismatch":
+        manifest["selection"] = "topic_other"
+    elif damage == "missing_source_block_event":
+        source_events_path = tmp_path / "runs/run_001/events.yaml"
+        source_events = yaml.safe_load(source_events_path.read_text())
+        source_events["events"] = []
+        source_events_path.write_text(
+            yaml.safe_dump(source_events), encoding="utf-8",
+        )
+    elif damage == "empty_target_checkpoint":
+        state_path = tmp_path / "runs/run_002/topics/topic_a/state.yaml"
+        state = yaml.safe_load(state_path.read_text())
+        state["checkpoint"] = {}
+        state_path.write_text(yaml.safe_dump(state), encoding="utf-8")
+    elif damage == "empty_source_checkpoint":
+        state_path = tmp_path / "runs/run_001/topics/topic_a/state.yaml"
+        state = yaml.safe_load(state_path.read_text())
+        state["checkpoint"] = {}
+        state_path.write_text(yaml.safe_dump(state), encoding="utf-8")
+    manifest_path.write_text(yaml.safe_dump(manifest), encoding="utf-8")
+
+    with pytest.raises(ValueError):
+        next_action(tmp_path, tmp_path / "runs", "run_002")
+
+
+def test_recovered_first_stage_resumes_complete_pending_intent(tmp_path):
+    from editorial_batch_runner import commit_stage, next_action
+
+    recover_first_stage_block(tmp_path)
+    output = install_first_stage_intent(tmp_path, complete=True)
+    action = next_action(tmp_path, tmp_path / "runs", "run_002")
+
+    assert (action["topic_id"], action["stage"], action["cycle"]) == (
+        "topic_a", CANONICAL_STAGES[0], 1,
+    )
+    assert action["artifact_path"] == output.artifact_path
+    commit_stage(
+        tmp_path, tmp_path / "runs", "run_002", "topic_a",
+        CANONICAL_STAGES[0], 1, output,
+    )
+    next_action_after_commit = next_action(
+        tmp_path, tmp_path / "runs", "run_002",
+    )
+    assert next_action_after_commit["stage"] == CANONICAL_STAGES[1]
+
+
+def test_recovered_first_stage_incomplete_pending_intent_stops_without_mutation(tmp_path):
+    from editorial_batch_runner import commit_stage, next_action
+
+    recover_first_stage_block(tmp_path)
+    output = install_first_stage_intent(tmp_path, complete=False)
+    action = next_action(tmp_path, tmp_path / "runs", "run_002")
+    assert action["artifact_path"] == output.artifact_path
+    before = {
+        path: path.read_bytes()
+        for path in (tmp_path / "runs/run_002").rglob("*")
+        if path.is_file()
+    }
+
+    with pytest.raises(ValueError, match="pending intent evidence is incomplete"):
+        commit_stage(
+            tmp_path, tmp_path / "runs", "run_002", "topic_a",
+            CANONICAL_STAGES[0], 1, output,
+        )
+
+    assert before == {
+        path: path.read_bytes()
+        for path in (tmp_path / "runs/run_002").rglob("*")
+        if path.is_file()
+    }
+
+
+def test_recovered_first_stage_rejects_symlinked_source_state_parent(tmp_path):
+    from editorial_batch_runner import next_action
+
+    recover_first_stage_block(tmp_path)
+    source_run = tmp_path / "runs/run_001"
+    source_topics = source_run / "topics"
+    external_topics = tmp_path / "external-source-topics"
+    external_topic = external_topics / "topic_a"
+    external_topic.mkdir(parents=True)
+    (external_topic / "state.yaml").write_bytes(
+        (source_topics / "topic_a/state.yaml").read_bytes()
+    )
+    source_topics.rename(tmp_path / "original-source-topics")
+    source_topics.symlink_to(external_topics, target_is_directory=True)
+
+    with pytest.raises(ValueError, match="source block evidence"):
+        next_action(tmp_path, tmp_path / "runs", "run_002")
 
 
 @pytest.mark.parametrize(
@@ -933,9 +1171,11 @@ def test_stage_artifact_is_frozen_and_validates_fields(tmp_path):
                        ("artifact_path", "a\\b.md"),
                        ("artifact_path", "C:/a.md"),
                        ("artifact_content", 12), ("result", []),
-                       ("review", []), ("result", {"artifact": "wrong.md"})]:
+                       ("result", {"artifact": "wrong.md"})]:
         with pytest.raises(ValueError):
             StageArtifact(**{**asdict(output), field: bad})
+    malformed_review = StageArtifact(**{**asdict(output), "review": []})
+    assert malformed_review.review == []
 
 
 def test_prepare_idempotent_and_empty_selection_rejected(tmp_path):
@@ -1224,6 +1464,279 @@ def cli(root, *args):
     env["PYTHONPATH"] = str(Path(__file__).resolve().parents[1])
     return subprocess.run([sys.executable, "-m", "editorial_batch_runner", *args],
                           cwd=root, env=env, capture_output=True, text=True, timeout=30)
+
+
+def test_cli_invalid_editorial_anchor_returns_retry_without_mutation(tmp_path):
+    from dataclasses import asdict
+    from editorial_batch_runner import next_action
+
+    fixture_one_ready_topic(tmp_path)
+    prepare(tmp_path)
+    action = next_action(tmp_path, tmp_path / "runs", "run_001")
+    artifact_path = "research/briefs/topic_a.md"
+    review = approved_review(artifact_path, "factual")
+    review["evidence"] = {
+        "context": "context",
+        "causal_chain": "causal chain",
+        "decision": "decision",
+        "consequence": "consequence",
+        "limits": "limits",
+        "anchors": ["This exact quote does not appear in the artifact."],
+    }
+    from editorial_batch_runner import StageArtifact
+
+    output = StageArtifact(
+        artifact_path,
+        ("A factual brief with enough content for editorial evidence validation. " * 10),
+        {"artifact": artifact_path},
+        review,
+    )
+    payload = tmp_path / "invalid-review.json"
+    payload.write_text(json.dumps(asdict(output)))
+    before = {
+        path: path.read_bytes()
+        for path in (tmp_path / "runs/run_001").rglob("*")
+        if path.is_file()
+    }
+    topic_path = tmp_path / "research/topics/topics_2026-11-09.yaml"
+    topic_before = topic_path.read_bytes()
+
+    result = cli(
+        tmp_path,
+        "attempt", "--run-id", "run_001", "--topic-id", "topic_a",
+        "--stage", action["stage"], "--cycle", str(action["cycle"]),
+        "--input", str(payload),
+    )
+
+    assert result.returncode == 0, result.stderr
+    response = json.loads(result.stdout)
+    assert response["status"] == "review_retry"
+    assert response["retryable"] is True
+    assert (response["topic_id"], response["stage"], response["cycle"]) == (
+        "topic_a", action["stage"], action["cycle"],
+    )
+    assert before == {
+        path: path.read_bytes()
+        for path in (tmp_path / "runs/run_001").rglob("*")
+        if path.is_file()
+    }
+    assert topic_path.read_bytes() == topic_before
+    assert next_action(tmp_path, tmp_path / "runs", "run_001") == action
+
+    corrected_review = {
+        **review,
+        "evidence": {
+            "context": "context",
+            "causal_chain": "causal chain",
+            "decision": "decision",
+            "consequence": "consequence",
+            "limits": "limits",
+            "anchors": [
+                "A factual brief with enough content for editorial evidence validation."
+            ],
+        },
+    }
+    corrected_payload = StageArtifact(
+        artifact_path,
+        "A factual brief with enough content for editorial evidence validation. " * 10,
+        {"artifact": artifact_path},
+        corrected_review,
+    )
+    payload.write_text(json.dumps(asdict(corrected_payload)))
+    assert next_action(tmp_path, tmp_path / "runs", "run_001") == action
+    corrected = cli(
+        tmp_path,
+        "attempt", "--run-id", "run_001", "--topic-id", "topic_a",
+        "--stage", action["stage"], "--cycle", str(action["cycle"]),
+        "--input", str(payload),
+    )
+    assert corrected.returncode == 0, corrected.stderr
+    assert json.loads(corrected.stdout)["status"] == "approved"
+    assert (tmp_path / artifact_path).read_text() == corrected_payload.artifact_content
+    events = yaml.safe_load(
+        (tmp_path / "runs/run_001/events.yaml").read_text()
+    )["events"]
+    stage_commits = [
+        event for event in events
+        if event.get("phase") == "commit" and event.get("stage") == action["stage"]
+    ]
+    assert len(stage_commits) == 1
+
+
+@pytest.mark.parametrize(
+    "damage,expected_status",
+    [
+        ("hard_failure", "review_block"),
+        ("malformed_scope", "review_retry"),
+        ("non_object_review", "review_retry"),
+        ("oversized_number", "review_retry"),
+        ("journal", "error"),
+        ("stale_cycle", "error"),
+        ("cycle_limit", "error"),
+        ("blank_artifact", "error"),
+        ("orphan", "error"),
+        ("orphan_artifact", "error"),
+    ],
+)
+def test_review_retry_classification_follows_hard_failure_and_preflight(
+    tmp_path, damage, expected_status,
+):
+    from dataclasses import asdict
+    from editorial_batch_runner import StageArtifact, next_action
+
+    fixture_one_ready_topic(tmp_path)
+    prepare(tmp_path)
+    action = next_action(tmp_path, tmp_path / "runs", "run_001")
+    artifact_path = "research/briefs/topic_a.md"
+    review = approved_review(artifact_path, "factual")
+    review["evidence"] = {
+        "context": "context",
+        "causal_chain": "causal chain",
+        "decision": "decision",
+        "consequence": "consequence",
+        "limits": "limits",
+        "anchors": ["This exact quote does not appear in the artifact."],
+    }
+    if damage == "hard_failure":
+        review["hard_failures"] = ["Primary source cannot be independently verified."]
+    if damage == "malformed_scope":
+        review["review_scope"] = ["factual"]
+    if damage == "oversized_number":
+        review["coverage"] = 10 ** 309
+    if damage == "blank_artifact":
+        review["criteria"] = {}
+    if damage == "journal":
+        directory = tmp_path / "runs/run_001/topics/topic_a/gauntlet" / action["stage"]
+        directory.mkdir(parents=True)
+        (directory / "events.yaml").write_text("not json")
+    if damage == "orphan":
+        orphan = (
+            tmp_path / "runs/run_001/topics/topic_a/results"
+            / "research-topic-cycle-01.yaml"
+        )
+        orphan.parent.mkdir(parents=True)
+        orphan.write_text("orphan evidence")
+    if damage == "orphan_artifact":
+        artifact = tmp_path / artifact_path
+        artifact.parent.mkdir(parents=True)
+        artifact.write_text("unrelated existing artifact")
+    artifact_content = "" if damage == "blank_artifact" else (
+        "A factual brief with enough content for evidence checks. " * 10
+    )
+    output = StageArtifact(
+        artifact_path,
+        artifact_content,
+        {"artifact": artifact_path},
+        review,
+    )
+    payload = tmp_path / "invalid-review-preflight.json"
+    payload_data = asdict(output)
+    if damage == "non_object_review":
+        payload_data["review"] = ["review must be an object"]
+    payload.write_text(json.dumps(payload_data))
+    before = {
+        path: path.read_bytes()
+        for path in (tmp_path / "runs/run_001").rglob("*")
+        if path.is_file()
+    }
+    topic_path = tmp_path / "research/topics/topics_2026-11-09.yaml"
+    topic_before = topic_path.read_bytes()
+    cycle = (
+        action["cycle"] + 1 if damage == "stale_cycle"
+        else 9 if damage == "cycle_limit"
+        else action["cycle"]
+    )
+
+    process = cli(
+        tmp_path,
+        "attempt", "--run-id", "run_001", "--topic-id", "topic_a",
+        "--stage", action["stage"], "--cycle", str(cycle), "--input", str(payload),
+    )
+
+    if expected_status in {"review_block", "review_retry"}:
+        assert process.returncode == 0, process.stderr
+        response = json.loads(process.stdout)
+        assert response["status"] == expected_status
+        if expected_status == "review_block":
+            assert response["hard_failures"] == review["hard_failures"]
+            assert response["failure_reasons"][0]["message"].endswith(
+                "Primary source cannot be independently verified."
+            )
+        else:
+            assert response["retryable"] is True
+            assert response["state_unchanged"] is True
+    else:
+        assert process.returncode != 0
+        assert json.loads(process.stderr)["status"] == expected_status
+    assert before == {
+        path: path.read_bytes()
+        for path in (tmp_path / "runs/run_001").rglob("*")
+        if path.is_file()
+    }
+    assert topic_path.read_bytes() == topic_before
+
+
+def test_hard_failure_review_block_preserves_original_reason_without_artifact_commit(tmp_path):
+    from dataclasses import asdict
+    from editorial_batch_runner import StageArtifact, next_action
+
+    fixture_one_ready_topic(tmp_path)
+    prepare(tmp_path)
+    action = next_action(tmp_path, tmp_path / "runs", "run_001")
+    artifact_path = "research/briefs/topic_a.md"
+    hard_failure = "Primary source cannot be independently verified."
+    review = approved_review(artifact_path, "factual")
+    review["hard_failures"] = [hard_failure]
+    review["evidence"] = {
+        "context": "context",
+        "causal_chain": "causal chain",
+        "decision": "decision",
+        "consequence": "consequence",
+        "limits": "limits",
+        "anchors": ["This exact quote does not appear in the artifact."],
+    }
+    output = StageArtifact(
+        artifact_path,
+        "A factual brief with enough content for evidence checks. " * 10,
+        {"artifact": artifact_path},
+        review,
+    )
+    payload = tmp_path / "hard-failure-review.json"
+    payload.write_text(json.dumps(asdict(output)))
+
+    attempted = cli(
+        tmp_path,
+        "attempt", "--run-id", "run_001", "--topic-id", "topic_a",
+        "--stage", action["stage"], "--cycle", str(action["cycle"]),
+        "--input", str(payload),
+    )
+
+    assert attempted.returncode == 0, attempted.stderr
+    response = json.loads(attempted.stdout)
+    assert response["status"] == "review_block"
+    assert response["hard_failures"] == [hard_failure]
+    assert response["failure_reasons"] == [
+        {"code": "review_hard_failure", "message": hard_failure}
+    ]
+    assert next_action(tmp_path, tmp_path / "runs", "run_001") == action
+    block_payload = tmp_path / "hard-failure-block.json"
+    block_payload.write_text(json.dumps({
+        "error": response["error"],
+        "failure_reasons": response["failure_reasons"],
+    }))
+    blocked = cli(
+        tmp_path,
+        "block", "--run-id", "run_001", "--topic-id", "topic_a",
+        "--input", str(block_payload),
+    )
+
+    assert blocked.returncode == 0, blocked.stderr
+    state = yaml.safe_load(
+        (tmp_path / "runs/run_001/topics/topic_a/state.yaml").read_text()
+    )
+    assert state["status"] == "blocked"
+    assert state["failure"]["failure_reasons"] == response["failure_reasons"]
+    assert not (tmp_path / artifact_path).exists()
 
 
 def test_cli_next_commit_block_and_structured_errors(tmp_path):
@@ -1586,7 +2099,12 @@ def test_cli_attempt_invalid_input_or_journal_is_read_only(tmp_path, damage):
     before = {p: p.read_bytes() for p in (tmp_path / "runs").rglob("*") if p.is_file()}
     process = cli(tmp_path, "attempt", "--run-id", "run_001", "--topic-id", "topic_a",
                   "--stage", stage, "--cycle", "1", "--input", str(path))
-    assert process.returncode != 0
+    if damage == "schema":
+        assert process.returncode == 0, process.stderr
+        assert json.loads(process.stdout)["status"] == "review_retry"
+    else:
+        assert process.returncode != 0
+        assert json.loads(process.stderr)["status"] == "error"
     assert {p: p.read_bytes() for p in (tmp_path / "runs").rglob("*") if p.is_file()} == before
 
 

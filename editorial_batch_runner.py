@@ -34,12 +34,17 @@ import gauntlet_loop
 from gauntlet_loop import run_gauntlet, validate_review
 
 
+class ReviewRetryableError(ValueError):
+    """A review-only contract failure that is safe to correct before journaling."""
+
+
 @dataclass(frozen=True)
 class StageArtifact:
     artifact_path: str
     artifact_content: str
     result: dict[str, Any]
-    review: dict[str, Any]
+    # Preserve raw reviewer JSON until attempt preflights run state and paths.
+    review: Any
 
     def __post_init__(self):
         value = self.artifact_path
@@ -52,8 +57,6 @@ class StageArtifact:
             raise ValueError("artifact_content must be a string")
         if not isinstance(self.result, dict) or self.result.get("artifact") != value:
             raise ValueError("result artifact must match artifact_path")
-        if not isinstance(self.review, dict):
-            raise ValueError("review must be an object")
 
 
 StageCallback = Callable[[str, str, dict[str, Any]], StageArtifact]
@@ -154,6 +157,124 @@ def _locations(workspace_root, runs_dir, run_id):
     if not (runs / run_id).resolve().is_relative_to(runs):
         raise ValueError("run path must stay inside runs_dir")
     return root, runs
+
+
+def _validate_initial_recovery(root, runs, run_id, manifest, item, state, events):
+    """Validate the no-prefix recovery lineage and its source block evidence."""
+    recovery = manifest.get("recovery")
+    source_run_id = manifest.get("recovered_from")
+    first_stage = CANONICAL_STAGES[0]
+    topic_id = item.get("topic_id")
+    if (
+        not isinstance(recovery, dict)
+        or not _valid_id(source_run_id, "run_")
+        or source_run_id == run_id
+        or recovery.get("recovered_from") != source_run_id
+        or recovery.get("topic_id") != topic_id
+        or recovery.get("blocked_stage") != first_stage
+        or recovery.get("restart_stage") != first_stage
+        or not isinstance(recovery.get("reason"), str)
+        or not recovery["reason"].strip()
+        or recovery.get("confirmed") is not True
+        or recovery.get("inherited_checkpoints") != []
+        or manifest.get("selection") != topic_id
+        or len(manifest["queue"]) != 1
+        or item.get("position") != 1
+        or state.get("status") != "running"
+        or state.get("current_stage") != first_stage
+        or item.get("status") != "running"
+        or item.get("current_stage") != first_stage
+        or state.get("completed_stages") != []
+        or "checkpoint" in state
+    ):
+        raise ValueError("initial recovery lineage is invalid")
+
+    # The only allowed event before the first checkpoint is the first-stage
+    # intent written by persist_stage immediately before canonical file writes.
+    if events:
+        expected_key = [run_id, topic_id, first_stage, 1]
+        if (len(events) != 1 or events[0].get("phase") != "intent"
+                or events[0].get("idempotency_key") != expected_key):
+            raise ValueError("initial recovery event prefix is invalid")
+
+    source_dir = runs / source_run_id
+    source_manifest_path = source_dir / "manifest.yaml"
+    source_events_path = event_path(runs, source_run_id)
+    source_state_file = state_path(runs, source_run_id, topic_id)
+    source_state_parents = (source_dir / "topics", source_state_file.parent)
+    if (source_dir.is_symlink() or source_manifest_path.is_symlink()
+            or source_events_path.is_symlink() or source_state_file.is_symlink()
+            or any(path.is_symlink() for path in source_state_parents)
+            or not source_state_file.is_file()):
+        raise ValueError("recovery source block evidence is missing or unsafe")
+    source_manifest = _load_manifest(source_manifest_path, source_run_id)
+    source_events = _load_events(source_events_path)["events"]
+    source_topic_ids = {entry["topic_id"] for entry in source_manifest["queue"]}
+    for event in source_events:
+        _validate_event_envelope(event, source_run_id, source_topic_ids)
+
+    source_items = [
+        entry for entry in source_manifest["queue"]
+        if entry.get("topic_id") == topic_id
+    ]
+    if len(source_items) != 1:
+        raise ValueError("recovery source topic is not unique")
+    source_item = source_items[0]
+    source_state = _load_yaml(source_state_file, "state")
+    blocked_stage = source_state.get("current_stage")
+    completed = source_state.get("completed_stages")
+    if (source_state.get("contract_version") != "1"
+            or source_state.get("run_id") != source_run_id
+            or source_state.get("topic_id") != topic_id
+            or source_state.get("status") != "blocked"
+            or blocked_stage != first_stage
+            or source_item.get("status") != "blocked"
+            or source_item.get("current_stage") != first_stage
+            or completed != []
+            or "checkpoint" in source_state):
+        raise ValueError("recovery source is not blocked at the first stage")
+    source_commits = [
+        event for event in source_events
+        if event.get("phase") == "commit"
+        and event.get("type") != "topic_blocked"
+        and event.get("idempotency_key", [])[:2] == [source_run_id, topic_id]
+    ]
+    if source_commits:
+        raise ValueError("recovery source has an unexpected approved prefix")
+    source_intents = [
+        event for event in source_events
+        if event.get("phase") == "intent"
+        and event.get("idempotency_key", [])[:3] == [source_run_id, topic_id, first_stage]
+    ]
+    if source_intents:
+        raise ValueError("recovery source has a pending intent")
+    block_key = [source_run_id, topic_id, "blocked", 0]
+    block_events = [
+        event for event in source_events
+        if event.get("type") == "topic_blocked"
+        and event.get("idempotency_key") == block_key
+    ]
+    failure = source_state.get("failure")
+    if (len(block_events) != 1 or not isinstance(failure, dict)
+            or not isinstance(failure.get("error"), str) or not failure["error"].strip()
+            or not isinstance(failure.get("failure_reasons"), list)
+            or not failure["failure_reasons"]):
+        raise ValueError("recovery source block event is missing")
+    blocked_event = block_events[0]
+    if any(
+        blocked_event.get(field) != expected
+        for field, expected in (
+            ("stage", first_stage),
+            ("current_stage", first_stage),
+            ("error", failure["error"]),
+            ("failure_reasons", failure["failure_reasons"]),
+            ("last_review", source_state.get("last_review")),
+            ("feedback", source_state.get("feedback", [])),
+            ("cycle_count", source_state.get("cycle_count", 0)),
+            ("artifact_fingerprint", source_state.get("artifact_fingerprint")),
+        )
+    ):
+        raise ValueError("recovery source block event is divergent")
 
 
 def _validated_topics_dir(workspace_root, topics_dir):
@@ -370,8 +491,10 @@ def _snapshot(workspace_root, runs_dir, run_id):
             transition_backup = _transition_backup(root, runs, run_id, topic_id, check, events)
             if not checkpoint_valid(check, root, artifact_bytes=transition_backup):
                 raise ValueError("checkpoint is missing or divergent")
-        elif state["status"] != "blocked" or state.get("checkpoint"):
+        elif "checkpoint" in state:
             raise ValueError("checkpoint is missing")
+        elif state["status"] != "blocked":
+            _validate_initial_recovery(root, runs, run_id, manifest, item, state, events)
         if state["status"] == "completed":
             if _completed_integrity_reasons(state, item, root, events):
                 raise ValueError("completed checkpoint integrity failed")
@@ -452,6 +575,8 @@ def _validate_output(output, stage=None):
     if not isinstance(output, StageArtifact):
         raise ValueError("output must be StageArtifact")
     output.__post_init__()  # Also validate dictionaries changed since construction.
+    if not isinstance(output.review, dict):
+        raise ValueError("review must be an object")
     if stage == "humanize_gauntlet" and output.review.get("review_scope") != "humanization":
         raise ValueError("humanize_gauntlet requires review_scope humanization")
     validation = validate_review(output.review)
@@ -691,6 +816,8 @@ def _stage_gauntlet(callback, topic_id, stage, context, directory):
             candidate.__post_init__()
             if not candidate.artifact_content:
                 raise ValueError("artifact empty")
+            if not isinstance(candidate.review, dict):
+                raise ValueError("review must be an object")
             if stage == "humanize_gauntlet" and candidate.review.get("review_scope") != "humanization":
                 raise ValueError("humanize_gauntlet requires review_scope humanization")
             if output is not None and candidate.artifact_path != output.artifact_path:
@@ -735,31 +862,32 @@ def attempt_stage(workspace_root, runs_dir, run_id, topic_id, stage, cycle, outp
     if not isinstance(output, StageArtifact):
         raise ValueError("output must be StageArtifact")
     output.__post_init__()
-    validation = validate_review(output.review)
-    if (stage == "humanize_gauntlet" and output.review.get("review_scope") != "humanization"
-            or not validation["valid"] or output.review.get("artifact") != output.artifact_path):
-        raise ValueError("invalid review or artifact")
+    root, runs, _, states, _ = _snapshot(workspace_root, runs_dir, run_id)
+    action = next_action(root, runs, run_id, topics_dir=topics_dir)
+    if (stage not in CANONICAL_STAGES
+            or isinstance(cycle, bool) or not isinstance(cycle, int)
+            or not 1 <= cycle <= max_cycles_for_stage(stage)
+            or (action.get("topic_id"), action.get("stage"), action.get("cycle")) != (topic_id, stage, cycle)
+            or "artifact_path" in action
+            or action.get("gauntlet_status") not in (None, "running")):
+        raise ValueError("attempt does not match live next_action")
     if not output.artifact_content.strip():
         raise ValueError("artifact empty")
-    if (output.artifact_path.startswith(("research/briefs/", "content/drafts/"))
-            and len(output.artifact_content) >= 500):
-        evidence = gauntlet_loop.validate_editorial_evidence(output.review, output.artifact_content, output.artifact_path)
-        if not evidence["valid"]:
-            raise ValueError("editorial review evidence gate failed: " + "; ".join(evidence["errors"]))
-    root, runs, _, _, _ = _snapshot(workspace_root, runs_dir, run_id)
-    action = next_action(root, runs, run_id, topics_dir=topics_dir)
-    if (isinstance(cycle, bool) or not isinstance(cycle, int)
-            or (action.get("topic_id"), action.get("stage"), action.get("cycle")) != (topic_id, stage, cycle)
-            or "artifact_path" in action or action.get("gauntlet_status") not in (None, "running")):
-        raise ValueError("attempt does not match live next_action")
     artifact = (root / output.artifact_path).resolve()
     if not artifact.is_relative_to(root) or output.artifact_path.split("/")[0] == "runs":
         raise ValueError("artifact path must stay inside workspace and outside run metadata")
+    if artifact.exists() and (
+        not artifact.is_file()
+        or artifact.read_bytes() != output.artifact_content.encode()
+        and not _prior_stage_proves_artifact_evolution(
+            root, runs, run_id, topic_id, stage, output.artifact_path,
+            states.get(topic_id),
+        )
+    ):
+        raise ValueError("orphan stage artifact requires inspection")
     directory = _gauntlet_directory(runs, run_id, topic_id, stage)
     reviews, previous = _gauntlet_snapshot(directory, run_id, stage)
     max_cycles = max_cycles_for_stage(stage)
-    if isinstance(cycle, bool) or not isinstance(cycle, int) or not 1 <= cycle <= max_cycles:
-        raise ValueError("cycle exceeds stage maximum")
     if len(reviews) != cycle - 1 or previous is not None and previous.artifact_path != output.artifact_path:
         raise ValueError("Gauntlet attempt history is divergent")
     for index, prior in enumerate(reviews, 1):
@@ -772,6 +900,55 @@ def attempt_stage(workspace_root, runs_dir, run_id, topic_id, stage, cycle, outp
     _check_stage_files(root, [artifact, directory / "candidate.json", *canonical_paths])
     if any(path.exists() for path in canonical_paths):
         raise ValueError("orphan stage evidence requires inspection")
+
+    validation = validate_review(output.review)
+    review_invalid = (
+        not isinstance(output.review, dict)
+        or stage == "humanize_gauntlet"
+        and isinstance(output.review, dict)
+        and output.review.get("review_scope") != "humanization"
+        or not validation["valid"]
+        or isinstance(output.review, dict)
+        and output.review.get("artifact") != output.artifact_path
+    )
+    evidence = None
+    if (not review_invalid
+            and output.artifact_path.startswith(("research/briefs/", "content/drafts/"))
+            and len(output.artifact_content) >= 500):
+        evidence = gauntlet_loop.validate_editorial_evidence(
+            output.review, output.artifact_content, output.artifact_path,
+        )
+    evidence_invalid = evidence is not None and not evidence["valid"]
+    if review_invalid or evidence_invalid:
+        hard_failures = (
+            output.review.get("hard_failures", [])
+            if isinstance(output.review, dict) else []
+        )
+        explicit_hard_failures = [
+            failure for failure in hard_failures
+            if isinstance(failure, str) and failure.strip()
+        ] if isinstance(hard_failures, list) else []
+        if explicit_hard_failures:
+            reasons = [
+                {"code": "review_hard_failure", "message": failure}
+                for failure in explicit_hard_failures
+            ]
+            return {
+                "status": "review_block",
+                "run_id": run_id,
+                "topic_id": topic_id,
+                "stage": stage,
+                "cycle": cycle,
+                "hard_failures": deepcopy(explicit_hard_failures),
+                "failure_reasons": reasons,
+                "error": "review contains a hard failure and cannot be replaced by retry",
+            }
+        if review_invalid:
+            raise ReviewRetryableError("invalid review or artifact")
+        raise ReviewRetryableError(
+            "editorial review evidence gate failed: " + "; ".join(evidence["errors"])
+        )
+
     gauntlet_loop._atomic_json(directory / "candidate.json", asdict(output))
     journal_review = {**deepcopy(output.review), "artifact": "candidate.json"}
     outcome = gauntlet_loop.record_cycle(journal_review, cycle=cycle, artifact_path="candidate.json",
@@ -956,6 +1133,18 @@ def main(argv=None):
             result = {"status": "blocked", "run_id": args.run_id, "topic_id": args.topic_id,
                       "remaining": remaining}
         print(json.dumps(result))
+        return 0
+    except ReviewRetryableError as exc:
+        print(json.dumps({
+            "status": "review_retry",
+            "retryable": True,
+            "state_unchanged": True,
+            "run_id": args.run_id,
+            "topic_id": args.topic_id,
+            "stage": args.stage,
+            "cycle": args.cycle,
+            "error": str(exc),
+        }))
         return 0
     except (ValueError, TypeError, OSError, KeyError) as exc:
         print(json.dumps({"status": "error", "error": str(exc)}), file=sys.stderr)

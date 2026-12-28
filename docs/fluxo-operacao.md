@@ -135,6 +135,25 @@ flowchart TD
 Nenhum bloco chama automaticamente o bloco seguinte. A pessoa invoca cada rodada,
 e o sistema só avança depois dos gates definidos para aquela fronteira.
 
+## Requests sobre signals, retry e recuperação
+
+Um pedido limitado a um signal usa a rota específica do signal; não é autorização
+para chamar `run-editorial-batch next` nem para processar topics não relacionados.
+Retomar um lote exige pedido atual e explícito para executar/continuar aquele lote.
+
+Quando `attempt` retorna `review_retry`, o runner já validou estado, ação, ciclo,
+artefato/caminho, journal e evidência órfã sem gravar estado. Preserve o payload e
+o artefato, confirme com `next` a mesma ação e peça uma única review nova. Uma
+segunda review inválida ou a indisponibilidade do revisor leva a `block`.
+`review_block` carrega hard failures explícitas e não aceita aprovação substituta.
+Erro operacional ou divergência de journal/intent exige parar para inspeção.
+
+Recuperação não reabre o run bloqueado. Com autorização explícita, `recover`
+cria outro run ligado à origem; a origem permanece inalterada, todos os gates
+normais continuam valendo e qualquer divergência ou symlink nos caminhos de
+evidência falha fechado. Uma recuperação inicial só retoma com estado vazio
+verificado ou um único intent completo do primeiro stage.
+
 ## Histórico canônico dos gates autorais
 
 Na conversão autoral, novidade compara com topics publicados; diversidade considera

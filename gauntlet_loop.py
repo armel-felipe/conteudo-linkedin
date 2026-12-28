@@ -36,7 +36,12 @@ FACTUAL_CRITERIA = {
 
 
 def _number(value):
-    return isinstance(value, Real) and not isinstance(value, bool) and math.isfinite(value)
+    if not isinstance(value, Real) or isinstance(value, bool):
+        return False
+    try:
+        return math.isfinite(value)
+    except OverflowError:
+        return False
 
 
 def validate_review(review):
@@ -50,6 +55,9 @@ def validate_review(review):
     review_scope = review.get("review_scope", "strict")
     if not isinstance(review_scope, str) or review_scope not in REVIEW_SCOPES:
         errors.append("review_scope must be strict, factual, editorial, or humanization")
+    scoped_review = isinstance(review_scope, str) and review_scope in {
+        "factual", "editorial", "humanization",
+    }
 
     unknown_fields = set(review) - REQUIRED_FIELDS - {"evidence", "review_scope", "coverage_gaps"}
     if unknown_fields or not REQUIRED_FIELDS.issubset(review):
@@ -119,7 +127,7 @@ def validate_review(review):
     ):
         errors.append("coverage_gaps must be a unique list of normative criteria")
     if (
-        review_scope in {"factual", "editorial", "humanization"}
+        scoped_review
         and _number(coverage)
         and coverage < 0.99
         and not coverage_gaps
@@ -157,7 +165,7 @@ def validate_review(review):
         if any(score < 10 and name not in feedback_criteria for name, score in criteria.items()):
             errors.append("humanization scores below 10 require feedback for each criterion")
 
-    if review_scope in {"factual", "editorial", "humanization"} and review.get("decision") == "feedback" and not blocking_feedback:
+    if scoped_review and review.get("decision") == "feedback" and not blocking_feedback:
         errors.append(f"{review_scope} feedback decision requires a required_fix")
 
     if not errors and review_scope == "factual" and isinstance(criteria, dict):
@@ -171,7 +179,7 @@ def validate_review(review):
 
     if (
         not errors
-        and review_scope in {"factual", "editorial", "humanization"}
+        and scoped_review
         and _number(coverage)
         and coverage < 0.99
         and not (set(blocking_feedback) & set(coverage_gaps or []))

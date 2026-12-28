@@ -38,6 +38,15 @@ def test_batch_skill_documents_runner_only_procedure():
     assert "tarefas novas" in text
     assert "JSON transitório" in text
     assert "commit` somente" in text
+    assert "`review_retry`" in text
+    assert "revisor novo" in text
+    assert "retenha o payload original" in text
+    assert "substituindo somente `review`" in text
+    assert "Permita exatamente uma nova review" in text
+    assert "`review_block`" in text
+    assert "`failure_reasons` exatos" in text
+    assert "somente após o block ser confirmado" in text
+    assert "stage e cycle" in text
     assert "Escreva primeiro em arquivo temporário" not in text
     assert "ou ser enviada ao executor" not in text
 
