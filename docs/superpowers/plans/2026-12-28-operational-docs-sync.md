@@ -26,6 +26,7 @@
 - A review containing an explicit hard failure remains terminal even if another review field is malformed; pin with the same parametrized runner test and its `hard_failure` case.
 - Invalid action, artifact, journal, or orphan evidence blocks before retry classification; pin with the runner preflight cases in `tests/test_editorial_batch_runner.py`.
 - A first-stage recovery with an unsafe parent symlink is rejected; pin with `test_recovered_first_stage_rejects_symlinked_source_state_parent`.
+- A first-stage recovery rejects unmatched source-topic intents for later stages both before destination creation and when validating an already recovered run; pin with `test_recover_first_stage_rejects_later_stage_orphan_intent` and `test_recovered_first_stage_rejects_source_later_stage_orphan_intent`.
 - A signal-specific request must not be treated as batch authorization; verify this boundary by reading the active docs back together in Task 1.
 
 ---
@@ -93,3 +94,10 @@
 - [x] **Step 3: Commit with a conventional `fix(editorial): ...` message**
 - [x] **Step 4: Push the branch to `origin` and verify the pushed commit SHA**
 - [x] **Step 5: Confirm all unrelated work remains present and unstaged**
+
+### Review follow-up (2026-12-28)
+
+- The whole-branch review found that recovery filtered source intents only by the blocked stage. The runner now rejects unmatched intents for any stage of the source topic while preserving intents paired with canonical commits.
+- Both regression tests were observed failing before the validator changes and passing after them.
+- Post-fix verification: focused runner/skill tests **301 passed**; full branch suite **870 passed** with temporary synthetic published-file placeholders, all removed; `git diff --check` passed.
+- The reviewer’s CLI-enforcement question was left as an explicit operator-procedure boundary: the one-review limit remains in the batch skill; `review_retry` stays non-mutating.

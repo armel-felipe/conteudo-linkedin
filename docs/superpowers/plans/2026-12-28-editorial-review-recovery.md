@@ -115,7 +115,8 @@
 
 - `gauntlet_loop._number` rejects JSON numeric values too large for `math.isfinite` without leaking `OverflowError`; `test_review_retry_classification_follows_hard_failure_and_preflight` covers the oversized-number review as retryable.
 - First-stage recovery rejects a symlinked source `topics` parent before reading state; `test_recovered_first_stage_rejects_symlinked_source_state_parent` covers the unsafe path.
-- Focused runner and skill tests: `pytest tests/test_batch_skill.py tests/test_editorial_batch_runner.py -q` → **299 passed**.
-- Full suite in the original checkout, where the project's ignored local published-post fixtures are present: `pytest -q` → **873 passed**.
-- The isolated worktree's full-suite run reported **866 passed, 2 failed** because the two content/scheduling tests require ignored files under `content/published/`, which intentionally remain only in the original checkout. The scoped code and test files were confirmed byte-identical between the worktrees; no ignored user content was copied into the branch.
+- Recovery rejects any unmatched source-topic intent, not only an intent for the blocked stage; `test_recover_first_stage_rejects_later_stage_orphan_intent` verifies recovery refuses before creating a destination, and `test_recovered_first_stage_rejects_source_later_stage_orphan_intent` verifies a recovered run fails closed if that source evidence later diverges.
+- Focused runner and skill tests after the review fix: `pytest tests/test_batch_skill.py tests/test_editorial_batch_runner.py -q` → **301 passed**.
+- Full suite in the isolated branch worktree with minimal synthetic `content/published/` placeholders (no source post text copied): `pytest -q` → **870 passed**; the temporary fixtures were removed after the run.
+- Before the review fix, the clean worktree without local fixtures reported **866 passed, 2 failed** because two content/scheduling tests require ignored published-file paths. The original checkout's full suite at that checkpoint reported **873 passed**. The scoped runner/skill files were byte-identical across worktrees.
 - `git diff --check` passed in the isolated worktree.

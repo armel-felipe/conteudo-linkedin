@@ -185,7 +185,9 @@ python3 -m editorial_batch_runner recover \
 
 A operação exige `--confirm` e motivo não vazio; valida o run de origem,
 checkpoint e reviews aprovados do prefixo canônico, ausência de intent pendente,
-status atual do topic e evidências sem divergência ou symlinks. Cria novo
+status atual do topic e evidências sem divergência ou symlinks. Para o topic
+recuperado, qualquer intent sem commit correspondente — inclusive de outro stage
+— impede a recuperação. Cria novo
 manifesto com a linhagem e fingerprints, importa somente o prefixo aprovado e
 retoma no stage bloqueado. O run original e o YAML do topic não são alterados.
 Todos os componentes dos caminhos de evidência do run de origem são verificados

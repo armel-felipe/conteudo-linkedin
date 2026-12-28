@@ -159,6 +159,23 @@ def _locations(workspace_root, runs_dir, run_id):
     return root, runs
 
 
+def _pending_topic_intents(events, run_id, topic_id):
+    committed_keys = {
+        tuple(event["idempotency_key"])
+        for event in events
+        if event.get("phase") == "commit"
+        and event.get("type") != "topic_blocked"
+        and event.get("idempotency_key", [])[:2] == [run_id, topic_id]
+    }
+    return [
+        event
+        for event in events
+        if event.get("phase") == "intent"
+        and event.get("idempotency_key", [])[:2] == [run_id, topic_id]
+        and tuple(event["idempotency_key"]) not in committed_keys
+    ]
+
+
 def _validate_initial_recovery(root, runs, run_id, manifest, item, state, events):
     """Validate the no-prefix recovery lineage and its source block evidence."""
     recovery = manifest.get("recovery")
@@ -241,11 +258,9 @@ def _validate_initial_recovery(root, runs, run_id, manifest, item, state, events
     ]
     if source_commits:
         raise ValueError("recovery source has an unexpected approved prefix")
-    source_intents = [
-        event for event in source_events
-        if event.get("phase") == "intent"
-        and event.get("idempotency_key", [])[:3] == [source_run_id, topic_id, first_stage]
-    ]
+    source_intents = _pending_topic_intents(
+        source_events, source_run_id, topic_id,
+    )
     if source_intents:
         raise ValueError("recovery source has a pending intent")
     block_key = [source_run_id, topic_id, "blocked", 0]
@@ -436,13 +451,9 @@ def recover_blocked_run(
             or blocked_stage not in CANONICAL_STAGES
             or source_item.get("current_stage") != blocked_stage):
         raise ValueError("source topic is not terminally blocked")
-    pending_intents = [
-        event for event in events
-        if event.get("phase") == "intent"
-        and event.get("idempotency_key", [])[:3] == [source_run_id, topic_id, blocked_stage]
-    ]
+    pending_intents = _pending_topic_intents(events, source_run_id, topic_id)
     if pending_intents:
-        raise ValueError("source blocked stage has a pending intent")
+        raise ValueError("source topic has an unmatched pending intent")
 
     return freeze_recovered_run(
         runs, new_run_id, source_run_id, topic_id, reason,

@@ -784,6 +784,105 @@ def test_recover_first_stage_block_returns_runnable_research_action(tmp_path):
     }
 
 
+def test_recover_first_stage_rejects_later_stage_orphan_intent(tmp_path):
+    from editorial_batch_runner import (
+        continue_after_failure,
+        recover_blocked_run,
+    )
+
+    fixture_one_ready_topic(tmp_path)
+    prepare(tmp_path)
+    continue_after_failure(
+        tmp_path / "runs", tmp_path, "run_001", "topic_a",
+        "Reviewer response had an invalid literal evidence anchor.",
+    )
+
+    events_path = tmp_path / "runs/run_001/events.yaml"
+    document = yaml.safe_load(events_path.read_text(encoding="utf-8"))
+    stage = CANONICAL_STAGES[1]
+    artifact_path = f"fixtures/topic_a/{stage}.md"
+    document["events"].append({
+        "event_id": f"evt_{len(document['events']) + 1:04d}",
+        "phase": "intent",
+        "idempotency_key": ["run_001", "topic_a", stage, 1],
+        "stage": stage,
+        "cycle": 1,
+        "artifact_path": artifact_path,
+        "result_path": (
+            f"runs/run_001/topics/topic_a/results/{stage}-cycle-01.yaml"
+        ),
+        "review_path": (
+            f"runs/run_001/topics/topic_a/reviews/{stage}-cycle-01.yaml"
+        ),
+        "result": {"artifact": artifact_path},
+        "review": approved_review(artifact_path),
+    })
+    events_path.write_text(yaml.safe_dump(document), encoding="utf-8")
+    source_before = {
+        path: path.read_bytes()
+        for path in (tmp_path / "runs/run_001").rglob("*")
+        if path.is_file()
+    }
+
+    with pytest.raises(ValueError, match="pending intent"):
+        recover_blocked_run(
+            tmp_path, tmp_path / "runs", "run_001", "topic_a", "run_002",
+            "Reject source events that contain an intent beyond the blocked stage.",
+            confirm=True,
+            topics_dir=tmp_path / "research/topics",
+        )
+
+    assert not (tmp_path / "runs/run_002").exists()
+    assert source_before == {
+        path: path.read_bytes()
+        for path in (tmp_path / "runs/run_001").rglob("*")
+        if path.is_file()
+    }
+
+
+def test_recovered_first_stage_rejects_source_later_stage_orphan_intent(tmp_path):
+    from editorial_batch_runner import next_action
+
+    recover_first_stage_block(tmp_path)
+    events_path = tmp_path / "runs/run_001/events.yaml"
+    document = yaml.safe_load(events_path.read_text(encoding="utf-8"))
+    stage = CANONICAL_STAGES[1]
+    artifact_path = f"fixtures/topic_a/{stage}.md"
+    document["events"].append({
+        "event_id": f"evt_{len(document['events']) + 1:04d}",
+        "phase": "intent",
+        "idempotency_key": ["run_001", "topic_a", stage, 1],
+        "stage": stage,
+        "cycle": 1,
+        "artifact_path": artifact_path,
+        "result_path": (
+            f"runs/run_001/topics/topic_a/results/{stage}-cycle-01.yaml"
+        ),
+        "review_path": (
+            f"runs/run_001/topics/topic_a/reviews/{stage}-cycle-01.yaml"
+        ),
+        "result": {"artifact": artifact_path},
+        "review": approved_review(artifact_path),
+    })
+    events_path.write_text(yaml.safe_dump(document), encoding="utf-8")
+    target_before = {
+        path: path.read_bytes()
+        for path in (tmp_path / "runs/run_002").rglob("*")
+        if path.is_file()
+    }
+    source_before = events_path.read_bytes()
+
+    with pytest.raises(ValueError, match="pending intent"):
+        next_action(tmp_path, tmp_path / "runs", "run_002")
+
+    assert target_before == {
+        path: path.read_bytes()
+        for path in (tmp_path / "runs/run_002").rglob("*")
+        if path.is_file()
+    }
+    assert events_path.read_bytes() == source_before
+
+
 @pytest.mark.parametrize(
     "damage",
     [
