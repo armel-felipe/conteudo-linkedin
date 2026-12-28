@@ -90,6 +90,6 @@
 
 - [x] **Step 1: Create a focused docs branch from the current `main` HEAD**
 - [x] **Step 2: Stage only the explicit allowlist and inspect the staged diff**
-- [ ] **Step 3: Commit with a conventional `fix(editorial): ...` message**
-- [ ] **Step 4: Push the branch to `origin` and verify the pushed commit SHA**
-- [ ] **Step 5: Confirm all unrelated work remains present and unstaged**
+- [x] **Step 3: Commit with a conventional `fix(editorial): ...` message**
+- [x] **Step 4: Push the branch to `origin` and verify the pushed commit SHA**
+- [x] **Step 5: Confirm all unrelated work remains present and unstaged**
